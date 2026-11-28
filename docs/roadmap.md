@@ -109,8 +109,12 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   [mwasoft CS2 API](https://www.producthunt.com/products/cs2-real-time-odds-api-by-mwasoft) gives its
   own model's odds, not a market. CSGOEmpire (the Market odds page) cannot be automated either:
   its terms forbid bots and scripts.
-- **Check the Stage 2 storylines (Nov 28).** The research refresh fills them on the night of Nov 27
-  (its first storyline night with the reworked prompt); read that run.
+- **Stage 3 storylines (night of Dec 1).** The Stage 2 run (checked 2026-11-28, Done below) wrote
+  storylines only for the 7 teams that entered in Stage 2, although its one source also covered NIP,
+  FlyQuest, Lynn Vision and Imperial, and it copied "highest-ranked" without saying which ranking.
+  Before Dec 1, update the research refresh routine prompt (cloud, not in the repo): a storyline line
+  for every team in the stage (or "not covered in <source>"), more than one preview where there is
+  one, and a ranking claim names its ranking or is checked against VRS.
 - **`status.md` lags after a model change.** The poller rewrites `status.md` on every poll but only
   commits it with new results, so a merged change to predictions (e.g. the little-data confidence fix
   on 2026-11-24) or a reordered draw shows up there only after the next result. Commit it on its own
@@ -204,6 +208,11 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ## Done
 
+- 2026-11-28: Stage 2 storylines checked (the research refresh of 2026-11-27, one source: Strafe's
+  Stage 2 Pick'Em guide). 7 teams covered; MIBR was not in the guide, so its note says so; NIP,
+  FlyQuest, Lynn Vision and Imperial added by hand from the same guide; NAVI's "highest-ranked"
+  names no ranking (by VRS, FUT is #8 and NAVI #13), noted in its file. Team notes only: the model
+  and site never read them.
 - 2026-11-27: Finished stage polish (user): the status bar reads "Final · Results are final and the
   odds are locked" with the lock time to the nearest quarter hour; the page title drops
   "Finished"; the team panel says "Live rating" and, instead of 100% and dashes, shows the team's
