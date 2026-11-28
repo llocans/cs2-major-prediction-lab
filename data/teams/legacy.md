@@ -71,7 +71,6 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Cache (+49); weakest: Inferno (-48) [HLTV-M]
 - Series form: 14-12 in 90 days, 20-17 vs VRS top 30 [VRS]
-- Storylines: to be added from Stage 3 previews (nightly research task)
 
 ## Modifiers
 - `legacy-ksloks-2026-11`: −10 until 2026-12-13 (stand-in with 10 maps; map stats mostly with n1ssim)

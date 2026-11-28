@@ -69,7 +69,6 @@ VRS #5, 1842 points (2026-11-02) · Stage 3, seed 5 · Last updated 2026-11-21
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Ancient (+31); weakest: Mirage (-56) [HLTV-M]
 - Series form: 17-8 in 90 days, 28-9 vs VRS top 30 [VRS]
-- Storylines: to be added from Stage 3 previews (nightly research task)
 
 ## Modifiers
 - none

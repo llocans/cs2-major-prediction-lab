@@ -69,7 +69,6 @@ VRS #7, 1764 points (2026-11-02) · Stage 3, seed 7 · Last updated 2026-11-21
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Inferno (+19); weakest: Ancient (-34) [HLTV-M]
 - Series form: 11-7 in 90 days, 18-12 vs VRS top 30 [VRS]
-- Storylines: to be added from Stage 3 previews (nightly research task)
 
 ## Modifiers
 - none

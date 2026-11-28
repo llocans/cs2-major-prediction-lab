@@ -70,7 +70,6 @@ VRS #6, 1786 points (2026-11-02) · Stage 3, seed 6 · Last updated 2026-11-21
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Nuke (+86); weakest: Dust II (-79) [HLTV-M]
 - Series form: 10-9 in 90 days, 16-16 vs VRS top 30 [VRS]
-- Storylines: to be added from Stage 3 previews (nightly research task)
 
 ## Modifiers
 - none

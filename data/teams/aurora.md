@@ -75,7 +75,6 @@ VRS #4, 1860 points (2026-11-02) · Stage 3, seed 4 · Last updated 2026-11-21
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Anubis (+36); weakest: Inferno (-66) [HLTV-M]
 - Series form: 18-11 in 90 days, 22-15 vs VRS top 30 [VRS]
-- Storylines: to be added from Stage 3 previews (nightly research task)
 
 ## Modifiers
 - none
