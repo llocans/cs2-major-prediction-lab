@@ -1,7 +1,7 @@
 # FlyQuest  (id: flyquest)
 
 Event name: FlyQuest
-VRS #48, 1318 points (2026-11-02) · Stage 1, seed 14 · Last updated 2026-11-21
+VRS #48, 1318 points (2026-11-02) · Stage 1, seed 14 · Last updated 2026-11-28
 
 ## Lineup
 - Players in the latest VRS match (2026-10-31): aliStair, INS, jks, nettik, Vexite [VRS]
@@ -48,11 +48,13 @@ VRS #48, 1318 points (2026-11-02) · Stage 1, seed 14 · Last updated 2026-11-21
 - Series form: 25-4 in 90 days, 1-2 vs VRS top 30 [VRS]
 - No wins over Major-qualified teams this season; focused on Asian VRS points [IG]
 - No maps vs HLTV top-50 teams in the last 3 months, hence cold-start uncertainty [HLTV]
+- Storylines: 2026-11-28: Strafe tips them for a strong Stage 2; round 1 vs FUT [SF]
 
 ## Modifiers
 - none
 
 ## Sources
+- [SF] Strafe (Adarsh J. Kumar), "PGL Major Singapore 2026: Stage 2 Pick'Em guide", https://www.strafe.com/news/read/pgl-major-singapore-2026-stage-2-pick-em-guide/ (published 2026-11-27, retrieved 2026-11-28)
 - [HLTV] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/12774/flyquest?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-P] HLTV team player stats, https://www.hltv.org/stats/teams/players/12774/flyquest?startDate=2026-08-21&endDate=2026-11-21 (retrieved 2026-11-21)
 - [IG] Insider Gaming, Stage 1 Pick'Em preview (2026-11-18), https://insider-gaming.com/pgl-singapore-major-2026-stage-1-pickems-preview/ (retrieved 2026-11-21)

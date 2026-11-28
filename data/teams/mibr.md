@@ -1,7 +1,7 @@
 # MIBR  (id: mibr)
 
 Event name: MIBR
-VRS #19, 1546 points (2026-11-02) · Stage 2, seed 8 · Last updated 2026-11-21
+VRS #19, 1546 points (2026-11-02) · Stage 2, seed 8 · Last updated 2026-11-28
 
 ## Lineup
 - Players in the latest VRS match (2026-10-30): insani, LNZ, nqz, tomaszin, venomzera [VRS]
@@ -63,12 +63,13 @@ VRS #19, 1546 points (2026-11-02) · Stage 2, seed 8 · Last updated 2026-11-21
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Cache (+37); weakest: Mirage (-24) [HLTV-M]
 - Series form: 14-12 in 90 days, 11-17 vs VRS top 30 [VRS]
-- Storylines: to be added from Stage 2 previews (nightly research task)
+- Storylines: 2026-11-28: not covered in Strafe's Stage 2 Pick'Em guide; no other preview checked [SF]
 
 ## Modifiers
 - none
 
 ## Sources
+- [SF] Strafe (Adarsh J. Kumar), "PGL Major Singapore 2026: Stage 2 Pick'Em guide", https://www.strafe.com/news/read/pgl-major-singapore-2026-stage-2-pick-em-guide/ (published 2026-11-27, retrieved 2026-11-28)
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/9215/mibr?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-P] HLTV team player stats, https://www.hltv.org/stats/teams/players/9215/mibr?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-E] HLTV event page "PGL Major Singapore 2026 Stage 2", https://www.hltv.org/events/9304/pgl-major-singapore-2026-stage-2 (retrieved 2026-11-21)

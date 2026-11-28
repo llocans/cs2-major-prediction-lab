@@ -1,7 +1,7 @@
 # Ninjas in Pyjamas  (id: nip)
 
 Event name: Ninjas in Pyjamas · aliases: NIP
-VRS #15, 1564 points (2026-11-02) · Stage 1, seed 1 · Last updated 2026-11-21
+VRS #15, 1564 points (2026-11-02) · Stage 1, seed 1 · Last updated 2026-11-28
 
 ## Lineup
 - Players in the latest VRS match (2026-10-17): adamb, Krimbo, sjuush, stavn, xKacpersky [VRS]
@@ -60,11 +60,13 @@ VRS #15, 1564 points (2026-11-02) · Stage 1, seed 1 · Last updated 2026-11-21
 - Series form: 22-14 in 90 days, 12-11 vs VRS top 30 [VRS]
 - Three recent LAN titles; beat MIBR, HEROIC and Liquid 2-1 on Oct 17 [IG]
 - Krimbo joined after Snappi stopped playing; little recent tape [IG]
+- Storylines: 2026-11-28: Strafe tips them to go far in Stage 2; round 1 vs Nemiga [SF]
 
 ## Modifiers
 - none
 
 ## Sources
+- [SF] Strafe (Adarsh J. Kumar), "PGL Major Singapore 2026: Stage 2 Pick'Em guide", https://www.strafe.com/news/read/pgl-major-singapore-2026-stage-2-pick-em-guide/ (published 2026-11-27, retrieved 2026-11-28)
 - [HLTV-P] HLTV team player stats, https://www.hltv.org/stats/teams/players/4411/ninjas-in-pyjamas?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [IG] Insider Gaming, Stage 1 Pick'Em preview (2026-11-18), https://insider-gaming.com/pgl-singapore-major-2026-stage-1-pickems-preview/ (retrieved 2026-11-21)
 - [FX] Liquipedia Swiss stage pages of BLAST Austin Major 2025 and IEM Cologne Major 2026 (engine/swiss/fixtures, CC-BY-SA 3.0)

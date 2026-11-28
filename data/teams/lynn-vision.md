@@ -1,7 +1,7 @@
 # Lynn Vision Gaming  (id: lynn-vision)
 
 Event name: Lynn Vision · aliases: Lynn Vision, LVG
-VRS #56, 1267 points (2026-11-02) · Stage 1, seed 16 · Last updated 2026-11-21
+VRS #56, 1267 points (2026-11-02) · Stage 1, seed 16 · Last updated 2026-11-28
 
 ## Lineup
 - Players in the latest VRS match (2026-10-24): C4LLM3SU3, EmiliaQAQ, Starry, Westmelon, z4KR [VRS]
@@ -56,11 +56,13 @@ VRS #56, 1267 points (2026-11-02) · Stage 1, seed 16 · Last updated 2026-11-21
 - Series form: 14-7 in 90 days, 3-10 vs VRS top 30 [VRS]
 - Three wins over Chinggis Warriors in October; took maps off FUT and Falcons at BLAST Open Porto [IG]
 - No significant wins outside their region; Opinion: Bo1 upset potential [IG]
+- Storylines: 2026-11-28: Strafe predicts 0-3 ("an early exit is a real possibility"); round 1 vs The MongolZ [SF]
 
 ## Modifiers
 - none
 
 ## Sources
+- [SF] Strafe (Adarsh J. Kumar), "PGL Major Singapore 2026: Stage 2 Pick'Em guide", https://www.strafe.com/news/read/pgl-major-singapore-2026-stage-2-pick-em-guide/ (published 2026-11-27, retrieved 2026-11-28)
 - [HLTV-P] HLTV team player stats, https://www.hltv.org/stats/teams/players/8840/lynn-vision?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [IG] Insider Gaming, Stage 1 Pick'Em preview (2026-11-18), https://insider-gaming.com/pgl-singapore-major-2026-stage-1-pickems-preview/ (retrieved 2026-11-21)
 - [FX] Liquipedia Swiss stage pages of BLAST Austin Major 2025 and IEM Cologne Major 2026 (engine/swiss/fixtures, CC-BY-SA 3.0)

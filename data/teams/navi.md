@@ -58,7 +58,7 @@ VRS #13, 1589 points (2026-11-02) · Stage 2, seed 5 · Last updated 2026-11-27
 ## Strengths / weaknesses / storylines
 - Best map by model offset: Ancient (+66); weakest: Mirage (-64) [HLTV-M]
 - Series form: 9-12 in 90 days, 10-15 vs VRS top 30 [VRS]
-- Storylines: 2026-11-27: Strafe calls them the highest-ranked Stage 2 team; Opinion: a 3-0 is possible but 3-1 or 3-2 more likely given recent form; round 1 vs PVISION [SF]
+- Storylines: 2026-11-27: Strafe calls them the highest-ranked Stage 2 team (no ranking named; by VRS, FUT is #8 and NAVI #13); Opinion: a 3-0 is possible but 3-1 or 3-2 more likely given recent form; round 1 vs PVISION [SF]
 
 ## Modifiers
 - none
