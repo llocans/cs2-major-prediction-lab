@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "eventId": "pgl-major-singapore-2026",
+  "stageId": "stage-2",
+  "beforeRound": 3,
+  "createdAt": "2026-11-28T15:02:23.048Z",
+  "modelVersion": "0.1.0",
+  "seed": 20261124,
+  "runs": 12000,
+  "maxStandardError": 0.00456435458248257,
+  "unverifiedVeto": [
+    "bo5"
+  ],
+  "resultsCount": 16,
+  "ratingsAsOf": "2026-11-28T15:02:03.955Z",
+  "matches": [
+    {
+      "teamA": "fut",
+      "teamB": "astralis",
+      "format": "bo3",
+      "pA": 0.6872136221206658,
+      "confidence": "high",
+      "reason": "FUT +98 rating on average; likely maps: Mirage 64%, Inferno 62%, Ancient 62% for FUT; Astralis -15: Anlelele plays the Major on loan in place of jabbi; the 3-month map stats were played without him",
+      "maps": [
+        {
+          "anubis": 0.2459,
+          "mirage": 0.2108,
+          "cache": 0.2044,
+          "ancient": 0.1128,
+          "nuke": 0.1114,
+          "inferno": 0.1063,
+          "dust2": 0.0084
+        },
+        {
+          "dust2": 0.2758,
+          "inferno": 0.1896,
+          "nuke": 0.1807,
+          "ancient": 0.1783,
+          "cache": 0.0883,
+          "mirage": 0.0847,
+          "anubis": 0.0027
+        },
+        {
+          "cache": 0.202,
+          "mirage": 0.1995,
+          "ancient": 0.1931,
+          "nuke": 0.1918,
+          "inferno": 0.1866,
+          "anubis": 0.0162,
+          "dust2": 0.0109
+        }
+      ]
+    },
+    {
+      "teamA": "g2",
+      "teamB": "1win",
+      "format": "bo3",
+      "pA": 0.47839453436212376,
+      "confidence": "low",
+      "reason": "G2 +9 rating on average; likely maps: Anubis 54%, Nuke 45%, Mirage 48% for G2",
+      "maps": [
+        {
+          "anubis": 0.6746,
+          "inferno": 0.1312,
+          "mirage": 0.0825,
+          "dust2": 0.0578,
+          "nuke": 0.0267,
+          "cache": 0.0204,
+          "ancient": 0.0069
+        },
+        {
+          "cache": 0.2957,
+          "nuke": 0.2835,
+          "dust2": 0.1848,
+          "mirage": 0.1384,
+          "inferno": 0.0896,
+          "anubis": 0.008,
+          "ancient": 0
+        },
+        {
+          "mirage": 0.2711,
+          "inferno": 0.2663,
+          "dust2": 0.2219,
+          "nuke": 0.1089,
+          "cache": 0.0817,
+          "anubis": 0.05,
+          "ancient": 0
+        }
+      ]
+    },
+    {
+      "teamA": "nip",
+      "teamB": "mibr",
+      "format": "bo1",
+      "pA": 0.5256067124637016,
+      "confidence": "low",
+      "reason": "Ninjas in Pyjamas +50 rating on average; likely map: Dust II 53% for Ninjas in Pyjamas",
+      "maps": [
+        {
+          "dust2": 0.377,
+          "inferno": 0.2193,
+          "cache": 0.154,
+          "anubis": 0.1146,
+          "mirage": 0.0958,
+          "ancient": 0.0393,
+          "nuke": 0
+        }
+      ]
+    },
+    {
+      "teamA": "100-thieves",
+      "teamB": "nemiga",
+      "format": "bo1",
+      "pA": 0.44217743129218673,
+      "confidence": "medium",
+      "reason": "Nemiga +80 rating on average; likely map: Cache 44% for 100 Thieves",
+      "maps": [
+        {
+          "cache": 0.5182,
+          "nuke": 0.2253,
+          "anubis": 0.2145,
+          "inferno": 0.0254,
+          "mirage": 0.0139,
+          "dust2": 0.0024,
+          "ancient": 0.0004
+        }
+      ]
+    },
+    {
+      "teamA": "navi",
+      "teamB": "liquid",
+      "format": "bo1",
+      "pA": 0.5764879617949965,
+      "confidence": "medium",
+      "reason": "NAVI +34 rating on average; likely map: Dust II 57% for NAVI",
+      "maps": [
+        {
+          "dust2": 0.3054,
+          "nuke": 0.3024,
+          "anubis": 0.2942,
+          "cache": 0.0874,
+          "ancient": 0.0098,
+          "inferno": 0.0007,
+          "mirage": 0
+        }
+      ]
+    },
+    {
+      "teamA": "the-mongolz",
+      "teamB": "flyquest",
+      "format": "bo1",
+      "pA": 0.4947739950589474,
+      "confidence": "low",
+      "reason": "The MongolZ +4 rating on average; likely map: Inferno 50% for The MongolZ",
+      "maps": [
+        {
+          "inferno": 0.3316,
+          "dust2": 0.2434,
+          "anubis": 0.1784,
+          "nuke": 0.1097,
+          "mirage": 0.0848,
+          "cache": 0.0518,
+          "ancient": 0.0003
+        }
+      ]
+    },
+    {
+      "teamA": "eternal-fire",
+      "teamB": "lynn-vision",
+      "format": "bo3",
+      "pA": 0.731507501662818,
+      "confidence": "high",
+      "reason": "Eternal Fire +125 rating on average; likely maps: Anubis 67%, Inferno 64%, Cache 66% for Eternal Fire",
+      "maps": [
+        {
+          "ancient": 0.2574,
+          "anubis": 0.202,
+          "dust2": 0.1528,
+          "cache": 0.1503,
+          "mirage": 0.1455,
+          "inferno": 0.0688,
+          "nuke": 0.0232
+        },
+        {
+          "nuke": 0.308,
+          "inferno": 0.2458,
+          "mirage": 0.1237,
+          "cache": 0.1192,
+          "dust2": 0.117,
+          "anubis": 0.0825,
+          "ancient": 0.0039
+        },
+        {
+          "dust2": 0.2045,
+          "cache": 0.2043,
+          "mirage": 0.2037,
+          "anubis": 0.1942,
+          "inferno": 0.1311,
+          "nuke": 0.0396,
+          "ancient": 0.0226
+        }
+      ]
+    },
+    {
+      "teamA": "imperial",
+      "teamB": "parivision",
+      "format": "bo3",
+      "pA": 0.2969610214637559,
+      "confidence": "high",
+      "reason": "PVISION +108 rating on average; likely maps: Nuke 43%, Inferno 27%, Mirage 38% for Imperial",
+      "maps": [
+        {
+          "nuke": 0.3445,
+          "dust2": 0.2818,
+          "anubis": 0.2139,
+          "mirage": 0.0932,
+          "cache": 0.0647,
+          "inferno": 0.0017,
+          "ancient": 0
+        },
+        {
+          "inferno": 0.8091,
+          "ancient": 0.1434,
+          "cache": 0.0241,
+          "mirage": 0.0158,
+          "anubis": 0.0052,
+          "nuke": 0.0021,
+          "dust2": 0.0002
+        },
+        {
+          "mirage": 0.3428,
+          "cache": 0.2594,
+          "anubis": 0.2423,
+          "nuke": 0.1346,
+          "dust2": 0.0198,
+          "inferno": 0.0011,
+          "ancient": 0
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "teamId": "fut",
+      "record": "2-0",
+      "p30": 0.6805,
+      "pAdvance": 0.9705,
+      "p03": 0,
+      "pEliminated": 0.0295,
+      "pPlayoffs": 0.5000833333333333,
+      "pTitle": 0.021416666666666667,
+      "confidence": "high",
+      "reason": "strength rank 1 of 16; 69% vs Astralis next (BO3)"
+    },
+    {
+      "teamId": "nemiga",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.6139166666666667,
+      "p03": 0,
+      "pEliminated": 0.38608333333333333,
+      "pPlayoffs": 0.18158333333333335,
+      "pTitle": 0.0025,
+      "confidence": "medium",
+      "reason": "strength rank 2 of 16; 56% vs 100 Thieves next (BO1)"
+    },
+    {
+      "teamId": "g2",
+      "record": "2-0",
+      "p30": 0.47733333333333333,
+      "pAdvance": 0.9075833333333333,
+      "p03": 0,
+      "pEliminated": 0.09241666666666666,
+      "pPlayoffs": 0.24808333333333332,
+      "pTitle": 0.0033333333333333335,
+      "confidence": "high",
+      "reason": "strength rank 3 of 16; 48% vs THE ONE next (BO3)"
+    },
+    {
+      "teamId": "1win",
+      "record": "2-0",
+      "p30": 0.5226666666666666,
+      "pAdvance": 0.9114166666666667,
+      "p03": 0,
+      "pEliminated": 0.08858333333333333,
+      "pPlayoffs": 0.24633333333333332,
+      "pTitle": 0.0031666666666666666,
+      "confidence": "high",
+      "reason": "strength rank 5 of 16; 52% vs G2 next (BO3)"
+    },
+    {
+      "teamId": "navi",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.579,
+      "p03": 0,
+      "pEliminated": 0.421,
+      "pPlayoffs": 0.13241666666666665,
+      "pTitle": 0.0013333333333333333,
+      "confidence": "medium",
+      "reason": "strength rank 6 of 16; 58% vs Liquid next (BO1)"
+    },
+    {
+      "teamId": "astralis",
+      "record": "2-0",
+      "p30": 0.3195,
+      "pAdvance": 0.8244166666666667,
+      "p03": 0,
+      "pEliminated": 0.17558333333333334,
+      "pPlayoffs": 0.15,
+      "pTitle": 0.0006666666666666666,
+      "confidence": "high",
+      "reason": "strength rank 7 of 16; 31% vs FUT next (BO3)"
+    },
+    {
+      "teamId": "the-mongolz",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.47983333333333333,
+      "p03": 0,
+      "pEliminated": 0.5201666666666667,
+      "pPlayoffs": 0.07475,
+      "pTitle": 0.00025,
+      "confidence": "medium",
+      "reason": "strength rank 8 of 16; 49% vs FlyQuest next (BO1)"
+    },
+    {
+      "teamId": "mibr",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.43483333333333335,
+      "p03": 0,
+      "pEliminated": 0.5651666666666667,
+      "pPlayoffs": 0.06208333333333333,
+      "pTitle": 0.00016666666666666666,
+      "confidence": "medium",
+      "reason": "strength rank 12 of 16; 47% vs Ninjas in Pyjamas next (BO1)"
+    },
+    {
+      "teamId": "flyquest",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.4845,
+      "p03": 0,
+      "pEliminated": 0.5155,
+      "pPlayoffs": 0.07283333333333333,
+      "pTitle": 0.0005833333333333334,
+      "confidence": "medium",
+      "reason": "strength rank 10 of 16; 51% vs The MongolZ next (BO1)"
+    },
+    {
+      "teamId": "nip",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.6121666666666666,
+      "p03": 0,
+      "pEliminated": 0.3878333333333333,
+      "pPlayoffs": 0.15675,
+      "pTitle": 0.0016666666666666668,
+      "confidence": "medium",
+      "reason": "strength rank 4 of 16; 53% vs MIBR next (BO1)"
+    },
+    {
+      "teamId": "liquid",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.439,
+      "p03": 0,
+      "pEliminated": 0.561,
+      "pPlayoffs": 0.06375,
+      "pTitle": 0.0004166666666666667,
+      "confidence": "medium",
+      "reason": "strength rank 11 of 16; 42% vs NAVI next (BO1)"
+    },
+    {
+      "teamId": "eternal-fire",
+      "record": "0-2",
+      "p30": 0,
+      "pAdvance": 0.13091666666666665,
+      "p03": 0.2663333333333333,
+      "pEliminated": 0.8690833333333333,
+      "pPlayoffs": 0.01325,
+      "pTitle": 0,
+      "confidence": "high",
+      "reason": "strength rank 13 of 16; 73% vs Lynn Vision next (BO3)"
+    },
+    {
+      "teamId": "parivision",
+      "record": "0-2",
+      "p30": 0,
+      "pAdvance": 0.1645,
+      "p03": 0.29441666666666666,
+      "pEliminated": 0.8355,
+      "pPlayoffs": 0.028333333333333332,
+      "pTitle": 0,
+      "confidence": "high",
+      "reason": "strength rank 9 of 16; 70% vs Imperial next (BO3)"
+    },
+    {
+      "teamId": "imperial",
+      "record": "0-2",
+      "p30": 0,
+      "pAdvance": 0.026416666666666668,
+      "p03": 0.7055833333333333,
+      "pEliminated": 0.9735833333333334,
+      "pPlayoffs": 0.0004166666666666667,
+      "pTitle": 0,
+      "confidence": "high",
+      "reason": "strength rank 15 of 16; 30% vs PVISION next (BO3)"
+    },
+    {
+      "teamId": "lynn-vision",
+      "record": "0-2",
+      "p30": 0,
+      "pAdvance": 0.01375,
+      "p03": 0.7336666666666667,
+      "pEliminated": 0.98625,
+      "pPlayoffs": 0.00016666666666666666,
+      "pTitle": 0,
+      "confidence": "high",
+      "reason": "strength rank 16 of 16; 27% vs Eternal Fire next (BO3)"
+    },
+    {
+      "teamId": "100-thieves",
+      "record": "1-1",
+      "p30": 0,
+      "pAdvance": 0.40725,
+      "p03": 0,
+      "pEliminated": 0.59275,
+      "pPlayoffs": 0.035916666666666666,
+      "pTitle": 0.00025,
+      "confidence": "medium",
+      "reason": "strength rank 14 of 16; 44% vs Nemiga next (BO1)"
+    }
+  ]
+}

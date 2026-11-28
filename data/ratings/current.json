@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-28T13:47:04.499Z",
-  "reason": "log-result stage-2-r2-astralis-navi",
+  "asOf": "2026-11-28T15:02:03.955Z",
+  "reason": "log-result stage-2-r2-flyquest-parivision",
   "teams": {
     "nip": {
       "rating": 1574.7,
@@ -57,8 +57,8 @@
       ]
     },
     "parivision": {
-      "rating": 1547.7,
-      "rd": 55.8,
+      "rating": 1540,
+      "rd": 55.2,
       "maps": {
         "ancient": {
           "offset": 77,
@@ -66,9 +66,9 @@
           "n": 19
         },
         "inferno": {
-          "offset": 23.2,
-          "rd": 56.568542494923804,
-          "n": 12
+          "offset": 21.3,
+          "rd": 55.4,
+          "n": 13
         },
         "dust2": {
           "offset": -92.6,
@@ -693,8 +693,8 @@
       ]
     },
     "flyquest": {
-      "rating": 1497.1,
-      "rd": 91.1,
+      "rating": 1517.5,
+      "rd": 88.3,
       "maps": {
         "dust2": {
           "offset": 42.7,
@@ -705,6 +705,11 @@
           "offset": 8.1,
           "rd": 74.1,
           "n": 2
+        },
+        "inferno": {
+          "offset": 10.2,
+          "rd": 76.9,
+          "n": 1
         }
       },
       "sources": [
