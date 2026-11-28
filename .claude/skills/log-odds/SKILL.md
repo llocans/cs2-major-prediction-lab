@@ -39,6 +39,16 @@ only: the model never reads them.
    `git commit -m "data: <stage> round <n> bookmaker odds"`.
 6. Reply in two or three lines (the round's value picks and slips) and point to `#/market/<stage>`.
 
+## Two rounds on one day
+
+Day 1 of a Swiss stage can hold two rounds (Stage 1 and Stage 2 at PGL Singapore; see `rounds` in
+the event config). The second round's pairs exist only once the first round's last match ends:
+early results fix none of them (checked 2026-11-28). Read the first round the evening before as
+usual. For the second round, the user says in chat when the last first-round match ends; read its
+odds right away. The draw and the round's snapshot reach main within minutes; check the pairs
+against them as usual (step 3). On 2026-11-28 the first second-round kickoff was about 1.5 hours
+after round 1 ended, so all 8 matches were read in time.
+
 ## Rules
 
 - Never automate this: CSGOEmpire's terms forbid bots and scripts, so no scheduled task, cloud
