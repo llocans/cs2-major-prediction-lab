@@ -109,12 +109,6 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   [mwasoft CS2 API](https://www.producthunt.com/products/cs2-real-time-odds-api-by-mwasoft) gives its
   own model's odds, not a market. CSGOEmpire (the Market odds page) cannot be automated either:
   its terms forbid bots and scripts.
-- **Stage 3 storylines (night of Dec 1).** The Stage 2 run (checked 2026-11-28, Done below) wrote
-  storylines only for the 7 teams that entered in Stage 2, although its one source also covered NIP,
-  FlyQuest, Lynn Vision and Imperial, and it copied "highest-ranked" without saying which ranking.
-  Before Dec 1, update the research refresh routine prompt (cloud, not in the repo): a storyline line
-  for every team in the stage (or "not covered in <source>"), more than one preview where there is
-  one, and a ranking claim names its ranking or is checked against VRS.
 - **`status.md` lags after a model change.** The poller rewrites `status.md` on every poll but only
   commits it with new results, so a merged change to predictions (e.g. the little-data confidence fix
   on 2026-11-24) or a reordered draw shows up there only after the next result. Commit it on its own
@@ -208,6 +202,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ## Done
 
+- 2026-11-28: The nightly research refresh checks news only (stand-ins, roster changes, visas,
+  illness); storylines from previews are dropped. They were pundit opinions that nothing reads (not
+  the model, the site or the modifiers), one source per night, and the Stage 2 run missed half the
+  teams. Unfilled "Storylines: to be added" lines removed from the team files.
 - 2026-11-28: Stage 2 storylines checked (the research refresh of 2026-11-27, one source: Strafe's
   Stage 2 Pick'Em guide). 7 teams covered; MIBR was not in the guide, so its note says so; NIP,
   FlyQuest, Lynn Vision and Imperial added by hand from the same guide; NAVI's "highest-ranked"
