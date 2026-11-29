@@ -89,28 +89,34 @@ rosters; a team whose roster has only four dated players, or a change after 2026
 older lineup date.
 
 **Evidence for v0.4.0 (2026-11-29).** `scripts/backtest.ts --v04` (maps) and `--v04 --series`
-(116 series between history teams since 2026-09-21, grouped from the maps, each simulated with the
-Major's veto rules over every veto and only earlier data; veto habits off, as their shares cover
-the whole window) score each candidate, and Stage 1 and 2 replays score it on the Major. Brier:
+(116 series between history teams since 2026-09-21, grouped from the maps, format from the
+winner's map wins; each simulated with the Major's veto rules over every veto and only earlier
+data; veto habits off, as their shares cover the whole window) score each candidate, and Stage 1
+and 2 replays score it on the Major. Form counts maps after the standings date (that day may
+already be in the VRS points). Brier:
 
 | | Series (116) | Maps (295) | Stage 1 (33) | Stage 2 (21) | Major (54) |
 |---|---|---|---|---|---|
 | v0.2.0 | 0.303 | 0.283 | 0.241 | 0.193 | 0.2223 |
 | v0.3.0 | 0.303 | 0.282 | 0.238 | 0.196 | 0.2217 |
 | v0.3 + round margins | 0.303 | 0.282 | | | |
-| v0.4.0 (+ form k 16, margins) | 0.289 | 0.275 | 0.244 | 0.189 | 0.2226 |
-| form k 32, margins | 0.278 | 0.271 | 0.252 | 0.187 | 0.2267 |
-| slope 0.5, form k 32, margins | 0.270 | 0.267 | 0.250 | 0.197 | 0.2294 |
-| slope 0.4, form k 32, margins | 0.264 | 0.265 | 0.248 | 0.209 | 0.2328 |
+| **v0.4.0** (+ form k 16, margins) | **0.295** | **0.278** | 0.245 | 0.187 | 0.2224 |
+| form k 24, margins | 0.291 | 0.277 | 0.249 | 0.185 | 0.2241 |
+| form k 32, margins | 0.288 | 0.276 | 0.253 | 0.183 | 0.2258 |
+| slope 0.5, form k 32, margins | 0.279 | 0.272 | | | |
+| slope 0.4, form k 32, margins | 0.272 | 0.268 | | | |
 
-Form since the VRS date is the one new input that helps on every history test, at every VRS
-slope; round margins add a little; map offsets stay about neutral. A flatter VRS slope and a
+Form since the VRS date is the new input that helps on every history test, at every VRS slope;
+round margins add a little; map offsets stay about neutral. On the Major the picture is split:
+form makes Stage 1 worse (0.245 against 0.241; Stage 1 had many teams with little tier-1 data) and
+Stage 2 better (0.187 against 0.193), and a stronger step widens both. A flatter VRS slope and a
 stronger form step win the history sets (top-24 teams against each other, where the VRS favourite
-won 53% of series) but lose on the Major, so v0.4.0 keeps the slope (no existing weight changes)
-and takes the form step that is level on the Major (0.2226 against 0.2223; all three within noise) and clearly better on
-the history sets: rule 7's test (no harm on the finished stages, the old versions alongside).
-With form, NAVI (IEM Beijing winners) rose 54 points and The MongolZ 43; Aurora fell 45 and Legacy
-43; teams without maps after 2026-11-02 did not move.
+won 53% of series) but lost on the Major in earlier runs (Stage 2 0.197-0.209), so v0.4.0 keeps
+the slope (no existing weight changes) and takes the form step that is level on the Major (0.2224
+against 0.2223 over 54 matches; v0.2.0, v0.3.0 and v0.4.0 all within noise) and better on the
+history sets: rule 7's test (no harm on the finished stages, the old versions alongside). With
+form, NAVI (IEM Beijing winners) rose 40 points and The MongolZ 33; PARIVISION fell 34 and Legacy
+33; teams without maps after 2026-11-02 did not move.
 
 ### Map win probability
 

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T11:51:01.636Z",
+  "asOf": "2026-11-29T11:57:28.262Z",
   "reason": "log-result 54 results (catch-up)",
   "teams": {
     "nip": {
-      "rating": 1558.1,
+      "rating": 1556.9,
       "rd": 55,
       "maps": {
         "cache": {
@@ -13,12 +13,12 @@
           "n": 22
         },
         "ancient": {
-          "offset": 40,
+          "offset": 39.9,
           "rd": 52.4,
           "n": 16
         },
         "inferno": {
-          "offset": -24.7,
+          "offset": -24.8,
           "rd": 57.8,
           "n": 11
         },
@@ -57,7 +57,7 @@
       ]
     },
     "parivision": {
-      "rating": 1517.8,
+      "rating": 1511,
       "rd": 55.1,
       "maps": {
         "cache": {
@@ -71,7 +71,7 @@
           "n": 20
         },
         "dust2": {
-          "offset": -74.9,
+          "offset": -74.8,
           "rd": 57.8,
           "n": 11
         },
@@ -86,7 +86,7 @@
           "n": 5
         },
         "mirage": {
-          "offset": -1.7,
+          "offset": -1.6,
           "rd": 59.1,
           "n": 10
         },
@@ -110,8 +110,8 @@
       ]
     },
     "heroic": {
-      "rating": 1505.8,
-      "rd": 54.6,
+      "rating": 1505.7,
+      "rd": 54.7,
       "maps": {
         "dust2": {
           "offset": -58.2,
@@ -163,7 +163,7 @@
       ]
     },
     "faze": {
-      "rating": 1494.3,
+      "rating": 1494.2,
       "rd": 55.7,
       "maps": {
         "ancient": {
@@ -216,36 +216,36 @@
       ]
     },
     "liquid": {
-      "rating": 1528.2,
-      "rd": 53.9,
+      "rating": 1508.9,
+      "rd": 53.8,
       "maps": {
         "mirage": {
-          "offset": 40.3,
+          "offset": 40.6,
           "rd": 53.3,
           "n": 15
         },
         "nuke": {
-          "offset": -44.9,
+          "offset": -44.7,
           "rd": 59.1,
           "n": 10
         },
         "anubis": {
-          "offset": 25.4,
+          "offset": 25.7,
           "rd": 56.6,
           "n": 12
         },
         "inferno": {
-          "offset": 83.1,
+          "offset": 83.3,
           "rd": 54.3,
           "n": 14
         },
         "ancient": {
-          "offset": -23.8,
+          "offset": -23.6,
           "rd": 65.3,
           "n": 6
         },
         "cache": {
-          "offset": -37.1,
+          "offset": -37,
           "rd": 57.8,
           "n": 11
         },
@@ -269,7 +269,7 @@
       ]
     },
     "eternal-fire": {
-      "rating": 1508.3,
+      "rating": 1508,
       "rd": 53.2,
       "maps": {
         "ancient": {
@@ -298,7 +298,7 @@
           "n": 21
         },
         "anubis": {
-          "offset": -36.1,
+          "offset": -36.2,
           "rd": 51.5,
           "n": 17
         },
@@ -485,7 +485,7 @@
       "rd": 57,
       "maps": {
         "mirage": {
-          "offset": 36,
+          "offset": 36.1,
           "rd": 60.5,
           "n": 9
         },
@@ -534,16 +534,16 @@
       ]
     },
     "imperial": {
-      "rating": 1428.6,
-      "rd": 52.7,
+      "rating": 1427.7,
+      "rd": 52.6,
       "maps": {
         "cache": {
-          "offset": 7,
+          "offset": 6.9,
           "rd": 50.6,
           "n": 18
         },
         "inferno": {
-          "offset": -41.2,
+          "offset": -41.1,
           "rd": 51.5,
           "n": 17
         },
@@ -558,7 +558,7 @@
           "n": 15
         },
         "anubis": {
-          "offset": -44.7,
+          "offset": -44.9,
           "rd": 56.6,
           "n": 12
         },
@@ -587,7 +587,7 @@
       ]
     },
     "wildcard": {
-      "rating": 1426.8,
+      "rating": 1426.4,
       "rd": 53.7,
       "maps": {
         "cache": {
@@ -596,7 +596,7 @@
           "n": 9
         },
         "mirage": {
-          "offset": 9.9,
+          "offset": 9.8,
           "rd": 60.5,
           "n": 9
         },
@@ -611,7 +611,7 @@
           "n": 6
         },
         "dust2": {
-          "offset": -31.5,
+          "offset": -31.6,
           "rd": 65.3,
           "n": 6
         },
@@ -640,11 +640,11 @@
       ]
     },
     "bc-game": {
-      "rating": 1376.2,
+      "rating": 1375.6,
       "rd": 56.4,
       "maps": {
         "nuke": {
-          "offset": 27.4,
+          "offset": 27.2,
           "rd": 63.6,
           "n": 7
         },
@@ -659,7 +659,7 @@
           "n": 4
         },
         "mirage": {
-          "offset": 9.2,
+          "offset": 9.3,
           "rd": 67.2,
           "n": 5
         },
@@ -693,8 +693,8 @@
       ]
     },
     "flyquest": {
-      "rating": 1495.6,
-      "rd": 85.6,
+      "rating": 1494.5,
+      "rd": 85.5,
       "maps": {
         "anubis": {
           "offset": 8.2,
@@ -717,7 +717,7 @@
           "n": 3
         },
         "dust2": {
-          "offset": 60.6,
+          "offset": 60.5,
           "rd": 52.4,
           "n": 16
         },
@@ -746,16 +746,16 @@
       ]
     },
     "chinggis-warriors": {
-      "rating": 1349.4,
+      "rating": 1349.2,
       "rd": 84.4,
       "maps": {
         "nuke": {
-          "offset": 68.6,
+          "offset": 68.5,
           "rd": 59.1,
           "n": 10
         },
         "ancient": {
-          "offset": 45,
+          "offset": 44.9,
           "rd": 65.3,
           "n": 6
         },
@@ -765,7 +765,7 @@
           "n": 4
         },
         "dust2": {
-          "offset": -82.4,
+          "offset": -82.5,
           "rd": 65.3,
           "n": 6
         },
@@ -799,7 +799,7 @@
       ]
     },
     "lynn-vision": {
-      "rating": 1365,
+      "rating": 1364.5,
       "rd": 53.1,
       "maps": {
         "cache": {
@@ -808,7 +808,7 @@
           "n": 6
         },
         "dust2": {
-          "offset": 11.8,
+          "offset": 11.7,
           "rd": 50.6,
           "n": 18
         },
@@ -823,7 +823,7 @@
           "n": 9
         },
         "ancient": {
-          "offset": 10.7,
+          "offset": 10.6,
           "rd": 57.8,
           "n": 11
         },
@@ -905,7 +905,7 @@
       ]
     },
     "nemiga": {
-      "rating": 1590.9,
+      "rating": 1590.7,
       "rd": 57.8,
       "maps": {
         "nuke": {
@@ -958,7 +958,7 @@
       ]
     },
     "g2": {
-      "rating": 1590,
+      "rating": 1596.8,
       "rd": 58.4,
       "maps": {
         "anubis": {
@@ -967,7 +967,7 @@
           "n": 6
         },
         "mirage": {
-          "offset": 22.4,
+          "offset": 22.2,
           "rd": 60.5,
           "n": 9
         },
@@ -977,7 +977,7 @@
           "n": 11
         },
         "ancient": {
-          "offset": 53.5,
+          "offset": 53.4,
           "rd": 53.3,
           "n": 15
         },
@@ -1011,7 +1011,7 @@
       ]
     },
     "1win": {
-      "rating": 1572.8,
+      "rating": 1572.6,
       "rd": 58.4,
       "maps": {
         "dust2": {
@@ -1064,11 +1064,11 @@
       ]
     },
     "navi": {
-      "rating": 1614.4,
+      "rating": 1600.3,
       "rd": 57.7,
       "maps": {
         "ancient": {
-          "offset": 61.8,
+          "offset": 61.9,
           "rd": 55.4,
           "n": 13
         },
@@ -1117,7 +1117,7 @@
       ]
     },
     "astralis": {
-      "rating": 1558.7,
+      "rating": 1558.5,
       "rd": 58.5,
       "maps": {
         "cache": {
@@ -1170,7 +1170,7 @@
       ]
     },
     "the-mongolz": {
-      "rating": 1580.6,
+      "rating": 1570.9,
       "rd": 57.8,
       "maps": {
         "inferno": {
@@ -1184,7 +1184,7 @@
           "n": 8
         },
         "mirage": {
-          "offset": -43.1,
+          "offset": -43,
           "rd": 59.1,
           "n": 10
         },
@@ -1276,7 +1276,7 @@
       ]
     },
     "mouz": {
-      "rating": 1786.8,
+      "rating": 1784.9,
       "rd": 60,
       "maps": {
         "ancient": {
@@ -1382,7 +1382,7 @@
       ]
     },
     "furia": {
-      "rating": 1762.7,
+      "rating": 1764.9,
       "rd": 60,
       "maps": {
         "mirage": {
@@ -1435,7 +1435,7 @@
       ]
     },
     "aurora": {
-      "rating": 1671.5,
+      "rating": 1695.7,
       "rd": 60,
       "maps": {
         "cache": {
@@ -1541,7 +1541,7 @@
       ]
     },
     "betboom": {
-      "rating": 1657.9,
+      "rating": 1660.4,
       "rd": 60,
       "maps": {
         "ancient": {
@@ -1594,7 +1594,7 @@
       ]
     },
     "falcons": {
-      "rating": 1635.5,
+      "rating": 1649,
       "rd": 60,
       "maps": {
         "dust2": {
@@ -1647,7 +1647,7 @@
       ]
     },
     "legacy": {
-      "rating": 1553.8,
+      "rating": 1564.6,
       "rd": 60,
       "maps": {
         "mirage": {

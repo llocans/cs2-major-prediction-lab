@@ -307,7 +307,9 @@ function scoreSeries(): void {
     const flush = () => {
       if (!current || current.day < testFrom) return
       const maps = current.won + current.lost
-      const format: MatchFormat = maps === 1 ? 'bo1' : maps <= 3 ? 'bo3' : 'bo5'
+      // The winner's map wins give the format (a 3-0 is a Bo5, a 2-0 a Bo3); 1-1 draws are skipped.
+      const wins = Math.max(current.won, current.lost)
+      const format: MatchFormat = wins === 1 && maps === 1 ? 'bo1' : wins >= 3 ? 'bo5' : 'bo3'
       if (current.won === current.lost) return
       series.push({
         day: current.day,
@@ -337,10 +339,8 @@ function scoreSeries(): void {
     }
     flush()
   }
-  const counts = series.reduce<Record<string, number>>(
-    (c, s) => ({ ...c, [s.format]: (c[s.format] ?? 0) + 1 }),
-    {},
-  )
+  const counts: Record<string, number> = {}
+  for (const s of series) counts[s.format] = (counts[s.format] ?? 0) + 1
   console.log(
     `${series.length} test series from ${testFrom} (${Object.entries(counts)
       .map(([f, n]) => `${n} ${f}`)

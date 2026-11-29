@@ -138,8 +138,8 @@ export function roundMargin(row: HistoryMap, params: ModelParams): number {
 }
 
 /**
- * Form since the VRS standings date: the rating change the team's maps from `since` to `asOf`
- * (inclusive) would have made, in date order, each against the opponent's VRS prior (an opponent
+ * Form since the VRS standings date: the rating change the team's maps after `since` (the
+ * standings date itself may already be in the VRS points) up to `asOf` (inclusive) would have made, in date order, each against the opponent's VRS prior (an opponent
  * missing from the standings counts as `unrankedPoints`): `formK` × (result − expected), × the
  * round margin when `roundMargin` is on. 0 without `formK`.
  */
@@ -157,7 +157,7 @@ export function formDelta(
   const start = rated(team.vrsPoints)
   let rating = start
   const maps = rows
-    .filter((row) => row.date >= since && row.date <= asOf)
+    .filter((row) => row.date > since && row.date <= asOf)
     .sort((a, b) => a.date.localeCompare(b.date))
   for (const row of maps) {
     const opponent = rated(row.opponentVrs?.points ?? build.unrankedPoints)

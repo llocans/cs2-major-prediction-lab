@@ -292,9 +292,9 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 ## Done
 
 - 2026-11-29: Model v0.4.0, the official model for Stage 3 and the playoffs: v0.3's rating build
-  plus form since the VRS date (k 16) and round margins. History backtests: series Brier 0.289
-  against v0.2.0's 0.303, maps 0.275 against 0.283; Major replays level (0.2226 against 0.2223 over
-  54 matches). `scripts/backtest.ts --series` (whole series with the veto) and `--v04`.
+  plus form since the VRS date (k 16) and round margins. History backtests: series Brier 0.295
+  against v0.2.0's 0.303, maps 0.278 against 0.283; Major replays level (0.2224 against 0.2223 over
+  54 matches; Stage 1 worse, Stage 2 better). `scripts/backtest.ts --series` (whole series with the veto) and `--v04`.
 - 2026-11-29: Model v0.3.0, scored alongside v0.4.0 and v0.2.0 in Stage 3 and the playoffs (v0.2.0 stays the
   official model: v0.3.0 is level with it, not better). Map offsets come from per-map team histories (24 teams, 1,615 maps, HLTV,
   2026-08-21 to 2026-11-21) weighted by recency (half-life 45 days), opponent strength (VRS),

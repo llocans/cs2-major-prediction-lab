@@ -180,10 +180,11 @@ describe('formDelta', () => {
     // One win against an equal team moves the rating by formK x 0.5.
     expect(formDelta(wins.slice(0, 1), team, '2026-11-02', '2026-11-21', p)).toBeCloseTo(8)
   })
-  it('ignores maps before the VRS date and after asOf (no leaks)', () => {
+  it('ignores maps up to the VRS date and after asOf (no double counting, no leaks)', () => {
     const p = withBuild({ formK: 16 })
     const outside = [
       row({ date: '2026-10-30', opponentVrs: even }),
+      row({ date: '2026-11-02', opponentVrs: even }),
       row({ date: '2026-11-25', opponentVrs: even }),
     ]
     expect(formDelta(outside, team, '2026-11-02', '2026-11-21', p)).toBe(0)

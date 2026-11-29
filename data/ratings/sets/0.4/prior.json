@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T11:51:01.636Z",
+  "asOf": "2026-11-29T11:57:28.262Z",
   "reason": "prior for pgl-major-singapore-2026 (VRS + cold-start rule + match histories where available)",
   "teams": {
     "nip": {
@@ -57,7 +57,7 @@
       ]
     },
     "parivision": {
-      "rating": 1509.2,
+      "rating": 1501.8,
       "rd": 60,
       "maps": {
         "cache": {
@@ -216,7 +216,7 @@
       ]
     },
     "liquid": {
-      "rating": 1536.7,
+      "rating": 1513.2,
       "rd": 60,
       "maps": {
         "mirage": {
@@ -958,7 +958,7 @@
       ]
     },
     "g2": {
-      "rating": 1574.9,
+      "rating": 1582.5,
       "rd": 60,
       "maps": {
         "anubis": {
@@ -1064,7 +1064,7 @@
       ]
     },
     "navi": {
-      "rating": 1607.8,
+      "rating": 1593.4,
       "rd": 60,
       "maps": {
         "ancient": {
@@ -1170,7 +1170,7 @@
       ]
     },
     "the-mongolz": {
-      "rating": 1575.5,
+      "rating": 1565.2,
       "rd": 60,
       "maps": {
         "inferno": {
@@ -1276,7 +1276,7 @@
       ]
     },
     "mouz": {
-      "rating": 1786.8,
+      "rating": 1784.9,
       "rd": 60,
       "maps": {
         "ancient": {
@@ -1382,7 +1382,7 @@
       ]
     },
     "furia": {
-      "rating": 1762.7,
+      "rating": 1764.9,
       "rd": 60,
       "maps": {
         "mirage": {
@@ -1435,7 +1435,7 @@
       ]
     },
     "aurora": {
-      "rating": 1671.5,
+      "rating": 1695.7,
       "rd": 60,
       "maps": {
         "cache": {
@@ -1541,7 +1541,7 @@
       ]
     },
     "betboom": {
-      "rating": 1657.9,
+      "rating": 1660.4,
       "rd": 60,
       "maps": {
         "ancient": {
@@ -1594,7 +1594,7 @@
       ]
     },
     "falcons": {
-      "rating": 1635.5,
+      "rating": 1649,
       "rd": 60,
       "maps": {
         "dust2": {
@@ -1647,7 +1647,7 @@
       ]
     },
     "legacy": {
-      "rating": 1553.8,
+      "rating": 1564.6,
       "rd": 60,
       "maps": {
         "mirage": {
