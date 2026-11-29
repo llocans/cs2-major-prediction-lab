@@ -1,0 +1,49 @@
+/**
+ * Valve's VRS files (github.com/ValveSoftware/counter-strike_regional_standings), read with `gh` and
+ * cached in .cache/vrs/. No Claude usage, no scraping.
+ */
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { repoPath } from './files.ts'
+
+export const VRS_REPO = 'ValveSoftware/counter-strike_regional_standings'
+
+/** A file from Valve's VRS repository, e.g. "live/2026/standings_global_2026_11_02.md". */
+export function vrsFile(path: string): string {
+  const file = repoPath('.cache/vrs', path.replaceAll('/', '__'))
+  if (existsSync(file)) return readFileSync(file, 'utf8')
+  const content = execFileSync(
+    'gh',
+    ['api', `repos/${VRS_REPO}/contents/${path}`, '--jq', '.content'],
+    { encoding: 'utf8' },
+  )
+  const text = Buffer.from(content, 'base64').toString('utf8')
+  mkdirSync(repoPath('.cache/vrs'), { recursive: true })
+  writeFileSync(file, text)
+  return text
+}
+
+export interface StandingRow {
+  rank: number
+  points: number
+  name: string
+  details: string
+}
+
+/** The global standings table: one row per ranked roster, best first. */
+export function parseStandings(text: string): StandingRow[] {
+  const rows: StandingRow[] = []
+  for (const line of text.split('\n')) {
+    const cells = line.split('|').map((cell) => cell.trim())
+    const rank = Number(cells[1])
+    const link = /\]\((details\/[^)]+)\)/.exec(line)?.[1]
+    if (!Number.isInteger(rank) || !link) continue
+    rows.push({ rank, points: Number(cells[2]), name: cells[3] ?? '', details: link })
+  }
+  return rows
+}
+
+/** The global standings of one date ("YYYY_MM_DD"). */
+export function globalStandings(date: string): StandingRow[] {
+  return parseStandings(vrsFile(`live/${date.slice(0, 4)}/standings_global_${date}.md`))
+}

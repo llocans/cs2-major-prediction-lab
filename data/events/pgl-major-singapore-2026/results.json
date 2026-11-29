@@ -1463,6 +1463,47 @@
         "retrievedAt": "2026-11-29",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r3-eternal-fire-lynn-vision",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "eternal-fire",
+      "teamB": "lynn-vision",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 3,
+          "sides": {
+            "aCt": 4,
+            "aT": 9,
+            "bCt": 3,
+            "bT": 0,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 2,
+          "sides": {
+            "aCt": 10,
+            "aT": 3,
+            "bCt": 0,
+            "bT": 2,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "eternal-fire",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476697)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

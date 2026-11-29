@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T08:17:04.297Z",
-  "reason": "log-result stage-2-r3-flyquest-the-mongolz",
+  "asOf": "2026-11-29T09:47:03.892Z",
+  "reason": "log-result stage-2-r3-eternal-fire-lynn-vision",
   "teams": {
     "nip": {
       "rating": 1578.6,
@@ -269,13 +269,13 @@
       ]
     },
     "eternal-fire": {
-      "rating": 1513.6,
-      "rd": 54.2,
+      "rating": 1527.1,
+      "rd": 53.2,
       "maps": {
         "ancient": {
-          "offset": 53,
-          "rd": 53.33333333333333,
-          "n": 15
+          "offset": 54.4,
+          "rd": 52.4,
+          "n": 16
         },
         "mirage": {
           "offset": -9.3,
@@ -288,9 +288,9 @@
           "n": 12
         },
         "dust2": {
-          "offset": 15.4,
-          "rd": 56.6,
-          "n": 12
+          "offset": 17.2,
+          "rd": 55.4,
+          "n": 13
         },
         "inferno": {
           "offset": -43.8,
@@ -774,18 +774,18 @@
       ]
     },
     "lynn-vision": {
-      "rating": 1379.7,
-      "rd": 54.3,
+      "rating": 1366.2,
+      "rd": 53.2,
       "maps": {
         "dust2": {
-          "offset": 23.5,
-          "rd": 67.2,
-          "n": 5
+          "offset": 20.9,
+          "rd": 65.3,
+          "n": 6
         },
         "ancient": {
-          "offset": 13,
-          "rd": 67.2,
-          "n": 5
+          "offset": 10.8,
+          "rd": 65.3,
+          "n": 6
         },
         "inferno": {
           "offset": -17.5,
