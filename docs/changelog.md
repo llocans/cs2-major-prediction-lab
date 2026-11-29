@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-11-29 13:32 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot waiting
 - 2026-11-29 12:32 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot not-due
 - 2026-11-29 10:17 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot not-due
 - 2026-11-29 11:20 UTC · manual (Claude) · per-map match histories for the 24 teams that can still play Stage 3 (HLTV team matches pages, 2026-08-21 to 2026-11-21, LAN marked; opponents' VRS 2026-11-02) into data/teams/matches/; input for model v0.3.0
