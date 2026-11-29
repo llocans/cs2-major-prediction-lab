@@ -1,0 +1,1496 @@
+{
+  "schemaVersion": 1,
+  "teamId": "eternal-fire",
+  "hltvTeam": "11251/eternal-fire",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "vrsStandings": "2026-11-02",
+  "maps": [
+    {
+      "date": "2026-11-16",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "ancient",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-11-16",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "mirage",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-11-15",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "33",
+      "map": "ancient",
+      "won": 13,
+      "lost": 3,
+      "lan": false
+    },
+    {
+      "date": "2026-11-15",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "33",
+      "map": "inferno",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-11-15",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "inferno",
+      "won": 6,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-11-15",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 10,
+      "lan": false
+    },
+    {
+      "date": "2026-11-15",
+      "event": "PGL Cluj-Napoca 2027 Closed Qualifier",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "dust2",
+      "won": 8,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "ancient",
+      "won": 2,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "anubis",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Astralis",
+      "opponentTeamId": "astralis",
+      "opponentVrs": {
+        "rank": 14,
+        "points": 1572
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Astralis",
+      "opponentTeamId": "astralis",
+      "opponentVrs": {
+        "rank": 14,
+        "points": 1572
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Astralis",
+      "opponentTeamId": "astralis",
+      "opponentVrs": {
+        "rank": 14,
+        "points": 1572
+      },
+      "map": "dust2",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "cache",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "anubis",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "mirage",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-23",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "ancient",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-10-23",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "cache",
+      "won": 16,
+      "lost": 12,
+      "lan": true
+    },
+    {
+      "date": "2026-10-23",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "mirage",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-23",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-23",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "inferno",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-23",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "ancient",
+      "won": 22,
+      "lost": 20,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "ancient",
+      "won": 16,
+      "lost": 19,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "cache",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "BC.Game",
+      "opponentTeamId": "bc-game",
+      "opponentVrs": {
+        "rank": 45,
+        "points": 1337
+      },
+      "map": "cache",
+      "won": 19,
+      "lost": 17,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "BC.Game",
+      "opponentTeamId": "bc-game",
+      "opponentVrs": {
+        "rank": 45,
+        "points": 1337
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "BC.Game",
+      "opponentTeamId": "bc-game",
+      "opponentVrs": {
+        "rank": 45,
+        "points": 1337
+      },
+      "map": "mirage",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "BASEMENT BOYS",
+      "opponentVrs": {
+        "rank": 81,
+        "points": 1097
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "BASEMENT BOYS",
+      "opponentVrs": {
+        "rank": 81,
+        "points": 1097
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "BASEMENT BOYS",
+      "opponentVrs": {
+        "rank": 81,
+        "points": 1097
+      },
+      "map": "mirage",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-20",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "INFINITE",
+      "opponentVrs": {
+        "rank": 72,
+        "points": 1158
+      },
+      "map": "dust2",
+      "won": 22,
+      "lost": 20,
+      "lan": true
+    },
+    {
+      "date": "2026-10-20",
+      "event": "Digital Crusade DraculaN Season 7",
+      "opponent": "INFINITE",
+      "opponentVrs": {
+        "rank": 72,
+        "points": 1158
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 1,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "PGL Bucharest 2027 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 16,
+      "lan": false
+    },
+    {
+      "date": "2026-10-17",
+      "event": "PGL Bucharest 2027 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "anubis",
+      "won": 5,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-10-16",
+      "event": "PGL Bucharest 2027 Closed Qualifier",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "cache",
+      "won": 9,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-10-16",
+      "event": "PGL Bucharest 2027 Closed Qualifier",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "dust2",
+      "won": 11,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-10-16",
+      "event": "PGL Bucharest 2027 Closed Qualifier",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 7,
+      "lan": false
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentTeamId": "nip",
+      "opponentVrs": {
+        "rank": 15,
+        "points": 1564
+      },
+      "map": "inferno",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentTeamId": "nip",
+      "opponentVrs": {
+        "rank": 15,
+        "points": 1564
+      },
+      "map": "dust2",
+      "won": 4,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "mirage",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "dust2",
+      "won": 19,
+      "lost": 15,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Sangal",
+      "opponentVrs": {
+        "rank": 44,
+        "points": 1359
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Sangal",
+      "opponentVrs": {
+        "rank": 44,
+        "points": 1359
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "BASEMENT BOYS",
+      "opponentVrs": {
+        "rank": 81,
+        "points": 1097
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "BASEMENT BOYS",
+      "opponentVrs": {
+        "rank": 81,
+        "points": 1097
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "BASEMENT BOYS",
+      "opponentVrs": {
+        "rank": 81,
+        "points": 1097
+      },
+      "map": "mirage",
+      "won": 12,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Anteiku",
+      "map": "ancient",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "anubis",
+      "won": 12,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Lilmix",
+      "opponentVrs": {
+        "rank": 197,
+        "points": 715
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "SINNERS",
+      "opponentVrs": {
+        "rank": 33,
+        "points": 1408
+      },
+      "map": "dust2",
+      "won": 16,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "ROG JOURNEY Autumn 2026",
+      "opponent": "Nordic Partners",
+      "opponentVrs": {
+        "rank": 141,
+        "points": 901
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-09-27",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "K27",
+      "opponentVrs": {
+        "rank": 34,
+        "points": 1407
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-27",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "K27",
+      "opponentVrs": {
+        "rank": 34,
+        "points": 1407
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-26",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-26",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-26",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "anubis",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-25",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "WBT",
+      "opponentVrs": {
+        "rank": 70,
+        "points": 1163
+      },
+      "map": "anubis",
+      "won": 19,
+      "lost": 17,
+      "lan": false
+    },
+    {
+      "date": "2026-09-25",
+      "event": "Stake Ranked Episode 5 Closed Qualifier",
+      "opponent": "WBT",
+      "opponentVrs": {
+        "rank": 70,
+        "points": 1163
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 6,
+      "lan": false
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "ancient",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "anubis",
+      "won": 16,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "cache",
+      "won": 4,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "ASTRAL",
+      "opponentVrs": {
+        "rank": 99,
+        "points": 1048
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "ASTRAL",
+      "opponentVrs": {
+        "rank": 99,
+        "points": 1048
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "mirage",
+      "won": 2,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Stake Pulse Beat II",
+      "opponent": "JiJieHao",
+      "opponentVrs": {
+        "rank": 36,
+        "points": 1400
+      },
+      "map": "anubis",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-20",
+      "event": "HyperX Retake Season 12",
+      "opponent": "WBT",
+      "opponentVrs": {
+        "rank": 70,
+        "points": 1163
+      },
+      "map": "cache",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-09-20",
+      "event": "HyperX Retake Season 12",
+      "opponent": "WBT",
+      "opponentVrs": {
+        "rank": 70,
+        "points": 1163
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-09-20",
+      "event": "HyperX Retake Season 12",
+      "opponent": "GenOne",
+      "opponentVrs": {
+        "rank": 102,
+        "points": 1041
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 2,
+      "lan": true
+    },
+    {
+      "date": "2026-09-20",
+      "event": "HyperX Retake Season 12",
+      "opponent": "GenOne",
+      "opponentVrs": {
+        "rank": 102,
+        "points": 1041
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-09-19",
+      "event": "HyperX Retake Season 12",
+      "opponent": "NT",
+      "opponentVrs": {
+        "rank": 89,
+        "points": 1081
+      },
+      "map": "cache",
+      "won": 16,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-19",
+      "event": "HyperX Retake Season 12",
+      "opponent": "NT",
+      "opponentVrs": {
+        "rank": 89,
+        "points": 1081
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-09-17",
+      "event": "HyperX Retake Season 12",
+      "opponent": "RBLS",
+      "opponentVrs": {
+        "rank": 86,
+        "points": 1094
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-09-17",
+      "event": "HyperX Retake Season 12",
+      "opponent": "RBLS",
+      "opponentVrs": {
+        "rank": 86,
+        "points": 1094
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-09-17",
+      "event": "HyperX Retake Season 12",
+      "opponent": "RBLS",
+      "opponentVrs": {
+        "rank": 86,
+        "points": 1094
+      },
+      "map": "ancient",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-17",
+      "event": "HyperX Retake Season 12",
+      "opponent": "WIMOK",
+      "map": "inferno",
+      "won": 13,
+      "lost": 3,
+      "lan": true
+    },
+    {
+      "date": "2026-09-17",
+      "event": "HyperX Retake Season 12",
+      "opponent": "WIMOK",
+      "map": "ancient",
+      "won": 13,
+      "lost": 3,
+      "lan": true
+    },
+    {
+      "date": "2026-09-04",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "inferno",
+      "won": 5,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "cache",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "Stake Ranked Episode 4 Closed Qualifier",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 16,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "Stake Ranked Episode 4 Closed Qualifier",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "mirage",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "K27",
+      "opponentVrs": {
+        "rank": 34,
+        "points": 1407
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "K27",
+      "opponentVrs": {
+        "rank": 34,
+        "points": 1407
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 10,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "anubis",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 16,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 1,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "ancient",
+      "won": 6,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "inferno",
+      "won": 8,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Closed Qualifier",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "ancient",
+      "won": 19,
+      "lost": 16,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "Logitech G Play Connect 2026 Closed Qualifier",
+      "opponent": "LP",
+      "map": "mirage",
+      "won": 13,
+      "lost": 7,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "Logitech G Play Connect 2026 Closed Qualifier",
+      "opponent": "LP",
+      "map": "cache",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "Logitech G Play Connect 2026 Closed Qualifier",
+      "opponent": "LP",
+      "map": "inferno",
+      "won": 13,
+      "lost": 6,
+      "lan": false
+    },
+    {
+      "date": "2026-08-30",
+      "event": "Stake Ranked Episode 4 Open Qualifier",
+      "opponent": "ENCE",
+      "opponentVrs": {
+        "rank": 107,
+        "points": 1011
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-08-30",
+      "event": "Stake Ranked Episode 4 Open Qualifier",
+      "opponent": "ENCE",
+      "opponentVrs": {
+        "rank": 107,
+        "points": 1011
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 7,
+      "lan": false
+    },
+    {
+      "date": "2026-08-30",
+      "event": "Logitech G Play Connect 2026 Closed Qualifier",
+      "opponent": "OG",
+      "opponentVrs": {
+        "rank": 132,
+        "points": 928
+      },
+      "map": "mirage",
+      "won": 11,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-08-30",
+      "event": "Logitech G Play Connect 2026 Closed Qualifier",
+      "opponent": "OG",
+      "opponentVrs": {
+        "rank": 132,
+        "points": 928
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 1,
+      "lan": false
+    },
+    {
+      "date": "2026-08-30",
+      "event": "Logitech G Play Connect 2026 Closed Qualifier",
+      "opponent": "OG",
+      "opponentVrs": {
+        "rank": 132,
+        "points": 928
+      },
+      "map": "cache",
+      "won": 9,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-08-24",
+      "event": "IEM Beijing 2026 Open Qualifier",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 10,
+      "lan": false
+    },
+    {
+      "date": "2026-08-24",
+      "event": "IEM Beijing 2026 Open Qualifier",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "dust2",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-08-24",
+      "event": "IEM Beijing 2026 Open Qualifier",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-08-24",
+      "event": "IEM Beijing 2026 Open Qualifier",
+      "opponent": "ex-RUBY",
+      "opponentVrs": {
+        "rank": 166,
+        "points": 781
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    }
+  ],
+  "source": {
+    "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+    "url": "https://www.hltv.org/stats/teams/matches/11251/eternal-fire?startDate=2026-08-21&endDate=2026-11-21",
+    "retrievedAt": "2026-11-29"
+  }
+}

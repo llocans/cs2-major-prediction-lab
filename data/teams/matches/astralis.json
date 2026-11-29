@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "teamId": "astralis",
+  "hltvTeam": "6665/astralis",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "vrsStandings": "2026-11-02",
+  "maps": [
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Eternal Fire",
+      "opponentTeamId": "eternal-fire",
+      "opponentVrs": {
+        "rank": 22,
+        "points": 1513
+      },
+      "map": "cache",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Eternal Fire",
+      "opponentTeamId": "eternal-fire",
+      "opponentVrs": {
+        "rank": 22,
+        "points": 1513
+      },
+      "map": "ancient",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Eternal Fire",
+      "opponentTeamId": "eternal-fire",
+      "opponentVrs": {
+        "rank": 22,
+        "points": 1513
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Inner Circle",
+      "opponentVrs": {
+        "rank": 30,
+        "points": 1423
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Inner Circle",
+      "opponentVrs": {
+        "rank": 30,
+        "points": 1423
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "Inner Circle",
+      "opponentVrs": {
+        "rank": 30,
+        "points": 1423
+      },
+      "map": "ancient",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "cache",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "ancient",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "Stake Ranked Episode 5",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "cache",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Stake Pulse Beat III",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "mirage",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Stake Pulse Beat III",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "cache",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Stake Pulse Beat III",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Stake Pulse Beat III",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 2,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Stake Pulse Beat III",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "ancient",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Stake Pulse Beat III",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "dust2",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Stake Pulse Beat III",
+      "opponent": "Sashi",
+      "opponentVrs": {
+        "rank": 105,
+        "points": 1030
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Stake Pulse Beat III",
+      "opponent": "Sashi",
+      "opponentVrs": {
+        "rank": 105,
+        "points": 1030
+      },
+      "map": "nuke",
+      "won": 16,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "ancient",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Luminosity",
+      "opponentVrs": {
+        "rank": 40,
+        "points": 1371
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Luminosity",
+      "opponentVrs": {
+        "rank": 40,
+        "points": 1371
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Luminosity",
+      "opponentVrs": {
+        "rank": 40,
+        "points": 1371
+      },
+      "map": "mirage",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 3,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "fnatic",
+      "opponentVrs": {
+        "rank": 27,
+        "points": 1488
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 1,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "inferno",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "FaZe",
+      "opponentTeamId": "faze",
+      "opponentVrs": {
+        "rank": 20,
+        "points": 1539
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "FaZe",
+      "opponentTeamId": "faze",
+      "opponentVrs": {
+        "rank": 20,
+        "points": 1539
+      },
+      "map": "nuke",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-02",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "FaZe",
+      "opponentTeamId": "faze",
+      "opponentVrs": {
+        "rank": 20,
+        "points": 1539
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-01",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Alliance",
+      "opponentVrs": {
+        "rank": 52,
+        "points": 1300
+      },
+      "map": "nuke",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-01",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Alliance",
+      "opponentVrs": {
+        "rank": 52,
+        "points": 1300
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-01",
+      "event": "Stake Ranked Episode 4",
+      "opponent": "Alliance",
+      "opponentVrs": {
+        "rank": 52,
+        "points": 1300
+      },
+      "map": "inferno",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-09-26",
+      "event": "Stake Pulse Beat II",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "inferno",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-26",
+      "event": "Stake Pulse Beat II",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-09-26",
+      "event": "Stake Pulse Beat II",
+      "opponent": "100 Thieves",
+      "opponentTeamId": "100-thieves",
+      "opponentVrs": {
+        "rank": 23,
+        "points": 1511
+      },
+      "map": "anubis",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-25",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 0,
+      "lan": true
+    },
+    {
+      "date": "2026-09-25",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-09-25",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Betclic",
+      "opponentVrs": {
+        "rank": 50,
+        "points": 1306
+      },
+      "map": "nuke",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-09-21",
+      "event": "Stake Pulse Beat II",
+      "opponent": "FOKUS",
+      "opponentVrs": {
+        "rank": 51,
+        "points": 1304
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-09-21",
+      "event": "Stake Pulse Beat II",
+      "opponent": "FOKUS",
+      "opponentVrs": {
+        "rank": 51,
+        "points": 1304
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-09-21",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Sangal",
+      "opponentVrs": {
+        "rank": 44,
+        "points": 1359
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-09-21",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Sangal",
+      "opponentVrs": {
+        "rank": 44,
+        "points": 1359
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-09-21",
+      "event": "Stake Pulse Beat II",
+      "opponent": "Sangal",
+      "opponentVrs": {
+        "rank": 44,
+        "points": 1359
+      },
+      "map": "nuke",
+      "won": 17,
+      "lost": 19,
+      "lan": true
+    },
+    {
+      "date": "2026-09-10",
+      "event": "FISSURE Playground 3",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "cache",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-10",
+      "event": "FISSURE Playground 3",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-09-10",
+      "event": "FISSURE Playground 3",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "inferno",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-09",
+      "event": "FISSURE Playground 3",
+      "opponent": "BETBOOM",
+      "opponentTeamId": "betboom",
+      "opponentVrs": {
+        "rank": 6,
+        "points": 1786
+      },
+      "map": "anubis",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-09",
+      "event": "FISSURE Playground 3",
+      "opponent": "BETBOOM",
+      "opponentTeamId": "betboom",
+      "opponentVrs": {
+        "rank": 6,
+        "points": 1786
+      },
+      "map": "ancient",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "mirage",
+      "won": 17,
+      "lost": 19,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    }
+  ],
+  "source": {
+    "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+    "url": "https://www.hltv.org/stats/teams/matches/6665/astralis?startDate=2026-08-21&endDate=2026-11-21",
+    "retrievedAt": "2026-11-29"
+  }
+}

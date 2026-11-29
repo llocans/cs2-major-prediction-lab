@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 1,
+  "teamId": "1win",
+  "hltvTeam": "10621/1win",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "vrsStandings": "2026-11-02",
+  "maps": [
+    {
+      "date": "2026-11-01",
+      "event": "GLuck Moscow Cyber Games 2026",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-11-01",
+      "event": "GLuck Moscow Cyber Games 2026",
+      "opponent": "HOTU",
+      "opponentVrs": {
+        "rank": 26,
+        "points": 1488
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-31",
+      "event": "GLuck Moscow Cyber Games 2026",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-10-31",
+      "event": "GLuck Moscow Cyber Games 2026",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-09",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "anubis",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-09",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "dust2",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-06",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Spirit",
+      "opponentTeamId": "spirit",
+      "opponentVrs": {
+        "rank": 5,
+        "points": 1842
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-06",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Spirit",
+      "opponentTeamId": "spirit",
+      "opponentVrs": {
+        "rank": 5,
+        "points": 1842
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-05",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-05",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "ESL Pro League Season 24",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "ESL Pro League Season 24",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "ancient",
+      "won": 1,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "ESL Pro League Season 24",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Vitality",
+      "opponentTeamId": "vitality",
+      "opponentVrs": {
+        "rank": 2,
+        "points": 1922
+      },
+      "map": "cache",
+      "won": 5,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Vitality",
+      "opponentTeamId": "vitality",
+      "opponentVrs": {
+        "rank": 2,
+        "points": 1922
+      },
+      "map": "dust2",
+      "won": 1,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "mirage",
+      "won": 9,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-12",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "ancient",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-12",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "B8",
+      "opponentVrs": {
+        "rank": 28,
+        "points": 1472
+      },
+      "map": "mirage",
+      "won": 5,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-12",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "B8",
+      "opponentVrs": {
+        "rank": 28,
+        "points": 1472
+      },
+      "map": "dust2",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-11",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentTeamId": "nip",
+      "opponentVrs": {
+        "rank": 15,
+        "points": 1564
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-11",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentTeamId": "nip",
+      "opponentVrs": {
+        "rank": 15,
+        "points": 1564
+      },
+      "map": "ancient",
+      "won": 9,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-11",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentTeamId": "nip",
+      "opponentVrs": {
+        "rank": 15,
+        "points": 1564
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-11",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "dust2",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-11",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "anubis",
+      "won": 6,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-10",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "FOKUS",
+      "opponentVrs": {
+        "rank": 51,
+        "points": 1304
+      },
+      "map": "anubis",
+      "won": 11,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-10",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "FOKUS",
+      "opponentVrs": {
+        "rank": 51,
+        "points": 1304
+      },
+      "map": "cache",
+      "won": 17,
+      "lost": 19,
+      "lan": false
+    },
+    {
+      "date": "2026-09-10",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "B8",
+      "opponentVrs": {
+        "rank": 28,
+        "points": 1472
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-10",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "B8",
+      "opponentVrs": {
+        "rank": 28,
+        "points": 1472
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 2,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "INFINITE",
+      "opponentVrs": {
+        "rank": 72,
+        "points": 1158
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "INFINITE",
+      "opponentVrs": {
+        "rank": 72,
+        "points": 1158
+      },
+      "map": "mirage",
+      "won": 14,
+      "lost": 16,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "Thunderpick World Championship 2026 Closed Qualifier",
+      "opponent": "INFINITE",
+      "opponentVrs": {
+        "rank": 72,
+        "points": 1158
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "PGL Masters Bucharest 2026 Europe Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 5,
+      "lan": false
+    },
+    {
+      "date": "2026-09-06",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    },
+    {
+      "date": "2026-09-06",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-06",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "dust2",
+      "won": 8,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-06",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+      "opponent": "ASTRAL",
+      "opponentVrs": {
+        "rank": 99,
+        "points": 1048
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-06",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+      "opponent": "ASTRAL",
+      "opponentVrs": {
+        "rank": 99,
+        "points": 1048
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 3,
+      "lan": false
+    },
+    {
+      "date": "2026-09-06",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 2",
+      "opponent": "GenOne",
+      "opponentVrs": {
+        "rank": 102,
+        "points": 1041
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 3,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 1",
+      "opponent": "BRUTE",
+      "opponentVrs": {
+        "rank": 67,
+        "points": 1175
+      },
+      "map": "dust2",
+      "won": 22,
+      "lost": 25,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 1",
+      "opponent": "BRUTE",
+      "opponentVrs": {
+        "rank": 67,
+        "points": 1175
+      },
+      "map": "anubis",
+      "won": 11,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-04",
+      "event": "PGL Masters Bucharest 2026 Europe Open Qualifier 1",
+      "opponent": "Bushido Wildcats",
+      "opponentVrs": {
+        "rank": 133,
+        "points": 927
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "NODWIN Clutch Series 11",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "ancient",
+      "won": 5,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "NODWIN Clutch Series 11",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "dust2",
+      "won": 6,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "NODWIN Clutch Series 11",
+      "opponent": "INOX Division",
+      "opponentVrs": {
+        "rank": 147,
+        "points": 852
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "NODWIN Clutch Series 11",
+      "opponent": "INOX Division",
+      "opponentVrs": {
+        "rank": 147,
+        "points": 852
+      },
+      "map": "cache",
+      "won": 8,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "NODWIN Clutch Series 11",
+      "opponent": "INOX Division",
+      "opponentVrs": {
+        "rank": 147,
+        "points": 852
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 10,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "mirage",
+      "won": 19,
+      "lost": 16,
+      "lan": false
+    },
+    {
+      "date": "2026-09-01",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "Nuclear TigeRES",
+      "opponentVrs": {
+        "rank": 58,
+        "points": 1266
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-08-31",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "ex-RUBY",
+      "opponentVrs": {
+        "rank": 166,
+        "points": 781
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 10,
+      "lan": false
+    },
+    {
+      "date": "2026-08-31",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "ex-RUBY",
+      "opponentVrs": {
+        "rank": 166,
+        "points": 781
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-08-28",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "SPARTA",
+      "opponentVrs": {
+        "rank": 116,
+        "points": 984
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 4,
+      "lan": false
+    },
+    {
+      "date": "2026-08-28",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "SPARTA",
+      "opponentVrs": {
+        "rank": 116,
+        "points": 984
+      },
+      "map": "dust2",
+      "won": 4,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-08-28",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "SPARTA",
+      "opponentVrs": {
+        "rank": 116,
+        "points": 984
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 5,
+      "lan": false
+    },
+    {
+      "date": "2026-08-26",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "ancient",
+      "won": 9,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-08-26",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "Nemesis",
+      "opponentVrs": {
+        "rank": 39,
+        "points": 1371
+      },
+      "map": "dust2",
+      "won": 11,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-08-25",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 6,
+      "lan": false
+    },
+    {
+      "date": "2026-08-25",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "anubis",
+      "won": 16,
+      "lost": 14,
+      "lan": false
+    },
+    {
+      "date": "2026-08-22",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "BET-M",
+      "opponentVrs": {
+        "rank": 98,
+        "points": 1049
+      },
+      "map": "ancient",
+      "won": 16,
+      "lost": 14,
+      "lan": false
+    },
+    {
+      "date": "2026-08-22",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "BET-M",
+      "opponentVrs": {
+        "rank": 98,
+        "points": 1049
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 3,
+      "lan": false
+    },
+    {
+      "date": "2026-08-22",
+      "event": "GLuck Moscow Cyber Games 2026 Closed Qualifier",
+      "opponent": "BET-M",
+      "opponentVrs": {
+        "rank": 98,
+        "points": 1049
+      },
+      "map": "inferno",
+      "won": 7,
+      "lost": 13,
+      "lan": false
+    }
+  ],
+  "source": {
+    "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+    "url": "https://www.hltv.org/stats/teams/matches/10621/1win?startDate=2026-08-21&endDate=2026-11-21",
+    "retrievedAt": "2026-11-29"
+  }
+}
