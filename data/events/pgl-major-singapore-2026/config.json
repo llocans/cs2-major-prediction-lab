@@ -421,8 +421,9 @@
       "liquipediaPage": "PGL/2026/Singapore/Stage 3",
       "advanceTo": "playoffs",
       "model": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "alongside": [
+          "0.2.0",
           "0.1.0"
         ]
       },
@@ -486,8 +487,9 @@
       "thirdPlaceDecider": true,
       "liquipediaPage": "PGL/2026/Singapore/Playoffs",
       "model": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "alongside": [
+          "0.2.0",
           "0.1.0"
         ]
       },

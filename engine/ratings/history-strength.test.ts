@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import params from '../../data/model/params.json' with { type: 'json' }
+import latest from '../../data/model/params.json' with { type: 'json' }
 import type { HistoryMap } from '../../data/schemas/match-history.ts'
 import { ModelParams } from '../../data/schemas/model.ts'
 import type { RosterEntry } from '../../data/schemas/teams-registry.ts'
@@ -11,6 +11,8 @@ import {
   type RatingBuild,
 } from './history-strength.ts'
 
+// Params without a rating build (like v0.2), whatever params.json is now.
+const { ratingSet: _set, ratingBuild: _build, ...params } = ModelParams.parse(latest)
 const neutral: RatingBuild = {
   window: { from: '2026-08-21', to: '2026-11-21' },
   opponentStrength: false,

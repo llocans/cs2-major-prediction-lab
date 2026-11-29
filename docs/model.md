@@ -202,7 +202,8 @@ The Bo5 grand-final veto is unverified for PGL Singapore (`veto.bo5.unverified`;
 
 Each stage runs on one model version and may score older versions next to it on the same matches
 (`docs/core/model-principles.md`, rule 7: a new input starts with a new stage, next to the old
-version). Stage 1 of PGL Singapore is the test run of v0.1.0.
+version). Stage 1 of PGL Singapore is the test run of v0.1.0; Stage 2 runs v0.2.0; Stage 3 and the
+playoffs run v0.3.0 (rating build from match histories, its own rating set `0.3`).
 
 - `data/model/params.json` is the latest version; `data/model/archive/<version>.json` keeps every
   older version a stage still runs on or scores alongside. The event config names them per stage:
@@ -254,7 +255,7 @@ set of rules.
 **Fixed for the whole stage**
 
 - **Model version:** the stage's `model` in the event config (Stage 2: v0.2, with v0.1 scored
-  alongside). A new version needs its own stage ("Model versions" above).
+  alongside; Stage 3 and the playoffs: v0.3, with v0.2 and v0.1 scored alongside). A new version needs its own stage ("Model versions" above).
 - **Pick rule and slip rule:** the stage's `marketRule` (minimum edge, little-data skip, `slips`).
   `npm run validate` refuses a stage with market odds but no rule.
 - **Saved predictions:** one snapshot per round (and one per alongside version), saved before the

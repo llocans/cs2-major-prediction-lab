@@ -108,8 +108,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
       alongside, replay Stages 1 and 2 with all three versions (no harm allowed), regenerate
       `status.md`, `reviewer` agent, merge at least half a day before Stage 2's last match (Dec 1),
       tag `stage3-start`.
-   Status 2026-11-29: steps 1-5 done (PRs #99, #100, the match history data on main, and the rating
-   build with its backtest); release next. Values and evidence: `docs/model.md`, "Rating build".
+   Status 2026-11-29: done. Rating sets (#99), match histories (#100 and the data on main), the
+   rating build with its backtest, and the release: Stage 3 and the playoffs run v0.3.0 with v0.2.0
+   and v0.1.0 alongside. Values and evidence: `docs/model.md`, "Rating build". Tag `stage3-start`
+   once Stage 2 ends.
    Later adjustments follow the same path: a changed rating build gets a new version and a new
    set; a change that only affects predictions (veto, simulation, confidence) keeps the set.
 
@@ -244,6 +246,14 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   the checkout's credentials).
 
 ## Done
+
+- 2026-11-29: Model v0.3.0 for Stage 3 and the playoffs (Stage 2 keeps v0.2.0; both older versions
+  scored alongside). Map offsets come from per-map team histories (24 teams, 1,615 maps, HLTV,
+  2026-08-21 to 2026-11-21) weighted by recency (half-life 45 days), opponent strength (VRS),
+  LAN (online maps 0.5) and lineup (maps before the current lineup 0.5); no cold-start penalty.
+  Replays: Stage 1 Brier 0.241 (v0.2.0 0.241), Stage 2 0.195 (0.193) with more played maps
+  foreseen (26.7% against 24.9%). New: rating sets (one ratings file per way of rating teams),
+  `scripts/backtest.ts`, `scripts/research/import-match-history.ts`.
 
 - 2026-11-28: The nightly research refresh checks news only (stand-ins, roster changes, visas,
   illness); storylines from previews are dropped. They were pundit opinions that nothing reads (not

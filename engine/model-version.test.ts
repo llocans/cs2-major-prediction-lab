@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import params from '../data/model/params.json' with { type: 'json' }
+import latest from '../data/model/params.json' with { type: 'json' }
 import { ModelParams } from '../data/schemas/model.ts'
 import {
   assertRatingSets,
@@ -11,6 +11,8 @@ import {
   stageVersions,
 } from './model-version.ts'
 
+// A version in the default set, whatever params.json is now.
+const { ratingSet: _set, ratingBuild: _build, ...params } = ModelParams.parse(latest)
 const v1 = ModelParams.parse({ ...params, version: '1.0.0' })
 const v2 = ModelParams.parse({ ...params, version: '2.0.0', veto: { temperature: 10 } })
 const all = [v2, v1]
