@@ -6,28 +6,32 @@
  * and map offsets, not the veto). Scores each variant: Brier, log loss, favourite won.
  * Writes nothing; downloads VRS standings once into .cache/vrs (`gh api`).
  *
- * Usage: node scripts/backtest.ts [--from YYYY-MM-DD] [--model <version>] [--grid] [--scan]
+ * Usage: node scripts/backtest.ts [--from YYYY-MM-DD] [--model <version>] [--series] [--grid] [--scan]
+ * --series scores whole series with the veto (see `scoreSeries`) instead of single maps.
  * (default: maps from 2026-09-21, so each has a month of history; variants built on params.json,
  * or on <version>; --grid adds a small grid over the recency, online and lineup weights; --scan
  * tries other values of two existing weights, the VRS slope and the map shrinkage, for diagnosis)
  */
 import { globSync } from 'node:fs'
-import type { MapId } from '../data/schemas/common.ts'
+import type { MapId, MatchFormat } from '../data/schemas/common.ts'
 import {
   EventConfig,
   type HistoryMap,
   type ModelParams,
+  type Ratings,
   TeamMatchHistory,
+  type TeamRating,
   TeamRegistry,
 } from '../data/schemas/index.ts'
+import { buildMatchModel } from '../engine/match-model.ts'
 import {
   historyMapStrengths,
   lineupSince,
   type RatingBuild,
 } from '../engine/ratings/history-strength.ts'
-import { mapRd } from '../engine/ratings/map-strength.ts'
 import { priorRating } from '../engine/ratings/prior.ts'
 import { winProbability } from '../engine/ratings/probability.ts'
+import { seriesWinChance } from '../engine/series.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { loadParams } from './lib/model-versions.ts'
 import { globalStandings, standingsDates, vrsLookup } from './lib/vrs.ts'
@@ -42,10 +46,12 @@ const base = loadParams(option('--model'))
 const HISTORY_DAYS = 90
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
-const pool = readJson(
+const eventConfig = readJson(
   repoPath('data/events/pgl-major-singapore-2026/config.json'),
   EventConfig,
-).mapPool.map((m) => m.id)
+)
+const pool = eventConfig.mapPool.map((m) => m.id)
+const vetoRules = eventConfig.veto
 const histories = new Map(
   globSync('data/teams/matches/*.json', { cwd: repoPath() }).map((file) => {
     const history = readJson(repoPath(file), TeamMatchHistory)
@@ -179,12 +185,13 @@ if (args.includes('--grid')) {
   }
 }
 
-function strengthOn(teamId: string, day: string, map: MapId, variant: Variant) {
+/** A team's rating on `day` for a variant: VRS prior plus map offsets from the 90 days before. */
+function teamRating(teamId: string, day: string, variant: Variant): TeamRating | undefined {
   const vrs = pointsOf(day, team(teamId)?.vrsName ?? team(teamId)?.name ?? teamId, teamId)
   if (!vrs) return undefined
   const prior = priorRating({ vrsPoints: vrs.points, tier1Series: 1e9 }, variant.params)
-  if (variant.flat)
-    return { strength: prior.rating, variance: prior.rd ** 2 + mapRd(0, variant.params) ** 2 }
+  const sources = [{ name: 'backtest', retrievedAt: day }]
+  if (variant.flat) return { rating: prior.rating, rd: prior.rd, maps: {}, sources }
   const asOf = new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10)
   const since = lineupSince(team(teamId)?.roster ?? [], day)
   const offsets = historyMapStrengths(
@@ -195,8 +202,19 @@ function strengthOn(teamId: string, day: string, map: MapId, variant: Variant) {
     pool,
     variant.params,
   )
-  const m = offsets.maps[map] ?? { offset: 0, rd: variant.params.maps.newMapRd, n: 0 }
-  return { strength: prior.rating + m.offset, variance: prior.rd ** 2 + m.rd ** 2 }
+  return { rating: prior.rating, rd: prior.rd, maps: offsets.maps, sources }
+}
+
+function strengthOn(teamId: string, day: string, map: MapId, variant: Variant) {
+  const rating = teamRating(teamId, day, variant)
+  if (!rating) return undefined
+  const m = rating.maps[map] ?? { offset: 0, rd: variant.params.maps.newMapRd, n: 0 }
+  return { strength: rating.rating + m.offset, variance: rating.rd ** 2 + m.rd ** 2 }
+}
+
+if (args.includes('--series')) {
+  scoreSeries()
+  process.exit(0)
 }
 
 console.log(
@@ -224,3 +242,99 @@ for (const variant of variants) {
   )
 }
 console.log('\nBrier and log loss: lower is better (always 50%: Brier 0.2500, log loss 0.6931).')
+
+/**
+ * Series mode: the history's maps grouped into series (same event and opponent, dates at most a day
+ * apart; 1 map = Bo1, 2-3 = Bo3, 4-5 = Bo5), each predicted with the model's own series odds over
+ * every veto (`seriesWinChance`, the Major's veto rules) from the ratings known the day before.
+ * Veto habits are off: the ban and pick shares cover the whole window, so using them would leak.
+ */
+function scoreSeries(): void {
+  interface TestSeries {
+    day: string
+    a: string
+    b: string
+    format: MatchFormat
+    aWon: boolean
+  }
+  const series: TestSeries[] = []
+  for (const [teamId, history] of histories) {
+    let current:
+      | { event: string; opponent: string; day: string; won: number; lost: number }
+      | undefined
+    const flush = () => {
+      if (!current || current.day < testFrom) return
+      const maps = current.won + current.lost
+      const format: MatchFormat = maps === 1 ? 'bo1' : maps <= 3 ? 'bo3' : 'bo5'
+      if (current.won === current.lost) return
+      series.push({
+        day: current.day,
+        a: teamId,
+        b: current.opponent,
+        format,
+        aWon: current.won > current.lost,
+      })
+    }
+    for (const m of history.maps) {
+      if (!m.opponentTeamId || !histories.has(m.opponentTeamId) || teamId > m.opponentTeamId)
+        continue
+      const same =
+        current &&
+        current.event === m.event &&
+        current.opponent === m.opponentTeamId &&
+        Math.abs(Date.parse(current.day) - Date.parse(m.date)) <= 86_400_000
+      if (!same) {
+        flush()
+        current = { event: m.event, opponent: m.opponentTeamId, day: m.date, won: 0, lost: 0 }
+      }
+      if (!current) continue
+      // Rows are newest first: the series starts on its earliest map's day.
+      current.day = m.date
+      if (m.won > m.lost) current.won++
+      else current.lost++
+    }
+    flush()
+  }
+  const counts = series.reduce<Record<string, number>>(
+    (c, s) => ({ ...c, [s.format]: (c[s.format] ?? 0) + 1 }),
+    {},
+  )
+  console.log(
+    `${series.length} test series from ${testFrom} (${Object.entries(counts)
+      .map(([f, n]) => `${n} ${f}`)
+      .join(', ')}; veto habits off)\n`,
+  )
+  console.log(`${'variant'.padEnd(58)} series Brier   log loss  favourite won`)
+  for (const variant of variants) {
+    const { habits: _, ...veto } = variant.params.veto
+    const params: ModelParams = { ...variant.params, veto }
+    let n = 0
+    let brier = 0
+    let logLoss = 0
+    let hits = 0
+    for (const t of series) {
+      const a = teamRating(t.a, t.day, variant)
+      const b = teamRating(t.b, t.day, variant)
+      if (!a || !b) continue
+      const ratings: Ratings = {
+        schemaVersion: 1,
+        asOf: `${t.day}T00:00:00.000Z`,
+        reason: 'backtest',
+        teams: { [t.a]: a, [t.b]: b },
+      }
+      const model = buildMatchModel(ratings, [], params, pool, t.day)
+      const [higher, lower] = a.rating >= b.rating ? [t.a, t.b] : [t.b, t.a]
+      const pHigher = seriesWinChance(higher, lower, t.format, model, vetoRules)
+      const p = higher === t.a ? pHigher : 1 - pHigher
+      const y = t.aWon ? 1 : 0
+      n++
+      brier += (p - y) ** 2
+      logLoss += -Math.log(Math.max(1e-9, y ? p : 1 - p))
+      if (p >= 0.5 === t.aWon) hits++
+    }
+    console.log(
+      `${variant.name.padEnd(58)} ${String(n).padStart(5)}  ${(brier / n).toFixed(4)}  ${(logLoss / n).toFixed(4)}    ${((100 * hits) / n).toFixed(1)}%`,
+    )
+  }
+  console.log('\nBrier and log loss: lower is better (always 50%: Brier 0.2500, log loss 0.6931).')
+}
