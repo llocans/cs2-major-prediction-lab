@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T07:02:03.985Z",
-  "reason": "log-result stage-2-r3-100-thieves-nemiga",
+  "asOf": "2026-11-29T08:02:04.293Z",
+  "reason": "log-result stage-2-r3-liquid-navi",
   "teams": {
     "nip": {
       "rating": 1578.6,
@@ -216,13 +216,13 @@
       ]
     },
     "liquid": {
-      "rating": 1524.9,
-      "rd": 54.3,
+      "rating": 1514.3,
+      "rd": 53.7,
       "maps": {
         "mirage": {
-          "offset": 46.5,
-          "rd": 57.8,
-          "n": 11
+          "offset": 43.7,
+          "rd": 56.6,
+          "n": 12
         },
         "inferno": {
           "offset": 42.6,
@@ -1029,13 +1029,13 @@
       ]
     },
     "navi": {
-      "rating": 1552.8,
-      "rd": 58.4,
+      "rating": 1565,
+      "rd": 57.7,
       "maps": {
         "mirage": {
-          "offset": -64.5,
-          "rd": 56.568542494923804,
-          "n": 12
+          "offset": -61.4,
+          "rd": 55.4,
+          "n": 13
         },
         "inferno": {
           "offset": -37.3,

@@ -1405,6 +1405,35 @@
         "retrievedAt": "2026-11-29",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r3-liquid-navi",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "navi",
+      "teamB": "liquid",
+      "format": "bo1",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 2,
+          "sides": {
+            "aCt": 10,
+            "aT": 3,
+            "bCt": 0,
+            "bT": 2,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "navi",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476658)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
