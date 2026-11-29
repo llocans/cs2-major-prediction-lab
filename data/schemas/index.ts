@@ -39,6 +39,7 @@ const routes: Array<[RegExp, ZodType]> = [
   [/^data\/teams\/maps\/[^/]+\.json$/, TeamMapStats],
   [/^data\/teams\/vetoes\/[^/]+\.json$/, TeamVetoStats],
   [/^data\/ratings\/(current|history\/[^/]+)\.json$/, Ratings],
+  [/^data\/ratings\/sets\/[^/]+\/(prior|current|history\/[^/]+)\.json$/, Ratings],
   [/^data\/model\/(params|archive\/[^/]+)\.json$/, ModelParams],
   [/^data\/model\/modifiers\.json$/, Modifiers],
 ]

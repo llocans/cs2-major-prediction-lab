@@ -48,7 +48,8 @@ Uncertainty therefore pulls predictions toward 50% (cold-start teams, new maps).
 ### Teams joining later stages
 Invited teams of Stages 2 and 3 get the same VRS prior. Once an event has results,
 `scripts/build-ratings.ts` only adds teams missing from `current.json` and keeps every existing rating
-(`--force` rebuilds everything from the prior).
+(`--force` rebuilds everything from the prior). It does this for every rating set the event uses
+("Model versions"); a named set adds missing teams to its `prior.json` and re-applies the results.
 
 ## Veto model
 
@@ -174,11 +175,22 @@ version). Stage 1 of PGL Singapore is the test run of v0.1.0.
   `data/events/<id>/snapshots/alongside/<version>/` (same schema, saved at the same moment, never
   edited), so both are scored on the same results. `simulate.ts <event> <stage> --model <version>`
   prints an alongside version's odds.
-- Versions that run together share `data/ratings/current.json`, so they must rate teams the same
-  way (scale, prior, maps and update rules; `engine/model-version.ts` refuses otherwise). They may
-  differ in everything that turns ratings into a prediction: veto, simulation, confidence. A
-  version with new rating rules needs its own ratings file first (not built yet), and
-  `build-ratings.ts` always builds the prior with the latest `params.json`.
+- **Rating sets.** Each version reads and updates the ratings of its rating set (`ratingSet` in
+  its params). Versions without one share the default set, `data/ratings/current.json` and
+  `history/` (v0.1, v0.2). Versions in one set must rate teams the same way (scale, prior, maps and
+  update rules; `engine/model-version.ts` refuses otherwise, for every known version) and may
+  differ only in what turns ratings into a prediction: veto, simulation, confidence. A version that
+  rates teams differently gets its own set in `data/ratings/sets/<set>/`: `prior.json` (its
+  pre-event build), `current.json` and `history/`. A named set lists the results it has applied
+  (`applied`), and the poller applies every logged result it has not, after the default set's
+  update, so a set that missed a poll catches up on the next one. A failure in a set used only
+  alongside is reported and never stops the poller; the stage's own set and the default set must
+  update. `build-ratings.ts <event>` builds every set the event uses (`--model <version>`: that
+  version's set only); for a named set it is the prior with every logged result applied in order,
+  so a set started mid-event holds the same results as the default set. Snapshots, `simulate.ts`,
+  `replay-stage.ts` and the site read the ratings of the version they show. A replay of a version
+  in another set than the snapshot's uses that set's history for its alongside snapshot, else the
+  set's prior with every result logged before the round.
 - The Track record page shows each stage's model version and, when an older version runs
   alongside, a table scoring both on the same matches (Brier, favourite won, Bo1 map guessed;
   `versionScores` in `engine/track-record.ts`). `score-stage.ts` scores the stage's own version

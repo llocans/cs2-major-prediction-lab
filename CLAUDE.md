@@ -18,7 +18,7 @@ future events too: formats live in config, never in code.
 | `data/schemas/`      | Zod schemas; `index.ts` maps file paths to schemas                                                |
 | `data/teams/`        | `registry.json` (IDs, aliases, dated rosters) + `<team-id>.md` research notes                     |
 | `data/model/`        | `params.json` (latest weights), `archive/` (older versions in use), `modifiers.json` (judgment)   |
-| `data/ratings/`      | `current.json` + `history/`                                                                       |
+| `data/ratings/`      | `current.json` + `history/` (default rating set); `sets/<set>/` for versions that rate differently |
 | `data/events/<id>/`  | config, teams, results (real only), draw, benchmarks, slips + snapshots (never edited), accuracy, status |
 | `engine/`            | Pure TS: Swiss pairing, playoffs, veto, ratings, simulation, scoring. No I/O                      |
 | `scripts/`           | I/O: validate, fetch, log results, snapshot, simulate                                             |
@@ -47,7 +47,8 @@ future events too: formats live in config, never in code.
     the same page and window as the map stats) in a `vetoes` folder in `data/teams/`
   - `research/oddspapi-setup.ts [pattern]` → prints OddsPapi ids for `marketOdds` in event config
     (market odds are then collected by the poller; benchmark only)
-  - `build-ratings.ts <event>` → `data/ratings/current.json` (VRS prior + map stats; once results exist it only adds missing teams)
+  - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
+    `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams)
   - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
     into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
   - `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`

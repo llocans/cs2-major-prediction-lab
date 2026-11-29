@@ -15,7 +15,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, relative } from 'node:path'
-import { EventResults, EventTeams } from '../../data/schemas/index.ts'
+import { EventResults, EventTeams, Ratings } from '../../data/schemas/index.ts'
 import { readJson, repoPath, repoRoot, writeJson } from './files.ts'
 
 const IN_COPY = '--in-copy'
@@ -60,7 +60,8 @@ export function enterTempCopy(script: string, args: readonly string[], prefix: s
 
 /**
  * Puts the copy's event back to before its first match: no results, no advanced seeds, no
- * snapshots. The checks then behave the same before, during and after the real event.
+ * snapshots, and every named rating set back to its prior (made-up results may reuse real result
+ * IDs). The checks then behave the same before, during and after the real event.
  */
 export function resetEventProgress(eventId: string): void {
   const dir = repoPath('data/events', eventId)
@@ -75,4 +76,16 @@ export function resetEventProgress(eventId: string): void {
     for (const file of readdirSync(snapshots)) rmSync(join(snapshots, file), { recursive: true })
   }
   rmSync(`${dir}/draw.json`, { force: true })
+  const sets = repoPath('data/ratings/sets')
+  if (existsSync(sets)) {
+    for (const set of readdirSync(sets)) {
+      const prior = join(sets, set, 'prior.json')
+      if (existsSync(prior)) {
+        writeJson(join(sets, set, 'current.json'), Ratings, {
+          ...readJson(prior, Ratings),
+          applied: [],
+        })
+      }
+    }
+  }
 }

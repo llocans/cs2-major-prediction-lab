@@ -1,8 +1,9 @@
 /**
  * Replays a stage's saved rounds with one or more model versions and scores them on the real
- * results. Each round starts from what the model knew before it: the ratings of the saved snapshot
- * (data/ratings/history/), the results of earlier rounds, the modifiers that existed that day and
- * the round's real draw. Writes nothing. Modifiers count from their `createdAt` day; one edited or
+ * results. Each round starts from what the model knew before it: the ratings each version had then
+ * (its rating set's history file for the saved snapshot or its alongside snapshot; for a named set
+ * with neither, its prior with every result logged before the round applied), the results of
+ * earlier rounds, the modifiers that existed that day and the round's real draw. Writes nothing. Modifiers count from their `createdAt` day; one edited or
  * deleted since is replayed as it is now (modifiers.json keeps no history).
  *
  * Usage: node scripts/replay-stage.ts <event-id> <stage-id> [version ...] [--matches]
@@ -22,13 +23,15 @@ import {
   type SwissStage,
 } from '../data/schemas/index.ts'
 import { buildMatchModel } from '../engine/match-model.ts'
-import { assertSharedRatingRules } from '../engine/model-version.ts'
+import { ratingSetOf } from '../engine/model-version.ts'
 import { predictStage } from '../engine/predict.ts'
+import { catchUpRatings } from '../engine/ratings/catch-up.ts'
 import { mapSlotChances } from '../engine/series.ts'
 import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
 import { loadVetoStats } from './lib/event-context.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { loadParams, loadStageVersions } from './lib/model-versions.ts'
+import { loadPrior, ratingsHistoryPath } from './lib/ratings-store.ts'
 
 const args = process.argv.slice(2)
 const showMatches = args.includes('--matches')
@@ -44,23 +47,12 @@ const stage = config.stages.find((s) => s.id === stageId)
 if (stage?.type !== 'swiss') throw new Error(`${eventId}: no Swiss stage "${stageId}"`)
 const swiss: SwissStage = stage
 const teams = readJson(`${dir}/teams.json`, EventTeams)
-const results = readJson(`${dir}/results.json`, EventResults).matches.filter(
-  (m) => m.stageId === stageId,
-)
+const allResults = readJson(`${dir}/results.json`, EventResults).matches
+const results = allResults.filter((m) => m.stageId === stageId)
 const modifiersPath = repoPath('data/model/modifiers.json')
 const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
 const stageMain = loadStageVersions(config, stageId).main
 const versions = requested.length > 0 ? requested : [stageMain.version]
-for (const version of versions) {
-  try {
-    assertSharedRatingRules(stageMain, loadParams(version))
-  } catch {
-    console.warn(
-      `Note: ${version} rates teams differently from ${stageMain.version}; the replay still uses the` +
-        ' ratings history built with the old rules, so it only tests the prediction side.',
-    )
-  }
-}
 const snapshots = globSync(`data/events/${eventId}/snapshots/${stageId}-r*.json`, {
   cwd: repoPath(),
 })
@@ -111,10 +103,6 @@ const replayed = new Map(versions.map((v) => [v, empty()]))
 
 for (const snapshot of snapshots) {
   const round = snapshot.beforeRound
-  const stamp = snapshot.ratingsAsOf.replaceAll(/[:.]/g, '-')
-  const ratingsFile = repoPath('data/ratings/history', `${stamp}.json`)
-  if (!existsSync(ratingsFile)) throw new Error(`R${round}: no ratings history file ${stamp}.json`)
-  const ratings = readJson(ratingsFile, Ratings)
   const day = snapshot.createdAt.slice(0, 10)
   const known = modifiers.filter((m) => m.createdAt <= day)
   const played = results
@@ -130,6 +118,7 @@ for (const snapshot of snapshots) {
 
   for (const version of versions) {
     const params = loadParams(version)
+    const ratings = ratingsBefore(snapshot, params, known)
     const model = buildMatchModel(
       ratings,
       known,
@@ -223,4 +212,38 @@ if (showMatches) {
     const odds = versions.map((v) => `${((row.p.get(v) ?? 0) * 100).toFixed(0)}%`.padStart(10))
     console.log(`${row.label.padEnd(46)}${odds.join('')}  ${row.won}`)
   }
+}
+
+/**
+ * The ratings a version had when `snapshot` was saved: the history file its rating set wrote for
+ * that snapshot or for the version's own alongside snapshot of the round; for a named set with
+ * neither (a version added later), its prior with every result logged before the round applied.
+ */
+function ratingsBefore(
+  snapshot: Snapshot,
+  params: ReturnType<typeof loadParams>,
+  known: Modifiers['modifiers'],
+): Ratings {
+  const set = ratingSetOf(params)
+  const fromHistory = (asOf: string, ofSet: string) => {
+    const file = ratingsHistoryPath(asOf, ofSet)
+    if (!existsSync(file)) throw new Error(`R${snapshot.beforeRound}: no ratings history ${file}`)
+    return readJson(file, Ratings)
+  }
+  if (set === ratingSetOf(loadParams(snapshot.modelVersion))) {
+    return fromHistory(snapshot.ratingsAsOf, set)
+  }
+  const own = repoPath(
+    'data/events',
+    eventId as string,
+    'snapshots/alongside',
+    params.version,
+    `${stageId}-r${snapshot.beforeRound}.json`,
+  )
+  if (existsSync(own)) return fromHistory(readJson(own, Snapshot).ratingsAsOf, set)
+  const first = allResults.findIndex(
+    (m) => m.stageId === stageId && m.round === snapshot.beforeRound,
+  )
+  const before = first === -1 ? allResults : allResults.slice(0, first)
+  return catchUpRatings(loadPrior(set), before, params, known, snapshot.createdAt)
 }

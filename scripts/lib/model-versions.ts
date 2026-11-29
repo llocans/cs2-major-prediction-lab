@@ -6,14 +6,22 @@
 import { existsSync, readdirSync } from 'node:fs'
 import type { EventConfig } from '../../data/schemas/index.ts'
 import { ModelParams } from '../../data/schemas/index.ts'
-import { type StageVersions, stageVersions } from '../../engine/model-version.ts'
+import {
+  assertRatingSets,
+  eventRatingSets,
+  type StageVersions,
+  stageVersions,
+} from '../../engine/model-version.ts'
 import { readJson, repoPath } from './files.ts'
 
 export function latestParams(): ModelParams {
   return readJson(repoPath('data/model/params.json'), ModelParams)
 }
 
-/** params.json and every archived version. Throws on a duplicate or a misnamed archive file. */
+/**
+ * params.json and every archived version. Throws on a duplicate or a misnamed archive file, and when
+ * two versions in the same rating set rate teams differently.
+ */
 export function allParams(): ModelParams[] {
   const all = [latestParams()]
   const dir = repoPath('data/model/archive')
@@ -28,6 +36,7 @@ export function allParams(): ModelParams[] {
     }
     all.push(params)
   }
+  assertRatingSets(all)
   return all
 }
 
@@ -45,4 +54,15 @@ export function loadStageVersions(config: EventConfig, stageId: string): StageVe
   const stage = config.stages.find((s) => s.id === stageId)
   if (!stage) throw new Error(`${config.id}: no stage "${stageId}"`)
   return stageVersions(stage, latestParams(), allParams())
+}
+
+/**
+ * Every rating set the event uses, each with a version to update it with; `firstStage`'s own set
+ * comes first.
+ */
+export function loadEventRatingSets(
+  config: EventConfig,
+  firstStage?: string,
+): Map<string, ModelParams> {
+  return eventRatingSets(config.stages, latestParams(), allParams(), firstStage)
 }

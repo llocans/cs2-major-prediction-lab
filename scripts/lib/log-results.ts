@@ -9,14 +9,17 @@ import {
   EventConfig,
   EventResults,
   type MatchResult,
+  type ModelParams,
   Modifiers,
   type PlayoffStage,
   type Snapshot,
 } from '../../data/schemas/index.ts'
+import { DEFAULT_RATING_SET, ratingSetOf } from '../../engine/model-version.ts'
 import { type BracketMatch, roundCount } from '../../engine/playoffs/bracket.ts'
 import { realBracket } from '../../engine/playoffs/simulate-playoffs.ts'
 import { predictStage } from '../../engine/predict.ts'
 import { predictPlayoffs } from '../../engine/predict-playoffs.ts'
+import { catchUpRatings } from '../../engine/ratings/catch-up.ts'
 import { activeModifiers } from '../../engine/ratings/modifiers.ts'
 import { updateRatings } from '../../engine/ratings/update.ts'
 import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
@@ -25,7 +28,7 @@ import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { loadEventData, loadPlayoffContext, loadStageContext } from './event-context.ts'
 import { readJson, repoPath, writeJson } from './files.ts'
-import { loadStageVersions } from './model-versions.ts'
+import { loadEventRatingSets, loadStageVersions } from './model-versions.ts'
 import { loadRatings, saveRatings } from './ratings-store.ts'
 import { savePlayoffSnapshot, saveRoundSnapshot, snapshotPath } from './snapshot.ts'
 import { writePlayoffStatus, writeStatus } from './status.ts'
@@ -104,13 +107,13 @@ export function logResults(
   if (logged.length === 0) return { logged, skipped, held, snapshot: 'not-due' }
 
   // Resolved before anything is written, so a misconfigured `model` stops here with results intact.
-  // Alongside versions share these rating rules (engine/model-version.ts), so one update serves all.
-  const params = loadStageVersions(event.config, stageId).main
+  // Every rating set the event uses gets each result, this stage's own set first. Versions in a set
+  // share their rating rules (engine/model-version.ts), so one update serves all of them.
+  const mainSet = ratingSetOf(loadStageVersions(event.config, stageId).main)
+  const sets = loadEventRatingSets(event.config, stageId)
   const modifiersPath = repoPath('data/model/modifiers.json')
   const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
-  const record = (group: readonly MatchResult[]) => {
-    const stored = readJson(resultsPath, EventResults)
-    writeJson(resultsPath, EventResults, { ...stored, matches: [...stored.matches, ...group] })
+  const updateDefaultSet = (group: readonly MatchResult[], params: ModelParams) => {
     let ratings = loadRatings()
     for (const match of group) {
       // Judge the result against the prediction: use the modifiers active on the match day.
@@ -130,6 +133,28 @@ export function logResults(
       )
     }
     saveRatings(ratings)
+  }
+  // A named set applies every logged result it has not applied yet, so it heals after a miss.
+  const catchUpSet = (set: string, params: ModelParams) => {
+    const ratings = loadRatings(set)
+    const all = readJson(resultsPath, EventResults).matches
+    const next = catchUpRatings(ratings, all, params, modifiers, new Date().toISOString())
+    if (next !== ratings) saveRatings(next, set)
+  }
+  const record = (group: readonly MatchResult[]) => {
+    const stored = readJson(resultsPath, EventResults)
+    writeJson(resultsPath, EventResults, { ...stored, matches: [...stored.matches, ...group] })
+    for (const [set, params] of sets) {
+      try {
+        if (set === DEFAULT_RATING_SET) updateDefaultSet(group, params)
+        else catchUpSet(set, params)
+      } catch (error) {
+        // The stage's own ratings (and the default set, which cannot catch up) must not fall
+        // behind silently; a set only scored alongside is reported and catches up next time.
+        if (set === mainSet || set === DEFAULT_RATING_SET) throw error
+        console.warn(`rating set ${set}: not updated (${String(error)})`)
+      }
+    }
   }
 
   let lastChanceSnapshot: LogOutcome['lastChanceSnapshot']
