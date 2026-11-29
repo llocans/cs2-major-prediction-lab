@@ -103,7 +103,7 @@ interface Variant {
 const neutral: RatingBuild = {
   window: { from: '2026-08-21', to: '2026-11-21' },
   opponentStrength: false,
-  unrankedPoints: 1000,
+  unrankedPoints: 500,
   onlineWeight: 1,
   oldLineupWeight: 1,
   coldStartPenalty: 0,

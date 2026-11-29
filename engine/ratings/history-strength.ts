@@ -48,7 +48,7 @@ export function mapWeight(
 
 export interface HistoryStrength {
   maps: Record<MapId, MapStrength>
-  /** Effective number of maps behind the offsets (sum of weights). */
+  /** Number of maps behind the offsets (weights are scaled to average 1, so the maps counted). */
   weight: number
   /** Maps counted (weight above 0). */
   counted: number
@@ -59,7 +59,8 @@ export interface HistoryStrength {
  * score − expected: expected from the opponent's VRS points when `opponentStrength` is on, else
  * the team's own weighted win rate over all maps. A map's offset is its mean residual minus the
  * team's overall mean residual, turned into rating points, shrunk toward 0 with `shrinkMaps`
- * pseudo-maps and capped at ±maxOffset. Only rows dated on or before `asOf` count. A map the team
+ * pseudo-maps (weights scaled to average 1, so it sees the real number of maps) and capped at
+ * ±maxOffset. Only rows dated on or before `asOf` count. A map the team
  * never played in a large enough sample is treated as its ban (as with the flat map stats).
  */
 export function historyMapStrengths(
@@ -78,7 +79,14 @@ export function historyMapStrengths(
     .filter((row) => row.date <= asOf)
     .map((row) => ({ row, w: mapWeight(row, asOf, build, sinceLineup) }))
     .filter(({ w }) => w > 0)
-  const total = counted.reduce((sum, c) => sum + c.w, 0)
+  // Weights set how much each map counts against the others, not how many maps there were: they
+  // are scaled to average 1, so the shrinkage and rd see the real number of maps (as with v0.2).
+  const rawTotal = counted.reduce((sum, c) => sum + c.w, 0)
+  if (rawTotal > 0) {
+    const scale = counted.length / rawTotal
+    for (const c of counted) c.w *= scale
+  }
+  const total = counted.length
   const won = counted.reduce((sum, c) => sum + c.w * (c.row.won > c.row.lost ? 1 : 0), 0)
   const average = total > 0 ? won / total : 0.5
   const expected = (row: HistoryMap) =>
@@ -109,7 +117,8 @@ export function historyMapStrengths(
     const raw =
       (sum.r / sum.w - overallMean) * pointsPerProbability * (sum.w / (sum.w + shrinkMaps))
     const offset = Math.max(-maxOffset, Math.min(maxOffset, raw))
-    const n = Math.round(sum.w)
+    // A played map never reads as n = 0 (the mark of a map with no data or an unplayed ban).
+    const n = Math.max(1, Math.round(sum.w))
     maps[map] = { offset: Math.round(offset * 10) / 10, rd: round1(mapRd(sum.w, params)), n }
   }
   if (counted.length >= params.maps.unplayedMinMaps) {
