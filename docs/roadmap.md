@@ -63,25 +63,60 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
    instead of adding new kinds of data, because 33 matches per stage cannot show whether a new input
    helps. Player data enters only through lineup changes (the lineup filter, capped modifiers for
    stand-ins); player ratings, opponent-specific vetoes and head-to-head wait for backtests (step 6).
-   - **First: a ratings file per model version.** Recency, opponent strength and the lineup filter
-     change how ratings are built, so v0.3 cannot share `data/ratings/current.json` with v0.1/v0.2
-     (`engine/model-version.ts` refuses it; `docs/model.md`, "Model versions"). Each version needs
-     its own ratings, built from the same results, before v0.3 can run with v0.2 alongside.
-   - **Keep v0.2 alongside in Stage 3.** A finished stage's page locks its Playoffs and Title
-     columns from the next stage's round 1 snapshot in its own model version, so Stage 3 must list
-     `0.2.0` in `alongside` (with `0.1.0`), or Stage 2's locked table has nothing to read.
-   - **Backtest set.** The match histories below let each past match be predicted from only the
-     data before it: hundreds of test matches instead of 33, used to judge each v0.3 input before
-     release.
-   - Per-match team histories (a new `matches` folder in `data/teams/`: date, opponent and rank, LAN or online,
-     lineup, vetoes, map scores, halves), collected once by hand and topped up by later research. One
-     collection feeds vetoes, recency, opponent strength, lineup period and LAN.
-   - Model: recent maps weigh more, map results weighted by opponent strength, only maps with the
-     current lineup (roster dates are already in `registry.json`), LAN filter; the cold-start
-     penalty and "Underdogs above the market" decisions (below) with all of Stage 1. The Stage 1
-     review (2026-11-27, `accuracy.md`) proposed no parameter change; its lessons to check in
-     Stage 2: 60-70% favourites won only 5 of 10, and little-data teams (FlyQuest, Lynn Vision,
-     Wildcard) caused the upsets.
+   Started 2026-11-29 with the user's defaults: match histories hold map results only (no
+   per-match vetoes or half scores: v0.3 reads neither), for all 24 teams that can still play
+   Stage 3, read from HLTV in Claude in Chrome.
+
+   **Safety rules for the whole v0.3 work** (so Stage 2 and v0.1/v0.2 are never touched)
+   - v0.1 and v0.2 keep `data/ratings/current.json`, its history and their params files exactly as
+     they are. Every PR shows that their numbers do not move: the same `simulate.ts` output for the
+     current Stage 2 round and the same `replay-stage.ts` scores for Stage 1 before and after.
+   - New behaviour sits behind new, optional params fields. A params file without them behaves as
+     today, so archived versions never change meaning.
+   - Stage 2's config is never edited. Only Stage 3 and the playoffs switch to v0.3, at release.
+   - A failure in a version scored alongside never stops the poller (as with alongside snapshots).
+   - Code PRs that touch the poller merge only while no match is live; each is checked by
+     `npm run check`, the Swiss and playoff flow checks and the `reviewer` agent.
+
+   **Steps**
+   1. **Rating sets (PR 1, no prediction changes).** A params file may name a `ratingSet`; versions
+      in the same set share one ratings file and must rate teams the same way (checked as today).
+      No set: the default set, `data/ratings/current.json` (v0.1, v0.2). Any other set lives in
+      `data/ratings/sets/<set>/` with its own `prior.json` (the pre-event build, never changed),
+      `current.json` and `history/`. The poller updates every set the event uses: the default set as
+      today, then each other set catches up on every result it has not applied yet (each set lists
+      the results it applied), so a set that missed a poll heals itself. `build-ratings.ts` builds a
+      set's prior and replays the logged results through it. Snapshots, `replay-stage.ts`,
+      `simulate.ts` and the site read the ratings of the version they show. The flow checks run a
+      second set alongside.
+   2. **Match histories (PR 2 for schema and import, then a data commit).** `data/teams/matches/
+      <team-id>.json`: one row per map (date, opponent, opponent's VRS rank from the form tables
+      when known, LAN or online, map, rounds won and lost, event), window up to 2026-11-21 (the end
+      of the map stats window, so nothing from this Major leaks in), with the source and the read
+      date. A new import script in `scripts/research/` turns the text copied from HLTV into it.
+   3. **Collect** the 24 teams in Claude in Chrome (two page reads per team: all maps, LAN only).
+   4. **v0.3 inputs (PR 3, model).** A `ratingBuild` params section, every part optional and off by
+      default: recency (half-life in days), opponent strength (weight by the opponent's VRS rank),
+      lineup filter (only maps since the team's last roster change in `registry.json`), LAN weight,
+      cold-start penalty (capped). Map offsets come from the weighted match history instead of the
+      flat counts. Each part has its own unit tests and can be switched off by one value.
+   5. **Backtest (same PR).** A new backtest script predicts each history match from only the data
+      before it, for v0.2's build and each v0.3 part on and off, and scores them (Brier, hits). The
+      values released are the ones the backtest supports; a part that does not help stays off.
+   6. **Release (PR 4).** Copy v0.2's params to `archive/0.2.0.json`, make `params.json` 0.3.0 with
+      `ratingSet: "0.3"`, build its set, set Stage 3 and the playoffs to 0.3.0 with 0.2.0 and 0.1.0
+      alongside, replay Stages 1 and 2 with all three versions (no harm allowed), regenerate
+      `status.md`, `reviewer` agent, merge at least half a day before Stage 2's last match (Dec 1),
+      tag `stage3-start`.
+   Later adjustments follow the same path: a changed rating build gets a new version and a new
+   set; a change that only affects predictions (veto, simulation, confidence) keeps the set.
+
+   Context for the decisions: the Stage 1 review (2026-11-27, `accuracy.md`) proposed no parameter
+   change; its lessons to check in Stage 2: 60-70% favourites won only 5 of 10, and little-data
+   teams (FlyQuest, Lynn Vision, Wildcard) caused the upsets. The cold-start penalty and the
+   "Underdogs above the market" decisions (below) use all of Stage 1. A finished stage's page locks
+   its Playoffs and Title columns from the next stage's round 1 snapshot in its own model version,
+   which is why Stage 3 must keep 0.2.0 alongside.
 5. Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
    check (below), then the playoff bracket in the new style (UI PR).
 6. After the event: LPDB backtests (the user applies for access), real retuning, CT/T sides in the

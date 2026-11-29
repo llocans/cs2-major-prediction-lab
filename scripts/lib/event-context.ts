@@ -25,7 +25,7 @@ import type { Pairing, SwissMatch } from '../../engine/swiss/types.ts'
 import { storedDraw } from './draw-store.ts'
 import { readJson, repoPath } from './files.ts'
 import { loadParams, loadStageVersions } from './model-versions.ts'
-import { loadRatings } from './ratings-store.ts'
+import { loadRatingsFor } from './ratings-store.ts'
 
 /** Every team's pick and ban shares (data/teams/vetoes/), by team ID. */
 export function loadVetoStats(): Record<string, TeamVetoStats> {
@@ -73,7 +73,8 @@ export interface EventData {
 
 /**
  * Loads and validates the event's config, teams, results, model parameters and ratings. `version`
- * picks the model params (default: the latest, data/model/params.json).
+ * picks the model params (default: the latest, data/model/params.json) and with them the rating
+ * set to read.
  */
 export function loadEventData(eventId: string, today?: string, version?: string): EventData {
   const dir = repoPath('data/events', eventId)
@@ -84,7 +85,7 @@ export function loadEventData(eventId: string, today?: string, version?: string)
   const params = loadParams(version)
   const modifiersPath = repoPath('data/model/modifiers.json')
   const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
-  const ratings = loadRatings()
+  const ratings = loadRatingsFor(params)
   const model = buildMatchModel(
     ratings,
     modifiers,

@@ -10,7 +10,7 @@ import { Page, PageHeader } from '../components/Page.tsx'
 import { type MatchKind, PlayoffBracket, pairKey } from '../components/PlayoffBracket.tsx'
 import { PlayoffOddsTable } from '../components/PlayoffOddsTable.tsx'
 import { SimStatus } from '../components/SimStatus.tsx'
-import { type EventData, ratings, syncStatus, teamName } from '../lib/data.ts'
+import { type EventData, stageRatings, syncStatus, teamName } from '../lib/data.ts'
 import { shortDate } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { setQuery } from '../lib/router.ts'
@@ -52,7 +52,7 @@ function Header(props: { stage: PlayoffStage; status?: string; running: boolean 
         </>
       }
     >
-      <FreshnessBar sync={syncStatus} stage={stage} ratingsAsOf={ratings.asOf} />
+      <FreshnessBar sync={syncStatus} stage={stage} ratingsAsOf={stageRatings(stage).asOf} />
     </PageHeader>
   )
 }

@@ -29,7 +29,7 @@ import {
 } from '../../../data/schemas/index.ts'
 import { SyncStatus } from '../../../data/schemas/sync.ts'
 import registryJson from '../../../data/teams/registry.json'
-import { stageVersions } from '../../../engine/model-version.ts'
+import { DEFAULT_RATING_SET, ratingSetOf, stageVersions } from '../../../engine/model-version.ts'
 
 const configs = import.meta.glob('../../../data/events/*/config.json', {
   eager: true,
@@ -84,6 +84,10 @@ const archivedParamsFiles = import.meta.glob('../../../data/model/archive/*.json
   eager: true,
   import: 'default',
 })
+const ratingSetFiles = import.meta.glob('../../../data/ratings/sets/*/current.json', {
+  eager: true,
+  import: 'default',
+})
 
 /** The latest model params (data/model/params.json). */
 export const params = ModelParams.parse(paramsJson)
@@ -98,7 +102,23 @@ export function stageParams(stage: Stage): ModelParams {
   return stageVersions(stage, params, allParams).main
 }
 export const modifiers = Modifiers.parse(modifiersJson).modifiers
-export const ratings = Ratings.parse(ratingsJson)
+/** The default rating set (data/ratings/current.json) and every named set, by set name. */
+const ratingSets = new Map<string, Ratings>([
+  [DEFAULT_RATING_SET, Ratings.parse(ratingsJson)],
+  ...Object.entries(ratingSetFiles).map(
+    ([path, raw]) => [path.split('/').at(-2) ?? path, Ratings.parse(raw)] as const,
+  ),
+])
+/** The ratings a model version reads (its rating set). */
+export function ratingsFor(version: ModelParams): Ratings {
+  const found = ratingSets.get(ratingSetOf(version))
+  if (!found) throw new Error(`No ratings for rating set ${ratingSetOf(version)}`)
+  return found
+}
+/** The ratings of the model version a stage runs on. */
+export function stageRatings(stage: Stage): Ratings {
+  return ratingsFor(stageParams(stage))
+}
 export const registry = TeamRegistry.parse(registryJson)
 /** Teams' pick and ban shares by team ID (data/teams/vetoes/). */
 export const vetoStats: Record<string, TeamVetoStats> = Object.fromEntries(

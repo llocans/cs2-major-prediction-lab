@@ -4,13 +4,17 @@ import {
   Benchmarks,
   BookmakerOdds,
   EventConfig,
+  EventResults,
   EventTeams,
   LOGO_DIR,
+  Ratings,
   schemaForPath,
   TeamRegistry,
   teamLogoPaths,
 } from '../../data/schemas/index.ts'
-import { DataError, readJson, repoPath, repoRoot } from './files.ts'
+import { DataError, readJson, repoPath, repoRoot, toRepoRelative } from './files.ts'
+import { loadEventRatingSets } from './model-versions.ts'
+import { ratingSetPaths } from './ratings-store.ts'
 
 /** Validates every data file and cross-file references. Returns the problems found (empty = valid). */
 export function validateAllData(): { checked: number; problems: string[] } {
@@ -51,6 +55,7 @@ export function validateAllData(): { checked: number; problems: string[] } {
   for (const configFile of globSync('data/events/*/config.json', { cwd: repoRoot })) {
     try {
       problems.push(...checkMarketRules(configFile))
+      problems.push(...checkRatingSets(configFile))
     } catch (error) {
       if (!(error instanceof DataError)) throw error
       problems.push(error.message)
@@ -58,6 +63,38 @@ export function validateAllData(): { checked: number; problems: string[] } {
   }
 
   return { checked, problems }
+}
+
+/**
+ * Every rating set the event's model versions use has its ratings, and a named set has applied only
+ * results that exist (scripts/lib/ratings-store.ts). Model config errors are reported, not thrown.
+ */
+function checkRatingSets(configFile: string): string[] {
+  const config = readJson(repoPath(configFile), EventConfig)
+  const results = readJson(repoPath(dirname(configFile), 'results.json'), EventResults).matches
+  const ids = new Set(results.map((m) => m.id))
+  const problems: string[] = []
+  let sets: Map<string, unknown>
+  try {
+    sets = loadEventRatingSets(config)
+  } catch (error) {
+    return [`${configFile}: ${String(error)}`]
+  }
+  for (const set of sets.keys()) {
+    const paths = ratingSetPaths(set)
+    if (!existsSync(paths.current)) {
+      problems.push(`${configFile}: rating set ${set} has no ${toRepoRelative(paths.current)}`)
+      continue
+    }
+    if (paths.prior && !existsSync(paths.prior)) {
+      problems.push(`${configFile}: rating set ${set} has no ${toRepoRelative(paths.prior)}`)
+    }
+    const unknown = (readJson(paths.current, Ratings).applied ?? []).filter((id) => !ids.has(id))
+    if (unknown.length > 0) {
+      problems.push(`rating set ${set}: applied results not in results.json: ${unknown.join(', ')}`)
+    }
+  }
+  return problems
 }
 
 /**

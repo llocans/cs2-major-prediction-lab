@@ -19,13 +19,24 @@ export const TeamRating = z.object({
 })
 export type TeamRating = z.infer<typeof TeamRating>
 
-/** data/ratings/current.json and data/ratings/history/<timestamp>.json */
+/** A rating set's name (see ModelParams.ratingSet). "default" is the set without a name. */
+export const RatingSetId = z.string().regex(/^[a-z0-9][a-z0-9.-]*$/)
+
+/**
+ * data/ratings/current.json and data/ratings/history/<timestamp>.json (the default rating set);
+ * data/ratings/sets/<set>/{prior,current,history/<timestamp>}.json (any other set).
+ */
 export const Ratings = z.object({
   schemaVersion: z.literal(1),
   asOf: IsoDateTime,
   /** Short description of what produced this file, e.g. "prior" or "log-result m-12". */
   reason: z.string(),
   teams: z.record(TeamId, TeamRating),
+  /**
+   * Named sets only: the result IDs already applied, in order (results.json IDs). The poller applies
+   * every result not listed yet, so a set that missed a poll catches up. The default set has none.
+   */
+  applied: z.array(z.string()).optional(),
 })
 export type Ratings = z.infer<typeof Ratings>
 
@@ -33,6 +44,15 @@ export type Ratings = z.infer<typeof Ratings>
 export const ModelParams = z.object({
   schemaVersion: z.literal(1),
   version: z.string(),
+  /**
+   * The ratings file this version reads and updates. Versions in the same set must rate teams the
+   * same way (engine/model-version.ts). Absent: the default set, data/ratings/current.json (v0.1,
+   * v0.2). A named set lives in data/ratings/sets/<set>/ (docs/model.md, "Model versions").
+   */
+  ratingSet: RatingSetId.refine(
+    (id) => id !== 'default',
+    'leave ratingSet out for the default set',
+  ).optional(),
   /** Rating points per factor of 10 in win odds (logistic scale). */
   scale: z.number().positive(),
   prior: z.object({

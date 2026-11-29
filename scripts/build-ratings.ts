@@ -1,52 +1,122 @@
 /**
  * Builds the pre-event ratings from the VRS prior, the cold-start rule and map stats where available.
  * Inputs: data/events/<id>/teams.json, data/teams/form/*.json, data/teams/maps/*.json (optional).
- * Output: data/ratings/current.json (+ history copy).
- * Usage: node scripts/build-ratings.ts <event-id>
+ * Usage: node scripts/build-ratings.ts <event-id> [--model <version>] [--force]
+ *
+ * Builds every rating set the event uses (each stage's model version and its alongside versions),
+ * or with --model only that version's set:
+ * - Default set (versions without `ratingSet`): data/ratings/current.json (+ history copy). Once
+ *   results exist it only adds missing teams, keeping every rating update; --force rebuilds all.
+ * - Named set: data/ratings/sets/<set>/prior.json is the pre-event build (kept; missing teams are
+ *   added, --force rebuilds it), and current.json is that prior with every logged result applied in
+ *   order, so a set started mid-event holds the same results as the default set.
  */
 import { existsSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
   EventTeams,
-  ModelParams,
+  type ModelParams,
+  Modifiers,
   type Ratings,
   TeamForm,
   TeamMapStats,
   type TeamRating,
 } from '../data/schemas/index.ts'
+import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
+import { catchUpRatings } from '../engine/ratings/catch-up.ts'
 import { mapStrengthFromSample, unplayedMapStrength } from '../engine/ratings/map-strength.ts'
 import { priorRating } from '../engine/ratings/prior.ts'
 import { readJson, repoPath } from './lib/files.ts'
-import { loadRatings, saveRatings } from './lib/ratings-store.ts'
+import { loadEventRatingSets, loadParams } from './lib/model-versions.ts'
+import {
+  loadPrior,
+  loadRatings,
+  ratingSetPaths,
+  savePrior,
+  saveRatings,
+} from './lib/ratings-store.ts'
 
-const [eventId, flag] = process.argv.slice(2)
-if (!eventId) {
-  console.error('Usage: node scripts/build-ratings.ts <event-id> [--force]')
+const args = process.argv.slice(2)
+const eventId = args[0]
+const modelAt = args.indexOf('--model')
+const version = modelAt === -1 ? undefined : args[modelAt + 1]
+const force = args.includes('--force')
+if (
+  !eventId ||
+  eventId.startsWith('--') ||
+  (modelAt !== -1 && (!version || version.startsWith('--')))
+) {
+  console.error('Usage: node scripts/build-ratings.ts <event-id> [--model <version>] [--force]')
   process.exit(1)
 }
 
-// Rebuilding the prior mid-event would throw away every rating update from real results. Once results
-// exist, only teams missing from current.json get a prior (e.g. later-stage invites); --force rebuilds all.
-const logged = readJson(repoPath('data/events', eventId, 'results.json'), EventResults).matches
-  .length
-const addMissingOnly = logged > 0 && flag !== '--force'
-
-const params = readJson(repoPath('data/model/params.json'), ModelParams)
 const eventTeams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
 const config = readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
-const teams: Record<string, TeamRating> = {}
+const results = readJson(repoPath('data/events', eventId, 'results.json'), EventResults).matches
+const modifiersPath = repoPath('data/model/modifiers.json')
+const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
 
-const existing = addMissingOnly ? loadRatings() : undefined
-if (existing) {
-  console.log(
-    `${eventId} has ${logged} result(s): keeping current ratings, adding missing teams only`,
-  )
-  Object.assign(teams, existing.teams)
+const targets = version
+  ? new Map([[ratingSetOf(loadParams(version)), loadParams(version)]])
+  : loadEventRatingSets(config)
+for (const [set, params] of targets) buildSet(set, params)
+
+function buildSet(set: string, params: ModelParams): void {
+  const named = set !== DEFAULT_RATING_SET
+  // Rebuilding the default set's prior mid-event would throw away every rating update from real
+  // results, so once results exist only missing teams get a prior (e.g. later-stage invites). A
+  // named set keeps its prior (the pre-event build, never live data) and re-applies the results.
+  const priorPath = ratingSetPaths(set).prior
+  const keep = named
+    ? !force && priorPath !== undefined && existsSync(priorPath)
+    : results.length > 0 && !force
+  const existing = keep ? (named ? loadPrior(set) : loadRatings()) : undefined
+  const teams: Record<string, TeamRating> = { ...existing?.teams }
+  if (existing) {
+    console.log(
+      named
+        ? `rating set ${set}: keeping its prior, adding missing teams only`
+        : `${eventId} has ${results.length} result(s): keeping current ratings, adding missing teams only`,
+    )
+  }
+  for (const participant of eventTeams.participants) {
+    if (teams[participant.teamId]) continue
+    teams[participant.teamId] = teamPrior(participant, params)
+  }
+
+  const asOf = new Date().toISOString()
+  const ratings: Ratings = {
+    schemaVersion: 1,
+    asOf,
+    reason: existing
+      ? `added missing teams for ${eventId} (VRS prior); existing ratings kept`
+      : `prior for ${eventId} (VRS + cold-start rule + map stats where available)`,
+    teams,
+  }
+  if (named) {
+    const prior = { ...ratings, applied: [] }
+    savePrior(set, prior)
+    saveRatings(catchUpRatings(prior, results, params, modifiers, asOf), set)
+    console.log(
+      `rating set ${set} (model ${params.version}): prior saved, ${results.length} result(s) applied`,
+    )
+  } else {
+    saveRatings(ratings)
+    console.log(`default rating set (model ${params.version})`)
+  }
+  for (const [id, rating] of Object.entries(teams).sort((a, b) => b[1].rating - a[1].rating)) {
+    console.log(
+      `${id.padEnd(18)} ${rating.rating.toFixed(1)} ±${rating.rd}  maps:${Object.keys(rating.maps).length}`,
+    )
+  }
 }
 
-for (const participant of eventTeams.participants) {
-  if (existing?.teams[participant.teamId]) continue
+/** One team's pre-event rating: the VRS prior, the cold-start rule and its map stats. */
+function teamPrior(
+  participant: EventTeams['participants'][number],
+  params: ModelParams,
+): TeamRating {
   const formPath = repoPath('data/teams/form', `${participant.teamId}.json`)
   if (!existsSync(formPath))
     throw new Error(`Missing ${formPath}. Run scripts/research/vrs-form.ts`)
@@ -73,25 +143,5 @@ for (const participant of eventTeams.participants) {
     }
     sources.push(stats.source)
   }
-  teams[participant.teamId] = {
-    rating: Math.round(prior.rating * 10) / 10,
-    rd: prior.rd,
-    maps,
-    sources,
-  }
-}
-
-const ratings: Ratings = {
-  schemaVersion: 1,
-  asOf: new Date().toISOString(),
-  reason: existing
-    ? `added missing teams for ${eventId} (VRS prior); existing ratings kept`
-    : `prior for ${eventId} (VRS + cold-start rule + map stats where available)`,
-  teams,
-}
-saveRatings(ratings)
-for (const [id, rating] of Object.entries(teams).sort((a, b) => b[1].rating - a[1].rating)) {
-  console.log(
-    `${id.padEnd(18)} ${rating.rating.toFixed(1)} ±${rating.rd}  maps:${Object.keys(rating.maps).length}`,
-  )
+  return { rating: Math.round(prior.rating * 10) / 10, rd: prior.rd, maps, sources }
 }

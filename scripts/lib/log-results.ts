@@ -9,14 +9,17 @@ import {
   EventConfig,
   EventResults,
   type MatchResult,
+  type ModelParams,
   Modifiers,
   type PlayoffStage,
   type Snapshot,
 } from '../../data/schemas/index.ts'
+import { DEFAULT_RATING_SET, ratingSetOf } from '../../engine/model-version.ts'
 import { type BracketMatch, roundCount } from '../../engine/playoffs/bracket.ts'
 import { realBracket } from '../../engine/playoffs/simulate-playoffs.ts'
 import { predictStage } from '../../engine/predict.ts'
 import { predictPlayoffs } from '../../engine/predict-playoffs.ts'
+import { catchUpRatings } from '../../engine/ratings/catch-up.ts'
 import { activeModifiers } from '../../engine/ratings/modifiers.ts'
 import { updateRatings } from '../../engine/ratings/update.ts'
 import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
@@ -25,8 +28,8 @@ import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { loadEventData, loadPlayoffContext, loadStageContext } from './event-context.ts'
 import { readJson, repoPath, writeJson } from './files.ts'
-import { loadStageVersions } from './model-versions.ts'
-import { loadRatings, saveRatings } from './ratings-store.ts'
+import { loadEventRatingSets, loadParams, loadStageVersions } from './model-versions.ts'
+import { loadRatings, ratingSetPaths, saveRatings } from './ratings-store.ts'
 import { savePlayoffSnapshot, saveRoundSnapshot, snapshotPath } from './snapshot.ts'
 import { writePlayoffStatus, writeStatus } from './status.ts'
 
@@ -104,13 +107,27 @@ export function logResults(
   if (logged.length === 0) return { logged, skipped, held, snapshot: 'not-due' }
 
   // Resolved before anything is written, so a misconfigured `model` stops here with results intact.
-  // Alongside versions share these rating rules (engine/model-version.ts), so one update serves all.
-  const params = loadStageVersions(event.config, stageId).main
+  // Every rating set the event uses gets each result. Versions in a set share their rating rules
+  // (engine/model-version.ts), so one update serves all of them. The default set goes first: it
+  // cannot catch up later, so nothing may stop it once the results are written.
+  const mainSet = ratingSetOf(loadStageVersions(event.config, stageId).main)
+  const sets = [...loadEventRatingSets(event.config, stageId)].sort(
+    ([a], [b]) => Number(b === DEFAULT_RATING_SET) - Number(a === DEFAULT_RATING_SET),
+  )
+  // A missing ratings file: the stage's own set stops here (nothing written yet); a set only
+  // scored alongside is skipped with a warning.
+  for (const [set] of [...sets]) {
+    if (existsSync(ratingSetPaths(set).current)) continue
+    if (set === mainSet || set === DEFAULT_RATING_SET) loadRatings(set)
+    console.warn(`rating set ${set}: no current.json, skipped (run build-ratings.ts)`)
+    sets.splice(
+      sets.findIndex(([s]) => s === set),
+      1,
+    )
+  }
   const modifiersPath = repoPath('data/model/modifiers.json')
   const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
-  const record = (group: readonly MatchResult[]) => {
-    const stored = readJson(resultsPath, EventResults)
-    writeJson(resultsPath, EventResults, { ...stored, matches: [...stored.matches, ...group] })
+  const updateDefaultSet = (group: readonly MatchResult[], params: ModelParams) => {
     let ratings = loadRatings()
     for (const match of group) {
       // Judge the result against the prediction: use the modifiers active on the match day.
@@ -130,6 +147,30 @@ export function logResults(
       )
     }
     saveRatings(ratings)
+  }
+  // A named set applies every logged result it has not applied yet, so it heals after a miss.
+  const catchUpSet = (set: string, params: ModelParams) => {
+    const ratings = loadRatings(set)
+    const all = readJson(resultsPath, EventResults).matches
+    const next = catchUpRatings(ratings, all, params, modifiers, new Date().toISOString())
+    if (next !== ratings) saveRatings(next, set)
+  }
+  const record = (group: readonly MatchResult[]) => {
+    const stored = readJson(resultsPath, EventResults)
+    writeJson(resultsPath, EventResults, { ...stored, matches: [...stored.matches, ...group] })
+    // Every set gets its turn; a failure of the stage's own set or the default set is raised after
+    // the loop. A set only scored alongside is reported and catches up next time.
+    let fatal: unknown
+    for (const [set, params] of sets) {
+      try {
+        if (set === DEFAULT_RATING_SET) updateDefaultSet(group, params)
+        else catchUpSet(set, params)
+      } catch (error) {
+        if (set === mainSet || set === DEFAULT_RATING_SET) fatal ??= error
+        else console.warn(`rating set ${set}: not updated (${String(error)})`)
+      }
+    }
+    if (fatal !== undefined) throw fatal
   }
 
   let lastChanceSnapshot: LogOutcome['lastChanceSnapshot']
@@ -270,7 +311,7 @@ export function ensureRoundSnapshot(
   const status = saveRoundSnapshot(context, prediction, options.lateSave).status
   for (const other of loadStageVersions(config, stageId).alongside) {
     const versionOptions = { version: other.version, ...(pageDraw ? { announced: pageDraw } : {}) }
-    alongsideSnapshot(other.version, () =>
+    alongsideSnapshot(eventId, other.version, () =>
       saveRoundSnapshot(
         loadStageContext(eventId, stageId, versionOptions),
         undefined,
@@ -330,12 +371,32 @@ function lastChance(
  * Saves an alongside version's snapshot. A failure is reported and never stops the poller: results,
  * ratings and the stage's own snapshot must not depend on a version that is only scored alongside.
  */
-function alongsideSnapshot(version: string, save: () => unknown): void {
+function alongsideSnapshot(eventId: string, version: string, save: () => unknown): void {
   try {
+    const behind = ratingSetBehind(eventId, loadParams(version))
+    if (behind > 0) {
+      // Snapshots are never edited: better none than one made from out-of-date ratings.
+      console.warn(
+        `alongside model ${version}: snapshot skipped, its rating set is ${behind} result(s) behind`,
+      )
+      return
+    }
     save()
   } catch (error) {
     console.warn(`alongside model ${version}: snapshot not saved (${String(error)})`)
   }
+}
+
+/**
+ * How many logged results a version's rating set has not applied yet. Always 0 for the default set,
+ * which is updated with every result or not at all.
+ */
+function ratingSetBehind(eventId: string, params: ModelParams): number {
+  const set = ratingSetOf(params)
+  if (set === DEFAULT_RATING_SET) return 0
+  const applied = new Set(loadRatings(set).applied ?? [])
+  const results = readJson(repoPath('data/events', eventId, 'results.json'), EventResults).matches
+  return results.filter((m) => !applied.has(m.id)).length
 }
 
 /** The playoff version: refreshes status.md and saves the pre-round snapshot when one is due. */
@@ -350,7 +411,7 @@ function ensurePlayoffSnapshot(eventId: string, stageId: string): LogOutcome['sn
   if (started) return 'not-due'
   const status = savePlayoffSnapshot(context, prediction).status
   for (const other of loadStageVersions(context.config, stageId).alongside) {
-    alongsideSnapshot(other.version, () =>
+    alongsideSnapshot(eventId, other.version, () =>
       savePlayoffSnapshot(loadPlayoffContext(eventId, stageId, { version: other.version })),
     )
   }

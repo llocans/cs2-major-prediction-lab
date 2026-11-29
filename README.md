@@ -70,7 +70,7 @@ nothing.
 | `site/`             | React + Vite + Tailwind static site; runs the engine in a Web Worker           |
 | `data/schemas/`     | Zod schemas for every data file                                                |
 | `data/teams/`       | Team registry (IDs, aliases, dated rosters) and one research note per team     |
-| `data/ratings/`     | Current ratings and their history                                              |
+| `data/ratings/`     | Current ratings and their history, one set per way of rating teams             |
 | `data/model/`       | Model parameters and judgment modifiers                                        |
 | `data/events/<id>/` | Event config, teams, real results, announced Swiss draws, round snapshots, market and bookmaker odds, accuracy, generated status |
 | `docs/`             | Rules, model spec, sources, automation, changelog, roadmap                     |

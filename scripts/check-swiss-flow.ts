@@ -11,6 +11,7 @@
  * Never touches this checkout (see lib/temp-copy.ts).
  * Usage: node scripts/check-swiss-flow.ts [event-id]   (exit code 1 if any check fails)
  */
+import { spawnSync } from 'node:child_process'
 import { existsSync, globSync, readFileSync } from 'node:fs'
 import {
   EventConfig,
@@ -31,6 +32,7 @@ import { advanceStage, isSwissStageFinished, isSwissStageSeeded } from './lib/ad
 import { storedDraw } from './lib/draw-store.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
 import { applySwissPage, convertOptions } from './lib/poll-stage.ts'
+import { loadPrior, loadRatings, ratingsHistoryPath } from './lib/ratings-store.ts'
 import { enterTempCopy, resetEventProgress } from './lib/temp-copy.ts'
 
 const eventId =
@@ -64,9 +66,13 @@ for (const file of globSync('data/model/archive/*.json', { cwd: repoPath() })) {
 }
 const dir = repoPath('data/events', eventId)
 // Stage 2 also scores a made-up older version alongside its own, as a real stage after an upgrade.
+// It rates teams differently (another update step), so it has its own rating set, built here the
+// way a real one is and updated by the poller next to the default set.
 const ALONGSIDE = 'flow-alongside'
 writeJson(repoPath('data/model/archive', `${ALONGSIDE}.json`), ModelParams, {
   ...params,
+  ratingSet: ALONGSIDE,
+  update: { ...params.update, k: params.update.k + 6 },
   version: ALONGSIDE,
   sim: { ...params.sim, runs: 300 },
   veto: { temperature: params.veto.temperature * 2 },
@@ -77,6 +83,14 @@ writeJson(`${dir}/config.json`, EventConfig, {
   stages: configOnDisk.stages.map((s) =>
     s.id === 'stage-2' ? { ...s, model: { version: params.version, alongside: [ALONGSIDE] } } : s,
   ),
+})
+step('build the alongside rating set', () => {
+  const build = spawnSync(
+    process.execPath,
+    [repoPath('scripts/build-ratings.ts'), eventId, '--model', ALONGSIDE],
+    { encoding: 'utf8' },
+  )
+  if (build.status !== 0) throw new Error(build.stderr || build.stdout)
 })
 const config = readJson(`${dir}/config.json`, EventConfig)
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
@@ -360,6 +374,25 @@ for (const [index, stage] of swissStages.entries()) {
 check(
   readFileSync(repoPath('data/ratings/current.json'), 'utf8') !== ratingsBefore,
   'ratings updated from the results',
+)
+const allLogged = readJson(`${dir}/results.json`, EventResults).matches
+const setRatings = loadRatings(ALONGSIDE)
+check(
+  setRatings.applied?.join() === allLogged.map((m) => m.id).join(),
+  `alongside rating set applied all ${allLogged.length} results in order`,
+)
+check(
+  JSON.stringify(setRatings.teams) !== JSON.stringify(loadPrior(ALONGSIDE).teams) &&
+    JSON.stringify(setRatings.teams) !== JSON.stringify(loadRatings().teams),
+  'alongside rating set moved from its prior and differs from the default set',
+)
+const alongsideSnapshot = readJson(
+  `${dir}/snapshots/alongside/${ALONGSIDE}/stage-2-r5.json`,
+  Snapshot,
+)
+check(
+  existsSync(ratingsHistoryPath(alongsideSnapshot.ratingsAsOf, ALONGSIDE)),
+  "alongside snapshots read the alongside set's ratings",
 )
 console.log(failures === 0 ? 'All Swiss flow checks passed.' : `${failures} check(s) failed.`)
 process.exit(failures === 0 ? 0 : 1)

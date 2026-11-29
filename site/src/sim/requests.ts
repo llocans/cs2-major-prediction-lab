@@ -2,18 +2,19 @@ import type { Stage } from '../../../data/schemas/index.ts'
 import { currentRound } from '../../../engine/simulate-swiss.ts'
 import type { Pairing, SwissMatch, SwissRules } from '../../../engine/swiss/types.ts'
 import type { EventData } from '../lib/data.ts'
-import { modifiers, ratings, stageParams, vetoStats } from '../lib/data.ts'
+import { modifiers, stageParams, stageRatings, vetoStats } from '../lib/data.ts'
 
 /**
  * The model part of every simulation request for an event (see protocol.ts), with the params of the
- * model version `stage` runs on, so the site shows the same odds as that stage's snapshots.
+ * model version `stage` runs on and its ratings, so the site shows the same odds as that stage's
+ * snapshots.
  */
 export function modelRequest(event: EventData, stage: Stage) {
   const params = stageParams(stage)
   return {
     runs: params.sim.runs,
     seed: params.sim.seed,
-    ratings,
+    ratings: stageRatings(stage),
     modifiers,
     params,
     vetoStats,

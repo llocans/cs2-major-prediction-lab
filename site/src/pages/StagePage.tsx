@@ -12,9 +12,9 @@ import { SwissBracket } from '../components/SwissBracket.tsx'
 import { TeamPanel } from '../components/TeamPanel.tsx'
 import {
   type EventData,
-  ratings,
   registry,
   stageParams,
+  stageRatings,
   syncStatus,
   teamName,
   teamShortName,
@@ -193,7 +193,7 @@ export function StagePage({ event, stage, query }: Props) {
         <FreshnessBar
           sync={syncStatus}
           stage={stage}
-          ratingsAsOf={ratings.asOf}
+          ratingsAsOf={stageRatings(stage).asOf}
           {...(final && locked ? { lockedAt: locked.createdAt } : {})}
         />
         <Legend
@@ -275,6 +275,7 @@ export function StagePage({ event, stage, query }: Props) {
           ) : (
             <TeamPanel
               teamId={selected}
+              ratings={stageRatings(stage)}
               seed={seeds.indexOf(selected) + 1 || undefined}
               outlook={outlook}
               next={next}

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
+import type { Ratings } from '../../../data/schemas/model.ts'
 import type { MatchPrediction, TeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { LITTLE_DATA_RD } from '../../../engine/explain.ts'
-import { forms, ratings } from '../lib/data.ts'
+import { forms } from '../lib/data.ts'
 import { outcomeOpen, pct, shortDate } from '../lib/format.ts'
 import type { TeamMatchRow } from '../lib/market.ts'
 import { chanceVerdict } from '../lib/verdict.ts'
@@ -9,6 +10,8 @@ import { TeamLogo } from './TeamLogo.tsx'
 
 interface Props {
   teamId: string
+  /** The ratings of the model version the stage runs on. */
+  ratings: Ratings
   /** Seed in the stage being shown (entry or advanced seed). */
   seed?: number
   outlook?: TeamOutlook
@@ -36,6 +39,7 @@ interface Props {
 export function TeamPanel(props: Props) {
   const {
     teamId,
+    ratings,
     seed,
     outlook,
     next,
