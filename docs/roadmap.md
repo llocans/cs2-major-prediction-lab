@@ -73,7 +73,7 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
      current Stage 2 round and the same `replay-stage.ts` scores for Stage 1 before and after.
    - New behaviour sits behind new, optional params fields. A params file without them behaves as
      today, so archived versions never change meaning.
-   - Stage 2's config is never edited. Only Stage 3 and the playoffs switch to v0.3, at release.
+   - Stage 2's config is never edited. Only Stage 3 and the playoffs change, at release.
    - A failure in a version scored alongside never stops the poller (as with alongside snapshots).
    - Code PRs that touch the poller merge only while no match is live; each is checked by
      `npm run check`, the Swiss and playoff flow checks and the `reviewer` agent.
@@ -108,10 +108,12 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
       alongside, replay Stages 1 and 2 with all three versions (no harm allowed), regenerate
       `status.md`, `reviewer` agent, merge at least half a day before Stage 2's last match (Dec 1),
       tag `stage3-start`.
-   Status 2026-11-29: done. Rating sets (#99), match histories (#100 and the data on main), the
-   rating build with its backtest, and the release: Stage 3 and the playoffs run v0.3.0 with v0.2.0
-   and v0.1.0 alongside. Values and evidence: `docs/model.md`, "Rating build". Tag `stage3-start`
-   once Stage 2 ends.
+   Status 2026-11-29: built. Rating sets (#99), match histories (#100 and the data on main), the
+   rating build with its backtest. Measured, v0.3.0 is level with v0.2.0 (replays Stage 1 Brier
+   0.238 against 0.241, Stage 2 0.196 against 0.193; map backtest 0.282 against 0.283), so it is
+   not better yet. **Decided with the user 2026-11-29:** Stage 3 and the playoffs keep v0.2.0 as
+   the official model; v0.3.0 (frozen) and v0.1.0 are scored alongside. Values and evidence:
+   `docs/model.md`, "Rating build". Tag `stage3-start` once Stage 2 ends.
    Later adjustments follow the same path: a changed rating build gets a new version and a new
    set; a change that only affects predictions (veto, simulation, confidence) keeps the set.
 
@@ -121,6 +123,38 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
    "Underdogs above the market" decisions (below) use all of Stage 1. A finished stage's page locks
    its Playoffs and Title columns from the next stage's round 1 snapshot in its own model version,
    which is why Stage 3 must keep 0.2.0 alongside.
+4b. **v0.4 for Stage 3 (user, 2026-11-29): keep upgrading until the backtests show a real gain.**
+   The user does not want to wait for the next event. v0.3.0 stays frozen (its alongside record
+   must mean one thing); each upgrade is a new version (0.4.0, 0.4.1, ...), built in its own
+   rating set and judged by the same tools before it may run.
+   - **Deadline.** A version runs in Stage 3 (official or alongside) only if it is in the config
+     before Stage 2's last match ends (Dec 1): the poller saves every version's round 1 snapshot
+     the moment Stage 2 finishes. Aim for Dec 1 morning, merged while no match is live. Later
+     upgrades can enter the playoffs (its own stage, Dec 10), with fewer matches (7-8) to judge.
+   - **Becomes official when** it beats v0.2.0 on the series backtest and on the Stage 1 and 2
+     replays, and the map backtest does not contradict it. One stage's alongside record (33
+     matches) is too small to decide on alone: a real Brier gap of about 0.01 needs several
+     hundred matches. Otherwise it runs alongside.
+   - **First: a series backtest** (the missing measuring tool). Group the history's maps into
+     series (same day, opponent and event), run each through the veto and the series simulation
+     with only earlier data, score series winners. Single-map scores and Major replays disagreed on
+     the VRS slope (map backtest: much flatter is better; Stage 2 replay: flatter is much worse), so
+     no capped weight moves before this tool says so.
+   - **Candidate inputs: different kinds of data, not a longer window** (user's steer):
+     1. Round margins: the histories hold round scores; 13-2 says more than 13-11, and offsets use
+        win or loss only. Count each map by its round share (the rating update already weighs
+        round difference).
+     2. Form since the VRS date: VRS points are from 2026-11-02, so later results (IEM Beijing,
+        BLAST Rivals, qualifiers) are missing from the prior. Run the rating update over the
+        history maps after the standings date.
+     3. Map-pick advantage: whether the team that picked a map wins it more often. `results.json`
+        stores who picked (`pickedBy`); measure it on the Major before adding a term.
+     4. Calibration: pull every map chance toward 50% by a fitted factor if the series backtest
+        says the model is overconfident (it said so on maps).
+     5. Player form: HLTV team or player ratings over the window (one page per team in Claude in
+        Chrome), as a capped rating adjustment. New data, so last, and only if 1-4 leave room.
+   - Status 2026-11-29: planned; starts with the series backtest.
+
 5. Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
    check (below), then the playoff bracket in the new style (UI PR).
 6. After the event: LPDB backtests (the user applies for access), real retuning, CT/T sides in the
@@ -134,6 +168,9 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   flatter gap scored Stage 2 at 0.225 against 0.193). Group the history's maps into series, simulate
   each with the veto, and score that before changing `perVrsPoint` or `shrinkMaps` (both capped at
   10% per stage; a bigger step needs the backtest and a `core/*` decision).
+- **Methodology page reads the latest params.** It shows `params.json` (0.3.0 since 2026-11-29),
+  while Stage 3 runs v0.2.0. Every value it prints is the same in both today; when an upgrade
+  changes a shown value or becomes official, make the page read the current stage's version.
 - **Bo5 final veto.** The Bo5 final is Valve's rule for all Majors; its veto order is not published.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
@@ -247,12 +284,12 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ## Done
 
-- 2026-11-29: Model v0.3.0 for Stage 3 and the playoffs (Stage 2 keeps v0.2.0; both older versions
-  scored alongside). Map offsets come from per-map team histories (24 teams, 1,615 maps, HLTV,
+- 2026-11-29: Model v0.3.0, scored alongside v0.2.0 in Stage 3 and the playoffs (v0.2.0 stays the
+  official model: v0.3.0 is level with it, not better). Map offsets come from per-map team histories (24 teams, 1,615 maps, HLTV,
   2026-08-21 to 2026-11-21) weighted by recency (half-life 45 days), opponent strength (VRS),
   LAN (online maps 0.5) and lineup (maps before the current lineup 0.5); no cold-start penalty.
-  An experiment, about level with v0.2.0: replays Stage 1 Brier 0.238 (v0.2.0 0.241), Stage 2
-  0.196 (0.193); the map backtest calls the four parts about neutral. New: rating sets (one ratings file per way of rating teams),
+  Replays: Stage 1 Brier 0.238 (v0.2.0 0.241), Stage 2 0.196 (0.193); the map backtest calls the
+  four parts about neutral. New: rating sets (one ratings file per way of rating teams),
   `scripts/backtest.ts`, `scripts/research/import-match-history.ts`.
 
 - 2026-11-28: The nightly research refresh checks news only (stand-ins, roster changes, visas,
