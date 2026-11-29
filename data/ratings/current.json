@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-28T15:02:03.955Z",
-  "reason": "log-result stage-2-r2-flyquest-parivision",
+  "asOf": "2026-11-29T07:02:03.985Z",
+  "reason": "log-result stage-2-r3-100-thieves-nemiga",
   "teams": {
     "nip": {
-      "rating": 1574.7,
-      "rd": 55.6,
+      "rating": 1578.6,
+      "rd": 55,
       "maps": {
         "cache": {
           "offset": -13.9,
@@ -33,9 +33,9 @@
           "n": 8
         },
         "nuke": {
-          "offset": 93.6,
-          "rd": 63.5775531391221,
-          "n": 7
+          "offset": 94.8,
+          "rd": 62,
+          "n": 8
         },
         "anubis": {
           "offset": -40,
@@ -322,8 +322,8 @@
       ]
     },
     "100-thieves": {
-      "rating": 1515.3,
-      "rd": 52.8,
+      "rating": 1510,
+      "rd": 52.2,
       "maps": {
         "dust2": {
           "offset": 120,
@@ -356,9 +356,9 @@
           "n": 4
         },
         "nuke": {
-          "offset": -18.8,
-          "rd": 69.3,
-          "n": 4
+          "offset": -20.8,
+          "rd": 67.2,
+          "n": 5
         }
       },
       "sources": [
@@ -870,8 +870,8 @@
       ]
     },
     "nemiga": {
-      "rating": 1584.8,
-      "rd": 58.7,
+      "rating": 1591.4,
+      "rd": 57.9,
       "maps": {
         "ancient": {
           "offset": 62.2,
@@ -894,9 +894,9 @@
           "n": 11
         },
         "nuke": {
-          "offset": -58.4,
-          "rd": 61.96773353931867,
-          "n": 8
+          "offset": -56.4,
+          "rd": 60.5,
+          "n": 9
         },
         "anubis": {
           "offset": -58.4,
@@ -1188,8 +1188,8 @@
       ]
     },
     "mibr": {
-      "rating": 1525.3,
-      "rd": 58.4,
+      "rating": 1521,
+      "rd": 57.7,
       "maps": {
         "mirage": {
           "offset": -22.1,
@@ -1207,9 +1207,9 @@
           "n": 9
         },
         "nuke": {
-          "offset": -21,
-          "rd": 61.96773353931867,
-          "n": 8
+          "offset": -22.3,
+          "rd": 60.5,
+          "n": 9
         },
         "cache": {
           "offset": 34.6,

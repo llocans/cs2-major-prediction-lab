@@ -1347,6 +1347,64 @@
         "retrievedAt": "2026-11-28",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r3-mibr-nip",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "nip",
+      "teamB": "mibr",
+      "format": "bo1",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 10,
+          "sides": {
+            "aCt": 5,
+            "aT": 8,
+            "bCt": 3,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "nip",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476623)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "id": "stage-2-r3-100-thieves-nemiga",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "100-thieves",
+      "teamB": "nemiga",
+      "format": "bo1",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 11,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 7,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "nemiga",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476623)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
