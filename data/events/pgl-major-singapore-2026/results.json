@@ -1545,6 +1545,47 @@
         "retrievedAt": "2026-11-29",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r3-astralis-fut",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "fut",
+      "teamB": "astralis",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 9,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 1,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "winner": "fut",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476755)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
