@@ -29,6 +29,7 @@ import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
 import { catchUpRatings } from '../engine/ratings/catch-up.ts'
 import {
   coldStartPenalty,
+  formDelta,
   historyMapStrengths,
   lineupSince,
 } from '../engine/ratings/history-strength.ts'
@@ -142,6 +143,7 @@ function teamPrior(
   const build = params.ratingBuild
   const historyPath = repoPath('data/teams/matches', `${participant.teamId}.json`)
   let penalty = 0
+  let formChange = 0
   if (build) penalty = coldStartPenalty(form.summary.tier1Series, params)
   if (build && existsSync(historyPath)) {
     // v0.3+: map offsets from the weighted per-map history (engine/ratings/history-strength.ts).
@@ -162,6 +164,8 @@ function teamPrior(
       params,
     )
     Object.assign(maps, strength.maps)
+    // Form since the VRS date (the form tables' standings): results the prior does not know yet.
+    formChange = formDelta(history.maps, { vrsPoints }, form.asOf, build.window.to, params)
     sources.push(history.source)
   } else if (existsSync(mapsPath)) {
     // No history (a team out before the stages this version runs on): the flat map stats.
@@ -180,5 +184,10 @@ function teamPrior(
     }
     sources.push(stats.source)
   }
-  return { rating: Math.round((prior.rating - penalty) * 10) / 10, rd: prior.rd, maps, sources }
+  return {
+    rating: Math.round((prior.rating - penalty + formChange) * 10) / 10,
+    rd: prior.rd,
+    maps,
+    sources,
+  }
 }

@@ -103,6 +103,17 @@ export const ModelParams = z.object({
        * series): such teams did worse than their VRS points in Stage 1 (docs/model.md). 0 = off.
        */
       coldStartPenalty: z.number().min(0).max(60),
+      /**
+       * Each map counts by its round margin too (13-2 more than 13-11), with the same factor as a
+       * rating update (`update.roundDiffWeight`). Absent: win or loss only (v0.3.0).
+       */
+      roundMargin: z.boolean().optional(),
+      /**
+       * Form since the VRS standings date: the team's maps after it move its rating like a live
+       * update, by up to `formK` points per map times the surprise (expected from VRS points).
+       * Absent: the rating is the VRS prior alone (v0.3.0).
+       */
+      formK: z.number().positive().optional(),
     })
     .optional(),
   update: z.object({

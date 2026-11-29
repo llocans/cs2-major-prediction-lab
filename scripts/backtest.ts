@@ -7,7 +7,8 @@
  * Writes nothing; downloads VRS standings once into .cache/vrs (`gh api`).
  *
  * Usage: node scripts/backtest.ts [--from YYYY-MM-DD] [--model <version>] [--series] [--grid] [--scan]
- * --series scores whole series with the veto (see `scoreSeries`) instead of single maps.
+ * --series scores whole series with the veto (see `scoreSeries`) instead of single maps; --v04
+ * runs the v0.4 candidates (round margins, form since the VRS date, VRS slope) instead of the defaults.
  * (default: maps from 2026-09-21, so each has a month of history; variants built on params.json,
  * or on <version>; --grid adds a small grid over the recency, online and lineup weights; --scan
  * tries other values of two existing weights, the VRS slope and the map shrinkage, for diagnosis)
@@ -25,6 +26,7 @@ import {
 } from '../data/schemas/index.ts'
 import { buildMatchModel } from '../engine/match-model.ts'
 import {
+  formDelta,
   historyMapStrengths,
   lineupSince,
   type RatingBuild,
@@ -63,11 +65,13 @@ if (histories.size === 0) throw new Error('No match histories in data/teams/matc
 // VRS standings by publication date; a match uses the last one published before its day.
 const dates = standingsDates('2026')
 const lookups = new Map(dates.map((d) => [d, vrsLookup(globalStandings(d))]))
-const standingsBefore = (day: string) => {
+const standingsDateBefore = (day: string) => {
   const date = dates.filter((d) => d.replaceAll('_', '-') < day).at(-1)
   if (!date) throw new Error(`No VRS standings before ${day}`)
-  return lookups.get(date) as ReturnType<typeof vrsLookup>
+  return date
 }
+const standingsBefore = (day: string) =>
+  lookups.get(standingsDateBefore(day)) as ReturnType<typeof vrsLookup>
 const team = (id: string) => registry.teams.find((t) => t.id === id)
 const pointsOf = (day: string, opponent: string, teamId?: string) =>
   standingsBefore(day)(opponent, team(teamId ?? '')?.vrsName, team(teamId ?? '')?.name)
@@ -165,6 +169,39 @@ if (args.includes('--scan')) {
     }
   }
 }
+if (args.includes('--v04')) {
+  // v0.4 candidates: v0.3's build plus round margins, form since the VRS date, a flatter VRS gap.
+  const v03 = {
+    opponentStrength: true,
+    halfLifeDays: 45,
+    onlineWeight: 0.5,
+    oldLineupWeight: 0.5,
+    unrankedPoints: 500,
+  }
+  const at = (name: string, perVrsPoint: number, build: Partial<RatingBuild>, flat = false) => ({
+    name,
+    params: {
+      ...base,
+      prior: { ...base.prior, perVrsPoint },
+      ratingBuild: { ...neutral, ...v03, ...build },
+    },
+    ...(flat ? { flat: true } : {}),
+  })
+  variants.length = 0
+  variants.push(withBuild('v0.2-like: flat counts, top-50 opponents', v02))
+  for (const slope of [0.6, 0.54, 0.5, 0.4, 0.3]) {
+    variants.push(at(`slope ${slope}: v0.3 build`, slope, {}))
+    variants.push(at(`slope ${slope}: + round margins`, slope, { roundMargin: true }))
+    for (const formK of [8, 16, 24, 32]) {
+      variants.push(at(`slope ${slope}: + form k ${formK}`, slope, { formK }))
+      variants.push(
+        at(`slope ${slope}: + form k ${formK}, margins`, slope, { formK, roundMargin: true }),
+      )
+      variants.push(at(`slope ${slope}: no offsets, form k ${formK}`, slope, { formK }, true))
+    }
+    variants.push(at(`slope ${slope}: no offsets, no form`, slope, {}, true))
+  }
+}
 if (args.includes('--grid')) {
   for (const halfLifeDays of [30, 60, 120]) {
     for (const onlineWeight of [0.5, 0.75, 1]) {
@@ -191,18 +228,23 @@ function teamRating(teamId: string, day: string, variant: Variant): TeamRating |
   if (!vrs) return undefined
   const prior = priorRating({ vrsPoints: vrs.points, tier1Series: 1e9 }, variant.params)
   const sources = [{ name: 'backtest', retrievedAt: day }]
-  if (variant.flat) return { rating: prior.rating, rd: prior.rd, maps: {}, sources }
   const asOf = new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10)
-  const since = lineupSince(team(teamId)?.roster ?? [], day)
+  const known = knownBefore(teamId, day)
+  // Form since the standings the prior came from, up to the day before.
+  const since = standingsDateBefore(day).replaceAll('_', '-')
+  const form = formDelta(known, { vrsPoints: vrs.points }, since, asOf, variant.params)
+  const rating = prior.rating + form
+  if (variant.flat) return { rating, rd: prior.rd, maps: {}, sources }
+  const lineup = lineupSince(team(teamId)?.roster ?? [], day)
   const offsets = historyMapStrengths(
-    knownBefore(teamId, day),
+    known,
     { vrsPoints: vrs.points },
     asOf,
-    since,
+    lineup,
     pool,
     variant.params,
   )
-  return { rating: prior.rating, rd: prior.rd, maps: offsets.maps, sources }
+  return { rating, rd: prior.rd, maps: offsets.maps, sources }
 }
 
 function strengthOn(teamId: string, day: string, map: MapId, variant: Variant) {

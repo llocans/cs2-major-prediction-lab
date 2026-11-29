@@ -5,10 +5,12 @@ import { ModelParams } from '../../data/schemas/model.ts'
 import type { RosterEntry } from '../../data/schemas/teams-registry.ts'
 import {
   coldStartPenalty,
+  formDelta,
   historyMapStrengths,
   lineupSince,
   mapWeight,
   type RatingBuild,
+  roundMargin,
 } from './history-strength.ts'
 
 // Params without a rating build (like v0.2), whatever params.json is now.
@@ -145,5 +147,63 @@ describe('coldStartPenalty', () => {
     expect(coldStartPenalty(params.prior.coldStartSeries - 1, p)).toBe(20)
     expect(coldStartPenalty(params.prior.coldStartSeries, p)).toBe(0)
     expect(coldStartPenalty(0, ModelParams.parse(params))).toBe(0)
+  })
+})
+
+describe('roundMargin', () => {
+  it('counts a wide win more than a close one, average margin = 1', () => {
+    const p = withBuild({})
+    expect(roundMargin(row({ won: 13, lost: 2 }), p)).toBeGreaterThan(
+      roundMargin(row({ won: 13, lost: 11 }), p),
+    )
+    expect(roundMargin(row({ won: 13, lost: 6.5 }), p)).toBeCloseTo(1)
+  })
+})
+
+describe('formDelta', () => {
+  const team = { vrsPoints: 1600 }
+  const even = { rank: 10, points: 1600 }
+  it('is 0 without formK', () => {
+    expect(
+      formDelta([row({ opponentVrs: even })], team, '2026-11-01', '2026-11-21', withBuild({})),
+    ).toBe(0)
+  })
+  it('raises a team that beat equal opponents after the VRS date, lowers one that lost', () => {
+    const p = withBuild({ formK: 16 })
+    const wins = [
+      row({ date: '2026-11-05', opponentVrs: even }),
+      row({ date: '2026-11-06', opponentVrs: even }),
+    ]
+    const losses = wins.map((r) => ({ ...r, won: 5, lost: 13 }))
+    expect(formDelta(wins, team, '2026-11-02', '2026-11-21', p)).toBeGreaterThan(0)
+    expect(formDelta(losses, team, '2026-11-02', '2026-11-21', p)).toBeLessThan(0)
+    // One win against an equal team moves the rating by formK x 0.5.
+    expect(formDelta(wins.slice(0, 1), team, '2026-11-02', '2026-11-21', p)).toBeCloseTo(8)
+  })
+  it('ignores maps before the VRS date and after asOf (no leaks)', () => {
+    const p = withBuild({ formK: 16 })
+    const outside = [
+      row({ date: '2026-10-30', opponentVrs: even }),
+      row({ date: '2026-11-25', opponentVrs: even }),
+    ]
+    expect(formDelta(outside, team, '2026-11-02', '2026-11-21', p)).toBe(0)
+  })
+  it('expects less against a weak opponent, so a win there counts little', () => {
+    const p = withBuild({ formK: 16 })
+    const weak = formDelta(
+      [row({ date: '2026-11-05', opponentVrs: { rank: 90, points: 1100 } })],
+      team,
+      '2026-11-02',
+      '2026-11-21',
+      p,
+    )
+    const strong = formDelta(
+      [row({ date: '2026-11-05', opponentVrs: { rank: 1, points: 1900 } })],
+      team,
+      '2026-11-02',
+      '2026-11-21',
+      p,
+    )
+    expect(weak).toBeLessThan(strong)
   })
 })

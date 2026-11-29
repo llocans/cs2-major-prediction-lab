@@ -97,7 +97,9 @@ export function historyMapStrengths(
           params.scale,
         )
       : average
-  const residual = (row: HistoryMap) => (row.won > row.lost ? 1 : 0) - expected(row)
+  const residual = (row: HistoryMap) =>
+    ((row.won > row.lost ? 1 : 0) - expected(row)) *
+    (build.roundMargin ? roundMargin(row, params) : 1)
 
   const sums = new Map<MapId, { w: number; r: number }>()
   let overall = 0
@@ -127,6 +129,44 @@ export function historyMapStrengths(
     }
   }
   return { maps, weight: total, counted: counted.length }
+}
+
+/** How much a map's round score adds to its weight, as in a rating update (1 = average margin). */
+export function roundMargin(row: HistoryMap, params: ModelParams): number {
+  const diff = Math.min(Math.abs(row.won - row.lost), 13)
+  return 1 + params.update.roundDiffWeight * (diff / 13 - 0.5)
+}
+
+/**
+ * Form since the VRS standings date: the rating change the team's maps from `since` to `asOf`
+ * (inclusive) would have made, in date order, each against the opponent's VRS prior (an opponent
+ * missing from the standings counts as `unrankedPoints`): `formK` × (result − expected), × the
+ * round margin when `roundMargin` is on. 0 without `formK`.
+ */
+export function formDelta(
+  rows: readonly HistoryMap[],
+  team: { vrsPoints: number },
+  since: string,
+  asOf: string,
+  params: ModelParams,
+): number {
+  const build = params.ratingBuild
+  if (!build?.formK) return 0
+  const rated = (points: number) =>
+    priorRating({ vrsPoints: points, tier1Series: 1e9 }, params).rating
+  const start = rated(team.vrsPoints)
+  let rating = start
+  const maps = rows
+    .filter((row) => row.date >= since && row.date <= asOf)
+    .sort((a, b) => a.date.localeCompare(b.date))
+  for (const row of maps) {
+    const opponent = rated(row.opponentVrs?.points ?? build.unrankedPoints)
+    const expected = winProbability(rating - opponent, 0, params.scale)
+    const score = row.won > row.lost ? 1 : 0
+    const margin = build.roundMargin ? roundMargin(row, params) : 1
+    rating += build.formK * (score - expected) * margin
+  }
+  return rating - start
 }
 
 /** The cold-start penalty for a team with `tier1Series` series (0 when it is not cold-start). */

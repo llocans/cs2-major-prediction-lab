@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.0",
-  "ratingSet": "0.3",
+  "version": "0.4.0",
+  "ratingSet": "0.4",
   "scale": 400,
   "prior": {
     "base": 1500,
@@ -28,7 +28,9 @@
     "unrankedPoints": 500,
     "onlineWeight": 0.5,
     "oldLineupWeight": 0.5,
-    "coldStartPenalty": 0
+    "coldStartPenalty": 0,
+    "roundMargin": true,
+    "formK": 16
   },
   "update": {
     "k": 24,

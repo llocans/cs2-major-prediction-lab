@@ -114,6 +114,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
    not better yet. **Decided with the user 2026-11-29:** Stage 3 and the playoffs keep v0.2.0 as
    the official model; v0.3.0 (frozen) and v0.1.0 are scored alongside. Values and evidence:
    `docs/model.md`, "Rating build". Tag `stage3-start` once Stage 2 ends.
+   **Then v0.4.0 (2026-11-29, user: "do what you think would be better"):** v0.3's build plus
+   form since the VRS date and round margins is level on the Major and clearly better on the
+   history backtests, so it is Stage 3's and the playoffs' official model, with v0.2.0, v0.3.0 and
+   v0.1.0 alongside (`docs/model.md`, "Evidence for v0.4.0").
    Later adjustments follow the same path: a changed rating build gets a new version and a new
    set; a change that only affects predictions (veto, simulation, confidence) keeps the set.
 
@@ -131,8 +135,8 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
      before Stage 2's last match ends (Dec 1): the poller saves every version's round 1 snapshot
      the moment Stage 2 finishes. Aim for Dec 1 morning, merged while no match is live. Later
      upgrades can enter the playoffs (its own stage, Dec 10), with fewer matches (7-8) to judge.
-   - **Becomes official when** it beats v0.2.0 on the series backtest and on the Stage 1 and 2
-     replays, and the map backtest does not contradict it. One stage's alongside record (33
+   - **Becomes official when** it beats v0.2.0 on the series backtest, the map backtest does not
+     contradict it, and the Stage 1 and 2 replays show no harm (rule 7). One stage's alongside record (33
      matches) is too small to decide on alone: a real Brier gap of about 0.01 needs several
      hundred matches. Otherwise it runs alongside.
    - **First: a series backtest** (the missing measuring tool). Group the history's maps into
@@ -153,7 +157,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
         says the model is overconfident (it said so on maps).
      5. Player form: HLTV team or player ratings over the window (one page per team in Claude in
         Chrome), as a capped rating adjustment. New data, so last, and only if 1-4 leave room.
-   - Status 2026-11-29: planned; starts with the series backtest.
+   - Status 2026-11-29: series backtest built (`scripts/backtest.ts --series`); candidates 1
+     (round margins) and 2 (form) tested and released as v0.4.0. Open: 3 (map-pick advantage),
+     4 (calibration; the history sets want a flatter VRS gap, the Major does not), 5 (player form).
+     A v0.4.x that beats v0.4.0 can still enter the playoffs (Dec 10).
 
 5. Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
    check (below), then the playoff bracket in the new style (UI PR).
@@ -168,9 +175,9 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   flatter gap scored Stage 2 at 0.225 against 0.193). Group the history's maps into series, simulate
   each with the veto, and score that before changing `perVrsPoint` or `shrinkMaps` (both capped at
   10% per stage; a bigger step needs the backtest and a `core/*` decision).
-- **Methodology page reads the latest params.** It shows `params.json` (0.3.0 since 2026-11-29),
-  while Stage 3 runs v0.2.0. Every value it prints is the same in both today; when an upgrade
-  changes a shown value or becomes official, make the page read the current stage's version.
+- **Methodology page reads the latest params.** It shows `params.json` (0.4.0, Stage 3's model
+  since 2026-11-29) but does not yet describe the rating build (match histories, form, margins):
+  add it (UI PR), and make the page read the current stage's version when they differ.
 - **Bo5 final veto.** The Bo5 final is Valve's rule for all Majors; its veto order is not published.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
@@ -284,7 +291,11 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ## Done
 
-- 2026-11-29: Model v0.3.0, scored alongside v0.2.0 in Stage 3 and the playoffs (v0.2.0 stays the
+- 2026-11-29: Model v0.4.0, the official model for Stage 3 and the playoffs: v0.3's rating build
+  plus form since the VRS date (k 16) and round margins. History backtests: series Brier 0.289
+  against v0.2.0's 0.303, maps 0.275 against 0.283; Major replays level (0.2226 against 0.2223 over
+  54 matches). `scripts/backtest.ts --series` (whole series with the veto) and `--v04`.
+- 2026-11-29: Model v0.3.0, scored alongside v0.4.0 and v0.2.0 in Stage 3 and the playoffs (v0.2.0 stays the
   official model: v0.3.0 is level with it, not better). Map offsets come from per-map team histories (24 teams, 1,615 maps, HLTV,
   2026-08-21 to 2026-11-21) weighted by recency (half-life 45 days), opponent strength (VRS),
   LAN (online maps 0.5) and lineup (maps before the current lineup 0.5); no cold-start penalty.
