@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T09:47:03.892Z",
-  "reason": "log-result stage-2-r3-eternal-fire-lynn-vision",
+  "asOf": "2026-11-29T13:32:04.634Z",
+  "reason": "log-result stage-2-r3-imperial-parivision",
   "teams": {
     "nip": {
       "rating": 1578.6,
@@ -57,8 +57,8 @@
       ]
     },
     "parivision": {
-      "rating": 1540,
-      "rd": 55.2,
+      "rating": 1541.4,
+      "rd": 53.4,
       "maps": {
         "ancient": {
           "offset": 77,
@@ -66,14 +66,14 @@
           "n": 19
         },
         "inferno": {
-          "offset": 21.3,
-          "rd": 55.4,
-          "n": 13
+          "offset": 22.4,
+          "rd": 54.3,
+          "n": 14
         },
         "dust2": {
-          "offset": -92.6,
-          "rd": 59.1,
-          "n": 10
+          "offset": -95.5,
+          "rd": 57.8,
+          "n": 11
         },
         "mirage": {
           "offset": -14.3,
@@ -81,9 +81,9 @@
           "n": 9
         },
         "cache": {
-          "offset": -7.1,
-          "rd": 67.21344403334447,
-          "n": 5
+          "offset": -4.4,
+          "rd": 65.3,
+          "n": 6
         },
         "anubis": {
           "offset": -33,
@@ -534,18 +534,18 @@
       ]
     },
     "imperial": {
-      "rating": 1425.4,
-      "rd": 52.4,
+      "rating": 1424.1,
+      "rd": 50.9,
       "maps": {
         "inferno": {
-          "offset": -49.9,
-          "rd": 63.6,
-          "n": 7
-        },
-        "cache": {
-          "offset": 8.9,
+          "offset": -51.2,
           "rd": 62,
           "n": 8
+        },
+        "cache": {
+          "offset": 6.8,
+          "rd": 60.5,
+          "n": 9
         },
         "mirage": {
           "offset": 11,
@@ -563,9 +563,9 @@
           "n": 4
         },
         "dust2": {
-          "offset": -4.6,
-          "rd": 69.3,
-          "n": 4
+          "offset": -1,
+          "rd": 67.2,
+          "n": 5
         },
         "ancient": {
           "offset": -40,
@@ -817,13 +817,13 @@
       ]
     },
     "fut": {
-      "rating": 1642.5,
-      "rd": 58.6,
+      "rating": 1657.7,
+      "rd": 57.1,
       "maps": {
         "dust2": {
-          "offset": -4.2,
-          "rd": 61.96773353931867,
-          "n": 8
+          "offset": -1.7,
+          "rd": 60.5,
+          "n": 9
         },
         "nuke": {
           "offset": -22.2,
@@ -846,9 +846,9 @@
           "n": 4
         },
         "mirage": {
-          "offset": -25.3,
-          "rd": 71.55417527999327,
-          "n": 3
+          "offset": -22.6,
+          "rd": 69.3,
+          "n": 4
         },
         "inferno": {
           "offset": -40,
@@ -923,8 +923,8 @@
       ]
     },
     "g2": {
-      "rating": 1584.1,
-      "rd": 58.4,
+      "rating": 1606,
+      "rd": 56.9,
       "maps": {
         "ancient": {
           "offset": 75.1,
@@ -932,14 +932,14 @@
           "n": 14
         },
         "inferno": {
-          "offset": 30.5,
-          "rd": 56.568542494923804,
-          "n": 12
+          "offset": 32.9,
+          "rd": 55.4,
+          "n": 13
         },
         "dust2": {
-          "offset": -37.9,
-          "rd": 59.08391567007971,
-          "n": 10
+          "offset": -34.5,
+          "rd": 57.8,
+          "n": 11
         },
         "mirage": {
           "offset": 26.8,
@@ -976,13 +976,13 @@
       ]
     },
     "1win": {
-      "rating": 1571.1,
-      "rd": 58.5,
+      "rating": 1549.1,
+      "rd": 57,
       "maps": {
         "dust2": {
-          "offset": 0,
-          "rd": 54.3492976389406,
-          "n": 14
+          "offset": -2.9,
+          "rd": 53.3,
+          "n": 15
         },
         "mirage": {
           "offset": 56.9,
@@ -1005,9 +1005,9 @@
           "n": 4
         },
         "inferno": {
-          "offset": 50,
-          "rd": 74.0656079818041,
-          "n": 2
+          "offset": 45.9,
+          "rd": 71.6,
+          "n": 3
         },
         "nuke": {
           "offset": -40,
@@ -1082,8 +1082,8 @@
       ]
     },
     "astralis": {
-      "rating": 1557.7,
-      "rd": 58.4,
+      "rating": 1542.6,
+      "rd": 57,
       "maps": {
         "ancient": {
           "offset": 21.7,
@@ -1101,14 +1101,14 @@
           "n": 6
         },
         "dust2": {
-          "offset": 50.6,
-          "rd": 67.21344403334447,
-          "n": 5
+          "offset": 47.7,
+          "rd": 65.3,
+          "n": 6
         },
         "mirage": {
-          "offset": -33.4,
-          "rd": 67.21344403334447,
-          "n": 5
+          "offset": -35.8,
+          "rd": 65.3,
+          "n": 6
         },
         "inferno": {
           "offset": -31.3,
