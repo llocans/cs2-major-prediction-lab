@@ -119,6 +119,44 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "stage-2",
+      "round": 4,
+      "builtAt": "2026-11-29T14:42:37Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "100-thieves",
+              "teamB": "parivision",
+              "pick": "parivision",
+              "chance": 0.5068
+            },
+            {
+              "teamA": "flyquest",
+              "teamB": "eternal-fire",
+              "pick": "flyquest",
+              "chance": 0.4535
+            },
+            {
+              "teamA": "astralis",
+              "teamB": "the-mongolz",
+              "pick": "astralis",
+              "chance": 0.4166
+            },
+            {
+              "teamA": "nip",
+              "teamB": "navi",
+              "pick": "nip",
+              "chance": 0.411
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
