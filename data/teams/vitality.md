@@ -10,7 +10,7 @@ VRS #2, 1922 points (2026-11-02) · Stage 3, seed 2 · Last updated 2026-11-21
 
 ## Roster changes
 - apEX returns for the Major; jL stood in for him at PGL Masters Bucharest [PLEY]
-- No changes since 2026-05-21 [LP]
+- No changes since 2026-05-21 [LP] (stale)
 
 ## Recent form
 - Last 90 days: 21-8 in series [VRS]

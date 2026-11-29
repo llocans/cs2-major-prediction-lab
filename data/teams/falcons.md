@@ -9,7 +9,7 @@ VRS #7, 1764 points (2026-11-02) · Stage 3, seed 7 · Last updated 2026-11-21
 - Liquipedia squad: NiKo (since 2025-01-03), TeSeS (since 2025-01-04), m0NESY (since 2025-04-14), kyousuke (since 2025-06-23), karrigan (since 2026-04-20); coach zonic (since 2023-11-01), Aymeinstein (since 2026-01-10) [LP]
 
 ## Roster changes
-- No changes since 2026-05-21 [LP]
+- No changes since 2026-05-21 [LP] (stale)
 
 ## Recent form
 - Last 90 days: 11-7 in series [VRS]

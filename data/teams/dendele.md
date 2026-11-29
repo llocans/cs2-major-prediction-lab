@@ -9,7 +9,7 @@ VRS #29, 1466 points (2026-11-02) · Stage 1, seed 10 · Last updated 2026-11-21
 - Liquipedia squad: gafolo (since 2023-01-16), rdnzao (since 2023-01-16), doc (since 2023-06-30), koala (since 2024-05-21), maxxkor (since 2025-08-26); coach coachi (since 2017-07-17), D10S (since 2025-11 (month only)) [LP]
 
 ## Roster changes
-- No changes since 2026-05-21 [LP]
+- No changes since 2026-05-21 [LP] (stale)
 
 ## Recent form
 - Last 90 days: 16-12 in series [VRS]

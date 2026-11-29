@@ -9,7 +9,7 @@ VRS #56, 1267 points (2026-11-02) · Stage 1, seed 16 · Last updated 2026-11-28
 - Liquipedia squad: westmelon (since 2017-05-24), z4kr (since 2019-08-09), EmiliaQAQ (since 2023-01-22), Starry (since 2024-12-26), C4LLM3SU3 (since 2025-02-21); coach GUM (since 2023-03 (month only)), XinKoiNg (since 2024-03-26) [LP]
 
 ## Roster changes
-- No changes since 2026-05-21 [LP]
+- No changes since 2026-05-21 [LP] (stale)
 
 ## Recent form
 - Last 90 days: 14-7 in series [VRS]
