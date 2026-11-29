@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "teamId": "flyquest",
+  "hltvTeam": "12774/flyquest",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "vrsStandings": "2026-11-02",
+  "maps": [
+    {
+      "date": "2026-11-01",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Alter Ego",
+      "opponentVrs": {
+        "rank": 92,
+        "points": 1069
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-11-01",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Alter Ego",
+      "opponentVrs": {
+        "rank": 92,
+        "points": 1069
+      },
+      "map": "ancient",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-11-01",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Alter Ego",
+      "opponentVrs": {
+        "rank": 92,
+        "points": 1069
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Alter Ego",
+      "opponentVrs": {
+        "rank": 92,
+        "points": 1069
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Alter Ego",
+      "opponentVrs": {
+        "rank": 92,
+        "points": 1069
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-30",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "inferno",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Staqued",
+      "map": "inferno",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "DFRAG Invitational 2026",
+      "opponent": "Staqued",
+      "map": "ancient",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "inferno",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "ancient",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 2,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "ancient",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 1,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "Abyssal",
+      "opponentVrs": {
+        "rank": 126,
+        "points": 949
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "Abyssal",
+      "opponentVrs": {
+        "rank": 126,
+        "points": 949
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "Off Chops",
+      "opponentVrs": {
+        "rank": 128,
+        "points": 935
+      },
+      "map": "inferno",
+      "won": 19,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "DFRAG Logitech G Pro Series 2026",
+      "opponent": "Off Chops",
+      "opponentVrs": {
+        "rank": 128,
+        "points": 935
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-11",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "Abyssal",
+      "opponentVrs": {
+        "rank": 126,
+        "points": 949
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-11",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "Abyssal",
+      "opponentVrs": {
+        "rank": 126,
+        "points": 949
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-11",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "Ground Zero",
+      "opponentVrs": {
+        "rank": 138,
+        "points": 911
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-11",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "Ground Zero",
+      "opponentVrs": {
+        "rank": 138,
+        "points": 911
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-10",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "KZG",
+      "opponentVrs": {
+        "rank": 187,
+        "points": 735
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-10",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "Abyssal",
+      "opponentVrs": {
+        "rank": 126,
+        "points": 949
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-10",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "Abyssal",
+      "opponentVrs": {
+        "rank": 126,
+        "points": 949
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-10-10",
+      "event": "ANZC Locals Brisbane 2026 Season 2",
+      "opponent": "madlikewizards",
+      "opponentVrs": {
+        "rank": 323,
+        "points": 522
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-09-29",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "THUNDER dOWNUNDER",
+      "opponentVrs": {
+        "rank": 165,
+        "points": 783
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-29",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "THUNDER dOWNUNDER",
+      "opponentVrs": {
+        "rank": 165,
+        "points": 783
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 4,
+      "lan": false
+    },
+    {
+      "date": "2026-09-27",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "THUNDER dOWNUNDER",
+      "opponentVrs": {
+        "rank": 165,
+        "points": 783
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 4,
+      "lan": false
+    },
+    {
+      "date": "2026-09-27",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "THUNDER dOWNUNDER",
+      "opponentVrs": {
+        "rank": 165,
+        "points": 783
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 2,
+      "lan": false
+    },
+    {
+      "date": "2026-09-25",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 3,
+      "lan": false
+    },
+    {
+      "date": "2026-09-25",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "Rooster",
+      "opponentVrs": {
+        "rank": 150,
+        "points": 844
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 8,
+      "lan": false
+    },
+    {
+      "date": "2026-09-23",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "LFO 8",
+      "opponentVrs": {
+        "rank": 280,
+        "points": 592
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 4,
+      "lan": false
+    },
+    {
+      "date": "2026-09-23",
+      "event": "ESL Challenger League Season 52 Oceania Cup 2",
+      "opponent": "LFO 8",
+      "opponentVrs": {
+        "rank": 280,
+        "points": 592
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 3,
+      "lan": false
+    },
+    {
+      "date": "2026-09-13",
+      "event": "PGL Masters Bucharest 2026 Asia Closed Qualifier",
+      "opponent": "DEPO",
+      "opponentVrs": {
+        "rank": 119,
+        "points": 977
+      },
+      "map": "anubis",
+      "won": 5,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-13",
+      "event": "PGL Masters Bucharest 2026 Asia Closed Qualifier",
+      "opponent": "DEPO",
+      "opponentVrs": {
+        "rank": 119,
+        "points": 977
+      },
+      "map": "ancient",
+      "won": 9,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-10",
+      "event": "PGL Masters Bucharest 2026 Oceania Closed Qualifier",
+      "opponent": "Finishers",
+      "map": "cache",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    },
+    {
+      "date": "2026-09-10",
+      "event": "PGL Masters Bucharest 2026 Oceania Closed Qualifier",
+      "opponent": "Finishers",
+      "map": "nuke",
+      "won": 13,
+      "lost": 0,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "PGL Masters Bucharest 2026 Oceania Closed Qualifier",
+      "opponent": "Devious",
+      "map": "cache",
+      "won": 13,
+      "lost": 1,
+      "lan": false
+    },
+    {
+      "date": "2026-09-09",
+      "event": "PGL Masters Bucharest 2026 Oceania Closed Qualifier",
+      "opponent": "Devious",
+      "map": "dust2",
+      "won": 13,
+      "lost": 2,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Rare Atom",
+      "opponentVrs": {
+        "rank": 122,
+        "points": 956
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 4,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Rare Atom",
+      "opponentVrs": {
+        "rank": 122,
+        "points": 956
+      },
+      "map": "anubis",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Rare Atom",
+      "opponentVrs": {
+        "rank": 122,
+        "points": 956
+      },
+      "map": "dust2",
+      "won": 19,
+      "lost": 17,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "DEPO",
+      "opponentVrs": {
+        "rank": 119,
+        "points": 977
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 9,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "DEPO",
+      "opponentVrs": {
+        "rank": 119,
+        "points": 977
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 6,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Kaleido",
+      "opponentVrs": {
+        "rank": 160,
+        "points": 795
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 4,
+      "lan": false
+    },
+    {
+      "date": "2026-09-03",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Kaleido",
+      "opponentVrs": {
+        "rank": 160,
+        "points": 795
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 5,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Rare Atom",
+      "opponentVrs": {
+        "rank": 122,
+        "points": 956
+      },
+      "map": "inferno",
+      "won": 10,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Rare Atom",
+      "opponentVrs": {
+        "rank": 122,
+        "points": 956
+      },
+      "map": "anubis",
+      "won": 16,
+      "lost": 14,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "Rare Atom",
+      "opponentVrs": {
+        "rank": 122,
+        "points": 956
+      },
+      "map": "dust2",
+      "won": 6,
+      "lost": 13,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 11,
+      "lan": false
+    },
+    {
+      "date": "2026-09-02",
+      "event": "IEM Beijing 2026 Asia Closed Qualifier",
+      "opponent": "NEXVOID",
+      "opponentVrs": {
+        "rank": 71,
+        "points": 1158
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 7,
+      "lan": false
+    }
+  ],
+  "source": {
+    "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+    "url": "https://www.hltv.org/stats/teams/matches/12774/flyquest?startDate=2026-08-21&endDate=2026-11-21",
+    "retrievedAt": "2026-11-29"
+  }
+}

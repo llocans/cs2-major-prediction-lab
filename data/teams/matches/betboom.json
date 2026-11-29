@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "teamId": "betboom",
+  "hltvTeam": "12394/betboom",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "vrsStandings": "2026-11-02",
+  "maps": [
+    {
+      "date": "2026-11-08",
+      "event": "IEM Beijing 2026",
+      "opponent": "Natus Vincere",
+      "opponentTeamId": "navi",
+      "opponentVrs": {
+        "rank": 13,
+        "points": 1589
+      },
+      "map": "ancient",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-08",
+      "event": "IEM Beijing 2026",
+      "opponent": "Natus Vincere",
+      "opponentTeamId": "navi",
+      "opponentVrs": {
+        "rank": 13,
+        "points": 1589
+      },
+      "map": "mirage",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-07",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "mirage",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-07",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "ancient",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-06",
+      "event": "IEM Beijing 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "nuke",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-11-06",
+      "event": "IEM Beijing 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "dust2",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-06",
+      "event": "IEM Beijing 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "Liquid",
+      "opponentTeamId": "liquid",
+      "opponentVrs": {
+        "rank": 21,
+        "points": 1528
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "Liquid",
+      "opponentTeamId": "liquid",
+      "opponentVrs": {
+        "rank": 21,
+        "points": 1528
+      },
+      "map": "nuke",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "Liquid",
+      "opponentTeamId": "liquid",
+      "opponentVrs": {
+        "rank": 21,
+        "points": 1528
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    },
+    {
+      "date": "2026-11-03",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "mirage",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-11-03",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "ancient",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-02",
+      "event": "IEM Beijing 2026",
+      "opponent": "9z",
+      "opponentTeamId": "9z",
+      "opponentVrs": {
+        "rank": 24,
+        "points": 1490
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-11-02",
+      "event": "IEM Beijing 2026",
+      "opponent": "9z",
+      "opponentTeamId": "9z",
+      "opponentVrs": {
+        "rank": 24,
+        "points": 1490
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-11-02",
+      "event": "IEM Beijing 2026",
+      "opponent": "9z",
+      "opponentTeamId": "9z",
+      "opponentVrs": {
+        "rank": 24,
+        "points": 1490
+      },
+      "map": "dust2",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "cache",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-29",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "dust2",
+      "won": 12,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-26",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Natus Vincere",
+      "opponentTeamId": "navi",
+      "opponentVrs": {
+        "rank": 13,
+        "points": 1589
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-26",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Natus Vincere",
+      "opponentTeamId": "navi",
+      "opponentVrs": {
+        "rank": 13,
+        "points": 1589
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-25",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-25",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 3,
+      "lan": true
+    },
+    {
+      "date": "2026-10-24",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Spirit",
+      "opponentTeamId": "spirit",
+      "opponentVrs": {
+        "rank": 5,
+        "points": 1842
+      },
+      "map": "mirage",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-10-24",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Spirit",
+      "opponentTeamId": "spirit",
+      "opponentVrs": {
+        "rank": 5,
+        "points": 1842
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 3,
+      "lan": true
+    },
+    {
+      "date": "2026-10-24",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Spirit",
+      "opponentTeamId": "spirit",
+      "opponentVrs": {
+        "rank": 5,
+        "points": 1842
+      },
+      "map": "anubis",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "cache",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "mirage",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "ancient",
+      "won": 19,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-18",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "dust2",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "Falcons",
+      "opponentTeamId": "falcons",
+      "opponentVrs": {
+        "rank": 7,
+        "points": 1764
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "Falcons",
+      "opponentTeamId": "falcons",
+      "opponentVrs": {
+        "rank": 7,
+        "points": 1764
+      },
+      "map": "dust2",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-10-17",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "Falcons",
+      "opponentTeamId": "falcons",
+      "opponentVrs": {
+        "rank": 7,
+        "points": 1764
+      },
+      "map": "anubis",
+      "won": 5,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "dust2",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-16",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "nuke",
+      "won": 16,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-15",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "PARIVISION",
+      "opponentTeamId": "parivision",
+      "opponentVrs": {
+        "rank": 16,
+        "points": 1560
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-15",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "PARIVISION",
+      "opponentTeamId": "parivision",
+      "opponentVrs": {
+        "rank": 16,
+        "points": 1560
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-10-15",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "PARIVISION",
+      "opponentTeamId": "parivision",
+      "opponentVrs": {
+        "rank": 16,
+        "points": 1560
+      },
+      "map": "ancient",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "mirage",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-14",
+      "event": "Thunderpick World Championship 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "ancient",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-06",
+      "event": "ESL Pro League Season 24",
+      "opponent": "9z",
+      "opponentTeamId": "9z",
+      "opponentVrs": {
+        "rank": 24,
+        "points": 1490
+      },
+      "map": "mirage",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-06",
+      "event": "ESL Pro League Season 24",
+      "opponent": "9z",
+      "opponentTeamId": "9z",
+      "opponentVrs": {
+        "rank": 24,
+        "points": 1490
+      },
+      "map": "dust2",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-05",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "anubis",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-05",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-05",
+      "event": "ESL Pro League Season 24",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "mirage",
+      "won": 4,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "ESL Pro League Season 24",
+      "opponent": "M80",
+      "opponentTeamId": "m80",
+      "opponentVrs": {
+        "rank": 25,
+        "points": 1489
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-04",
+      "event": "ESL Pro League Season 24",
+      "opponent": "M80",
+      "opponentTeamId": "m80",
+      "opponentVrs": {
+        "rank": 25,
+        "points": 1489
+      },
+      "map": "cache",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ESL Pro League Season 24",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "cache",
+      "won": 14,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-03",
+      "event": "ESL Pro League Season 24",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "mirage",
+      "won": 5,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-12",
+      "event": "FISSURE Playground 3",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "ancient",
+      "won": 7,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-12",
+      "event": "FISSURE Playground 3",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-09-12",
+      "event": "FISSURE Playground 3",
+      "opponent": "G2",
+      "opponentTeamId": "g2",
+      "opponentVrs": {
+        "rank": 11,
+        "points": 1616
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-09-10",
+      "event": "FISSURE Playground 3",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "anubis",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-09-10",
+      "event": "FISSURE Playground 3",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-09-09",
+      "event": "FISSURE Playground 3",
+      "opponent": "Astralis",
+      "opponentTeamId": "astralis",
+      "opponentVrs": {
+        "rank": 14,
+        "points": 1572
+      },
+      "map": "anubis",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-09-09",
+      "event": "FISSURE Playground 3",
+      "opponent": "Astralis",
+      "opponentTeamId": "astralis",
+      "opponentVrs": {
+        "rank": 14,
+        "points": 1572
+      },
+      "map": "ancient",
+      "won": 16,
+      "lost": 14,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    }
+  ],
+  "source": {
+    "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+    "url": "https://www.hltv.org/stats/teams/matches/12394/betboom?startDate=2026-08-21&endDate=2026-11-21",
+    "retrievedAt": "2026-11-29"
+  }
+}

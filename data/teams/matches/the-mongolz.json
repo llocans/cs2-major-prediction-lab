@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "teamId": "the-mongolz",
+  "hltvTeam": "6248/the-mongolz",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "vrsStandings": "2026-11-02",
+  "maps": [
+    {
+      "date": "2026-11-08",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "inferno",
+      "won": 4,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-08",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "dust2",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-08",
+      "event": "IEM Beijing 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "mirage",
+      "won": 5,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-07",
+      "event": "IEM Beijing 2026",
+      "opponent": "Natus Vincere",
+      "opponentTeamId": "navi",
+      "opponentVrs": {
+        "rank": 13,
+        "points": 1589
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-11-07",
+      "event": "IEM Beijing 2026",
+      "opponent": "Natus Vincere",
+      "opponentTeamId": "navi",
+      "opponentVrs": {
+        "rank": 13,
+        "points": 1589
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "cache",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-11-04",
+      "event": "IEM Beijing 2026",
+      "opponent": "FURIA",
+      "opponentTeamId": "furia",
+      "opponentVrs": {
+        "rank": 3,
+        "points": 1912
+      },
+      "map": "inferno",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-11-03",
+      "event": "IEM Beijing 2026",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "nuke",
+      "won": 19,
+      "lost": 17,
+      "lan": true
+    },
+    {
+      "date": "2026-11-03",
+      "event": "IEM Beijing 2026",
+      "opponent": "HEROIC",
+      "opponentTeamId": "heroic",
+      "opponentVrs": {
+        "rank": 18,
+        "points": 1548
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-11-02",
+      "event": "IEM Beijing 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-11-02",
+      "event": "IEM Beijing 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-11-02",
+      "event": "IEM Beijing 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "dust2",
+      "won": 15,
+      "lost": 19,
+      "lan": true
+    },
+    {
+      "date": "2026-10-28",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Nemiga",
+      "opponentTeamId": "nemiga",
+      "opponentVrs": {
+        "rank": 10,
+        "points": 1650
+      },
+      "map": "cache",
+      "won": 5,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-27",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Legacy",
+      "opponentTeamId": "legacy",
+      "opponentVrs": {
+        "rank": 9,
+        "points": 1662
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-10-26",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "mirage",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-26",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "MOUZ",
+      "opponentTeamId": "mouz",
+      "opponentVrs": {
+        "rank": 1,
+        "points": 1960
+      },
+      "map": "nuke",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-25",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Vitality",
+      "opponentTeamId": "vitality",
+      "opponentVrs": {
+        "rank": 2,
+        "points": 1922
+      },
+      "map": "cache",
+      "won": 3,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-25",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Vitality",
+      "opponentTeamId": "vitality",
+      "opponentVrs": {
+        "rank": 2,
+        "points": 1922
+      },
+      "map": "inferno",
+      "won": 6,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-24",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-24",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "nuke",
+      "won": 13,
+      "lost": 2,
+      "lan": true
+    },
+    {
+      "date": "2026-10-24",
+      "event": "PGL Masters Bucharest 2026",
+      "opponent": "Aurora",
+      "opponentTeamId": "aurora",
+      "opponentVrs": {
+        "rank": 4,
+        "points": 1860
+      },
+      "map": "inferno",
+      "won": 12,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "1win Private Club Season 2",
+      "opponent": "PARIVISION",
+      "opponentTeamId": "parivision",
+      "opponentVrs": {
+        "rank": 16,
+        "points": 1560
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 4,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "1win Private Club Season 2",
+      "opponent": "PARIVISION",
+      "opponentTeamId": "parivision",
+      "opponentVrs": {
+        "rank": 16,
+        "points": 1560
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "1win Private Club Season 2",
+      "opponent": "PARIVISION",
+      "opponentTeamId": "parivision",
+      "opponentVrs": {
+        "rank": 16,
+        "points": 1560
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "1win Private Club Season 2",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "1win Private Club Season 2",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 3,
+      "lan": true
+    },
+    {
+      "date": "2026-10-22",
+      "event": "1win Private Club Season 2",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "cache",
+      "won": 4,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "1win Private Club Season 2",
+      "opponent": "PRIVATE",
+      "opponentVrs": {
+        "rank": 46,
+        "points": 1335
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 7,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "1win Private Club Season 2",
+      "opponent": "PRIVATE",
+      "opponentVrs": {
+        "rank": 46,
+        "points": 1335
+      },
+      "map": "mirage",
+      "won": 13,
+      "lost": 6,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "1win Private Club Season 2",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 10,
+      "lan": true
+    },
+    {
+      "date": "2026-10-21",
+      "event": "1win Private Club Season 2",
+      "opponent": "magic",
+      "opponentVrs": {
+        "rank": 41,
+        "points": 1365
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 9,
+      "lan": true
+    },
+    {
+      "date": "2026-10-20",
+      "event": "1win Private Club Season 2",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "mirage",
+      "won": 4,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-20",
+      "event": "1win Private Club Season 2",
+      "opponent": "BIG",
+      "opponentVrs": {
+        "rank": 32,
+        "points": 1408
+      },
+      "map": "cache",
+      "won": 8,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-10-19",
+      "event": "1win Private Club Season 2",
+      "opponent": "Alliance",
+      "opponentVrs": {
+        "rank": 52,
+        "points": 1300
+      },
+      "map": "dust2",
+      "won": 13,
+      "lost": 11,
+      "lan": true
+    },
+    {
+      "date": "2026-10-19",
+      "event": "1win Private Club Season 2",
+      "opponent": "Alliance",
+      "opponentVrs": {
+        "rank": 52,
+        "points": 1300
+      },
+      "map": "inferno",
+      "won": 13,
+      "lost": 8,
+      "lan": true
+    },
+    {
+      "date": "2026-09-09",
+      "event": "FISSURE Playground 3",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "nuke",
+      "won": 11,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-09",
+      "event": "FISSURE Playground 3",
+      "opponent": "5star",
+      "opponentVrs": {
+        "rank": 68,
+        "points": 1169
+      },
+      "map": "inferno",
+      "won": 9,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "inferno",
+      "won": 12,
+      "lost": 16,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "mirage",
+      "won": 10,
+      "lost": 13,
+      "lan": true
+    },
+    {
+      "date": "2026-09-08",
+      "event": "FISSURE Playground 3",
+      "opponent": "MIBR",
+      "opponentTeamId": "mibr",
+      "opponentVrs": {
+        "rank": 19,
+        "points": 1546
+      },
+      "map": "ancient",
+      "won": 13,
+      "lost": 5,
+      "lan": true
+    }
+  ],
+  "source": {
+    "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+    "url": "https://www.hltv.org/stats/teams/matches/6248/the-mongolz?startDate=2026-08-21&endDate=2026-11-21",
+    "retrievedAt": "2026-11-29"
+  }
+}
