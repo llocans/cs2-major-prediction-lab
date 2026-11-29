@@ -108,6 +108,8 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
       alongside, replay Stages 1 and 2 with all three versions (no harm allowed), regenerate
       `status.md`, `reviewer` agent, merge at least half a day before Stage 2's last match (Dec 1),
       tag `stage3-start`.
+   Status 2026-11-29: steps 1-5 done (PRs #99, #100, the match history data on main, and the rating
+   build with its backtest); release next. Values and evidence: `docs/model.md`, "Rating build".
    Later adjustments follow the same path: a changed rating build gets a new version and a new
    set; a change that only affects predictions (veto, simulation, confidence) keeps the set.
 
@@ -124,6 +126,12 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ### Other open items
 
+- **Series-level backtest; VRS gap on maps (found 2026-11-29).** The map backtest
+  (`scripts/backtest.ts`) says the VRS gap is too steep for single maps between top teams and that
+  three months of map offsets add noise; the Major replays say the opposite for whole series (a
+  flatter gap scored Stage 2 at 0.225 against 0.193). Group the history's maps into series, simulate
+  each with the veto, and score that before changing `perVrsPoint` or `shrinkMaps` (both capped at
+  10% per stage; a bigger step needs the backtest and a `core/*` decision).
 - **Bo5 final veto.** The Bo5 final is Valve's rule for all Majors; its veto order is not published.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag

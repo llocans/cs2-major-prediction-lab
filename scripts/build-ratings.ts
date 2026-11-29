@@ -21,10 +21,17 @@ import {
   type Ratings,
   TeamForm,
   TeamMapStats,
+  TeamMatchHistory,
   type TeamRating,
+  TeamRegistry,
 } from '../data/schemas/index.ts'
 import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
 import { catchUpRatings } from '../engine/ratings/catch-up.ts'
+import {
+  coldStartPenalty,
+  historyMapStrengths,
+  lineupSince,
+} from '../engine/ratings/history-strength.ts'
 import { mapStrengthFromSample, unplayedMapStrength } from '../engine/ratings/map-strength.ts'
 import { priorRating } from '../engine/ratings/prior.ts'
 import { readJson, repoPath } from './lib/files.ts'
@@ -53,6 +60,7 @@ if (
 
 const eventTeams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
 const config = readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
+const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
 const results = readJson(repoPath('data/events', eventId, 'results.json'), EventResults).matches
 const modifiersPath = repoPath('data/model/modifiers.json')
 const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
@@ -91,7 +99,7 @@ function buildSet(set: string, params: ModelParams): void {
     asOf,
     reason: existing
       ? `added missing teams for ${eventId} (VRS prior); existing ratings kept`
-      : `prior for ${eventId} (VRS + cold-start rule + map stats where available)`,
+      : `prior for ${eventId} (VRS + cold-start rule + ${params.ratingBuild ? 'match histories' : 'map stats'} where available)`,
     teams,
   }
   if (named) {
@@ -112,7 +120,11 @@ function buildSet(set: string, params: ModelParams): void {
   }
 }
 
-/** One team's pre-event rating: the VRS prior, the cold-start rule and its map stats. */
+/**
+ * One team's pre-event rating: the VRS prior and the cold-start rule, with map offsets from its
+ * per-map history when the version has a `ratingBuild` (and the cold-start penalty), else from its
+ * flat map stats.
+ */
 function teamPrior(
   participant: EventTeams['participants'][number],
   params: ModelParams,
@@ -124,10 +136,35 @@ function teamPrior(
   const vrsPoints = participant.vrsPoints ?? form.vrs.points
   const prior = priorRating({ vrsPoints, tier1Series: form.summary.tier1Series }, params)
 
+  const mapsPath = repoPath('data/teams/maps', `${participant.teamId}.json`)
   const sources = [form.source]
   const maps: TeamRating['maps'] = {}
-  const mapsPath = repoPath('data/teams/maps', `${participant.teamId}.json`)
-  if (existsSync(mapsPath)) {
+  const build = params.ratingBuild
+  const historyPath = repoPath('data/teams/matches', `${participant.teamId}.json`)
+  let penalty = 0
+  if (build) penalty = coldStartPenalty(form.summary.tier1Series, params)
+  if (build && existsSync(historyPath)) {
+    // v0.3+: map offsets from the weighted per-map history (engine/ratings/history-strength.ts).
+    const history = readJson(historyPath, TeamMatchHistory)
+    if (history.window.from !== build.window.from || history.window.to !== build.window.to) {
+      throw new Error(
+        `Model ${params.version} uses match histories from ${build.window.from} to ${build.window.to}; ` +
+          `${participant.teamId}'s run from ${history.window.from} to ${history.window.to}`,
+      )
+    }
+    const roster = registry.teams.find((t) => t.id === participant.teamId)?.roster ?? []
+    const strength = historyMapStrengths(
+      history.maps,
+      { vrsPoints },
+      build.window.to,
+      lineupSince(roster, build.window.to),
+      config.mapPool.map((m) => m.id),
+      params,
+    )
+    Object.assign(maps, strength.maps)
+    sources.push(history.source)
+  } else if (existsSync(mapsPath)) {
+    // No history (a team out before the stages this version runs on): the flat map stats.
     const stats = readJson(mapsPath, TeamMapStats)
     for (const [map, record] of Object.entries(stats.maps)) {
       maps[map] = mapStrengthFromSample(
@@ -143,5 +180,5 @@ function teamPrior(
     }
     sources.push(stats.source)
   }
-  return { rating: Math.round(prior.rating * 10) / 10, rd: prior.rd, maps, sources }
+  return { rating: Math.round((prior.rating - penalty) * 10) / 10, rd: prior.rd, maps, sources }
 }

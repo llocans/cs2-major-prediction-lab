@@ -58,6 +58,8 @@ future events too: formats live in config, never in code.
     (pre-round, once; round 2+ waits for the full draw unless `--engine-draw`)
   - `replay-stage.ts <event> <stage> [version ...]` → replays a stage's saved rounds with each model
     version and scores them (Brier, hits, map guesses); used before releasing a version (`docs/model.md`)
+  - `backtest.ts [--from <date>] [--grid] [--scan]` → predicts each map between history teams from
+    the 90 days before it and scores rating-build variants (`docs/model.md`, "Rating build")
   - `log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> ... --source "<name>|<url>"`
     → margin-free bookmaker odds in `data/events/<id>/bookmaker-odds.json` for the Market odds page,
     decimal odds in git-ignored `local/market-odds.json` (never committed)

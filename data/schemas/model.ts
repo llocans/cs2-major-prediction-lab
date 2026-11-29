@@ -74,6 +74,37 @@ export const ModelParams = z.object({
     unplayedPenalty: z.number().nonnegative(),
     unplayedMinMaps: z.number().int().positive(),
   }),
+  /**
+   * How the pre-event ratings are built from per-map team histories (data/teams/matches/, since
+   * v0.3.0). Absent: map offsets from the flat map stats (data/teams/maps/, v0.1, v0.2). Every part
+   * has a neutral value, so each can be switched off on its own (docs/model.md, "Rating build").
+   */
+  ratingBuild: z
+    .object({
+      /** Pins the history data a version uses: files from another window are refused. */
+      window: z.object({ from: IsoDate, to: IsoDate }),
+      /** A map's weight halves every this many days before the window end. Absent: no recency. */
+      halfLifeDays: z.number().positive().optional(),
+      /**
+       * true: a map result counts against what was expected from the opponent's VRS points (a
+       * win over a strong team says more). false: against the team's own average win rate.
+       */
+      opponentStrength: z.boolean(),
+      /** VRS points assumed for an opponent missing from the standings. */
+      unrankedPoints: z.number(),
+      /** Maps against opponents ranked worse than this are left out. Absent: all opponents. */
+      maxOpponentRank: z.number().int().positive().optional(),
+      /** Weight of an online map against a LAN map (1 = the same). */
+      onlineWeight: z.number().min(0).max(1),
+      /** Weight of a map played before the team's current lineup was complete (1 = the same). */
+      oldLineupWeight: z.number().min(0).max(1),
+      /**
+       * Rating points taken from a cold-start team (fewer than prior.coldStartSeries tier-1
+       * series): such teams did worse than their VRS points in Stage 1 (docs/model.md). 0 = off.
+       */
+      coldStartPenalty: z.number().min(0).max(60),
+    })
+    .optional(),
   update: z.object({
     /** Base step per map, scaled by format weight and round difference. */
     k: z.number().positive(),

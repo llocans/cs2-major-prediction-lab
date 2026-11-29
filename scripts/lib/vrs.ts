@@ -47,3 +47,38 @@ export function parseStandings(text: string): StandingRow[] {
 export function globalStandings(date: string): StandingRow[] {
   return parseStandings(vrsFile(`live/${date.slice(0, 4)}/standings_global_${date}.md`))
 }
+
+/** Lower case, letters and digits only: "Natus Vincere" and "natus-vincere" meet. */
+export const nameKey = (name: string) => name.toLowerCase().replaceAll(/[^a-z0-9]/g, '')
+
+/**
+ * Looks teams up in one standings table by name: the name as given first, then the registry
+ * team's VRS name and name. The first (highest) entry wins when an organization has several rosters.
+ */
+export function vrsLookup(
+  rows: readonly StandingRow[],
+): (...names: Array<string | undefined>) => { rank: number; points: number } | undefined {
+  const byName = new Map<string, StandingRow>()
+  for (const row of rows) if (!byName.has(nameKey(row.name))) byName.set(nameKey(row.name), row)
+  return (...names) => {
+    for (const name of names) {
+      const found = name ? byName.get(nameKey(name)) : undefined
+      if (found) return { rank: found.rank, points: found.points }
+    }
+    return undefined
+  }
+}
+
+/** The standings dates ("YYYY_MM_DD") Valve published in a year. */
+export function standingsDates(year: string): string[] {
+  const listing = execFileSync(
+    'gh',
+    ['api', `repos/${VRS_REPO}/contents/live/${year}`, '--jq', '.[].name'],
+    { encoding: 'utf8' },
+  )
+  return listing
+    .split('\n')
+    .map((name) => /^standings_global_(\d{4}_\d{2}_\d{2})\.md$/.exec(name)?.[1])
+    .filter((date): date is string => date !== undefined)
+    .sort()
+}

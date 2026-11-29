@@ -37,6 +37,43 @@ Per team and map, an `offset` from the team rating, with its own `rd` and sample
 - Modifiers (`data/model/modifiers.json`) add `delta` to a team (or one map), clamped to
   ±`modifiers.maxAbs`, and only until `expires`.
 
+### Rating build (v0.3.0 on)
+
+A version with `ratingBuild` takes its map offsets from the per-map team histories in
+`data/teams/matches/` (`engine/ratings/history-strength.ts`) instead of the flat map stats. The
+rating itself stays the VRS prior. Each part has a neutral value, so each can be switched off alone:
+
+- **Weight per map:** `0.5^(age / halfLifeDays)` (age in days before the window end) ×
+  `onlineWeight` for an online map × `oldLineupWeight` for a map played before the team's current
+  lineup was complete (the latest join date of its current players in `registry.json`; stand-ins and
+  coaches do not count). `maxOpponentRank` drops maps against teams ranked worse (v0.2's map stats
+  used the top 50 only).
+- **Residual per map:** won (1) or lost (0) minus what was expected: with `opponentStrength` the
+  win chance from the two teams' VRS points (an opponent missing from the standings counts as
+  `unrankedPoints`), else the team's own weighted win rate.
+- **Offset:** (mean residual on the map − mean residual over all maps) × `4·scale/ln10` (rating
+  points per unit of win chance near 50%), × `W/(W + shrinkMaps)` with `W` the map's total weight,
+  clamped to ±`maxOffset`; `rd_map = newMapRd × sqrt(shrinkMaps / (W + shrinkMaps))`. The unplayed
+  map rule is the same as above.
+- **Cold-start penalty:** `coldStartPenalty` rating points off a team with fewer than
+  `coldStartSeries` tier-1 series (0 = off).
+
+**Evidence for v0.3.0's values (2026-11-29).** `scripts/backtest.ts` predicts every map two history
+teams played against each other from 2026-09-21 on (295 maps) from only the 90 days before it, with
+each team's VRS points from the last standings Valve published before the match (the map is given:
+this tests ratings and offsets, not the veto). Brier: rating gap only 0.274; v0.2-style flat
+top-50 counts 0.283; each part on its own improves on flat counts (opponent strength 0.282, recency
+0.280, online 0.282, lineup 0.282), all four 0.279. Two findings beyond v0.3: on these maps the VRS
+gap is too steep (Brier falls to 0.249 at a quarter of today's `perVrsPoint`), and map offsets from
+three months of maps do not beat no offsets. Neither carries over to the Major: replays with a
+flatter VRS gap scored Stage 2 at 0.225 against 0.193 (21 matches), so both existing weights stay
+(a backtest on whole series is open in `docs/roadmap.md`). Replays (Stage 1, 33 matches; Stage 2,
+21): v0.2.0 0.241 and 0.193, all four parts 0.241 and 0.195, with more of the played maps foreseen
+(Stage 2: 26.7% against 24.9%, Bo1 top map 8 against 6 of 20). A cold-start penalty of 25 scored
+Stage 1 at 0.245 (little-data teams did better than their ratings there, not worse), so it stays 0.
+A grid over half-life (30-120 days), online weight and lineup weight moved Brier by less than 0.003;
+v0.3.0 takes the middle (45 days, 0.5, 0.5).
+
 ### Map win probability
 
 `Δ = (r_A + off_A,m + mod_A) − (r_B + off_B,m + mod_B)`
