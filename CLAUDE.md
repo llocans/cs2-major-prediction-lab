@@ -45,6 +45,8 @@ future events too: formats live in config, never in code.
   - `research/import-map-stats.ts <file> <from> <to> Top50` → `data/teams/maps/` (HLTV counts)
   - `research/import-veto-stats.ts <file> <from> <to> Top50` → pick and ban shares per map (HLTV,
     the same page and window as the map stats) in a `vetoes` folder in `data/teams/`
+  - `research/import-match-history.ts <file> <from> <to> <vrs YYYY_MM_DD>` → one row per map a team
+    played (HLTV team matches page, LAN marked; opponents' VRS rank) in a `matches` folder in `data/teams/`
   - `research/oddspapi-setup.ts [pattern]` → prints OddsPapi ids for `marketOdds` in event config
     (market odds are then collected by the poller; benchmark only)
   - `build-ratings.ts <event>` → `data/ratings/current.json` (VRS prior + map stats; once results exist it only adds missing teams)

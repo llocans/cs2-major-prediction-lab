@@ -27,6 +27,10 @@ Every fact gets a date and a source. Never invent stats; if a source is unreacha
    The same page shows "Pick %" and "Ban %" under each map: write
    `<team-id> <id/slug> <maps played> map:<pick>/<ban> ...` lines and import with
    `node scripts/research/import-veto-stats.ts <file> <from> <to> Top50` (same window).
+   Match histories (v0.3): the team matches page
+   `hltv.org/stats/teams/matches/<id>/<slug>?startDate=<from>&endDate=<to>`, read once as is and once
+   with `&matchType=Lan`; write the blocks described in `scripts/research/import-match-history.ts`
+   and import with `node scripts/research/import-match-history.ts <file> <from> <to> <vrs date>`.
 3. **News**: search for roster changes, stand-ins, visa or travel problems, illness. Prefer HLTV news,
    Dust2.us, Liquipedia, the team's own posts. Two independent sources for anything that moves the model.
 4. **Team file** `data/teams/<id>.md`: update the sections in place, keep the template

@@ -84,6 +84,18 @@ In the user's Chrome (Claude in Chrome), the HLTV team map-stats pages with `ran
 3-month window were read for each team (one request every 1.5 s), reduced to map W-L counts and imported
 with `scripts/research/import-map-stats.ts`. Only the derived counts are stored, each with its URL.
 
+## How match histories were collected (2026-11-29)
+For model v0.3 and backtests: every map each of the 24 teams that could still play Stage 3 played
+from 2026-08-21 to 2026-11-21 (the map stats window, ending before Stage 1), from HLTV's team
+matches page (`hltv.org/stats/teams/matches/<id>/<slug>?startDate=…&endDate=…`), read in the user's
+Chrome (Claude in Chrome): once as is and once with `&matchType=Lan` to mark LAN maps, two page
+loads per team, one at a time. A small script kept only date, event, opponent, map and score; the
+copy was checked against the page by line count and checksum per team. All opponents, not only the
+top 50, so opponent strength can be weighted instead of filtered. Each opponent's rank and points
+come from Valve's VRS global standings of 2026-11-02 (the same standings as the form tables), matched
+by name; 15 small opponents are not in it. Imported with
+`scripts/research/import-match-history.ts`. No vetoes or half scores (v0.3 reads neither).
+
 ## How pick and ban shares were collected (2026-11-26)
 The same HLTV team map-stats pages and window as the map stats (Top50, 2026-08-21 to 2026-11-21)
 show "Pick %" and "Ban %" under each map. In the user's Chrome (Claude in Chrome), one page per team

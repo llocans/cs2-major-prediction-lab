@@ -3,10 +3,9 @@
  * Writes data/teams/form/<team-id>.json.
  * Usage: node scripts/research/vrs-form.ts <event-id> <standings-date YYYY_MM_DD>
  */
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { EventTeams, TeamForm, TeamRegistry } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
+import { globalStandings, type StandingRow, VRS_REPO, vrsFile } from '../lib/vrs.ts'
 
 const [eventId, standingsDate] = process.argv.slice(2)
 if (!eventId || !standingsDate || !/^\d{4}_\d{2}_\d{2}$/.test(standingsDate)) {
@@ -14,44 +13,9 @@ if (!eventId || !standingsDate || !/^\d{4}_\d{2}_\d{2}$/.test(standingsDate)) {
   process.exit(1)
 }
 
-const REPO = 'ValveSoftware/counter-strike_regional_standings'
 const year = standingsDate.slice(0, 4)
 const asOf = standingsDate.replaceAll('_', '-')
-
-function cached(path: string): string {
-  const file = repoPath('.cache/vrs', path.replaceAll('/', '__'))
-  if (existsSync(file)) return readFileSync(file, 'utf8')
-  const content = execFileSync(
-    'gh',
-    ['api', `repos/${REPO}/contents/${path}`, '--jq', '.content'],
-    {
-      encoding: 'utf8',
-    },
-  )
-  const text = Buffer.from(content, 'base64').toString('utf8')
-  mkdirSync(repoPath('.cache/vrs'), { recursive: true })
-  writeFileSync(file, text)
-  return text
-}
-
-interface StandingRow {
-  rank: number
-  points: number
-  name: string
-  details: string
-}
-
-function parseStandings(text: string): StandingRow[] {
-  const rows: StandingRow[] = []
-  for (const line of text.split('\n')) {
-    const cells = line.split('|').map((cell) => cell.trim())
-    const rank = Number(cells[1])
-    const link = /\]\((details\/[^)]+)\)/.exec(line)?.[1]
-    if (!Number.isInteger(rank) || !link) continue
-    rows.push({ rank, points: Number(cells[2]), name: cells[3] ?? '', details: link })
-  }
-  return rows
-}
+const cached = vrsFile
 
 interface SeriesRow {
   date: string
@@ -81,8 +45,7 @@ function parseDetails(text: string): SeriesRow[] {
   return rows.sort((a, b) => b.date.localeCompare(a.date))
 }
 
-const standingsPath = `live/${year}/standings_global_${standingsDate}.md`
-const standings = parseStandings(cached(standingsPath))
+const standings = globalStandings(standingsDate)
 // The first (highest) entry wins when an organization has several rosters listed.
 const byName = new Map<string, StandingRow>()
 for (const row of standings) if (!byName.has(row.name)) byName.set(row.name, row)
@@ -124,7 +87,7 @@ for (const participant of eventTeams.participants) {
     }),
     source: {
       name: `Valve VRS ${asOf}: ${row.details}`,
-      url: `https://github.com/${REPO}/blob/main/live/${year}/${row.details}`,
+      url: `https://github.com/${VRS_REPO}/blob/main/live/${year}/${row.details}`,
       retrievedAt: new Date().toISOString().slice(0, 10),
     },
   }
