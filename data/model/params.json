@@ -25,7 +25,7 @@
     },
     "halfLifeDays": 45,
     "opponentStrength": true,
-    "unrankedPoints": 1000,
+    "unrankedPoints": 500,
     "onlineWeight": 0.5,
     "oldLineupWeight": 0.5,
     "coldStartPenalty": 0

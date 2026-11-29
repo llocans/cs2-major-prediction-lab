@@ -251,8 +251,8 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   scored alongside). Map offsets come from per-map team histories (24 teams, 1,615 maps, HLTV,
   2026-08-21 to 2026-11-21) weighted by recency (half-life 45 days), opponent strength (VRS),
   LAN (online maps 0.5) and lineup (maps before the current lineup 0.5); no cold-start penalty.
-  Replays: Stage 1 Brier 0.241 (v0.2.0 0.241), Stage 2 0.195 (0.193) with more played maps
-  foreseen (26.7% against 24.9%). New: rating sets (one ratings file per way of rating teams),
+  An experiment, about level with v0.2.0: replays Stage 1 Brier 0.238 (v0.2.0 0.241), Stage 2
+  0.196 (0.193); the map backtest calls the four parts about neutral. New: rating sets (one ratings file per way of rating teams),
   `scripts/backtest.ts`, `scripts/research/import-match-history.ts`.
 
 - 2026-11-28: The nightly research refresh checks news only (stand-ins, roster changes, visas,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T10:12:52.123Z",
+  "asOf": "2026-11-29T10:21:12.164Z",
   "reason": "prior for pgl-major-singapore-2026 (VRS + cold-start rule + match histories where available)",
   "teams": {
     "nip": {
@@ -8,34 +8,34 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": -26,
+          "offset": -39.2,
+          "rd": 47.6,
+          "n": 22
+        },
+        "ancient": {
+          "offset": 38.4,
+          "rd": 55.3,
+          "n": 13
+        },
+        "inferno": {
+          "offset": -36.6,
+          "rd": 58.5,
+          "n": 10
+        },
+        "mirage": {
+          "offset": 4.5,
+          "rd": 55.6,
+          "n": 13
+        },
+        "dust2": {
+          "offset": 6.6,
           "rd": 60.4,
           "n": 9
         },
-        "ancient": {
-          "offset": 22.1,
-          "rd": 66.3,
-          "n": 5
-        },
-        "inferno": {
-          "offset": -19.7,
-          "rd": 68.6,
-          "n": 4
-        },
-        "mirage": {
-          "offset": 1.8,
-          "rd": 66.5,
-          "n": 5
-        },
-        "dust2": {
-          "offset": 3,
-          "rd": 69.8,
-          "n": 4
-        },
         "nuke": {
-          "offset": 25.1,
-          "rd": 69.2,
-          "n": 4
+          "offset": 42.7,
+          "rd": 59.5,
+          "n": 10
         },
         "anubis": {
           "offset": -40,
@@ -61,34 +61,34 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": -15.6,
-          "rd": 72.4,
-          "n": 3
+          "offset": -24.5,
+          "rd": 67.2,
+          "n": 5
         },
         "ancient": {
-          "offset": 44.1,
-          "rd": 60.8,
-          "n": 9
+          "offset": 60.3,
+          "rd": 51.8,
+          "n": 17
         },
         "dust2": {
-          "offset": -52.4,
-          "rd": 67.4,
-          "n": 5
+          "offset": -80.1,
+          "rd": 60,
+          "n": 9
         },
         "inferno": {
-          "offset": 17.6,
-          "rd": 66.1,
-          "n": 6
+          "offset": 27.5,
+          "rd": 58.4,
+          "n": 11
         },
         "anubis": {
-          "offset": -2.8,
-          "rd": 72.2,
-          "n": 3
+          "offset": -7.1,
+          "rd": 66.9,
+          "n": 5
         },
         "mirage": {
-          "offset": -4.1,
-          "rd": 67.4,
-          "n": 5
+          "offset": -4.8,
+          "rd": 60.1,
+          "n": 9
         },
         "nuke": {
           "offset": -40,
@@ -220,39 +220,39 @@
       "rd": 60,
       "maps": {
         "mirage": {
-          "offset": 32.8,
-          "rd": 65.5,
-          "n": 6
+          "offset": 49.8,
+          "rd": 56.4,
+          "n": 12
         },
         "nuke": {
-          "offset": -28,
-          "rd": 68.9,
-          "n": 4
+          "offset": -48.6,
+          "rd": 61.1,
+          "n": 9
         },
         "anubis": {
-          "offset": 6.1,
-          "rd": 67.7,
-          "n": 5
+          "offset": 10.4,
+          "rd": 59.4,
+          "n": 10
         },
         "inferno": {
-          "offset": 59.3,
-          "rd": 64.4,
-          "n": 7
+          "offset": 89.7,
+          "rd": 55,
+          "n": 13
         },
         "ancient": {
-          "offset": -11.3,
-          "rd": 73.4,
-          "n": 2
-        },
-        "cache": {
-          "offset": -25.5,
-          "rd": 67.2,
+          "offset": -19.5,
+          "rd": 68,
           "n": 5
         },
+        "cache": {
+          "offset": -39.1,
+          "rd": 58.8,
+          "n": 10
+        },
         "dust2": {
-          "offset": -50.9,
-          "rd": 72.6,
-          "n": 3
+          "offset": -87.6,
+          "rd": 66.7,
+          "n": 5
         }
       },
       "sources": [
@@ -273,34 +273,34 @@
       "rd": 60,
       "maps": {
         "ancient": {
-          "offset": 40.4,
-          "rd": 56.7,
-          "n": 12
+          "offset": 54.2,
+          "rd": 43.5,
+          "n": 29
         },
         "mirage": {
-          "offset": -71.4,
-          "rd": 63.3,
-          "n": 7
+          "offset": -111.1,
+          "rd": 51.2,
+          "n": 17
         },
         "inferno": {
-          "offset": 1.8,
-          "rd": 67.1,
-          "n": 5
+          "offset": -2.6,
+          "rd": 56.3,
+          "n": 12
         },
         "cache": {
-          "offset": 22.8,
-          "rd": 59.1,
-          "n": 10
+          "offset": 35.6,
+          "rd": 46.1,
+          "n": 24
         },
         "dust2": {
-          "offset": 19.1,
-          "rd": 62.8,
-          "n": 7
+          "offset": 32.5,
+          "rd": 50.5,
+          "n": 18
         },
         "anubis": {
-          "offset": -28.3,
-          "rd": 65.9,
-          "n": 6
+          "offset": -44.7,
+          "rd": 54.7,
+          "n": 14
         },
         "nuke": {
           "offset": -40,
@@ -326,39 +326,39 @@
       "rd": 60,
       "maps": {
         "inferno": {
-          "offset": -19.1,
-          "rd": 68.6,
-          "n": 4
+          "offset": -29.4,
+          "rd": 59.6,
+          "n": 10
         },
         "dust2": {
-          "offset": 76.7,
-          "rd": 60.4,
-          "n": 9
+          "offset": 110.5,
+          "rd": 48.9,
+          "n": 20
         },
         "ancient": {
-          "offset": -47.4,
-          "rd": 68,
-          "n": 5
+          "offset": -81,
+          "rd": 58.8,
+          "n": 10
         },
         "cache": {
-          "offset": 5.4,
-          "rd": 71.4,
-          "n": 3
+          "offset": 11.8,
+          "rd": 63.8,
+          "n": 7
         },
         "mirage": {
-          "offset": -7.7,
-          "rd": 68.1,
-          "n": 5
+          "offset": -15.8,
+          "rd": 58.9,
+          "n": 10
         },
         "nuke": {
-          "offset": -29,
-          "rd": 71.5,
-          "n": 3
+          "offset": -49.5,
+          "rd": 64,
+          "n": 7
         },
         "anubis": {
-          "offset": -2.5,
-          "rd": 75.4,
-          "n": 2
+          "offset": -3.5,
+          "rd": 70.6,
+          "n": 3
         }
       },
       "sources": [
@@ -538,34 +538,34 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": 3.7,
-          "rd": 65.5,
-          "n": 6
+          "offset": 10.7,
+          "rd": 53,
+          "n": 15
         },
         "inferno": {
-          "offset": -26.5,
-          "rd": 65.3,
-          "n": 6
+          "offset": -46.3,
+          "rd": 52.6,
+          "n": 16
         },
         "mirage": {
-          "offset": -10.7,
-          "rd": 65,
-          "n": 6
+          "offset": -11.8,
+          "rd": 52.3,
+          "n": 16
         },
         "nuke": {
-          "offset": 49.2,
-          "rd": 66.6,
-          "n": 5
+          "offset": 80.6,
+          "rd": 54.5,
+          "n": 14
         },
         "anubis": {
-          "offset": -22.1,
-          "rd": 69.1,
-          "n": 4
+          "offset": -48.6,
+          "rd": 58.2,
+          "n": 11
         },
         "dust2": {
-          "offset": 6.9,
-          "rd": 69.3,
-          "n": 4
+          "offset": 15.3,
+          "rd": 58.5,
+          "n": 10
         },
         "ancient": {
           "offset": -40,
@@ -697,34 +697,34 @@
       "rd": 110,
       "maps": {
         "anubis": {
-          "offset": 2.5,
-          "rd": 70.1,
-          "n": 4
-        },
-        "ancient": {
-          "offset": -27.9,
-          "rd": 69.6,
-          "n": 4
-        },
-        "inferno": {
-          "offset": -10.6,
-          "rd": 60.9,
+          "offset": 9.3,
+          "rd": 60.8,
           "n": 9
         },
+        "ancient": {
+          "offset": -55.5,
+          "rd": 60.1,
+          "n": 9
+        },
+        "inferno": {
+          "offset": -15.6,
+          "rd": 48.3,
+          "n": 21
+        },
         "nuke": {
-          "offset": 11.5,
-          "rd": 76.6,
-          "n": 1
+          "offset": 23.1,
+          "rd": 72.5,
+          "n": 3
         },
         "dust2": {
-          "offset": 22.7,
-          "rd": 66.1,
-          "n": 6
+          "offset": 41.5,
+          "rd": 54.9,
+          "n": 13
         },
         "cache": {
-          "offset": 5.6,
-          "rd": 76.1,
-          "n": 1
+          "offset": 7,
+          "rd": 71.5,
+          "n": 3
         },
         "mirage": {
           "offset": -40,
@@ -803,34 +803,34 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": 4,
-          "rd": 74.5,
-          "n": 2
+          "offset": 9.4,
+          "rd": 66.2,
+          "n": 6
         },
         "dust2": {
-          "offset": 6.9,
-          "rd": 68.2,
-          "n": 5
+          "offset": 13.5,
+          "rd": 54.8,
+          "n": 14
         },
         "nuke": {
-          "offset": -18.2,
-          "rd": 73.6,
-          "n": 2
+          "offset": -41.7,
+          "rd": 64.3,
+          "n": 7
         },
         "inferno": {
-          "offset": 10.9,
-          "rd": 73.1,
-          "n": 2
+          "offset": 24.6,
+          "rd": 63.3,
+          "n": 7
         },
         "ancient": {
-          "offset": 10,
-          "rd": 73.6,
-          "n": 2
+          "offset": 22.9,
+          "rd": 64.3,
+          "n": 7
         },
         "anubis": {
-          "offset": -16.7,
-          "rd": 78.2,
-          "n": 1
+          "offset": -46.2,
+          "rd": 75,
+          "n": 2
         },
         "mirage": {
           "offset": -40,
@@ -856,34 +856,34 @@
       "rd": 60,
       "maps": {
         "nuke": {
-          "offset": -9,
-          "rd": 70.5,
-          "n": 3
+          "offset": -16.5,
+          "rd": 61.3,
+          "n": 8
         },
         "mirage": {
-          "offset": -25.8,
-          "rd": 74.9,
-          "n": 2
+          "offset": -53.3,
+          "rd": 69.1,
+          "n": 4
         },
         "cache": {
-          "offset": 23.1,
-          "rd": 72.7,
-          "n": 3
+          "offset": 44.9,
+          "rd": 65.1,
+          "n": 6
         },
         "ancient": {
-          "offset": -11.5,
-          "rd": 73.7,
-          "n": 2
+          "offset": -22.9,
+          "rd": 66.8,
+          "n": 5
         },
         "dust2": {
-          "offset": 5.7,
-          "rd": 72.3,
-          "n": 3
+          "offset": 11,
+          "rd": 64.4,
+          "n": 7
         },
         "anubis": {
-          "offset": 18,
-          "rd": 76.6,
-          "n": 1
+          "offset": 39.2,
+          "rd": 72.5,
+          "n": 3
         },
         "inferno": {
           "offset": -40,
@@ -909,39 +909,39 @@
       "rd": 60,
       "maps": {
         "nuke": {
-          "offset": -11.3,
-          "rd": 66.4,
-          "n": 5
+          "offset": -21.9,
+          "rd": 50.2,
+          "n": 18
         },
         "mirage": {
-          "offset": -10.3,
-          "rd": 65.3,
-          "n": 6
+          "offset": -19.4,
+          "rd": 48.7,
+          "n": 20
         },
         "cache": {
-          "offset": -5.6,
-          "rd": 64.9,
-          "n": 6
+          "offset": -10.4,
+          "rd": 48.1,
+          "n": 21
         },
         "dust2": {
-          "offset": 25.5,
-          "rd": 63.6,
-          "n": 7
+          "offset": 45.9,
+          "rd": 46.4,
+          "n": 24
         },
         "ancient": {
-          "offset": 27.1,
-          "rd": 63.4,
-          "n": 7
+          "offset": 48.6,
+          "rd": 46.2,
+          "n": 24
         },
         "anubis": {
-          "offset": -33.8,
-          "rd": 68.6,
-          "n": 4
+          "offset": -70,
+          "rd": 53.6,
+          "n": 15
         },
         "inferno": {
-          "offset": 2.9,
-          "rd": 79.5,
-          "n": 0
+          "offset": 9.5,
+          "rd": 78.2,
+          "n": 1
         }
       },
       "sources": [
@@ -962,39 +962,39 @@
       "rd": 60,
       "maps": {
         "anubis": {
-          "offset": -4.4,
-          "rd": 71.5,
-          "n": 3
+          "offset": -7.3,
+          "rd": 65.4,
+          "n": 6
         },
         "mirage": {
-          "offset": 14.3,
-          "rd": 69.6,
-          "n": 4
+          "offset": 23,
+          "rd": 62.5,
+          "n": 8
         },
         "dust2": {
-          "offset": 1.2,
-          "rd": 66.1,
-          "n": 6
+          "offset": 1.9,
+          "rd": 57.7,
+          "n": 11
         },
         "ancient": {
-          "offset": 38.7,
-          "rd": 63.2,
-          "n": 7
+          "offset": 56.2,
+          "rd": 54,
+          "n": 14
         },
         "nuke": {
-          "offset": -58.4,
-          "rd": 69.7,
-          "n": 4
+          "offset": -93.7,
+          "rd": 62.6,
+          "n": 8
         },
         "inferno": {
-          "offset": 26.3,
-          "rd": 65.3,
-          "n": 6
+          "offset": 39.3,
+          "rd": 56.6,
+          "n": 12
         },
         "cache": {
-          "offset": -34.8,
-          "rd": 74.8,
-          "n": 2
+          "offset": -61.5,
+          "rd": 70.6,
+          "n": 3
         }
       },
       "sources": [
@@ -1015,34 +1015,34 @@
       "rd": 60,
       "maps": {
         "dust2": {
-          "offset": 0.8,
-          "rd": 66.4,
-          "n": 5
+          "offset": 1.6,
+          "rd": 47.7,
+          "n": 22
         },
         "anubis": {
-          "offset": 8.8,
-          "rd": 72.4,
-          "n": 3
+          "offset": 22.9,
+          "rd": 58.2,
+          "n": 11
         },
         "mirage": {
-          "offset": 9.1,
-          "rd": 72.5,
-          "n": 3
+          "offset": 23.9,
+          "rd": 58.4,
+          "n": 11
         },
         "inferno": {
-          "offset": 2.7,
-          "rd": 76.4,
-          "n": 1
+          "offset": 8.5,
+          "rd": 68,
+          "n": 5
         },
         "cache": {
-          "offset": -4,
-          "rd": 75.6,
-          "n": 1
+          "offset": -12.2,
+          "rd": 65.8,
+          "n": 6
         },
         "ancient": {
-          "offset": -18.2,
-          "rd": 73.7,
-          "n": 2
+          "offset": -50.3,
+          "rd": 61,
+          "n": 9
         },
         "nuke": {
           "offset": -40,
@@ -1068,39 +1068,39 @@
       "rd": 60,
       "maps": {
         "ancient": {
-          "offset": 54.1,
-          "rd": 64.8,
-          "n": 6
+          "offset": 74,
+          "rd": 58.2,
+          "n": 11
         },
         "mirage": {
-          "offset": -33.6,
-          "rd": 64.3,
-          "n": 7
+          "offset": -45.7,
+          "rd": 57.6,
+          "n": 11
         },
         "inferno": {
-          "offset": -24.5,
-          "rd": 66.4,
-          "n": 5
+          "offset": -34.2,
+          "rd": 60.2,
+          "n": 9
         },
         "cache": {
-          "offset": 5.8,
-          "rd": 67.6,
-          "n": 5
+          "offset": 8.2,
+          "rd": 61.8,
+          "n": 8
         },
         "dust2": {
-          "offset": -15,
-          "rd": 67.6,
-          "n": 5
+          "offset": -21.2,
+          "rd": 61.7,
+          "n": 8
         },
         "nuke": {
-          "offset": -8.1,
-          "rd": 68.5,
-          "n": 4
+          "offset": -11.5,
+          "rd": 62.9,
+          "n": 7
         },
         "anubis": {
-          "offset": 25,
-          "rd": 74.3,
-          "n": 2
+          "offset": 38.7,
+          "rd": 70.9,
+          "n": 3
         }
       },
       "sources": [
@@ -1121,39 +1121,39 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": -18.5,
-          "rd": 66.7,
-          "n": 5
+          "offset": -33.4,
+          "rd": 53.5,
+          "n": 15
         },
         "ancient": {
-          "offset": -0.1,
-          "rd": 66.6,
-          "n": 5
+          "offset": -0.2,
+          "rd": 53.3,
+          "n": 15
         },
         "dust2": {
-          "offset": 35,
-          "rd": 71.8,
-          "n": 3
+          "offset": 72.8,
+          "rd": 61.8,
+          "n": 8
         },
         "mirage": {
-          "offset": -6.2,
-          "rd": 74.1,
-          "n": 2
+          "offset": -13.9,
+          "rd": 66,
+          "n": 6
         },
         "inferno": {
-          "offset": -5.8,
-          "rd": 75.2,
-          "n": 2
+          "offset": -13.5,
+          "rd": 68.4,
+          "n": 4
         },
         "nuke": {
-          "offset": 4.8,
-          "rd": 72.9,
-          "n": 2
+          "offset": 10.3,
+          "rd": 63.7,
+          "n": 7
         },
         "anubis": {
-          "offset": -8.3,
-          "rd": 78.8,
-          "n": 0
+          "offset": -22.2,
+          "rd": 76.7,
+          "n": 1
         }
       },
       "sources": [
@@ -1174,34 +1174,34 @@
       "rd": 60,
       "maps": {
         "inferno": {
-          "offset": -6.9,
-          "rd": 63.1,
-          "n": 7
+          "offset": -8.9,
+          "rd": 57,
+          "n": 12
         },
         "dust2": {
-          "offset": 32.2,
-          "rd": 67.4,
-          "n": 5
+          "offset": 43.8,
+          "rd": 62.2,
+          "n": 8
         },
         "mirage": {
-          "offset": -31.3,
-          "rd": 66.1,
-          "n": 6
+          "offset": -42,
+          "rd": 60.7,
+          "n": 9
         },
         "cache": {
-          "offset": -36.4,
-          "rd": 68.9,
-          "n": 4
+          "offset": -50.3,
+          "rd": 64.2,
+          "n": 7
         },
         "nuke": {
-          "offset": 11.7,
-          "rd": 73.4,
-          "n": 2
+          "offset": 17,
+          "rd": 70.2,
+          "n": 4
         },
         "ancient": {
-          "offset": 37.9,
-          "rd": 72.1,
-          "n": 3
+          "offset": 54.4,
+          "rd": 68.4,
+          "n": 4
         },
         "anubis": {
           "offset": -40,
@@ -1227,34 +1227,34 @@
       "rd": 60,
       "maps": {
         "inferno": {
-          "offset": 11.7,
-          "rd": 68.7,
-          "n": 4
+          "offset": 20.4,
+          "rd": 59.4,
+          "n": 10
         },
         "ancient": {
-          "offset": -39.3,
-          "rd": 64.6,
-          "n": 6
+          "offset": -61.7,
+          "rd": 53.7,
+          "n": 15
         },
         "mirage": {
-          "offset": 7.1,
-          "rd": 66.1,
-          "n": 6
+          "offset": 12,
+          "rd": 55.7,
+          "n": 13
         },
         "nuke": {
-          "offset": -3.7,
-          "rd": 70.3,
-          "n": 4
+          "offset": -7.5,
+          "rd": 61.8,
+          "n": 8
         },
         "anubis": {
-          "offset": 20.7,
-          "rd": 75.2,
-          "n": 2
+          "offset": 41.5,
+          "rd": 70.1,
+          "n": 4
         },
         "cache": {
-          "offset": 12.3,
-          "rd": 71.3,
-          "n": 3
+          "offset": 21.2,
+          "rd": 63.4,
+          "n": 7
         },
         "dust2": {
           "offset": -40,
@@ -1280,34 +1280,34 @@
       "rd": 60,
       "maps": {
         "ancient": {
-          "offset": -25.4,
-          "rd": 65.6,
-          "n": 6
+          "offset": -35.6,
+          "rd": 58.9,
+          "n": 10
         },
         "mirage": {
-          "offset": 58.7,
-          "rd": 55.6,
-          "n": 13
+          "offset": 73.9,
+          "rd": 47.3,
+          "n": 22
         },
         "cache": {
-          "offset": -43.3,
-          "rd": 65.3,
-          "n": 6
+          "offset": -60.3,
+          "rd": 58.4,
+          "n": 10
         },
         "nuke": {
-          "offset": 18.8,
-          "rd": 62.8,
-          "n": 7
+          "offset": 25.5,
+          "rd": 55.4,
+          "n": 13
         },
         "inferno": {
-          "offset": -20.3,
-          "rd": 65.6,
-          "n": 6
+          "offset": -28.4,
+          "rd": 58.8,
+          "n": 10
         },
         "dust2": {
-          "offset": -12.9,
-          "rd": 66,
-          "n": 6
+          "offset": -18.1,
+          "rd": 59.3,
+          "n": 10
         },
         "anubis": {
           "offset": -40,
@@ -1333,34 +1333,34 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": -6.4,
-          "rd": 64.5,
-          "n": 6
+          "offset": -9.4,
+          "rd": 55.6,
+          "n": 13
         },
         "mirage": {
-          "offset": 8.2,
-          "rd": 63.2,
-          "n": 7
+          "offset": 11.9,
+          "rd": 54,
+          "n": 14
         },
         "dust2": {
-          "offset": 18.2,
-          "rd": 60.9,
-          "n": 9
+          "offset": 25.6,
+          "rd": 51.3,
+          "n": 17
         },
         "inferno": {
-          "offset": 34.5,
-          "rd": 67.7,
-          "n": 5
+          "offset": 53.6,
+          "rd": 59.9,
+          "n": 9
         },
         "anubis": {
-          "offset": -26.6,
-          "rd": 67.3,
-          "n": 5
+          "offset": -41,
+          "rd": 59.3,
+          "n": 10
         },
         "nuke": {
-          "offset": -37.1,
-          "rd": 72.3,
-          "n": 3
+          "offset": -62.4,
+          "rd": 66.6,
+          "n": 5
         },
         "ancient": {
           "offset": -40,
@@ -1386,39 +1386,39 @@
       "rd": 60,
       "maps": {
         "mirage": {
-          "offset": 8.1,
-          "rd": 57.6,
-          "n": 11
+          "offset": 10.6,
+          "rd": 48.9,
+          "n": 20
         },
         "dust2": {
-          "offset": 49.4,
-          "rd": 57.1,
-          "n": 12
+          "offset": 64,
+          "rd": 48.3,
+          "n": 21
         },
         "ancient": {
-          "offset": -74,
-          "rd": 58.8,
-          "n": 10
+          "offset": -97.8,
+          "rd": 50.2,
+          "n": 19
         },
         "inferno": {
-          "offset": 26.1,
-          "rd": 62.2,
-          "n": 8
+          "offset": 35.8,
+          "rd": 54.1,
+          "n": 14
         },
         "nuke": {
-          "offset": -15.2,
-          "rd": 62.5,
-          "n": 8
+          "offset": -20.9,
+          "rd": 54.5,
+          "n": 14
         },
         "cache": {
-          "offset": 9.4,
-          "rd": 60.4,
-          "n": 9
+          "offset": 12.6,
+          "rd": 51.9,
+          "n": 16
         },
         "anubis": {
-          "offset": -10,
-          "rd": 78.7,
-          "n": 0
+          "offset": -17.7,
+          "rd": 77.8,
+          "n": 1
         }
       },
       "sources": [
@@ -1439,34 +1439,34 @@
       "rd": 60,
       "maps": {
         "cache": {
-          "offset": 3.1,
-          "rd": 66.2,
-          "n": 6
+          "offset": 4.7,
+          "rd": 58.3,
+          "n": 11
         },
         "mirage": {
-          "offset": 8.8,
-          "rd": 63.9,
-          "n": 7
+          "offset": 12.7,
+          "rd": 55.3,
+          "n": 13
         },
         "dust2": {
-          "offset": 5.7,
-          "rd": 66.5,
-          "n": 5
+          "offset": 8.6,
+          "rd": 58.6,
+          "n": 10
         },
         "inferno": {
-          "offset": -56.3,
-          "rd": 63.9,
-          "n": 7
+          "offset": -81.2,
+          "rd": 55.3,
+          "n": 13
         },
         "nuke": {
-          "offset": 9.8,
-          "rd": 68.7,
-          "n": 4
+          "offset": 15.1,
+          "rd": 61.6,
+          "n": 8
         },
         "anubis": {
-          "offset": 32,
-          "rd": 65.2,
-          "n": 6
+          "offset": 47.1,
+          "rd": 57,
+          "n": 12
         },
         "ancient": {
           "offset": -40,
@@ -1492,34 +1492,34 @@
       "rd": 60,
       "maps": {
         "mirage": {
-          "offset": -13.6,
-          "rd": 61.3,
-          "n": 8
+          "offset": -18.8,
+          "rd": 52.4,
+          "n": 16
         },
         "dust2": {
-          "offset": -25.3,
-          "rd": 66.1,
-          "n": 6
+          "offset": -37.4,
+          "rd": 58.4,
+          "n": 11
         },
         "ancient": {
-          "offset": 20.4,
-          "rd": 63.6,
-          "n": 7
+          "offset": 29,
+          "rd": 55.1,
+          "n": 13
         },
         "nuke": {
-          "offset": 29.9,
-          "rd": 66.9,
-          "n": 5
+          "offset": 44.7,
+          "rd": 59.3,
+          "n": 10
         },
         "cache": {
-          "offset": -8.3,
-          "rd": 70.2,
-          "n": 4
+          "offset": -13,
+          "rd": 63.9,
+          "n": 7
         },
         "anubis": {
-          "offset": -3,
-          "rd": 68.2,
-          "n": 5
+          "offset": -4.6,
+          "rd": 61.1,
+          "n": 9
         },
         "inferno": {
           "offset": -40,
@@ -1545,34 +1545,34 @@
       "rd": 60,
       "maps": {
         "ancient": {
-          "offset": -8.7,
-          "rd": 63.7,
-          "n": 7
+          "offset": -11.7,
+          "rd": 57,
+          "n": 12
         },
         "mirage": {
-          "offset": 10.7,
-          "rd": 57.8,
-          "n": 11
+          "offset": 13.6,
+          "rd": 50.3,
+          "n": 18
         },
         "nuke": {
-          "offset": 51.5,
-          "rd": 68.8,
-          "n": 4
+          "offset": 73.4,
+          "rd": 63.5,
+          "n": 7
         },
         "dust2": {
-          "offset": -58.2,
-          "rd": 66.9,
-          "n": 5
+          "offset": -81.1,
+          "rd": 61,
+          "n": 9
         },
         "anubis": {
-          "offset": 3.9,
-          "rd": 66.9,
-          "n": 5
+          "offset": 5.5,
+          "rd": 60.9,
+          "n": 9
         },
         "cache": {
-          "offset": 1,
-          "rd": 70.8,
-          "n": 3
+          "offset": 1.5,
+          "rd": 66.1,
+          "n": 6
         },
         "inferno": {
           "offset": -40,
@@ -1598,34 +1598,34 @@
       "rd": 60,
       "maps": {
         "dust2": {
-          "offset": -0.4,
-          "rd": 61,
-          "n": 9
+          "offset": -0.6,
+          "rd": 52.9,
+          "n": 15
         },
         "ancient": {
-          "offset": -5.3,
-          "rd": 66,
-          "n": 6
+          "offset": -7.6,
+          "rd": 59,
+          "n": 10
         },
         "anubis": {
-          "offset": 13.3,
-          "rd": 66,
-          "n": 6
+          "offset": 19,
+          "rd": 59,
+          "n": 10
         },
         "mirage": {
-          "offset": -4.6,
-          "rd": 61.8,
-          "n": 8
+          "offset": -6.2,
+          "rd": 53.8,
+          "n": 15
         },
         "inferno": {
-          "offset": -6.5,
-          "rd": 73.8,
-          "n": 2
+          "offset": -10.4,
+          "rd": 69.8,
+          "n": 4
         },
         "nuke": {
-          "offset": 3.8,
-          "rd": 74.7,
-          "n": 2
+          "offset": 6.2,
+          "rd": 71.3,
+          "n": 3
         },
         "cache": {
           "offset": -40,
@@ -1651,34 +1651,34 @@
       "rd": 60,
       "maps": {
         "mirage": {
-          "offset": 26.4,
-          "rd": 60.4,
-          "n": 9
+          "offset": 37.4,
+          "rd": 50,
+          "n": 19
         },
         "dust2": {
-          "offset": -12.1,
-          "rd": 61.7,
-          "n": 8
+          "offset": -17.4,
+          "rd": 51.6,
+          "n": 17
         },
         "inferno": {
-          "offset": -37.7,
-          "rd": 69.5,
-          "n": 4
+          "offset": -61.9,
+          "rd": 61.8,
+          "n": 8
         },
         "cache": {
-          "offset": 40.3,
-          "rd": 72.8,
-          "n": 2
-        },
-        "ancient": {
-          "offset": -28.1,
-          "rd": 66.5,
+          "offset": 70.6,
+          "rd": 67,
           "n": 5
         },
+        "ancient": {
+          "offset": -43.8,
+          "rd": 57.6,
+          "n": 11
+        },
         "nuke": {
-          "offset": 14,
-          "rd": 74.3,
-          "n": 2
+          "offset": 25.3,
+          "rd": 69.3,
+          "n": 4
         },
         "anubis": {
           "offset": -40,

@@ -60,19 +60,26 @@ rating itself stays the VRS prior. Each part has a neutral value, so each can be
 
 **Evidence for v0.3.0's values (2026-11-29).** `scripts/backtest.ts` predicts every map two history
 teams played against each other from 2026-09-21 on (295 maps) from only the 90 days before it, with
-each team's VRS points from the last standings Valve published before the match (the map is given:
-this tests ratings and offsets, not the veto). Brier: rating gap only 0.274; v0.2-style flat
-top-50 counts 0.283; each part on its own improves on flat counts (opponent strength 0.282, recency
-0.280, online 0.282, lineup 0.282), all four 0.279. Two findings beyond v0.3: on these maps the VRS
-gap is too steep (Brier falls to 0.249 at a quarter of today's `perVrsPoint`), and map offsets from
-three months of maps do not beat no offsets. Neither carries over to the Major: replays with a
-flatter VRS gap scored Stage 2 at 0.225 against 0.193 (21 matches), so both existing weights stay
-(a backtest on whole series is open in `docs/roadmap.md`). Replays (Stage 1, 33 matches; Stage 2,
-21): v0.2.0 0.241 and 0.193, all four parts 0.241 and 0.195, with more of the played maps foreseen
-(Stage 2: 26.7% against 24.9%, Bo1 top map 8 against 6 of 20). A cold-start penalty of 25 scored
-Stage 1 at 0.245 (little-data teams did better than their ratings there, not worse), so it stays 0.
-A grid over half-life (30-120 days), online weight and lineup weight moved Brier by less than 0.003;
-v0.3.0 takes the middle (45 days, 0.5, 0.5).
+each team's and opponent's VRS points from the last standings Valve published before the match (the
+map is given: this tests ratings and offsets, not the veto). Weights are scaled to average 1, so
+they set how much each map counts against the others while the shrinkage still sees the real number
+of maps (as with v0.2). Brier: rating gap only 0.274; v0.2-style flat top-50 counts 0.283; flat
+counts over all opponents 0.283; with opponent strength, online weight or lineup weight 0.282-0.283;
+recency alone 0.283; all four 0.282. So the four parts are about neutral on single maps. Two
+findings beyond v0.3: on these maps the VRS gap is too steep (Brier falls to 0.249 at a quarter of
+today's `perVrsPoint`), and three months of map offsets do not beat no offsets (more shrinkage
+helps). Neither carries over to the Major: replays with a flatter VRS gap scored Stage 2 at 0.225
+against 0.193 (21 matches), so both existing weights stay (a series backtest is open in
+`docs/roadmap.md`). Replays (Stage 1, 33 matches; Stage 2, 21): v0.2.0 0.241 and 0.193, v0.3.0
+0.238 and 0.196; Bo1 top map in Stage 2 8 against 6 of 20; level within noise. A cold-start
+penalty of 25 scored Stage 1 worse (0.245 against 0.241 in a first run; little-data teams did
+better than their ratings there), so it stays 0. `unrankedPoints` is 500: the weakest ranked
+opponent in the histories has 522 VRS points, so an unranked one counts as weaker. A grid over
+half-life (30-120 days), online and lineup weight moved Brier by less than 0.003; v0.3.0 takes the
+middle (45 days, 0.5, 0.5). v0.3.0 is an experiment: about level with v0.2.0, run in Stage 3 with
+v0.2.0 alongside for a fair head-to-head. Known limit: lineups come from the registry's dated
+rosters; a team whose roster has only four dated players, or a change after 2026-11-21, keeps the
+older lineup date.
 
 ### Map win probability
 
