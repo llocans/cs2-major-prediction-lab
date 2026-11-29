@@ -115,6 +115,43 @@
         "retrievedAt": "2026-11-28",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "stageId": "stage-2",
+      "round": 4,
+      "pairings": [
+        {
+          "teamA": "1win",
+          "teamB": "nemiga"
+        },
+        {
+          "teamA": "astralis",
+          "teamB": "the-mongolz"
+        },
+        {
+          "teamA": "nip",
+          "teamB": "navi"
+        },
+        {
+          "teamA": "liquid",
+          "teamB": "mibr"
+        },
+        {
+          "teamA": "flyquest",
+          "teamB": "eternal-fire"
+        },
+        {
+          "teamA": "100-thieves",
+          "teamB": "parivision"
+        }
+      ],
+      "seenAt": "2026-11-29T13:47:04.240Z",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476788)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
