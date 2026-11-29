@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T08:02:04.293Z",
-  "reason": "log-result stage-2-r3-liquid-navi",
+  "asOf": "2026-11-29T08:17:04.297Z",
+  "reason": "log-result stage-2-r3-flyquest-the-mongolz",
   "teams": {
     "nip": {
       "rating": 1578.6,
@@ -693,8 +693,8 @@
       ]
     },
     "flyquest": {
-      "rating": 1517.5,
-      "rd": 88.3,
+      "rating": 1499.1,
+      "rd": 85.7,
       "maps": {
         "dust2": {
           "offset": 42.7,
@@ -707,9 +707,9 @@
           "n": 2
         },
         "inferno": {
-          "offset": 10.2,
-          "rd": 76.9,
-          "n": 1
+          "offset": 1.7,
+          "rd": 74.1,
+          "n": 2
         }
       },
       "sources": [
@@ -1135,13 +1135,13 @@
       ]
     },
     "the-mongolz": {
-      "rating": 1532.5,
-      "rd": 58.6,
+      "rating": 1540.6,
+      "rd": 57.8,
       "maps": {
         "inferno": {
-          "offset": -5,
-          "rd": 56.6,
-          "n": 12
+          "offset": -3,
+          "rd": 55.4,
+          "n": 13
         },
         "mirage": {
           "offset": -54.3,

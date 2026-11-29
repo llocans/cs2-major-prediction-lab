@@ -1434,6 +1434,35 @@
         "retrievedAt": "2026-11-29",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r3-flyquest-the-mongolz",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "the-mongolz",
+      "teamB": "flyquest",
+      "format": "bo1",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 8,
+          "sides": {
+            "aCt": 9,
+            "aT": 4,
+            "bCt": 5,
+            "bT": 3,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "the-mongolz",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476660)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
