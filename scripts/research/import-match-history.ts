@@ -20,7 +20,7 @@ import {
   TeamRegistry,
 } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
-import { globalStandings } from '../lib/vrs.ts'
+import { globalStandings, nameKey as key, vrsLookup } from '../lib/vrs.ts'
 
 const [input, from, to, vrsDate] = process.argv.slice(2)
 const isDate = (value: string | undefined) => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '')
@@ -34,9 +34,6 @@ const windowFrom = from as string
 const windowTo = to as string
 const standingsDate = vrsDate as string
 
-/** Lower case, letters and digits only: "Natus Vincere" and "natus-vincere" meet. */
-const key = (name: string) => name.toLowerCase().replaceAll(/[^a-z0-9]/g, '')
-
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
 const teamByName = new Map<string, string>()
 for (const team of registry.teams) {
@@ -44,18 +41,10 @@ for (const team of registry.teams) {
     if (name) teamByName.set(key(name), team.id)
   }
 }
-// The first (highest) entry wins when an organization has several rosters listed.
-const vrsByName = new Map<string, { rank: number; points: number }>()
-for (const row of globalStandings(standingsDate)) {
-  if (!vrsByName.has(key(row.name))) vrsByName.set(key(row.name), row)
-}
+const lookup = vrsLookup(globalStandings(standingsDate))
 const vrsOf = (opponent: string, teamId: string | undefined) => {
   const own = registry.teams.find((t) => t.id === teamId)
-  for (const name of [opponent, own?.vrsName, own?.name]) {
-    const found = name ? vrsByName.get(key(name)) : undefined
-    if (found) return { rank: found.rank, points: found.points }
-  }
-  return undefined
+  return lookup(opponent, own?.vrsName, own?.name)
 }
 
 // Map names as HLTV writes them, to map IDs from the event configs' map pools.

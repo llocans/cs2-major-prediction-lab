@@ -37,6 +37,87 @@ Per team and map, an `offset` from the team rating, with its own `rd` and sample
 - Modifiers (`data/model/modifiers.json`) add `delta` to a team (or one map), clamped to
   ±`modifiers.maxAbs`, and only until `expires`.
 
+### Rating build (v0.3.0 on)
+
+A version with `ratingBuild` takes its map offsets from the per-map team histories in
+`data/teams/matches/` (`engine/ratings/history-strength.ts`) instead of the flat map stats. The
+rating itself stays the VRS prior. Each part has a neutral value, so each can be switched off alone:
+
+- **Weight per map:** `0.5^(age / halfLifeDays)` (age in days before the window end) ×
+  `onlineWeight` for an online map × `oldLineupWeight` for a map played before the team's current
+  lineup was complete (the latest join date of its current players in `registry.json`; stand-ins and
+  coaches do not count). `maxOpponentRank` drops maps against teams ranked worse (v0.2's map stats
+  used the top 50 only).
+- **Residual per map:** won (1) or lost (0) minus what was expected: with `opponentStrength` the
+  win chance from the two teams' VRS points (an opponent missing from the standings counts as
+  `unrankedPoints`), else the team's own weighted win rate.
+- **Offset:** (mean residual on the map − mean residual over all maps) × `4·scale/ln10` (rating
+  points per unit of win chance near 50%), × `W/(W + shrinkMaps)` with `W` the map's total weight,
+  clamped to ±`maxOffset`; `rd_map = newMapRd × sqrt(shrinkMaps / (W + shrinkMaps))`. The unplayed
+  map rule is the same as above.
+- **Cold-start penalty:** `coldStartPenalty` rating points off a team with fewer than
+  `coldStartSeries` tier-1 series (0 = off).
+- **Round margins (v0.4.0 on):** with `roundMargin`, each map's residual (and form step) is
+  multiplied by the rating update's margin factor `1 + roundDiffWeight·(diff/13 − 0.5)`, so 13-2
+  counts more than 13-11.
+- **Form since the VRS date (v0.4.0 on):** the VRS points are from the standings date of the form
+  tables (2026-11-02 for PGL Singapore), so later results are missing from the prior. With
+  `formK`, the team's maps from that date to the window end move its rating in date order like a
+  live update: `formK × (result − expected) × margin`, expected from its running rating against
+  the opponent's VRS prior (`formDelta`).
+
+**Evidence for v0.3.0's values (2026-11-29).** `scripts/backtest.ts` predicts every map two history
+teams played against each other from 2026-09-21 on (295 maps) from only the 90 days before it, with
+each team's and opponent's VRS points from the last standings Valve published before the match (the
+map is given: this tests ratings and offsets, not the veto). Weights are scaled to average 1, so
+they set how much each map counts against the others while the shrinkage still sees the real number
+of maps (as with v0.2). Brier: rating gap only 0.274; v0.2-style flat top-50 counts 0.283; flat
+counts over all opponents 0.283; with opponent strength, online weight or lineup weight 0.282-0.283;
+recency alone 0.283; all four 0.282. So the four parts are about neutral on single maps. Two
+findings beyond v0.3: on these maps the VRS gap is too steep (Brier falls to 0.249 at a quarter of
+today's `perVrsPoint`), and three months of map offsets do not beat no offsets (more shrinkage
+helps). Neither carries over to the Major: replays with a flatter VRS gap scored Stage 2 at 0.225
+against 0.193 (21 matches), so both existing weights stay (a series backtest is open in
+`docs/roadmap.md`). Replays (Stage 1, 33 matches; Stage 2, 21): v0.2.0 0.241 and 0.193, v0.3.0
+0.238 and 0.196; Bo1 top map in Stage 2 8 against 6 of 20; level within noise. A cold-start
+penalty of 25 scored Stage 1 worse (0.245 against 0.241 in a first run; little-data teams did
+better than their ratings there), so it stays 0. `unrankedPoints` is 500: the weakest ranked
+opponent in the histories has 522 VRS points, so an unranked one counts as weaker. A grid over
+half-life (30-120 days), online and lineup weight moved Brier by less than 0.003; v0.3.0 takes the
+middle (45 days, 0.5, 0.5). v0.3.0 is level with v0.2.0, not better. Known limit: lineups come from the registry's dated
+rosters; a team whose roster has only four dated players, or a change after 2026-11-21, keeps the
+older lineup date.
+
+**Evidence for v0.4.0 (2026-11-29).** `scripts/backtest.ts --v04` (maps) and `--v04 --series`
+(116 series between history teams since 2026-09-21, grouped from the maps, format from the
+winner's map wins; each simulated with the Major's veto rules over every veto and only earlier
+data; veto habits off, as their shares cover the whole window) score each candidate, and Stage 1
+and 2 replays score it on the Major. Form counts maps after the standings date (that day may
+already be in the VRS points). Brier:
+
+| | Series (116) | Maps (295) | Stage 1 (33) | Stage 2 (21) | Major (54) |
+|---|---|---|---|---|---|
+| v0.2.0 | 0.303 | 0.283 | 0.241 | 0.193 | 0.2223 |
+| v0.3.0 | 0.303 | 0.282 | 0.238 | 0.196 | 0.2217 |
+| v0.3 + round margins | 0.303 | 0.282 | | | |
+| **v0.4.0** (+ form k 16, margins) | **0.295** | **0.278** | 0.245 | 0.187 | 0.2224 |
+| form k 24, margins | 0.291 | 0.277 | 0.249 | 0.185 | 0.2241 |
+| form k 32, margins | 0.288 | 0.276 | 0.253 | 0.183 | 0.2258 |
+| slope 0.5, form k 32, margins | 0.279 | 0.272 | | | |
+| slope 0.4, form k 32, margins | 0.272 | 0.268 | | | |
+
+Form since the VRS date is the new input that helps on every history test, at every VRS slope;
+round margins add a little; map offsets stay about neutral. On the Major the picture is split:
+form makes Stage 1 worse (0.245 against 0.241; Stage 1 had many teams with little tier-1 data) and
+Stage 2 better (0.187 against 0.193), and a stronger step widens both. A flatter VRS slope and a
+stronger form step win the history sets (top-24 teams against each other, where the VRS favourite
+won 53% of series) but lost on the Major in earlier runs (Stage 2 0.197-0.209), so v0.4.0 keeps
+the slope (no existing weight changes) and takes the form step that is level on the Major (0.2224
+against 0.2223 over 54 matches; v0.2.0, v0.3.0 and v0.4.0 all within noise) and better on the
+history sets: rule 7's test (no harm on the finished stages, the old versions alongside). With
+form, NAVI (IEM Beijing winners) rose 40 points and The MongolZ 33; PARIVISION fell 34 and Legacy
+33; teams without maps after 2026-11-02 did not move.
+
 ### Map win probability
 
 `Δ = (r_A + off_A,m + mod_A) − (r_B + off_B,m + mod_B)`
@@ -165,7 +246,10 @@ The Bo5 grand-final veto is unverified for PGL Singapore (`veto.bo5.unverified`;
 
 Each stage runs on one model version and may score older versions next to it on the same matches
 (`docs/core/model-principles.md`, rule 7: a new input starts with a new stage, next to the old
-version). Stage 1 of PGL Singapore is the test run of v0.1.0.
+version). Stage 1 of PGL Singapore is the test run of v0.1.0; Stage 2 runs v0.2.0; Stage 3 and the
+playoffs run v0.4.0 (rating build from match histories with form since the VRS date and round
+margins, rating set `0.4`), with v0.2.0, v0.3.0 (rating set `0.3`) and v0.1.0 scored alongside. `params.json` is the latest version, which is not always the one a
+stage runs on.
 
 - `data/model/params.json` is the latest version; `data/model/archive/<version>.json` keeps every
   older version a stage still runs on or scores alongside. The event config names them per stage:
@@ -217,7 +301,7 @@ set of rules.
 **Fixed for the whole stage**
 
 - **Model version:** the stage's `model` in the event config (Stage 2: v0.2, with v0.1 scored
-  alongside). A new version needs its own stage ("Model versions" above).
+  alongside; Stage 3 and the playoffs: v0.4, with v0.2, v0.3 and v0.1 scored alongside). A new version needs its own stage ("Model versions" above).
 - **Pick rule and slip rule:** the stage's `marketRule` (minimum edge, little-data skip, `slips`).
   `npm run validate` refuses a stage with market odds but no rule.
 - **Saved predictions:** one snapshot per round (and one per alongside version), saved before the

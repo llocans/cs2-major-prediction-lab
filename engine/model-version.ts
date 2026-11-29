@@ -106,17 +106,23 @@ export function eventRatingSets(
 
 /**
  * Versions in the same rating set share one ratings file, so they must rate teams the same way:
- * same scale, prior, map strength and update rules. They may differ in how a match is predicted
+ * same scale, prior, map strength, update rules and rating build. They may differ in how a match is predicted
  * from those ratings (veto, simulation, confidence). A version that rates teams differently needs
  * its own `ratingSet`.
  */
 export function assertSharedRatingRules(a: ModelParams, b: ModelParams): void {
   const rules = (p: ModelParams) =>
-    JSON.stringify({ scale: p.scale, prior: p.prior, maps: p.maps, update: p.update })
+    JSON.stringify({
+      scale: p.scale,
+      prior: p.prior,
+      maps: p.maps,
+      update: p.update,
+      ratingBuild: p.ratingBuild,
+    })
   if (rules(a) !== rules(b)) {
     throw new Error(
       `Model ${b.version} cannot share a ratings file with ${a.version}: their rating rules ` +
-        'differ (scale, prior, maps or update); give one of them its own ratingSet',
+        'differ (scale, prior, maps, update or ratingBuild); give one of them its own ratingSet',
     )
   }
 }

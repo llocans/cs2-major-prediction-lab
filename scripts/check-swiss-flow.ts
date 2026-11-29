@@ -22,6 +22,7 @@ import {
   type SwissStage,
   TeamRegistry,
 } from '../data/schemas/index.ts'
+import { DEFAULT_RATING_SET } from '../engine/model-version.ts'
 import { playSwissRounds } from '../engine/simulate-swiss.ts'
 import { swissMatchFormat } from '../engine/swiss/format.ts'
 import { pairRound } from '../engine/swiss/pairing.ts'
@@ -31,6 +32,7 @@ import type { Pairing, SwissMatch } from '../engine/swiss/types.ts'
 import { advanceStage, isSwissStageFinished, isSwissStageSeeded } from './lib/advance.ts'
 import { storedDraw } from './lib/draw-store.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
+import { loadEventRatingSets } from './lib/model-versions.ts'
 import { applySwissPage, convertOptions } from './lib/poll-stage.ts'
 import { loadPrior, loadRatings, ratingsHistoryPath } from './lib/ratings-store.ts'
 import { enterTempCopy, resetEventProgress } from './lib/temp-copy.ts'
@@ -394,5 +396,22 @@ check(
   existsSync(ratingsHistoryPath(alongsideSnapshot.ratingsAsOf, ALONGSIDE)),
   "alongside snapshots read the alongside set's ratings",
 )
+// Every rating set the event's config uses (a released version's own set too) took every result,
+// and every Swiss stage saved round 1 snapshots for each version it scores alongside.
+for (const [set] of loadEventRatingSets(readJson(`${dir}/config.json`, EventConfig))) {
+  if (set === DEFAULT_RATING_SET) continue
+  check(
+    loadRatings(set).applied?.join() === allLogged.map((m) => m.id).join(),
+    `rating set ${set} applied all ${allLogged.length} results in order`,
+  )
+}
+for (const stage of swissStages) {
+  for (const version of stage.id === 'stage-2' ? [ALONGSIDE] : (stage.model?.alongside ?? [])) {
+    check(
+      existsSync(`${dir}/snapshots/alongside/${version}/${stage.id}-r1.json`),
+      `${stage.name}: round 1 snapshot of ${version} (scored alongside)`,
+    )
+  }
+}
 console.log(failures === 0 ? 'All Swiss flow checks passed.' : `${failures} check(s) failed.`)
 process.exit(failures === 0 ? 0 : 1)

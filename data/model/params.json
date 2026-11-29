@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.0",
+  "version": "0.4.0",
+  "ratingSet": "0.4",
   "scale": 400,
   "prior": {
     "base": 1500,
@@ -16,6 +17,20 @@
     "newMapRd": 80,
     "unplayedPenalty": 40,
     "unplayedMinMaps": 15
+  },
+  "ratingBuild": {
+    "window": {
+      "from": "2026-08-21",
+      "to": "2026-11-21"
+    },
+    "halfLifeDays": 45,
+    "opponentStrength": true,
+    "unrankedPoints": 500,
+    "onlineWeight": 0.5,
+    "oldLineupWeight": 0.5,
+    "coldStartPenalty": 0,
+    "roundMargin": true,
+    "formK": 16
   },
   "update": {
     "k": 24,
