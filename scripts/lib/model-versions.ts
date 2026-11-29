@@ -58,11 +58,12 @@ export function loadStageVersions(config: EventConfig, stageId: string): StageVe
 
 /**
  * Every rating set the event uses, each with a version to update it with; `firstStage`'s own set
- * comes first.
+ * comes first. With a `firstStage`, another stage's broken `model` is a warning, not an error.
  */
 export function loadEventRatingSets(
   config: EventConfig,
   firstStage?: string,
 ): Map<string, ModelParams> {
-  return eventRatingSets(config.stages, latestParams(), allParams(), firstStage)
+  const warn = firstStage ? (message: string) => console.warn(message) : undefined
+  return eventRatingSets(config.stages, latestParams(), allParams(), firstStage, warn)
 }

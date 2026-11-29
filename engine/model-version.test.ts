@@ -90,4 +90,17 @@ describe('rating sets', () => {
       DEFAULT_RATING_SET,
     ])
   })
+
+  it('reports, not throws, a broken later stage while another stage logs results', () => {
+    const stages = [
+      { id: 's2', model: { version: '2.0.0' } },
+      { id: 's3', model: { version: '9.9.9' } },
+    ]
+    const problems: string[] = []
+    const sets = eventRatingSets(stages, v2, all, 's2', (m) => problems.push(m))
+    expect([...sets.keys()]).toEqual([DEFAULT_RATING_SET])
+    expect(problems).toEqual([expect.stringMatching(/^s3: .*9\.9\.9/)])
+    expect(() => eventRatingSets(stages, v2, all, 's3', () => {})).toThrow(/9\.9\.9/)
+    expect(() => eventRatingSets(stages, v2, all)).toThrow(/9\.9\.9/)
+  })
 })

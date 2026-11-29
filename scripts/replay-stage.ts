@@ -1,9 +1,10 @@
 /**
  * Replays a stage's saved rounds with one or more model versions and scores them on the real
  * results. Each round starts from what the model knew before it: the ratings each version had then
- * (its rating set's history file for the saved snapshot or its alongside snapshot; for a named set
- * with neither, its prior with every result logged before the round applied), the results of
- * earlier rounds, the modifiers that existed that day and the round's real draw. Writes nothing. Modifiers count from their `createdAt` day; one edited or
+ * (its rating set's history file for the saved snapshot or its own alongside snapshot; else the
+ * default set's last history file before the snapshot, or a named set's prior with every result
+ * logged before the round applied, in results.json order), the results of earlier rounds, the
+ * modifiers that existed that day and the round's real draw. Writes nothing. Modifiers count from their `createdAt` day; one edited or
  * deleted since is replayed as it is now (modifiers.json keeps no history).
  *
  * Usage: node scripts/replay-stage.ts <event-id> <stage-id> [version ...] [--matches]
@@ -11,7 +12,7 @@
  * numbers back: match odds within about 1 pp for snapshots made before 2026-11-25 (their match
  * odds were counted from the runs), team odds within the sampling noise.
  */
-import { existsSync, globSync } from 'node:fs'
+import { existsSync, globSync, readdirSync } from 'node:fs'
 import type { MapId } from '../data/schemas/common.ts'
 import {
   EventConfig,
@@ -23,7 +24,7 @@ import {
   type SwissStage,
 } from '../data/schemas/index.ts'
 import { buildMatchModel } from '../engine/match-model.ts'
-import { ratingSetOf } from '../engine/model-version.ts'
+import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
 import { predictStage } from '../engine/predict.ts'
 import { catchUpRatings } from '../engine/ratings/catch-up.ts'
 import { mapSlotChances } from '../engine/series.ts'
@@ -31,7 +32,7 @@ import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
 import { loadVetoStats } from './lib/event-context.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { loadParams, loadStageVersions } from './lib/model-versions.ts'
-import { loadPrior, ratingsHistoryPath } from './lib/ratings-store.ts'
+import { loadPrior, ratingSetPaths, ratingsHistoryPath } from './lib/ratings-store.ts'
 
 const args = process.argv.slice(2)
 const showMatches = args.includes('--matches')
@@ -241,6 +242,18 @@ function ratingsBefore(
     `${stageId}-r${snapshot.beforeRound}.json`,
   )
   if (existsSync(own)) return fromHistory(readJson(own, Snapshot).ratingsAsOf, set)
+  if (set === DEFAULT_RATING_SET) {
+    // The default set writes a history file with every update: take the last one before the
+    // snapshot (file names sort by time).
+    const stamp = ratingsHistoryPath(snapshot.createdAt).split('/').at(-1) ?? ''
+    const dir = ratingSetPaths().historyDir
+    const earlier = readdirSync(dir)
+      .filter((file) => file.endsWith('.json') && file <= stamp)
+      .sort()
+      .at(-1)
+    if (!earlier) throw new Error(`R${snapshot.beforeRound}: no default ratings before ${stamp}`)
+    return readJson(`${dir}/${earlier}`, Ratings)
+  }
   const first = allResults.findIndex(
     (m) => m.stageId === stageId && m.round === snapshot.beforeRound,
   )

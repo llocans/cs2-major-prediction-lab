@@ -42,7 +42,11 @@ const eventId = args[0]
 const modelAt = args.indexOf('--model')
 const version = modelAt === -1 ? undefined : args[modelAt + 1]
 const force = args.includes('--force')
-if (!eventId || eventId.startsWith('--') || (modelAt !== -1 && !version)) {
+if (
+  !eventId ||
+  eventId.startsWith('--') ||
+  (modelAt !== -1 && (!version || version.startsWith('--')))
+) {
   console.error('Usage: node scripts/build-ratings.ts <event-id> [--model <version>] [--force]')
   process.exit(1)
 }

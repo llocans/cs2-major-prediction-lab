@@ -182,10 +182,12 @@ version). Stage 1 of PGL Singapore is the test run of v0.1.0.
   differ only in what turns ratings into a prediction: veto, simulation, confidence. A version that
   rates teams differently gets its own set in `data/ratings/sets/<set>/`: `prior.json` (its
   pre-event build), `current.json` and `history/`. A named set lists the results it has applied
-  (`applied`), and the poller applies every logged result it has not, after the default set's
-  update, so a set that missed a poll catches up on the next one. A failure in a set used only
-  alongside is reported and never stops the poller; the stage's own set and the default set must
-  update. `build-ratings.ts <event>` builds every set the event uses (`--model <version>`: that
+  (`applied`), and the poller applies every logged result it has not (after the default set's
+  update, which cannot catch up and so goes first), so a set that missed a poll catches up on the
+  next one. A failure in a set used only alongside is reported and never stops the poller, and its
+  version's alongside snapshot is skipped while the set is behind (snapshots are never edited); the
+  stage's own set and the default set must update. Another stage's broken `model` entry is a
+  warning while results are logged. `build-ratings.ts <event>` builds every set the event uses (`--model <version>`: that
   version's set only); for a named set it is the prior with every logged result applied in order,
   so a set started mid-event holds the same results as the default set. Snapshots, `simulate.ts`,
   `replay-stage.ts` and the site read the ratings of the version they show. A replay of a version

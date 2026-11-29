@@ -72,20 +72,30 @@ export function assertRatingSets(all: readonly ModelParams[]): void {
 /**
  * Every rating set an event uses (each stage's own version and its alongside versions), with one
  * version of each set to update it with (versions in a set share their rating rules). `first`
- * puts that stage's own set first, so a caller can treat it strictly.
+ * puts that stage's own set first. With `onProblem`, another stage whose `model` is misconfigured
+ * is reported and skipped instead of throwing, so it cannot stop results for `first`.
  */
 export function eventRatingSets(
   stages: ReadonlyArray<{ id: string; model?: StageModel | undefined }>,
   latest: ModelParams,
   all: readonly ModelParams[],
   first?: string,
+  onProblem?: (message: string) => void,
 ): Map<string, ModelParams> {
   const sets = new Map<string, ModelParams>()
   const ordered = first
     ? [...stages].sort((a, b) => Number(b.id === first) - Number(a.id === first))
     : stages
   for (const stage of ordered) {
-    const { main, alongside } = stageVersions(stage, latest, all)
+    let versions: StageVersions
+    try {
+      versions = stageVersions(stage, latest, all)
+    } catch (error) {
+      if (!onProblem || stage.id === first) throw error
+      onProblem(`${stage.id}: its rating sets are skipped (${String(error)})`)
+      continue
+    }
+    const { main, alongside } = versions
     for (const params of [main, ...alongside]) {
       const set = ratingSetOf(params)
       if (!sets.has(set)) sets.set(set, params)
