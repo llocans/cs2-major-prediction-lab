@@ -3,6 +3,7 @@ import { BookmakerOdds, LocalMarketOdds } from './bookmaker-odds.ts'
 import { EventDraw } from './draw.ts'
 import { EventConfig } from './event-config.ts'
 import { EventTeams } from './event-teams.ts'
+import { TeamMatchHistory } from './match-history.ts'
 import { ModelParams, Modifiers, Ratings } from './model.ts'
 import { EventResults } from './results.ts'
 import { EventSlips } from './slips.ts'
@@ -15,6 +16,7 @@ export * from './common.ts'
 export * from './draw.ts'
 export * from './event-config.ts'
 export * from './event-teams.ts'
+export * from './match-history.ts'
 export * from './model.ts'
 export * from './results.ts'
 export * from './slips.ts'
@@ -38,6 +40,7 @@ const routes: Array<[RegExp, ZodType]> = [
   [/^data\/teams\/form\/[^/]+\.json$/, TeamForm],
   [/^data\/teams\/maps\/[^/]+\.json$/, TeamMapStats],
   [/^data\/teams\/vetoes\/[^/]+\.json$/, TeamVetoStats],
+  [/^data\/teams\/matches\/[^/]+\.json$/, TeamMatchHistory],
   [/^data\/ratings\/(current|history\/[^/]+)\.json$/, Ratings],
   [/^data\/model\/(params|archive\/[^/]+)\.json$/, ModelParams],
   [/^data\/model\/modifiers\.json$/, Modifiers],
