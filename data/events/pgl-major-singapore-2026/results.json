@@ -1504,6 +1504,47 @@
         "retrievedAt": "2026-11-29",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r3-1win-g2",
+      "stageId": "stage-2",
+      "round": 3,
+      "teamA": "g2",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 6,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 2,
+            "bT": 4,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 4,
+            "aT": 9,
+            "bCt": 3,
+            "bT": 6,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "winner": "g2",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476709)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-29",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
