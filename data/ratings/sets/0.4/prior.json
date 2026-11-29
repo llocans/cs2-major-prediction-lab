@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29T11:57:28.262Z",
-  "reason": "prior for pgl-major-singapore-2026 (VRS + cold-start rule + match histories where available)",
+  "asOf": "2026-11-29T14:29:45.512Z",
+  "reason": "added missing teams for pgl-major-singapore-2026 (VRS prior); existing ratings kept",
   "teams": {
     "nip": {
       "rating": 1512.5,
