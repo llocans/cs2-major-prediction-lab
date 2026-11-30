@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30T08:02:04.133Z",
-  "reason": "log-result stage-2-r4-liquid-mibr",
+  "asOf": "2026-11-30T09:02:04.317Z",
+  "reason": "log-result stage-2-r4-1win-nemiga",
   "teams": {
     "nip": {
       "rating": 1579.3,
@@ -905,8 +905,8 @@
       ]
     },
     "nemiga": {
-      "rating": 1591.3,
-      "rd": 57.9,
+      "rating": 1573.1,
+      "rd": 55.8,
       "maps": {
         "nuke": {
           "offset": -20.9,
@@ -919,19 +919,19 @@
           "n": 21
         },
         "cache": {
-          "offset": -10.4,
-          "rd": 48.1,
-          "n": 21
+          "offset": -12.5,
+          "rd": 47.5,
+          "n": 22
         },
         "dust2": {
-          "offset": 45.9,
-          "rd": 46.4,
-          "n": 24
-        },
-        "ancient": {
-          "offset": 49.4,
+          "offset": 43.7,
           "rd": 45.6,
           "n": 25
+        },
+        "ancient": {
+          "offset": 50.5,
+          "rd": 45,
+          "n": 26
         },
         "anubis": {
           "offset": -70,
@@ -1011,13 +1011,13 @@
       ]
     },
     "1win": {
-      "rating": 1553.2,
-      "rd": 56.9,
+      "rating": 1570.8,
+      "rd": 54.9,
       "maps": {
         "dust2": {
-          "offset": -0.4,
-          "rd": 46.8,
-          "n": 23
+          "offset": 1.8,
+          "rd": 46.2,
+          "n": 24
         },
         "anubis": {
           "offset": 22.9,
@@ -1035,14 +1035,14 @@
           "n": 6
         },
         "cache": {
-          "offset": -9.4,
-          "rd": 63.6,
-          "n": 7
+          "offset": -5.8,
+          "rd": 62,
+          "n": 8
         },
         "ancient": {
-          "offset": -50.3,
-          "rd": 61,
-          "n": 9
+          "offset": -52.1,
+          "rd": 59.1,
+          "n": 10
         },
         "nuke": {
           "offset": -40,
@@ -1758,6 +1758,7 @@
     "stage-2-r3-1win-g2",
     "stage-2-r3-astralis-fut",
     "stage-2-r3-imperial-parivision",
-    "stage-2-r4-liquid-mibr"
+    "stage-2-r4-liquid-mibr",
+    "stage-2-r4-1win-nemiga"
   ]
 }
