@@ -384,7 +384,9 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
                   <span className="ml-1 text-xs font-normal text-ink-3">one pick</span>
                 )}
               </span>
-              <span className="min-w-0 flex-1">
+              {/* flex-auto, not flex-1: sized by its names, so on a narrow screen the numbers
+                  wrap to their own line instead of squeezing the picks under them. */}
+              <span className="min-w-0 flex-auto">
                 {slip.legs.map((leg, i) => {
                   const winner = slip.winners[i]
                   const style =
