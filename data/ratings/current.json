@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30T11:47:04.041Z",
-  "reason": "log-result stage-2-r4-eternal-fire-flyquest",
+  "asOf": "2026-11-30T12:17:04.026Z",
+  "reason": "log-result stage-2-r4-astralis-the-mongolz",
   "teams": {
     "nip": {
       "rating": 1578.6,
@@ -1092,18 +1092,18 @@
       ]
     },
     "astralis": {
-      "rating": 1542.6,
-      "rd": 57,
+      "rating": 1551,
+      "rd": 54.9,
       "maps": {
         "ancient": {
-          "offset": 21.7,
-          "rd": 54.3,
-          "n": 14
+          "offset": 19.6,
+          "rd": 53.3,
+          "n": 15
         },
         "cache": {
-          "offset": 37.4,
-          "rd": 56.568542494923804,
-          "n": 12
+          "offset": 39.2,
+          "rd": 55.4,
+          "n": 13
         },
         "nuke": {
           "offset": -14.6,
@@ -1121,9 +1121,9 @@
           "n": 6
         },
         "inferno": {
-          "offset": -31.3,
-          "rd": 65.3,
-          "n": 6
+          "offset": -27.8,
+          "rd": 63.6,
+          "n": 7
         },
         "anubis": {
           "offset": -56.1,
@@ -1145,13 +1145,13 @@
       ]
     },
     "the-mongolz": {
-      "rating": 1540.6,
-      "rd": 57.8,
+      "rating": 1531.9,
+      "rd": 55.7,
       "maps": {
         "inferno": {
-          "offset": -3,
-          "rd": 55.4,
-          "n": 13
+          "offset": -5.6,
+          "rd": 54.3,
+          "n": 14
         },
         "mirage": {
           "offset": -54.3,
@@ -1164,14 +1164,14 @@
           "n": 7
         },
         "cache": {
-          "offset": -53.7,
-          "rd": 65.31972647421809,
-          "n": 6
+          "offset": -56.2,
+          "rd": 63.6,
+          "n": 7
         },
         "ancient": {
-          "offset": 80.7,
-          "rd": 69.28203230275508,
-          "n": 4
+          "offset": 84.3,
+          "rd": 67.2,
+          "n": 5
         },
         "nuke": {
           "offset": 14.6,

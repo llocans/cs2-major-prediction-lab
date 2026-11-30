@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30T11:47:04.049Z",
-  "reason": "log-result stage-2-r4-eternal-fire-flyquest",
+  "asOf": "2026-11-30T12:17:04.035Z",
+  "reason": "log-result stage-2-r4-astralis-the-mongolz",
   "teams": {
     "nip": {
       "rating": 1579.3,
@@ -1117,18 +1117,18 @@
       ]
     },
     "astralis": {
-      "rating": 1541.5,
-      "rd": 56.9,
+      "rating": 1551.1,
+      "rd": 54.8,
       "maps": {
         "cache": {
-          "offset": -33.4,
-          "rd": 53.5,
-          "n": 15
-        },
-        "ancient": {
-          "offset": 1.8,
+          "offset": -31.3,
           "rd": 52.4,
           "n": 16
+        },
+        "ancient": {
+          "offset": -0.2,
+          "rd": 51.5,
+          "n": 17
         },
         "dust2": {
           "offset": 70.3,
@@ -1141,9 +1141,9 @@
           "n": 7
         },
         "inferno": {
-          "offset": -11.5,
-          "rd": 67.2,
-          "n": 5
+          "offset": -8,
+          "rd": 65.3,
+          "n": 6
         },
         "nuke": {
           "offset": 10.3,
@@ -1170,13 +1170,13 @@
       ]
     },
     "the-mongolz": {
-      "rating": 1540.1,
-      "rd": 57.7,
+      "rating": 1530.2,
+      "rd": 55.5,
       "maps": {
         "inferno": {
-          "offset": -5.6,
-          "rd": 54.3,
-          "n": 14
+          "offset": -7.9,
+          "rd": 53.3,
+          "n": 15
         },
         "dust2": {
           "offset": 43.8,
@@ -1189,9 +1189,9 @@
           "n": 10
         },
         "cache": {
-          "offset": -50.3,
-          "rd": 64.2,
-          "n": 7
+          "offset": -53.3,
+          "rd": 62,
+          "n": 8
         },
         "nuke": {
           "offset": 17,
@@ -1199,9 +1199,9 @@
           "n": 4
         },
         "ancient": {
-          "offset": 54.4,
-          "rd": 68.4,
-          "n": 4
+          "offset": 57.9,
+          "rd": 67.2,
+          "n": 5
         },
         "anubis": {
           "offset": -40,
@@ -1760,6 +1760,7 @@
     "stage-2-r3-imperial-parivision",
     "stage-2-r4-liquid-mibr",
     "stage-2-r4-1win-nemiga",
-    "stage-2-r4-eternal-fire-flyquest"
+    "stage-2-r4-eternal-fire-flyquest",
+    "stage-2-r4-astralis-the-mongolz"
   ]
 }
