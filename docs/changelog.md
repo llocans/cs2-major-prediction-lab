@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-11-30 17:58 UTC · backfill (Claude) · decider map added to 13 result(s) in stage-1
 - 2026-11-30 15:32 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot waiting
 - 2026-11-30 14:32 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot not-due
 - 2026-11-30 12:17 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot not-due

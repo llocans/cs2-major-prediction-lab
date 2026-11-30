@@ -461,6 +461,7 @@
           "scoreB": 7
         }
       ],
+      "decider": "nuke",
       "winner": "9z",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3474788)",
@@ -488,6 +489,7 @@
           "scoreB": 13
         }
       ],
+      "decider": "inferno",
       "winner": "flyquest",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3474854)",
@@ -515,6 +517,7 @@
           "scoreB": 8
         }
       ],
+      "decider": "nuke",
       "winner": "nip",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3474905)",
@@ -547,6 +550,7 @@
           "scoreB": 13
         }
       ],
+      "decider": "nuke",
       "winner": "chinggis-warriors",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3474905)",
@@ -579,6 +583,7 @@
           "scoreB": 13
         }
       ],
+      "decider": "cache",
       "winner": "eternal-fire",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475618)",
@@ -611,6 +616,7 @@
           "scoreB": 3
         }
       ],
+      "decider": "nuke",
       "winner": "heroic",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475618)",
@@ -638,6 +644,7 @@
           "scoreB": 13
         }
       ],
+      "decider": "inferno",
       "winner": "parivision",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475687)",
@@ -670,6 +677,7 @@
           "scoreB": 5
         }
       ],
+      "decider": "ancient",
       "winner": "100-thieves",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475713)",
@@ -697,6 +705,7 @@
           "scoreB": 16
         }
       ],
+      "decider": "mirage",
       "winner": "liquid",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475789)",
@@ -729,6 +738,7 @@
           "scoreB": 16
         }
       ],
+      "decider": "nuke",
       "winner": "wildcard",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475837)",
@@ -770,6 +780,7 @@
           }
         }
       ],
+      "decider": "ancient",
       "winner": "lynn-vision",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475976)",
@@ -823,6 +834,7 @@
           }
         }
       ],
+      "decider": "cache",
       "winner": "imperial",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3475996)",
@@ -876,6 +888,7 @@
           }
         }
       ],
+      "decider": "mirage",
       "winner": "100-thieves",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (rev 3476038)",
