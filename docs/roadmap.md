@@ -178,9 +178,15 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
      1-3 maps), the 25-point temperature small against typical gaps, HLTV shares weighted about
      0.9, a team without veto data acting on strength alone (bans its opponent's best map, which
      real opponents did not do to 100 Thieves' Dust2), and an unplayed map counting as average
-     for a team under 15 maps. Next: a v0.4.x candidate with a less certain veto (temperature,
-     strength uncertainty, habit weight, unplayed maps), chosen on the Stage 1-2 replays by map
-     chance and Brier, before the playoffs (Bo3/Bo5).
+     for a team under 15 maps.
+     Grid the same day (v0.4.0 with temperature 25/50/80/120 × habit weight 1/0.7/0.4, Stage 1-2
+     replays): v0.4.0's own settings (25, 1) scored best or level on both map chance (24.6% and
+     21.9%) and Brier (0.245 and 0.200); every flatter veto or lower habit weight did worse (habit
+     weight 0.4: map chance 15-19%). Flattening the whole veto does not fix it. Next candidates
+     need code and target the specific causes: strength uncertainty for teams with little map
+     data, the unplayed-map rule under 15 maps, a strength-only team's first ban, and which team
+     bans first. Test each on the replays (map chance, Brier; order-free map scoring with the new
+     `decider`) before the playoffs (Bo3/Bo5).
 
 5. Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
    check (below), then the playoff bracket in the new style (UI PR).

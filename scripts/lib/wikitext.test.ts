@@ -88,6 +88,20 @@ describe('readBracketPage', () => {
     expect(skipped).toEqual([])
   })
 
+  it('logs the result without a decider whose name is not a pool map', () => {
+    const lenient = readBracketPage(text, {
+      stageId: 'playoffs',
+      resolveTeam: (name) => name,
+      resolveMap: (name) => {
+        if (name === 'Mirage') throw new Error('not in pool')
+        return name.toLowerCase().replace(' ', '')
+      },
+      source,
+    })
+    expect(lenient.results).toHaveLength(1)
+    expect(lenient.results[0]?.decider).toBeUndefined()
+  })
+
   it('reports a match marked finished whose maps decide nothing, and ignores TBD opponents', () => {
     const page = `{{Bracket|Bracket/4|id=y
 |R1M1={{Match|opponent1={{TeamOpponent|vit}}|opponent2={{TeamOpponent|navi}}|finished=true

@@ -94,8 +94,24 @@ function toResult(
           }
         : {}),
     })),
-    ...(match.decider ? { decider: options.resolveMap(match.decider) } : {}),
+    ...optionalDecider(match.decider, options.resolveMap),
     winner: winner === 1 ? teamA : teamB,
     source: options.source,
+  }
+}
+
+/**
+ * The decider as a map ID, or nothing when its name is not a pool map ("TBD", "Default"): a decider
+ * is extra information and must never stop a result from being logged.
+ */
+function optionalDecider(
+  name: string | undefined,
+  resolveMap: ConvertOptions['resolveMap'],
+): { decider?: string } {
+  if (!name) return {}
+  try {
+    return { decider: resolveMap(name) }
+  } catch {
+    return {}
   }
 }

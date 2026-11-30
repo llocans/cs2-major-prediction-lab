@@ -8,7 +8,7 @@ import { winsNeeded } from '../../data/schemas/common.ts'
 import {
   EventConfig,
   EventResults,
-  type MatchResult,
+  MatchResult,
   type ModelParams,
   Modifiers,
   type PlayoffStage,
@@ -95,16 +95,19 @@ export function logResults(
       // The one thing a known result may still gain is its decider; scores and maps never change.
       const known = results.matches.find((existing) => sameMatch(existing, match, bracket))
       if (known && known.decider === undefined && match.decider !== undefined) {
-        if (!pool.has(match.decider))
-          throw new Error(`${label}: decider "${match.decider}" is not in the map pool`)
-        deciders.set(known.id, match.decider)
+        // Extra information only: one that does not fit the stored maps is skipped, never thrown.
+        const filled = { ...known, decider: match.decider }
+        if (pool.has(match.decider) && MatchResult.safeParse(filled).success) {
+          deciders.set(known.id, match.decider)
+        } else {
+          console.warn(`${label}: decider "${match.decider}" does not fit the stored maps, skipped`)
+        }
       }
       continue
     }
     logged.push(match)
   }
   if (deciders.size > 0) {
-    // EventResults checks each decider against the played maps: a mismatch throws, nothing is written.
     writeJson(resultsPath, EventResults, {
       ...results,
       matches: results.matches.map((m) => {
@@ -125,7 +128,26 @@ export function logResults(
     logged.splice(0, logged.length, ...placed.logged)
     held.push(...placed.held)
   }
-  if (logged.length === 0) return { logged, skipped, held, deciders: filled, snapshot: 'not-due' }
+  // A bracket slot can change a result's format, and a decider that then no longer fits (or one
+  // off the pool) is dropped: it must never keep a real result out.
+  for (const [i, match] of logged.entries()) {
+    if (match.decider === undefined) continue
+    if (pool.has(match.decider) && MatchResult.safeParse(match).success) continue
+    const { decider, ...rest } = match
+    const plain = MatchResult.safeParse(rest).success
+    if (!plain) continue // Not the decider's fault: record() reports the real problem.
+    console.warn(`${match.id}: decider "${decider}" does not fit, saved without it`)
+    logged[i] = rest
+  }
+  if (logged.length === 0) {
+    if (filled.length > 0) {
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ')
+      appendChangelog(
+        `- ${stamp} UTC · ${actor} · decider map added to ${filled.length} result(s) in ${stageId}`,
+      )
+    }
+    return { logged, skipped, held, deciders: filled, snapshot: 'not-due' }
+  }
 
   // Resolved before anything is written, so a misconfigured `model` stops here with results intact.
   // Every rating set the event uses gets each result. Versions in a set share their rating rules
