@@ -161,6 +161,13 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
      (round margins) and 2 (form) tested and released as v0.4.0. Open: 3 (map-pick advantage),
      4 (calibration; the history sets want a flatter VRS gap, the Major does not), 5 (player form).
      A v0.4.x that beats v0.4.0 can still enter the playoffs (Dec 10).
+   - Calibration on the Major, 2026-11-30 (63 matches, Stage 1 + Stage 2 rounds 1-4, replayed with
+     `replay-stage.ts --matches`): v0.2.0 and v0.4.0 both give the favourite 59% on average (the
+     market 62%) and still beat the market's Brier. Their favourites at 65%+ won 15 of 17 and 14 of
+     16; the 50-65% band was near a coin flip. The best single factor on the log-odds is about 1.5×
+     *sharper* for both versions, but its 95% range (0.4-2.8) still includes 1, and Stage 1 alone
+     pointed the other way. Re-fit at the Stage 2 review with every Stage 2 match; act (a capped
+     sharpening) only if the range then excludes 1 and the series backtest does not disagree.
 
 5. Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
    check (below), then the playoff bracket in the new style (UI PR).
