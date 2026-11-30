@@ -1510,6 +1510,7 @@
           }
         }
       ],
+      "decider": "cache",
       "winner": "eternal-fire",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476697)",
@@ -1551,6 +1552,7 @@
           }
         }
       ],
+      "decider": "mirage",
       "winner": "g2",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476709)",
@@ -1592,6 +1594,7 @@
           }
         }
       ],
+      "decider": "ancient",
       "winner": "fut",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476755)",
@@ -1645,6 +1648,7 @@
           }
         }
       ],
+      "decider": "inferno",
       "winner": "parivision",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3476780)",
@@ -1686,6 +1690,7 @@
           }
         }
       ],
+      "decider": "mirage",
       "winner": "mibr",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477004)",
@@ -1739,6 +1744,7 @@
           }
         }
       ],
+      "decider": "dust2",
       "winner": "1win",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477037)",
@@ -1792,6 +1798,7 @@
           }
         }
       ],
+      "decider": "anubis",
       "winner": "flyquest",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477082)",
@@ -1845,6 +1852,7 @@
           }
         }
       ],
+      "decider": "cache",
       "winner": "astralis",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477088)",
@@ -1886,6 +1894,7 @@
           }
         }
       ],
+      "decider": "mirage",
       "winner": "100-thieves",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477115)",
@@ -1939,6 +1948,7 @@
           }
         }
       ],
+      "decider": "ancient",
       "winner": "nip",
       "source": {
         "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477132)",
