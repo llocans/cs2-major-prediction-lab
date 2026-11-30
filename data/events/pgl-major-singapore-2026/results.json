@@ -1639,6 +1639,47 @@
         "retrievedAt": "2026-11-29",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r4-liquid-mibr",
+      "stageId": "stage-2",
+      "round": 4,
+      "teamA": "liquid",
+      "teamB": "mibr",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 6,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 3,
+            "aT": 3,
+            "bCt": 4,
+            "bT": 9,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "anubis",
+          "scoreA": 10,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 7,
+            "aT": 3,
+            "bCt": 8,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "mibr",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477004)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-30",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
