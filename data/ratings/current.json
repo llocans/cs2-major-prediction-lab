@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30T12:17:04.026Z",
-  "reason": "log-result stage-2-r4-astralis-the-mongolz",
+  "asOf": "2026-11-30T14:32:03.746Z",
+  "reason": "log-result stage-2-r4-100-thieves-parivision",
   "teams": {
     "nip": {
       "rating": 1578.6,
@@ -57,8 +57,8 @@
       ]
     },
     "parivision": {
-      "rating": 1541.4,
-      "rd": 53.4,
+      "rating": 1527.6,
+      "rd": 52.4,
       "maps": {
         "ancient": {
           "offset": 77,
@@ -66,14 +66,14 @@
           "n": 19
         },
         "inferno": {
-          "offset": 22.4,
-          "rd": 54.3,
-          "n": 14
+          "offset": 20.1,
+          "rd": 53.3,
+          "n": 15
         },
         "dust2": {
-          "offset": -95.5,
-          "rd": 57.8,
-          "n": 11
+          "offset": -96.5,
+          "rd": 56.6,
+          "n": 12
         },
         "mirage": {
           "offset": -14.3,
@@ -322,18 +322,18 @@
       ]
     },
     "100-thieves": {
-      "rating": 1510,
-      "rd": 52.2,
+      "rating": 1523.2,
+      "rd": 51.3,
       "maps": {
         "dust2": {
           "offset": 120,
-          "rd": 53.3,
-          "n": 15
+          "rd": 52.4,
+          "n": 16
         },
         "inferno": {
-          "offset": -47.7,
-          "rd": 62,
-          "n": 8
+          "offset": -44.8,
+          "rd": 60.5,
+          "n": 9
         },
         "ancient": {
           "offset": -58.8,

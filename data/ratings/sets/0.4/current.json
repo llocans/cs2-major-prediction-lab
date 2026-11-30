@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30T12:17:04.031Z",
-  "reason": "log-result stage-2-r4-astralis-the-mongolz",
+  "asOf": "2026-11-30T14:32:03.748Z",
+  "reason": "log-result stage-2-r4-100-thieves-parivision",
   "teams": {
     "nip": {
       "rating": 1556.9,
@@ -57,8 +57,8 @@
       ]
     },
     "parivision": {
-      "rating": 1515,
-      "rd": 53.3,
+      "rating": 1502.6,
+      "rd": 52.3,
       "maps": {
         "cache": {
           "offset": -20.6,
@@ -71,14 +71,14 @@
           "n": 20
         },
         "dust2": {
-          "offset": -77.3,
-          "rd": 56.6,
-          "n": 12
-        },
-        "inferno": {
-          "offset": 24.7,
+          "offset": -78.2,
           "rd": 55.4,
           "n": 13
+        },
+        "inferno": {
+          "offset": 22.6,
+          "rd": 54.3,
+          "n": 14
         },
         "anubis": {
           "offset": -7.8,
@@ -322,18 +322,18 @@
       ]
     },
     "100-thieves": {
-      "rating": 1524.2,
-      "rd": 52.3,
+      "rating": 1536.1,
+      "rd": 51.3,
       "maps": {
         "inferno": {
-          "offset": -31.9,
-          "rd": 57.8,
-          "n": 11
+          "offset": -29.7,
+          "rd": 56.6,
+          "n": 12
         },
         "dust2": {
-          "offset": 114.5,
-          "rd": 46.8,
-          "n": 23
+          "offset": 115.1,
+          "rd": 46.2,
+          "n": 24
         },
         "ancient": {
           "offset": -78,
@@ -1761,6 +1761,7 @@
     "stage-2-r4-liquid-mibr",
     "stage-2-r4-1win-nemiga",
     "stage-2-r4-eternal-fire-flyquest",
-    "stage-2-r4-astralis-the-mongolz"
+    "stage-2-r4-astralis-the-mongolz",
+    "stage-2-r4-100-thieves-parivision"
   ]
 }

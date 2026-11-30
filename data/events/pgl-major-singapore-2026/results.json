@@ -1839,6 +1839,47 @@
         "retrievedAt": "2026-11-30",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r4-100-thieves-parivision",
+      "stageId": "stage-2",
+      "round": 4,
+      "teamA": "100-thieves",
+      "teamB": "parivision",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 5,
+            "aT": 8,
+            "bCt": 4,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 16,
+          "scoreB": 14,
+          "sides": {
+            "aCt": 7,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "100-thieves",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477115)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-30",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
