@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-30T09:02:04.313Z",
-  "reason": "log-result stage-2-r4-1win-nemiga",
+  "asOf": "2026-11-30T11:47:04.045Z",
+  "reason": "log-result stage-2-r4-eternal-fire-flyquest",
   "teams": {
     "nip": {
       "rating": 1556.9,
@@ -269,13 +269,13 @@
       ]
     },
     "eternal-fire": {
-      "rating": 1508,
-      "rd": 53.2,
+      "rating": 1498.4,
+      "rd": 51.6,
       "maps": {
         "ancient": {
-          "offset": 47.8,
-          "rd": 42.8,
-          "n": 30
+          "offset": 46.1,
+          "rd": 42.3,
+          "n": 31
         },
         "mirage": {
           "offset": -105.9,
@@ -283,9 +283,9 @@
           "n": 18
         },
         "inferno": {
-          "offset": 2.7,
-          "rd": 56.3,
-          "n": 12
+          "offset": 4.8,
+          "rd": 55.4,
+          "n": 13
         },
         "cache": {
           "offset": 37,
@@ -298,9 +298,9 @@
           "n": 21
         },
         "anubis": {
-          "offset": -36.2,
-          "rd": 51.5,
-          "n": 17
+          "offset": -37.6,
+          "rd": 50.6,
+          "n": 18
         },
         "nuke": {
           "offset": -40,
@@ -693,23 +693,23 @@
       ]
     },
     "flyquest": {
-      "rating": 1494.5,
-      "rd": 85.5,
+      "rating": 1518.8,
+      "rd": 79,
       "maps": {
         "anubis": {
-          "offset": 8.2,
-          "rd": 60.8,
-          "n": 9
+          "offset": 12.8,
+          "rd": 59.1,
+          "n": 10
         },
         "ancient": {
-          "offset": -54.6,
-          "rd": 60.1,
-          "n": 9
+          "offset": -46.2,
+          "rd": 59.1,
+          "n": 10
         },
         "inferno": {
-          "offset": -11.9,
-          "rd": 46.8,
-          "n": 23
+          "offset": -15.6,
+          "rd": 46.2,
+          "n": 24
         },
         "nuke": {
           "offset": 18.5,
@@ -1759,6 +1759,7 @@
     "stage-2-r3-astralis-fut",
     "stage-2-r3-imperial-parivision",
     "stage-2-r4-liquid-mibr",
-    "stage-2-r4-1win-nemiga"
+    "stage-2-r4-1win-nemiga",
+    "stage-2-r4-eternal-fire-flyquest"
   ]
 }

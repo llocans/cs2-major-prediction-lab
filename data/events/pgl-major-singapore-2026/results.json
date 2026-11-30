@@ -1733,6 +1733,59 @@
         "retrievedAt": "2026-11-30",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r4-eternal-fire-flyquest",
+      "stageId": "stage-2",
+      "round": 4,
+      "teamA": "flyquest",
+      "teamB": "eternal-fire",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 8,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 3,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "inferno",
+          "scoreA": 9,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 6,
+            "aT": 3,
+            "bCt": 9,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "anubis",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 5,
+            "aT": 8,
+            "bCt": 4,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "winner": "flyquest",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477082)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-11-30",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
