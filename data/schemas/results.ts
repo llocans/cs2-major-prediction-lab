@@ -32,11 +32,25 @@ export const MatchResult = z
     teamB: TeamId,
     format: MatchFormat,
     maps: z.array(MapResult).min(1),
+    /**
+     * Bo3/Bo5: the decider (the map left after the veto), also when a 2-0 left it unplayed. With
+     * the played maps it gives the series' picks and decider; who picked or banned what is not on
+     * Liquipedia. Saved from 2026-11-30 (Liquipedia's last map slot).
+     */
+    decider: MapId.optional(),
     winner: TeamId,
     playedAt: IsoDateTime.optional(),
     source: Source,
   })
   .refine((m) => m.winner === m.teamA || m.winner === m.teamB, 'winner must be teamA or teamB')
+  .refine((m) => {
+    if (m.decider === undefined) return true
+    if (m.format === 'bo1') return false
+    // Played: it is the last map. Unplayed (series decided early): none of the played maps.
+    return m.maps.length === (m.format === 'bo3' ? 3 : 5)
+      ? m.maps.at(-1)?.map === m.decider
+      : !m.maps.some((map) => map.map === m.decider)
+  }, 'decider: the last map when played, none of the played maps when not (Bo3/Bo5 only)')
 export type MatchResult = z.infer<typeof MatchResult>
 
 export const EventResults = z.object({

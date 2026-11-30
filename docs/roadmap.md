@@ -151,8 +151,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
      2. Form since the VRS date: VRS points are from 2026-11-02, so later results (IEM Beijing,
         BLAST Rivals, qualifiers) are missing from the prior. Run the rating update over the
         history maps after the standings date.
-     3. Map-pick advantage: whether the team that picked a map wins it more often. `results.json`
-        stores who picked (`pickedBy`); measure it on the Major before adding a term.
+     3. Map-pick advantage: whether the team that picked a map wins it more often. Liquipedia does
+        not say who picked (`pickedBy` stays empty, checked 2026-11-30); it gives the Bo3 decider
+        (`decider`), so picks and decider are known but not whose pick. Whose needs each match's
+        HLTV veto (interactive only; the stage page lists each match's HLTV id).
      4. Calibration: pull every map chance toward 50% by a fitted factor if the series backtest
         says the model is overconfident (it said so on maps).
      5. Player form: HLTV team or player ratings over the window (one page per team in Claude in
@@ -168,6 +170,23 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
      *sharper* for both versions, but its 95% range (0.4-2.8) still includes 1, and Stage 1 alone
      pointed the other way. Re-fit at the Stage 2 review with every Stage 2 match; act (a capped
      sharpening) only if the range then excludes 1 and the series backtest does not disagree.
+   - Veto too sure, 2026-11-30 (Stage 2 rounds 1-4, 45 map slots from the snapshots' `maps`):
+     the top guess per slot claimed 39% on average and was right 20%; when at least 50% sure, 3 of
+     10; maps given under 5% were played 11 times. Ignoring slot order, 5 of 40 played maps had
+     under 10% (mostly Bo1 deciders), so the order (which team bans and picks first) is often
+     wrong too. Likely causes: map strengths used as exact numbers (FlyQuest's are ±70+ points on
+     1-3 maps), the 25-point temperature small against typical gaps, HLTV shares weighted about
+     0.9, a team without veto data acting on strength alone (bans its opponent's best map, which
+     real opponents did not do to 100 Thieves' Dust2), and an unplayed map counting as average
+     for a team under 15 maps.
+     Grid the same day (v0.4.0 with temperature 25/50/80/120 × habit weight 1/0.7/0.4, Stage 1-2
+     replays): v0.4.0's own settings (25, 1) scored best or level on both map chance (24.6% and
+     21.9%) and Brier (0.245 and 0.200); every flatter veto or lower habit weight did worse (habit
+     weight 0.4: map chance 15-19%). Flattening the whole veto does not fix it. Next candidates
+     need code and target the specific causes: strength uncertainty for teams with little map
+     data, the unplayed-map rule under 15 maps, a strength-only team's first ban, and which team
+     bans first. Test each on the replays (map chance, Brier; order-free map scoring with the new
+     `decider`) before the playoffs (Bo3/Bo5).
 
 5. Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
    check (below), then the playoff bracket in the new style (UI PR).
@@ -297,6 +316,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   the checkout's credentials).
 
 ## Done
+
+- 2026-11-30: The poller saves each Bo3/Bo5's decider (`decider` in `results.json`, Liquipedia's
+  last map slot), also when a 2-0 left it unplayed, and adds it to results logged before. Bans and
+  who picked are not on Liquipedia.
 
 - 2026-11-29: Model v0.4.0, the official model for Stage 3 and the playoffs: v0.3's rating build
   plus form since the VRS date (k 16) and round margins. History backtests: series Brier 0.295

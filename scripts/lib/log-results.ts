@@ -8,7 +8,7 @@ import { winsNeeded } from '../../data/schemas/common.ts'
 import {
   EventConfig,
   EventResults,
-  type MatchResult,
+  MatchResult,
   type ModelParams,
   Modifiers,
   type PlayoffStage,
@@ -40,6 +40,8 @@ export interface LogOutcome {
   skipped: string[]
   /** Results held back because they do not fit (yet), e.g. a bracket match whose maps don't match its format. */
   held: string[]
+  /** IDs of already logged results that just got their decider (saved from 2026-11-30). */
+  deciders: string[]
   /** "waiting": the round can start but its full draw is not on the page yet (Swiss, round 2+). */
   snapshot: 'saved' | 'exists' | 'done' | 'not-due' | 'waiting'
   /**
@@ -77,6 +79,7 @@ export function logResults(
 
   const logged: MatchResult[] = []
   const skipped: string[] = []
+  const deciders = new Map<string, string>()
   for (const match of [...incoming].sort((a, b) => a.round - b.round)) {
     const label = `${match.stageId} R${match.round} ${match.teamA} v ${match.teamB}`
     if (match.stageId !== stageId) throw new Error(`${label}: wrong stage (expected ${stageId})`)
@@ -89,10 +92,31 @@ export function logResults(
     const bracket = stage.type === 'single-elimination'
     if ([...results.matches, ...logged].some((existing) => sameMatch(existing, match, bracket))) {
       skipped.push(label)
+      // The one thing a known result may still gain is its decider; scores and maps never change.
+      const known = results.matches.find((existing) => sameMatch(existing, match, bracket))
+      if (known && known.decider === undefined && match.decider !== undefined) {
+        // Extra information only: one that does not fit the stored maps is skipped, never thrown.
+        const filled = { ...known, decider: match.decider }
+        if (pool.has(match.decider) && MatchResult.safeParse(filled).success) {
+          deciders.set(known.id, match.decider)
+        } else {
+          console.warn(`${label}: decider "${match.decider}" does not fit the stored maps, skipped`)
+        }
+      }
       continue
     }
     logged.push(match)
   }
+  if (deciders.size > 0) {
+    writeJson(resultsPath, EventResults, {
+      ...results,
+      matches: results.matches.map((m) => {
+        const decider = deciders.get(m.id)
+        return decider === undefined ? m : { ...m, decider }
+      }),
+    })
+  }
+  const filled = [...deciders.keys()]
   const held: string[] = []
   if (stage.type === 'single-elimination') {
     const placed = placeInBracket(
@@ -104,7 +128,26 @@ export function logResults(
     logged.splice(0, logged.length, ...placed.logged)
     held.push(...placed.held)
   }
-  if (logged.length === 0) return { logged, skipped, held, snapshot: 'not-due' }
+  // A bracket slot can change a result's format, and a decider that then no longer fits (or one
+  // off the pool) is dropped: it must never keep a real result out.
+  for (const [i, match] of logged.entries()) {
+    if (match.decider === undefined) continue
+    if (pool.has(match.decider) && MatchResult.safeParse(match).success) continue
+    const { decider, ...rest } = match
+    const plain = MatchResult.safeParse(rest).success
+    if (!plain) continue // Not the decider's fault: record() reports the real problem.
+    console.warn(`${match.id}: decider "${decider}" does not fit, saved without it`)
+    logged[i] = rest
+  }
+  if (logged.length === 0) {
+    if (filled.length > 0) {
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ')
+      appendChangelog(
+        `- ${stamp} UTC · ${actor} · decider map added to ${filled.length} result(s) in ${stageId}`,
+      )
+    }
+    return { logged, skipped, held, deciders: filled, snapshot: 'not-due' }
+  }
 
   // Resolved before anything is written, so a misconfigured `model` stops here with results intact.
   // Every rating set the event uses gets each result. Versions in a set share their rating rules
@@ -197,7 +240,14 @@ export function logResults(
   appendChangelog(
     `- ${stamp} UTC · ${actor} · logged ${logged.length} result(s) in ${stageId}; ratings updated; snapshot ${snapshot}${lastChanceSnapshot ? `; a round whose draw was never listed got its snapshot from the state before its first results (draw: ${lastChanceSnapshot.draw})` : ''}`,
   )
-  return { logged, skipped, held, snapshot, ...(lastChanceSnapshot ? { lastChanceSnapshot } : {}) }
+  return {
+    logged,
+    skipped,
+    held,
+    deciders: filled,
+    snapshot,
+    ...(lastChanceSnapshot ? { lastChanceSnapshot } : {}),
+  }
 }
 
 /**

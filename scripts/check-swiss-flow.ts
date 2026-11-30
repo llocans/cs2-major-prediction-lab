@@ -311,6 +311,10 @@ for (const [index, stage] of swissStages.entries()) {
     ),
     `${label}: rounds and formats as drawn (Bo3 for advancement and elimination matches)`,
   )
+  check(
+    stored.every((m) => (m.format === 'bo1' ? !m.decider : m.decider === m.maps.at(-1)?.map)),
+    `${label}: every Bo3 stores its decider (the last map slot)`,
+  )
   check(isSwissStageFinished(eventId, stage.id), `${label}: finished`)
   if (stage.id === 'stage-2') {
     const alongsideMissing = [1, 2, 3, 4, 5].filter(

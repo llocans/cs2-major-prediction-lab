@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { MatchResult } from '../../data/schemas/index.ts'
 import { readBracketPage } from './liquipedia-results.ts'
 import { matchWinner, parseBracketMatches } from './wikitext.ts'
 
@@ -54,6 +55,13 @@ describe('parseBracketMatches', () => {
     expect(nuke).toMatchObject({ score1: 17, score2: 9, sides: { ct1: 7, t1: 6, ct2: 3, t2: 4 } })
     expect(nuke?.sides?.firstSide1).toBeUndefined()
   })
+
+  it('reads the decider from the last map slot, also when a 2-0 skipped it', () => {
+    const [first, second, third] = matches
+    expect(first?.decider).toBe('Mirage')
+    expect(second?.decider).toBeUndefined()
+    expect(third?.decider).toBeUndefined()
+  })
 })
 
 describe('readBracketPage', () => {
@@ -69,12 +77,29 @@ describe('readBracketPage', () => {
     expect(results.map((r) => `${r.id} ${r.format} ${r.winner}`)).toEqual([
       'playoffs-r1-navi-vit bo3 vit',
     ])
+    expect(results[0]?.decider).toBe('mirage')
+    expect(MatchResult.safeParse(results[0]).success).toBe(true)
+    expect(MatchResult.safeParse({ ...results[0], decider: 'inferno' }).success).toBe(false)
     expect(results[0]?.maps.map((m) => `${m.map} ${m.scoreA}-${m.scoreB}`)).toEqual([
       'inferno 13-10',
       'nuke 17-9',
     ])
     expect(results[0]?.maps[0]?.sides).toEqual({ aCt: 6, aT: 7, bCt: 5, bT: 5, aFirstSide: 'ct' })
     expect(skipped).toEqual([])
+  })
+
+  it('logs the result without a decider whose name is not a pool map', () => {
+    const lenient = readBracketPage(text, {
+      stageId: 'playoffs',
+      resolveTeam: (name) => name,
+      resolveMap: (name) => {
+        if (name === 'Mirage') throw new Error('not in pool')
+        return name.toLowerCase().replace(' ', '')
+      },
+      source,
+    })
+    expect(lenient.results).toHaveLength(1)
+    expect(lenient.results[0]?.decider).toBeUndefined()
   })
 
   it('reports a match marked finished whose maps decide nothing, and ignores TBD opponents', () => {

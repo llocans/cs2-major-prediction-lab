@@ -178,6 +178,9 @@ function report(
   heldBack.push(...outcome.held)
   const n = outcome.logged.length
   if (n > 0) changes.push(`${n} new result${n === 1 ? '' : 's'} in ${current.name}`)
+  const d = outcome.deciders.length
+  if (d > 0)
+    changes.push(`decider map added to ${d} result${d === 1 ? '' : 's'} in ${current.name}`)
   if (snapshot === 'saved') changes.push(`next-round prediction saved for ${current.name}`)
   if (outcome.lastChanceSnapshot) {
     const guessed = outcome.lastChanceSnapshot.draw === 'real' ? '' : ' (draw partly guessed)'

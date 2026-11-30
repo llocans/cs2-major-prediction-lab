@@ -137,6 +137,11 @@ export interface WikiMatch {
   mapSlots: number
   /** Played maps only. */
   maps: WikiMap[]
+  /**
+   * The decider: the map in the last slot of a Bo3/Bo5 once the veto is listed, played or not
+   * (`finished=skip` after a 2-0). Undefined for a Bo1 and while the slot has no map.
+   */
+  decider?: string
   date?: string
   hltvId?: string
 }
@@ -188,13 +193,17 @@ export function parseBracketMatches(text: string): WikiBracketMatch[] {
 
 function parseMatch(match: Template, round: number): WikiMatch {
   const slots = Object.keys(match.named).filter((key) => /^map\d+$/.test(key))
+  slots.sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)))
   const maps: WikiMap[] = []
-  for (const slot of slots.sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)))) {
+  for (const slot of slots) {
     const map = findTemplates(match.named[slot] ?? '', 'Map')[0]
     if (!map) continue
     const parsed = parseMap(map)
     if (parsed) maps.push(parsed)
   }
+  const last =
+    slots.length > 1 ? findTemplates(match.named[slots.at(-1) ?? ''] ?? '', 'Map')[0] : undefined
+  const decider = last?.named.map?.trim()
   const result: WikiMatch = {
     round,
     opponent1: opponentName(match.named.opponent1),
@@ -208,6 +217,7 @@ function parseMatch(match: Template, round: number): WikiMatch {
   const date = match.named.date?.replace(/\{\{.*?\}\}/g, '').trim()
   if (date) result.date = date
   if (match.named.hltv) result.hltvId = match.named.hltv
+  if (decider) result.decider = decider
   return result
 }
 
