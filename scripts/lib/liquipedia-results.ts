@@ -94,6 +94,7 @@ function toResult(
           }
         : {}),
     })),
+    ...(match.decider ? { decider: options.resolveMap(match.decider) } : {}),
     winner: winner === 1 ? teamA : teamB,
     source: options.source,
   }
