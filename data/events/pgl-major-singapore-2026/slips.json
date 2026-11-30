@@ -157,6 +157,37 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "stage-2",
+      "round": 5,
+      "builtAt": "2026-11-30T16:04:12Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "100-thieves",
+              "teamB": "flyquest",
+              "pick": "flyquest",
+              "chance": 0.5791
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "the-mongolz",
+              "teamB": "navi",
+              "pick": "the-mongolz",
+              "chance": 0.413
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
