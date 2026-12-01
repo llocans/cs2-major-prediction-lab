@@ -5,6 +5,19 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Stage 2 reviewed (`data/events/pgl-major-singapore-2026/accuracy.md`): Brier 0.207
+  against a coin flip's 0.250; the 60-70% band won 7 of 7 (Stage 1's 5 of 10 was noise); only
+  FlyQuest started with a wide rating and caused no upset. Calibration re-fit on every Stage 2 match
+  (one factor k on the log-odds, maximum likelihood, profile-likelihood 95% range): Stage 2 alone
+  wants a sharper model (v0.4.0 k 3.7, 1.4-7.0; v0.2.0 3.4, 1.1-6.8), but Stage 1 alone (v0.4.0
+  0.64, 0.01-2.1), Stages 1+2 (1.6, 0.5-2.9) and the series backtest (116 series, k 0.09,
+  0.01-0.38) do not. The series backtest disagrees, so no change and no new model version; re-fit
+  after Stage 3 (roadmap).
+- 2026-12-01: First automatic stage tag verified: `stage3-start` sits on poller commit 9f0dfee
+  ("Stage 2 finished, 8 teams moved to Stage 3"), which added `stage-3-r1.json` (v0.4.0) and the
+  `alongside/` round 1 snapshots for 0.1.0, 0.2.0 and 0.3.0. Only the `playoffs-start` check is
+  left (roadmap, "Still to check live").
+
 - 2026-12-01: Methodology page rewritten short (user's choice from a live preview): one sentence,
   four steps, the data sources, four facts and the model versions (what each added, which stages
   use it, from the event config). Formulas, poller steps and limits live in `docs/model.md` only.
