@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import type { SyncStatus } from '../../../data/schemas/sync.ts'
-import { formatAgo, freshness, minutesAgo, nearestQuarterHour } from '../lib/freshness.ts'
+import { freshness, nearestQuarterHour } from '../lib/freshness.ts'
 
 interface Props {
   sync: SyncStatus | undefined
   stage: { start: string; end: string }
-  /** When ratings last changed (a logged result or a rebuild). */
+  /**
+   * When the stage's ratings last changed: they update with every logged result, so this is when
+   * the last new result arrived (a rare full rebuild also moves it).
+   */
   ratingsAsOf: string
   /** Set on a finished stage: when its odds were locked. */
   lockedAt?: string
@@ -18,13 +21,10 @@ const STYLE = {
   final: { box: 'border-rule', mark: 'bg-ink', word: 'text-ink' },
 } as const
 
-/**
- * Are these numbers current? One word you can read at a glance (Live, Waiting, Problem), one sentence
- * of detail, and a quieter second line with the last new result and the ratings time.
- */
+/** Are these numbers current? One word you can read at a glance (Live, Waiting, Problem) and one line. */
 export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt }: Props) {
   const now = useNow(30_000)
-  const status = freshness(now, sync, stage, lockedAt !== undefined)
+  const status = freshness(now, sync, stage, lockedAt !== undefined, ratingsAsOf)
   const style = STYLE[status.state]
   const when = (iso: string) =>
     new Date(iso).toLocaleString('en-GB', {
@@ -33,10 +33,13 @@ export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt }: Props) {
       hour: '2-digit',
       minute: '2-digit',
     })
+  const detail = lockedAt
+    ? `Results are final; odds locked ${when(nearestQuarterHour(lockedAt))}.`
+    : status.detail
 
   return (
     <div
-      className={`num flex flex-col gap-0.5 rounded-sm border px-3 py-2 ${style.box}`}
+      className={`num rounded-sm border px-3 py-2 ${style.box}`}
       role={status.state === 'problem' ? 'alert' : 'status'}
     >
       <p className="flex items-baseline gap-2 text-sm">
@@ -47,19 +50,7 @@ export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt }: Props) {
         <span className={`font-display text-base font-bold uppercase tracking-wider ${style.word}`}>
           {status.label}
         </span>
-        <span className="text-ink-2">{status.detail}</span>
-      </p>
-      <p className="pl-4 text-xs text-ink-3">
-        {lockedAt ? (
-          `Odds locked ${when(nearestQuarterHour(lockedAt))}`
-        ) : (
-          <>
-            {sync?.lastChangeAt
-              ? `Last new data ${formatAgo(minutesAgo(now, sync.lastChangeAt))}${sync.lastChange ? ` (${sync.lastChange})` : ''} · `
-              : ''}
-            Team ratings last updated {when(ratingsAsOf)} · they update after each match
-          </>
-        )}
+        <span className="text-ink-2">{detail}</span>
       </p>
     </div>
   )
