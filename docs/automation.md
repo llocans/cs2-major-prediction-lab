@@ -43,8 +43,10 @@ Each check inside a run:
 - Stage tags (golden rule 7), at the end of every check that got this far: any missing
   `<stage>-start` tag (`stage-3` → `stage3-start`, `playoffs` → `playoffs-start`) is set, annotated,
   on the commit on main that first added the stage's round 1 snapshot (the commit that seeded it) and
-  pushed (`scripts/lib/stage-tags.ts`). A tag origin already has is never moved; `stage1-start` and
-  `stage2-start` were set by hand as plain tags. A failed tag goes to the status message and marks
+  pushed (`scripts/lib/stage-tags.ts`). Tags carry the event id in front (`<event-id>/stage1-start`)
+  so two events never collide; PGL Singapore 2026 sets `stageTagPrefix: ""` in its config and keeps
+  the plain names. A tag origin already has is never moved; `stage1-start` and `stage2-start` were
+  set by hand as plain tags. A failed tag goes to the status message and marks
   the run failed (GitHub emails the owner); the next check tries again. Tags are not logged in
   `docs/changelog.md`: the tag itself is the record.
 - Market odds (benchmark only; PGL Singapore: by hand, OddsPapi has no fixtures for it, `docs/sources.md`):

@@ -220,9 +220,7 @@ a session of its own, instead of after the event.
 **Future events**
 - **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
   `research/import-match-history.ts` names the event too. Pick the active event from the event
-  configs' dates (`scripts/event-window.ts` already computes the windows). Stage tags have no event
-  in their name either (`stage1-start`): a second event's tags would collide, and the poller skips a
-  tag origin already has. Prefix them with the event id before the next event.
+  configs' dates (`scripts/event-window.ts` already computes the windows).
 - **A `new-event` skill.** Adding an event is a README checklist; a skill would run the research
   scripts in order and set up the folder (no manual steps).
 
@@ -385,6 +383,10 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: Stage tags carry the event id (`<event-id>/stage1-start`) unless the event config sets
+  `stageTagPrefix` (PGL Singapore 2026: "", so `stage3-start` and `playoffs-start` keep their
+  names). Tested against a throwaway origin, and the real poller in a copy set `stage3-start` on a
+  seeded Stage 3 as before.
 - 2026-12-01: `CLAUDE.md` (loaded in every session) from about 12 KB to 8 KB: the script list moved to
   `docs/scripts.md`, with a test that every script in `scripts/` is described there.
 - 2026-12-01: Catch-all error handlers replaced by named errors: `PairingError` (the Valve rules

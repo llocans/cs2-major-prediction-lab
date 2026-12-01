@@ -116,6 +116,12 @@ export const EventConfig = z.object({
   name: z.string(),
   organizer: z.string(),
   timezone: z.string(),
+  /**
+   * Prefix of the poller's stage start tags (`<prefix>stage3-start`, `scripts/lib/stage-tags.ts`).
+   * Absent: `<event id>/`, so two events' tags never collide. PGL Singapore 2026 sets "": its
+   * `stage1-start` and `stage2-start` were set before prefixes existed.
+   */
+  stageTagPrefix: z.string().optional(),
   mapPool: z.array(z.object({ id: MapId, name: z.string() })).length(7),
   mapPoolSource: z.array(Source).min(1),
   veto: z.object({
