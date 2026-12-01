@@ -7,7 +7,15 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 
 const MAX_ATTEMPTS = 3
@@ -65,6 +73,22 @@ const state: State = existsSync(stateFile)
 const save = (next: State) => {
   mkdirSync(stateDir, { recursive: true })
   writeFileSync(stateFile, JSON.stringify(next))
+  pruneOldState()
+}
+
+/**
+ * The Stop hooks keep one state file per session (`stop-check-<id>.json`, `ui-audit-check-<id>.json`),
+ * never read once the session is over: drop those older than a week. Shared files stay.
+ */
+function pruneOldState(): void {
+  const weekMs = 7 * 86_400_000
+  for (const name of readdirSync(stateDir)) {
+    if (!/^(stop-check|ui-audit-check)-.+\.json$/.test(name)) continue
+    const file = join(stateDir, name)
+    // Another session may have pruned it a moment ago.
+    const stat = statSync(file, { throwIfNoEntry: false })
+    if (stat && Date.now() - stat.mtimeMs > weekMs) rmSync(file, { force: true })
+  }
 }
 
 /**
