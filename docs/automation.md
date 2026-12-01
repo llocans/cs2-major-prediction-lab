@@ -12,12 +12,19 @@ around the clock, while a stage is running (its dates ±1 day). A stage still un
 end, so the result is still logged and the next stage seeded; the status message then says the stage
 is polled after its dates (`LATE_DAYS` in `scripts/lib/pick-stage.ts`). Such a check is not idle, so
 it also keeps the chain alive past the event window until the stage finishes or the 7 days are up.
+No event id is written in the workflow: each run picks the event from the event configs' dates
+(`node scripts/event-window.ts` without an id): the one whose window is open today, counting up to
+`LATE_DAYS` after a stage's end so a late stage's successor runs still find their event (if several,
+the one with a stage running today, then the one starting first). With none, the run ends at once,
+without a successor.
 
 GitHub drops many scheduled runs (on 2026-11-22 it started 1 of ~34), so the schedule is not the
 clock. It only starts a chain:
 
 - **Starters:** the schedule fires at :07, :27 and :47 every hour in November and December. A `gate` job
-  checks for an active or queued poll run and, if there is one, ends in seconds.
+  checks for an active or queued poll run and, if there is one, ends in seconds. The cron's months
+  must cover every event's window: a test (`scripts/lib/event-window.test.ts`) fails when an event
+  config has dates in a month the cron skips, so a new event in another month adds its months there.
 - **Chain:** one run (`.github/poll-loop.sh`) polls at :02, :17, :32 and :47 for up to 5.5 hours, then
   starts its successor with `workflow_dispatch` (`chain=true`, which skips the gate). Long runs cost
   nothing because the repository is public.
@@ -26,9 +33,9 @@ clock. It only starts a chain:
   without a break, so stage changes never wait for a starter. After the window the run ends without a
   successor, unless a stage is still unfinished and polled late (above, up to 7 days after its end).
   If a run dies, the next starter that fires restarts the chain.
-- **Manual:** "Run workflow" starts a chain only if none is running. An optional stage id applies to
-  that run only; once that stage has nothing left to poll, the run switches to the stage by date, and
-  successors never inherit it.
+- **Manual:** "Run workflow" starts a chain only if none is running. An optional event id and stage
+  id apply to that run only; once a forced stage has nothing left to poll, the run switches to the
+  stage by date, and successors never inherit either (they pick the event by date).
 
 Each check inside a run:
 

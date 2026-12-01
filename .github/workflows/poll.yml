@@ -3,18 +3,25 @@
 # to main. Each check's status goes to the poll-status branch for the site's status bar (no main noise).
 #
 # GitHub drops many scheduled runs, so the schedule only *starts* a chain: one run polls every 15 min
-# for ~5.5 h (.github/poll-loop.sh), then dispatches its successor. The chain runs from 3 days before
-# the event's first stage to 1 day after its last (longer while a stage is still unfinished, up to 7
-# days late), then ends by itself. Long runs are free because the repository is public.
+# for ~5.5 h (.github/poll-loop.sh), then dispatches its successor. The event is picked by date from
+# the event configs (scripts/event-window.ts): no event id is written here. The chain runs from 3
+# days before the event's first stage to 1 day after its last (longer while a stage is still
+# unfinished, up to 7 days late), then ends by itself. Long runs are free because the repository is
+# public.
 name: poll
 
 on:
   schedule:
     # Starters, Nov-Dec. Off the top of the hour, when GitHub drops the most runs. A starter exits in
-    # seconds when a chain is already running.
+    # seconds when a chain is already running. The months must cover every event's window (a test in
+    # scripts/lib/event-window.test.ts fails otherwise): add a new event's months here.
     - cron: "7,27,47 * * 11,12 *"
   workflow_dispatch:
     inputs:
+      event:
+        description: "Event id to poll (empty = pick by date)"
+        required: false
+        default: ""
       stage:
         description: "Stage id to poll (empty = pick by date)"
         required: false
@@ -28,9 +35,6 @@ on:
 permissions:
   contents: write
   actions: write
-
-env:
-  EVENT_ID: pgl-major-singapore-2026
 
 jobs:
   # Skips this run if a chain is already running or queued. A successor (chain=true) skips the check,
@@ -80,6 +84,7 @@ jobs:
         env:
           LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          EVENT_ID: ${{ inputs.event }}
           STAGE: ${{ inputs.stage }}
         run: |
           git config user.name "cs2-lab poller"

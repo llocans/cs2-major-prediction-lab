@@ -12,7 +12,7 @@
  *
  * Usage: node scripts/research/import-match-history.ts <input.txt> <from> <to> <vrs YYYY_MM_DD>
  */
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import {
   EventConfig,
   type HistoryMap,
@@ -47,10 +47,10 @@ const vrsOf = (opponent: string, teamId: string | undefined) => {
   return lookup(opponent, own?.vrsName, own?.name)
 }
 
-// Map names as HLTV writes them, to map IDs from the event configs' map pools.
+// Map names as HLTV writes them, to map IDs from every event config's map pool.
 const mapIds = new Map<string, string>()
-for (const config of ['pgl-major-singapore-2026']) {
-  const pool = readJson(repoPath('data/events', config, 'config.json'), EventConfig).mapPool
+for (const file of globSync('data/events/*/config.json', { cwd: repoPath() })) {
+  const pool = readJson(repoPath(file), EventConfig).mapPool
   for (const map of pool) {
     mapIds.set(key(map.id), map.id)
     mapIds.set(key(map.name), map.id)

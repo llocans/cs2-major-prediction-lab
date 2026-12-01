@@ -41,7 +41,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `build-slips.ts <event> <stage> <round>` → one frozen batch of bet slips in
   `data/events/<id>/slips.json` from the round's value picks (`engine/bet-slips.ts`; real odds when
   saved locally) · `build-slips.ts <event> <stage> --replay` prints every round's slips (a check)
-- `log-result.ts ...` (manual) · `poll-liquipedia.ts <event>` (runs in GitHub Actions; needs `LIQUIPEDIA_CONTACT`;
+- `log-result.ts ...` (manual) · `poll-liquipedia.ts <event>` (runs in GitHub Actions, event picked by date: `event-window.ts`; needs `LIQUIPEDIA_CONTACT`;
   Swiss stages, then the playoff bracket once Stage 3 has advanced)
 - `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
   through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
@@ -53,8 +53,10 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `check-docs.ts` → doc findings that depend on today (routines whose dates are all past), for the
   weekly checkup; the date-free doc checks are tests in `npm run check`
 - `install-launchd.ts pull` (Mac sync of cloud results) / `--uninstall <pull|poll>`
-- `event-window.ts <event>` → exit 0 while the event's keep-alive window is open (3 days before a
-  stage to 1 day after it), else 1; the poll loop uses it to end its chain (`docs/automation.md`)
+- `event-window.ts [<event>]` → with an event: exit 0 while its keep-alive window is open (3 days
+  before a stage to 1 day after it), else 1; the poll loop uses it to end its chain. Without one:
+  prints the event the poller follows today (counting `LATE_DAYS` after a stage's end), exit 1 when
+  none (`docs/automation.md`)
 - `pull-latest.ts` → the Mac's local sync: fast-forwards main to what the poller pushed and mirrors
   the cloud run status into `.cache/sync-status.json` (run by launchd, `install-launchd.ts pull`)
 - `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (`CLAUDE.md`, "Commands")

@@ -218,6 +218,8 @@ a session of its own, instead of after the event.
   role, deploy keys, the Claude app). Not mid-event: it swaps the poller's push credential.
 
 **Future events**
+- **Stage tags have no event in their name** (`stage1-start`): a second event's tags would collide,
+  and the poller skips a tag origin already has. Prefix them with the event id before the next event.
 - **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
   `research/import-match-history.ts` names the event too. Pick the active event from the event
   configs' dates (`scripts/event-window.ts` already computes the windows).
@@ -383,6 +385,12 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: No event id in code: the poller picks the event whose window is open today from the
+  event configs (`scripts/event-window.ts` without an id, `activeEvent`; `poll.yml` has an optional
+  event input instead of `EVENT_ID`), a test fails when the poll cron's months miss an event's
+  window, and `research/import-match-history.ts` reads every event's map pool. The changed loop was
+  run end to end in a throwaway clone against a local origin (event by date, a real result logged
+  and pushed; no window open: the chain ends; a forced event).
 - 2026-12-01: Stage tags carry the event id (`<event-id>/stage1-start`) unless the event config sets
   `stageTagPrefix` (PGL Singapore 2026: "", so `stage3-start` and `playoffs-start` keep their
   names). Tested against a throwaway origin, and the real poller in a copy set `stage3-start` on a
