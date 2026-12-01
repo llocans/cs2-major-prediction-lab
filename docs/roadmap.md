@@ -69,12 +69,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Request LPDB access now.** Real tuning needs backtests on past Majors (see "Backtests on past
   Majors"); access takes time to be granted, so ask before the event ends.
 
-**Automation**
-- **The playoffs review routine has connectors it does not need.** Created 2026-12-01 ("CS2 lab:
-  Playoffs review", Dec 14), it got the account's Google Calendar, Claude Docs and Claude Code
-  Remote connectors by default; the Stage 1-3 review routines have none. Remove them (routine
-  setting, the user's OK first).
-
 ### Other open items
 
 - **Series-level backtest; VRS gap on maps (found 2026-11-29).** The map backtest
