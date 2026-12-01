@@ -19,7 +19,8 @@ export function SimStatus({
   if (!running && !reserve) return null
   return (
     <span
-      className={`${className} ${running ? '' : 'invisible'} inline-flex items-baseline gap-1.5 whitespace-nowrap text-base`}
+      // Idle on a narrow screen it would wrap to a blank line of its own, so it takes no space there.
+      className={`${className} ${running ? '' : 'invisible max-sm:hidden'} inline-flex items-baseline gap-1.5 whitespace-nowrap text-base`}
       role={running ? 'status' : undefined}
       aria-hidden={running ? undefined : true}
     >

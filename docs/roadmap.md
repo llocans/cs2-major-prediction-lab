@@ -26,9 +26,8 @@ Open from v0.4:
 - **Player form.** HLTV team or player ratings as a capped rating adjustment; new data, so last.
 
 Next steps:
-- Before the playoffs (Dec 2-9): the Bo5 veto check (again before Dec 13), the playoff stage by date
-  check (below), then the playoff bracket in the new style (UI PR). The playoffs review is a routine
-  on Dec 14, after the final (archive).
+- Before the playoffs (Dec 2-9): the Bo5 veto check (again before Dec 13) and the playoff stage by
+  date check (below). The playoffs review is a routine on Dec 14, after the final (archive).
 - After the event: LPDB backtests (the user applies for access), real retuning, CT/T sides in the
   model, round markets; site and chore items under "After the event".
 
@@ -153,11 +152,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   read at a glance. Simplify after core features are settled (user, 2026-11-23). Ideas parked until
   then: per-match market % on the Track record rows (the data is already in `benchmarks.json`).
   First and second passes done 2026-11-24 (`docs/roadmap-archive.md`); the `ui-review` skill checks the rest.
-- **Playoff bracket in the new bracket style.** The Swiss bracket now uses group panels, short names
-  with 20 px logos and fixed arrows; the playoff bracket's match boxes still use the older look.
-  Bring them in line when the playoffs page is next touched. Its "Simulating changes…" text still
-  sits in the header subtitle and pushes the page down while it shows; give it a reserved spot
-  above the bracket like the stage page (`SimStatus` `reserve`).
 - **Visual regression screenshots.** CI could compare each page's screenshots with the last approved
   set and flag any change for a look. Needs fixed test data first (live data changes every round),
   e.g. a frozen copy of one finished event.

@@ -10,7 +10,7 @@ import { Page, PageHeader } from '../components/Page.tsx'
 import { type MatchKind, PlayoffBracket, pairKey } from '../components/PlayoffBracket.tsx'
 import { PlayoffOddsTable } from '../components/PlayoffOddsTable.tsx'
 import { SimStatus } from '../components/SimStatus.tsx'
-import { type EventData, stageRatings, syncStatus, teamName } from '../lib/data.ts'
+import { type EventData, stageRatings, syncStatus, teamName, teamShortName } from '../lib/data.ts'
 import { shortDate } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { setQuery } from '../lib/router.ts'
@@ -39,8 +39,8 @@ export function PlayoffsPage({ event, stage, query }: Props) {
 }
 
 /** `status` (e.g. "2 of 7 played") follows the dates once the seeds are known. */
-function Header(props: { stage: PlayoffStage; status?: string; running: boolean }) {
-  const { stage, status, running } = props
+function Header(props: { stage: PlayoffStage; status?: string }) {
+  const { stage, status } = props
   return (
     <PageHeader
       title={stage.name}
@@ -48,7 +48,6 @@ function Header(props: { stage: PlayoffStage; status?: string; running: boolean 
         <>
           {shortDate(stage.start)}–{shortDate(stage.end)}
           {status && ` · ${status}`}
-          <SimStatus running={running} />
         </>
       }
     >
@@ -129,28 +128,21 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
 
   return (
     <Page rough={sim.running}>
-      <Header stage={stage} status={status} running={sim.running} />
-      {forced > 0 && (
-        <p className="text-sm text-ink-2">
-          <span className="text-[11px] uppercase tracking-wider text-accent">override</span>{' '}
-          {forced} forced result{forced === 1 ? '' : 's'} (not real).{' '}
-          <button
-            type="button"
-            className="underline decoration-rule underline-offset-2 hover:decoration-ink"
-            onClick={() => setQuery(writeWhatIf(query, { ...whatIf, overrides: [] }))}
-          >
-            Reset
-          </button>
-        </p>
-      )}
+      <Header stage={stage} status={status} />
       {(bracketError ?? sim.error) && (
         <p className="text-sm text-loss" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}
+      <Legend
+        running={sim.running}
+        finished={status === 'finished'}
+        overrides={forced}
+        onReset={() => setQuery(writeWhatIf(query, { ...whatIf, overrides: [] }))}
+      />
       <PlayoffBracket
         matches={matches}
-        defaultFormat={stage.format.default}
+        short={(id) => teamShortName(event, id)}
         rounds={rounds}
         kinds={kinds}
         scores={scores}
@@ -254,6 +246,8 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
   }
   const note = unverifiedNote(eventOdds?.unverifiedVeto ?? [])
 
+  // The playoffs are seeded from the last Swiss stage (its name comes from the config).
+  const lastSwiss = event.config.stages.filter((s) => s.type === 'swiss').at(-1)
   // Placeholder seeds "1".."8" for the empty bracket.
   const slots = stage.bracket.flat().map((_, i) => String(i + 1))
   let skeleton: BracketMatch[] = []
@@ -266,21 +260,29 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
 
   return (
     <Page rough={sim.running}>
-      <Header stage={stage} running={sim.running} />
+      <Header stage={stage} />
       {(bracketError ?? sim.error) && (
         <p className="text-sm text-loss" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}
+      <Legend
+        running={sim.running}
+        finished
+        overrides={0}
+        onReset={() => {}}
+        note={`The seeds are set when ${lastSwiss?.name ?? 'the last Swiss stage'} ends.`}
+      />
       <PlayoffBracket
         matches={skeleton}
-        defaultFormat={stage.format.default}
         rounds={rounds}
         kinds={new Map()}
         scores={new Map()}
         pending={new Map()}
         name={(slot) => `Seed ${slot}`}
+        short={(slot) => `Seed ${slot}`}
         seedOf={() => undefined}
+        slotsOnly
       />
       <section className="flex max-w-2xl flex-col gap-3">
         <h2 className="font-display text-2xl font-bold">Projected title odds</h2>
@@ -308,5 +310,47 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
         )}
       </section>
     </Page>
+  )
+}
+
+/**
+ * The bracket's key, with the simulation status at its right end, just above the bracket (as on
+ * the stage page), so "Simulating changes…" never pushes the page down.
+ */
+function Legend(props: {
+  running: boolean
+  /** Finished, or not seeded yet: no what-ifs to make. */
+  finished: boolean
+  overrides: number
+  onReset: () => void
+  /** Shown in place of the key, e.g. before the seeds are known. */
+  note?: string
+}) {
+  const { running, finished, overrides, onReset, note } = props
+  return (
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-ink-3">
+      {note && <span>{note}</span>}
+      {!finished && (
+        <>
+          <span className="font-semibold uppercase tracking-wider">The bracket:</span>
+          <span>
+            <span className="font-semibold text-accent">62%</span> model's chance to win
+          </span>
+          <span>
+            <span className="font-semibold text-accent">W*</span> click it to see a what-if win
+          </span>
+        </>
+      )}
+      {overrides > 0 && (
+        <button
+          type="button"
+          className="text-accent underline underline-offset-2"
+          onClick={onReset}
+        >
+          Reset {overrides} override{overrides === 1 ? '' : 's'}
+        </button>
+      )}
+      <SimStatus running={running} reserve className="ml-auto" />
+    </p>
   )
 }
