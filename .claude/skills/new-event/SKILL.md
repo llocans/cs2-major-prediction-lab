@@ -62,7 +62,7 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
 
 - `CLAUDE.md`: the "Current event" line. `README.md`: anything event-specific under "Current
   limitations". `docs/roadmap.md`: a section for the event; move the last event's open items to "After
-  the event" or Done.
+  the event" or to Done in `docs/roadmap-archive.md`.
 - Cloud routines (`docs/automation.md`, section 2): their prompts carry date windows of the last event.
   Show the user the new dates and update the routines with the `schedule` skill only on their yes.
 - Market odds: `log-odds` reads CSGOEmpire by hand; nothing to set up.
