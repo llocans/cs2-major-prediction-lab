@@ -6,6 +6,19 @@
       "runtimeExecutable": "/opt/homebrew/bin/node",
       "runtimeArgs": ["node_modules/vite/bin/vite.js", "--port", "5173", "--strictPort"],
       "port": 5173
+    },
+    {
+      "name": "branch-preview",
+      "runtimeExecutable": "/opt/homebrew/bin/node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "../cs2-preview/site",
+        "--config",
+        "../cs2-preview/vite.config.ts",
+        "--port",
+        "5174"
+      ],
+      "port": 5174
     }
   ]
 }

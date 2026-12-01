@@ -15,13 +15,16 @@ interface Props {
 }
 
 const STYLE = {
-  live: { box: 'border-rule', mark: 'bg-win', word: 'text-win' },
-  waiting: { box: 'border-rule', mark: 'bg-ink-3', word: 'text-ink-2' },
-  problem: { box: 'border-loss', mark: 'bg-loss', word: 'text-loss' },
-  final: { box: 'border-rule', mark: 'bg-ink', word: 'text-ink' },
+  live: { mark: 'bg-win', word: 'text-win' },
+  waiting: { mark: 'bg-ink-3', word: 'text-ink-2' },
+  problem: { mark: 'bg-loss', word: 'text-loss' },
+  final: { mark: 'bg-ink', word: 'text-ink' },
 } as const
 
-/** Are these numbers current? One word you can read at a glance (Live, Waiting, Problem) and one line. */
+/**
+ * Are these numbers current? One word you can read at a glance (Live, Waiting, Final, Problem) and
+ * one line; only a Problem gets a (red) box.
+ */
 export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt }: Props) {
   const now = useNow(30_000)
   const status = freshness(now, sync, stage, lockedAt !== undefined, ratingsAsOf)
@@ -39,7 +42,12 @@ export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt }: Props) {
 
   return (
     <div
-      className={`num rounded-sm border px-3 py-2 ${style.box}`}
+      className={
+        // A quiet line while all is well; a box only when something needs attention.
+        status.state === 'problem'
+          ? 'num w-fit max-w-full rounded-sm border border-loss px-3 py-2'
+          : 'num'
+      }
       role={status.state === 'problem' ? 'alert' : 'status'}
     >
       <p className="flex items-baseline gap-2 text-sm">
