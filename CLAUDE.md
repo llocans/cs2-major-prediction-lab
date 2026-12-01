@@ -34,7 +34,9 @@ future events too: formats live in config, never in code.
   light + dark): console errors, page scroll, cut-off text, overlaps, tables wider than their box,
   contrast. Report and screenshots in
   `.ui-audit/`. First time: `npx playwright install chromium`
-- `npm run dev` / `npm run build`: site
+- `npm run dev` / `npm run build`: site. A branch to show the user before merging: check it out as
+  a worktree at `../cs2-preview`; the `branch-preview` launch config serves it on port 5174
+  (next free port when taken)
 - Scripts run as `node scripts/<name>.ts` (Node runs TypeScript natively; use `.ts` import extensions).
   Each one, its arguments and what it writes: `docs/scripts.md` (read it before running one).
 
