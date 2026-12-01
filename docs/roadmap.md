@@ -26,8 +26,9 @@ Open from v0.4:
 - **Player form.** HLTV team or player ratings as a capped rating adjustment; new data, so last.
 
 Next steps:
-- Before the playoffs (Dec 2-9): the Bo5 veto check, the playoffs review, the playoff stage by date
-  check (below), then the playoff bracket in the new style (UI PR).
+- Before the playoffs (Dec 2-9): the Bo5 veto check (again before Dec 13), the playoff stage by date
+  check (below), then the playoff bracket in the new style (UI PR). The playoffs review is a routine
+  on Dec 14, after the final (archive).
 - After the event: LPDB backtests (the user applies for access), real retuning, CT/T sides in the
   model, round markets; site and chore items under "After the event".
 
@@ -86,7 +87,8 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Bo5 final veto.** The Bo5 final is Valve's rule for all Majors; its veto order is not published.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
-  (`docs/rules.md`).
+  (`docs/rules.md`). Checked 2026-12-01: Valve's rulebook unchanged since `621b7d9`, Liquipedia's
+  playoffs page (rev 3473943) and the web say only "Bo5"; check again before the final.
 - **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14), tested over
   the real calendar since 2026-12-01 (`scripts/lib/pick-stage.test.ts`); still check the first live
   poll after Stage 3 advances.
@@ -129,15 +131,13 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   clearly underperformed, add a capped rating penalty for cold-start teams in v0.3 (Stage 3). It
   cannot go into Stage 2: its round 1 prediction is saved the moment Stage 1 ends, and changing it
   mid-stage would mix two models in the record.
-- **Market pick rule: review again after Stage 2.** Stage 2 keeps the Stage 1 rule (+5 pp, skip
-  little data; decided with the user 2026-11-27). Stage 1 had only 16 picks, so check again with
-  Stage 2 added (about 30 more): the thresholds (3/5/8/10 pp), Bo1 against Bo3 (Stage 1: Bo1 7-4,
-  Bo3 1-4), and Low or coin-flip picks against the rest (Stage 1: 4-5 against 4-3). A new rule
-  starts with a new stage; set it in that stage's `marketRule` before its first odds.
+- **Market pick rule: review again after Stage 3.** Reviewed 2026-12-01 on Stages 1+2 (archive):
+  no change, the playoffs keep +5 pp and skip little data. Check again with Stage 3 added (the
+  playoffs have only about 8 matches, so a new rule would start with the next event).
   - **Per-confidence split on the Market odds page**, so the record shows which kinds of picks work.
-- **Bet slips: later steps.** Built 2026-11-27 (`docs/roadmap-archive.md`). Open: review the safer/riskier split
-  after Stage 2 (Stage 1 replay at margin-free odds: safer 2-1, riskier 0-5, extra 1-0, so riskier
-  slips of 2-4 underdogs rarely land); per-slip notes on why a pick was left out.
+- **Bet slips: later steps.** Built 2026-11-27 (`docs/roadmap-archive.md`). Open: review the
+  safer/riskier split again after Stage 3 (Stage 2, archive: 8 slips, too few to change it);
+  per-slip notes on why a pick was left out.
 - **Fix the Pick'Em page (user, 2026-11-24).** It works oddly: picks don't lock, and the flow doesn't
   make sense. Go through it with the user first to list what should lock when (e.g. after a stage
   starts) and what feels wrong, then fix. Postponed by the user on 2026-11-27 (a bigger job; no date
