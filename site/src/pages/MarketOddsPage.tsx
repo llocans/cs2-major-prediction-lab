@@ -271,6 +271,10 @@ function MatchRows({ match, name }: { match: MarketMatch; name: (id: string) => 
 }
 
 function PickCell({ match, name }: { match: MarketMatch; name: (id: string) => ReactNode }) {
+  // Still to play and no odds yet: the bookmaker had not listed it when the round was read.
+  if (match.skip === 'no-odds' && !match.result) {
+    return <span className="text-xs text-ink-3">odds not read yet</span>
+  }
   if (match.pick === undefined) {
     return (
       <span className="text-xs text-ink-3">
