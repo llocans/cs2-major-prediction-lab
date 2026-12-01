@@ -242,11 +242,13 @@ a session of its own, instead of after the event.
   `scripts/lib/liquipedia-results.ts` catch every error where they mean one case, which also hides bugs
   (`docs/core/engineering.md`: a catch handles a specific case or rethrows). Throw a named error and
   catch only that.
-- **Test gaps.** `scripts/lib/log-results.ts` (the poller's core, about 480 lines) is covered only
-  by the end-to-end flow checks; `engine/veto.ts`, `engine/series.ts` and `engine/swiss/pairing.ts`
-  have no tests of their own. Add a coverage report to measure instead of guessing.
+- **`scripts/lib/log-results.ts` in unit tests.** 16% of its lines run in unit tests (the bracket
+  placement); the rest runs only in the end-to-end flow checks, which start a subprocess in a copy
+  of the repo that the coverage report does not count. Covering more needs its file access passed
+  in (a repo root other than this checkout): after the event, not while it is live code.
 - **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 520) and
-  `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix.
+  `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix (UI: options first, then
+  the `ui-review` skill); the other two only when they are next changed.
 
 **Model and research**
 - **Request LPDB access now.** Real tuning needs backtests on past Majors (see "Backtests on past
@@ -378,6 +380,11 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: Coverage measured (`npm run coverage`, `@vitest/coverage-v8`): `engine/veto.ts` 95% of
+  lines, `engine/series.ts` 99%, `engine/swiss/pairing.ts` 94% (through the Swiss, veto and series
+  tests: no gap), `scripts/lib/log-results.ts` 0% → 16% with tests for the playoff bracket placement
+  (slots, a Bo5 final shown at 2-0 held, later rounds held, unknown pairs). All code: 41% of lines,
+  most of the rest being command-line scripts and I/O run by the flow checks.
 - 2026-12-01: The checkup's doc checks are mechanical: tests fail when `package.json` and the
   dependency table in `docs/core/engineering.md` disagree (`playwright` added there) or when the
   skills and agents in `CLAUDE.md` differ from the folders (`scripts/lib/doc-checks.ts`);

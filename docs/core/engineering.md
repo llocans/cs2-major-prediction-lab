@@ -51,6 +51,7 @@ A test (`scripts/lib/doc-checks.test.ts`) fails when `package.json` and this tab
 | tailwindcss, @tailwindcss/vite              | Styling with our own theme tokens only              |
 | typescript                                  | Strict type checking (`tsc --noEmit`)               |
 | vitest                                      | Unit and replay tests                               |
+| @vitest/coverage-v8                         | Coverage report (`npm run coverage`), measured only |
 | @biomejs/biome                              | Lint + format in one fast tool                      |
 | @types/node, @types/react, @types/react-dom | Type definitions                                    |
 | playwright                                  | Measured UI audit in Chromium (`npm run ui-audit`)  |

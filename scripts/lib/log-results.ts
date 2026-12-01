@@ -257,7 +257,7 @@ export function logResults(
  * is held back with the results after it, and a result no slot can hold is an error naming the
  * expected first-round pairs. Returned in bracket order (round, then position).
  */
-function placeInBracket(
+export function placeInBracket(
   seeds: readonly string[],
   stage: PlayoffStage,
   existing: readonly MatchResult[],
