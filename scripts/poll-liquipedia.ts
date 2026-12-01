@@ -9,8 +9,10 @@
  * failing that, the seeded playoffs on the same terms until the final is decided; or exits quietly
  * (scripts/lib/pick-stage.ts).
  * With --commit it validates all data and commits + pushes data changes to main when something new
- * was logged, a snapshot was saved, or teams advanced.
+ * was logged, a snapshot was saved, or teams advanced; or status.md alone when its stage, results,
+ * next matches or model version changed (a merged prediction change), never for simulation noise.
  */
+import { existsSync, readFileSync } from 'node:fs'
 import {
   EventConfig,
   type PlayoffStage,
@@ -24,7 +26,7 @@ import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
 import { isSwissStageFinished, isSwissStageSeeded } from './lib/advance.ts'
 import { isPlayoffStageSeeded, loadEventData } from './lib/event-context.ts'
 import { readJson, repoPath } from './lib/files.ts'
-import { commitData } from './lib/git.ts'
+import { commitData, committedText } from './lib/git.ts'
 import { historyViolations } from './lib/history-guard.ts'
 import { getPage } from './lib/liquipedia.ts'
 import { readBracketPage } from './lib/liquipedia-results.ts'
@@ -43,6 +45,7 @@ import {
   convertOptions,
 } from './lib/poll-stage.ts'
 import { ensureStageTags, eventTagPrefix } from './lib/stage-tags.ts'
+import { statusNeedsCommit } from './lib/status.ts'
 import { writeSyncStatus } from './lib/sync-status.ts'
 import { validateAllData } from './lib/validate-data.ts'
 
@@ -97,6 +100,9 @@ try {
   } else {
     log(`${eventId}: no unfinished stage to poll on ${today}, nothing to do`)
   }
+  // A merged prediction change or a reordered draw rewrites status.md without a new result: commit
+  // it on its own when what it says changed, not for simulation noise.
+  if (changes.length === 0) refreshStatus()
   // Results first, in their own commit: the market-odds step can never delay or block them.
   commitIfChanged(changes)
   if (shouldCommit) tagStageStarts()
@@ -220,6 +226,16 @@ async function collectMarketOdds(): Promise<string[]> {
     oddsNotes.push(`market odds failed: ${String(error).slice(0, 120)}`)
   }
   return []
+}
+
+/** Adds a status-only change when status.md now says something its committed copy does not. */
+function refreshStatus(): void {
+  const path = `data/events/${eventId}/status.md`
+  if (!existsSync(repoPath(path))) return
+  if (!statusNeedsCommit(committedText(path), readFileSync(repoPath(path), 'utf8'))) return
+  const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ')
+  appendChangelog(`- ${stamp} UTC · poll-liquipedia · status.md refreshed (predictions changed)`)
+  changes.push('status refreshed')
 }
 
 /** Seeded and the final not decided yet. */

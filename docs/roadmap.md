@@ -107,10 +107,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   [mwasoft CS2 API](https://www.producthunt.com/products/cs2-real-time-odds-api-by-mwasoft) gives its
   own model's odds, not a market. CSGOEmpire (the Market odds page) cannot be automated either:
   its terms forbid bots and scripts.
-- **`status.md` lags after a model change.** The poller rewrites `status.md` on every poll but only
-  commits it with new results, so a merged change to predictions (e.g. the little-data confidence fix
-  on 2026-11-24) or a reordered draw shows up there only after the next result. Commit it on its own
-  when the match lines or confidence change (not on simulation noise), or regenerate it in the PR.
 
 - **Map guesses (user, 2026-11-24).** The veto in `engine/veto.ts` picks the likely map for every
   match, but the site does not show it since the team panel's "Why" was removed, and nothing scores

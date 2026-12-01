@@ -13,6 +13,21 @@ export type CommitOutcome =
   | { status: 'nothing' }
   | { status: 'skipped'; reason: string }
 
+/** A file's text in the last commit, or undefined when it is not committed yet. */
+export function committedText(path: string): string | undefined {
+  try {
+    return execFileSync('git', ['show', `HEAD:${path}`], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  } catch (error) {
+    // git show exits non-zero for a path that is not in HEAD; anything else is a real failure.
+    if (error instanceof Error && 'status' in error && error.status === 128) return undefined
+    throw error
+  }
+}
+
 /**
  * Commits changes under DATA_PATHS on main and pushes, rebasing on newer commits from other writers.
  * Never touches other files, never commits on another branch. A push that still fails is reported.

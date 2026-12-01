@@ -42,7 +42,9 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   `data/events/<id>/slips.json` from the round's value picks (`engine/bet-slips.ts`; real odds when
   saved locally) · `build-slips.ts <event> <stage> --replay` prints every round's slips (a check)
 - `log-result.ts ...` (manual) · `poll-liquipedia.ts <event>` (runs in GitHub Actions, event picked by date: `event-window.ts`; needs `LIQUIPEDIA_CONTACT`;
-  Swiss stages, then the playoff bracket once Stage 3 has advanced)
+  Swiss stages, then the playoff bracket once Stage 3 has advanced; with no new result it still
+  commits `status.md` when its stage, results, next matches or model version changed:
+  `statusNeedsCommit` in `scripts/lib/status.ts`)
 - `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
   through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
   run in `npm run check`)
