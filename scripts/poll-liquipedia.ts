@@ -33,6 +33,7 @@ import {
   logResults,
 } from './lib/log-results.ts'
 import { collectClosingOdds, isOddsWindow } from './lib/oddspapi.ts'
+import { pickStage as pickStageFor } from './lib/pick-stage.ts'
 import {
   type AdvanceStep,
   advanceAndSnapshot,
@@ -52,8 +53,6 @@ if (!eventId) {
 }
 
 const log = (message: string) => console.log(`${new Date().toISOString()} ${message}`)
-const shift = (date: string, days: number) =>
-  new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10)
 const changes: string[] = []
 /** Results held back this run (e.g. a match whose maps don't fit its format yet), for the status. */
 const heldBack: string[] = []
@@ -112,29 +111,15 @@ writeSyncStatus(
   changes.length > 0 ? changes.join('; ') : undefined,
 )
 
-/** The stage to poll today: an unfinished Swiss stage (advancing finished ones), else the playoffs. */
+/** The stage to poll today (`scripts/lib/pick-stage.ts`), with this event's real state. */
 function pickStage(): SwissStage | PlayoffStage | undefined {
   const id = eventId as string
-  const candidates = config.stages.filter((s): s is SwissStage =>
-    stageArg
-      ? s.id === stageArg && s.type === 'swiss'
-      : s.type === 'swiss' && today >= shift(s.start, -1) && today <= shift(s.end, 1),
-  )
-  for (const candidate of candidates) {
-    if (isSwissStageFinished(id, candidate.id)) {
-      reportAdvance(candidate.id, advanceAndSnapshot(id, candidate.id))
-      continue
-    }
-    if (!isSwissStageSeeded(id, candidate.id)) continue
-    return candidate
-  }
-  // No Swiss stage to poll: the playoffs, once seeded and until the final is decided.
-  return config.stages.find(
-    (s): s is PlayoffStage =>
-      s.type === 'single-elimination' &&
-      (stageArg ? s.id === stageArg : today >= shift(s.start, -1) && today <= shift(s.end, 1)) &&
-      isPlayoffStageOpen(id, s),
-  )
+  return pickStageFor(config.stages, today, stageArg, {
+    isSwissFinished: (stageId) => isSwissStageFinished(id, stageId),
+    advance: (stageId) => reportAdvance(stageId, advanceAndSnapshot(id, stageId)),
+    isSwissSeeded: (stageId) => isSwissStageSeeded(id, stageId),
+    isPlayoffOpen: (stage) => isPlayoffStageOpen(id, stage),
+  })
 }
 
 /** Reads one stage page and logs what is new. Returns the Liquipedia revision that was read. */

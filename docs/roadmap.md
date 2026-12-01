@@ -199,8 +199,6 @@ A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent
 done now, one PR each; the rest wait for the order agreed with the user.
 
 **Urgent, before Stage 3 and the playoffs**
-- **`pickStage` has no test.** The playoffs depend on the poller choosing the playoff stage by date
-  from Dec 9; only the live poller exercises that path (also under "Poller stage choice by date").
 - **Snapshots and results are guarded only inside Claude.** The `guard-edits` hook covers Claude's
   Edit and Write tools; a shell command, a cloud routine or a script bug can change a saved snapshot or
   drop a result unnoticed. A CI check should fail when an existing snapshot changes or disappears, or a
@@ -272,8 +270,9 @@ done now, one PR each; the rest wait for the order agreed with the user.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
   (`docs/rules.md`).
-- **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14). This has only
-  been tested with a forced stage id; check the first poll after Stage 3 advances.
+- **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14), tested over
+  the real calendar since 2026-12-01 (`scripts/lib/pick-stage.test.ts`); still check the first live
+  poll after Stage 3 advances.
 - **Market odds by hand.** OddsPapi lists no PGL Singapore fixtures after round 1 (its round 1 ones
   are marked cancelled, checked 2026-11-24), so the poller adds nothing. Each round's odds are read
   from OddsPortal in the Browser pane after the round (`docs/sources.md`), in a session after each
@@ -291,8 +290,12 @@ done now, one PR each; the rest wait for the order agreed with the user.
   on 2026-11-24) or a reordered draw shows up there only after the next result. Commit it on its own
   when the match lines or confidence change (not on simulation noise), or regenerate it in the PR.
 
-- **Poller stage choice by date.** `pickStage` (which stage to poll today, Swiss → Swiss → playoffs) is
-  only covered by the live poller; the flow checks call the stage handling directly.
+- **Swiss stage left unfinished after its window (found 2026-12-01).** The poller reads a Swiss
+  stage only from the day before its start to the day after its end. If its last result were still
+  missing after that (the poller down for two days, Liquipedia late), nothing would log it, advance
+  its teams or seed the playoffs, and the playoffs would never be polled. Unlikely, but silent:
+  keep an unfinished Swiss stage in play until the next stage's window opens, or flag it in the
+  status. Pinned by a test in `scripts/lib/pick-stage.test.ts` so a fix changes it on purpose.
 
 - **Map guesses (user, 2026-11-24).** The veto in `engine/veto.ts` picks the likely map for every
   match, but the site does not show it since the team panel's "Why" was removed, and nothing scores
@@ -379,6 +382,10 @@ done now, one PR each; the rest wait for the order agreed with the user.
 
 ## Done
 
+- 2026-12-01: The poller's stage choice (`pickStage`: Swiss → Swiss → playoffs by date, or a forced
+  stage) moved to `scripts/lib/pick-stage.ts` with its state passed in, and tested over the real
+  PGL Singapore calendar: Stage 2's last day, the move to Stage 3, the Dec 7-8 gap, the playoffs
+  Dec 9-14 until the final, forced stages. Found one gap on the way (open item above).
 - 2026-12-01: The poller sets `<stage>-start` on the commit that seeded each stage (the one that
   first added its round 1 snapshot), annotated, never moved, retried by every check until it is set
   (`scripts/lib/stage-tags.ts`; tests against a throwaway origin, and the real poller run end to end
