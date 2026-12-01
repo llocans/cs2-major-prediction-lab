@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: The playoffs review routine ("CS2 lab: Playoffs review", Dec 14) no longer has the
+  Google Calendar, Claude Docs and Claude Code Remote connectors it got by default; like the Stage
+  1-3 review routines it now has none (user's OK, same day).
 - 2026-12-01: Playoff bracket in the new bracket style (option C, picked by the user from three on
   the preview). Each match is a small panel naming it (Quarterfinal 1, Semifinal 2, Final, Third
   place) with its format, so no round labels above the columns, around the Swiss bracket's card:
