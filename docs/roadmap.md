@@ -21,8 +21,8 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   proof: 33 matches). Replaying v0.1 must give the saved numbers back (match odds within about
   1 pp: rounds 1-4 counted match odds from the runs before 2026-11-25).
 - Model changes go in their own PRs, never mixed with UI or poller changes. Data collection is
-  never part of a code PR. Poller PRs merge only while no match is live (or, since 2026-12-01,
-  when they cannot change what a running check logs; see "Project review" below).
+  never part of a code PR. Poller PRs merge only while no match is live (`scripts/merge-window.ts`)
+  or, since 2026-12-01, when they cannot change what a running check logs (`docs/automation.md`).
 - Existing weights keep the 10% cap per stage; new inputs are allowed when the Stage 1 replay
   shows no harm and the old version runs alongside (`docs/core/model-principles.md`, rule 7).
 
@@ -216,11 +216,6 @@ a session of its own, instead of after the event.
   access; deploy keys can bypass), push with it from `poll.yml` (together with the Actions upgrade
   under "After the event"), test it on a throwaway ruleset, then add the ruleset (bypass: admin
   role, deploy keys, the Claude app). Not mid-event: it swaps the poller's push credential.
-- **"Poller PRs merge only while no match is live" is a manual rule.** A small script reading the
-  draw and Liquipedia kickoffs could answer "safe to merge now?" for the merge step. Since
-  2026-12-01 (user) a poller PR may also merge during a live match when it cannot change what a
-  running check logs (no change to result parsing, ratings or snapshots; tested end to end): the
-  poller picks up main at its next check.
 
 **Future events**
 - **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
@@ -389,6 +384,9 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: "Safe to merge a poller PR now?" is a script: `scripts/merge-window.ts <event>` reads
+  the running stage's Liquipedia page and lists live matches and kickoffs within 20 minutes
+  (`scripts/lib/merge-window.ts`, tested; checked live during Stage 2 round 5).
 - 2026-12-01: The session start lists worktrees and local branches whose work is merged (remote
   branch gone after a squash merge, or a pushed branch that is an ancestor of main;
   `scripts/lib/merged-branches.ts`) and asks to offer removing them.

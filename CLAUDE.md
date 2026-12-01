@@ -77,6 +77,8 @@ future events too: formats live in config, never in code.
     run in `npm run check`)
   - `check-history.ts <base> [head]` → fails when a saved snapshot was edited, renamed or deleted, or a
     result removed, between two commits (no head: the working tree); `.github/workflows/guard.yml`
+  - `merge-window.ts <event>` → "safe to merge a poller PR now?": live or about-to-start matches
+    from the running stage's Liquipedia page (exit 0 safe, 2 not)
   - `install-launchd.ts pull` (Mac sync of cloud results) / `--uninstall <pull|poll>`
 
 ## Golden rules
