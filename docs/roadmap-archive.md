@@ -5,6 +5,15 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Market pick rule and bet slips reviewed on Stages 1+2 (margin-free odds; script in
+  the session, numbers from `stageMarketPicks`). Rule +5 pp, skip little data: 33 picks, 16-17,
+  +6.8 units (Stage 1 +3.1, Stage 2 +3.8), about 21% return, but one bet's spread makes the 95% range
+  about ±45 points, so it does not separate from zero. Thresholds: 3 pp 38 picks +8.1, 5 pp 33 +6.8,
+  8 pp 21 +4.2, 10 pp 13 +1.1; edges over 10 pp did worst (5-8, +1.1). Bo3 picks went 1-4 in Stage 1
+  but 4-4 (+2.1) in Stage 2, so Stage 1's gap was noise. By confidence: High 3-1 (+1.1), Medium 3-5
+  (−0.3), Low 10-11 (+6.0). Not skipping little data would have added 5 picks (2-3, +4.1). Slips in
+  Stage 2: safer 3 (1 won, −1.5), riskier 5 (1 won, +18.9 from one 3-leg hit). Nothing clearly
+  beats the current rule on this sample, so the playoffs keep it (`marketRule` unchanged).
 - 2026-12-01: Status bar for a late stage. A stage past its dates but not finished said "Stage
   finished. Results are final." It now says "Stage ended <date>, results still coming in" with the
   last check while the poller checks late (`LATE_DAYS`, 7 days), a Problem when those checks stop
