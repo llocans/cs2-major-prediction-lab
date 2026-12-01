@@ -21,7 +21,8 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
   proof: 33 matches). Replaying v0.1 must give the saved numbers back (match odds within about
   1 pp: rounds 1-4 counted match odds from the runs before 2026-11-25).
 - Model changes go in their own PRs, never mixed with UI or poller changes. Data collection is
-  never part of a code PR. Poller PRs merge only while no match is live.
+  never part of a code PR. Poller PRs merge only while no match is live (or, since 2026-12-01,
+  when they cannot change what a running check logs; see "Project review" below).
 - Existing weights keep the 10% cap per stage; new inputs are allowed when the Stage 1 replay
   shows no harm and the old version runs alongside (`docs/core/model-principles.md`, rule 7).
 
@@ -195,12 +196,19 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ### Project review (2026-12-01)
 
-A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent items are being
-done now, one PR each; the rest wait for the order agreed with the user.
+A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent items were done on
+2026-12-01, one PR each (#108-#111, see Done; the playoffs review is a scheduled routine). On the
+same day the user moved the rest (git, future events, docs, code) forward: it is worked on now, in
+a session of its own, instead of after the event.
 
-**Urgent, before Stage 3 and the playoffs**
+**Still to check live**
+- **First automatic stage tag.** The poller has set no stage tag yet. When Stage 2 advances (Dec 1,
+  after its last match), check that `stage3-start` is on the commit that added `stage-3-r1.json`
+  and that every model version's Stage 3 round 1 snapshot (including `alongside/`) was saved; the
+  same for `playoffs-start` when Stage 3 advances. The guard (`guard.yml`) ran green on its first
+  push to main; the poller's own guard has not refused anything live yet.
 
-**Git and merging (after the event)**
+**Git and merging**
 - **`main` is not protected.** "Merges only with the check green" is a habit, not a setting, and data
   pushed straight to main (poller, cloud routines) never runs `check.yml`. Run a light check on every
   push to main and add a ruleset that requires the `check` job on pull requests.
@@ -210,7 +218,10 @@ done now, one PR each; the rest wait for the order agreed with the user.
 - **Merge commits.** About a third of all commits are merge commits. Squash merges give one
   conventional commit per PR and one-step reverts (repo setting).
 - **"Poller PRs merge only while no match is live" is a manual rule.** A small script reading the
-  draw and Liquipedia kickoffs could answer "safe to merge now?" for the merge step.
+  draw and Liquipedia kickoffs could answer "safe to merge now?" for the merge step. Since
+  2026-12-01 (user) a poller PR may also merge during a live match when it cannot change what a
+  running check logs (no change to result parsing, ratings or snapshots; tested end to end): the
+  poller picks up main at its next check.
 
 **Future events**
 - **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
