@@ -87,11 +87,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
   (`docs/rules.md`).
-- **Status bar for a late stage (found 2026-12-01).** For a stage past its dates (+1 day) but not
-  finished, `site/src/lib/freshness.ts` says "Waiting: Stage finished. Results are final." That is
-  wrong while results are missing, and it hides the poller's "polled after its dates" message (shown
-  only for errors). Say that results are still coming in, with the message (UI wording: options
-  first).
 - **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14), tested over
   the real calendar since 2026-12-01 (`scripts/lib/pick-stage.test.ts`); still check the first live
   poll after Stage 3 advances.

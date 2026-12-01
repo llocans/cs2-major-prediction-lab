@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Status bar for a late stage. A stage past its dates but not finished said "Stage
+  finished. Results are final." It now says "Stage ended <date>, results still coming in" with the
+  last check while the poller checks late (`LATE_DAYS`, 7 days), a Problem when those checks stop
+  arriving, and "Automatic checks have stopped" after the late window (`site/src/lib/freshness.ts`).
 - 2026-12-01: `status.md` no longer lags after a model change. With no new result, the poller
   commits `status.md` on its own when its stage, results, next matches (chances, confidence) or model
   version changed; the generated time, run count and the simulated advance and title odds are
