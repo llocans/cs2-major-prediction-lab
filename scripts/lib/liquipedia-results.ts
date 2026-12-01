@@ -2,11 +2,19 @@ import type { MatchResult } from '../../data/schemas/index.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { matchWinner, parseBracketMatches, parseSwissMatches, type WikiMatch } from './wikitext.ts'
 
+/** A Liquipedia map name that is not in the event's map pool ("TBD", "Default", a typo). */
+export class UnknownMapError extends Error {
+  constructor(name: string) {
+    super(`Liquipedia map "${name}" is not in the event map pool`)
+    this.name = 'UnknownMapError'
+  }
+}
+
 export interface ConvertOptions {
   stageId: string
   /** Liquipedia team name → our team ID. Throws for unknown teams. */
   resolveTeam: (liquipediaName: string) => string
-  /** Liquipedia map name ("Dust II") → map ID ("dust2"). */
+  /** Liquipedia map name ("Dust II") → map ID ("dust2"). Throws `UnknownMapError` for a map outside the pool. */
   resolveMap: (liquipediaMapName: string) => string
   source: MatchResult['source']
 }
@@ -144,7 +152,8 @@ function optionalDecider(
   if (!name) return {}
   try {
     return { decider: resolveMap(name) }
-  } catch {
-    return {}
+  } catch (error) {
+    if (error instanceof UnknownMapError) return {}
+    throw error
   }
 }

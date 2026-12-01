@@ -236,6 +236,9 @@ a session of its own, instead of after the event.
   v0.4 status. Consolidate memory; plans belong here, not in memory.
 
 **Code**
+- **Test gaps.** `scripts/lib/log-results.ts` (the poller's core, about 480 lines) is covered only
+  by the end-to-end flow checks; `engine/veto.ts`, `engine/series.ts` and `engine/swiss/pairing.ts`
+  have no tests of their own. Add a coverage report to measure instead of guessing.
 - **Catch-all error handlers.** `engine/simulate-swiss.ts`, `scripts/lib/log-results.ts` and
   `scripts/lib/liquipedia-results.ts` catch every error where they mean one case, which also hides bugs
   (`docs/core/engineering.md`: a catch handles a specific case or rethrows). Throw a named error and
@@ -384,6 +387,11 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: Catch-all error handlers replaced by named errors: `PairingError` (the Valve rules
+  cannot pair a round; `engine/swiss/pairing.ts`) in `engine/simulate-swiss.ts` and
+  `scripts/lib/log-results.ts`, `UnknownMapError` (a decider outside the pool;
+  `scripts/lib/liquipedia-results.ts`). Anything else now surfaces. Stage 1 and 2 replays and the
+  Stage 2 simulation are identical before and after.
 - 2026-12-01: The Stop hook deletes per-session state files older than a week in the git-ignored
   .claude/state folder (`.claude/hooks/stop-check.ts`).
 - 2026-12-01: Coverage measured (`npm run coverage`, `@vitest/coverage-v8`): `engine/veto.ts` 95% of

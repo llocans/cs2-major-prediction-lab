@@ -87,6 +87,18 @@ export const SIX_TEAM_PRIORITY: ReadonlyArray<ReadonlyArray<readonly [number, nu
 type Rematch = (a: string, b: string) => boolean
 
 /**
+ * The Valve rules cannot pair this round from the results given: a record group of odd size (a
+ * result missing upstream) or a seed missing for round 1. Callers that can do without the rules'
+ * pairing catch this, and only this; anything else is a bug and must surface.
+ */
+export class PairingError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'PairingError'
+  }
+}
+
+/**
  * Pairings for `round`, using only matches from earlier rounds.
  * `seeds[0]` is seed 1. Groups are returned best record first; within a group, best seed first.
  */
@@ -106,7 +118,9 @@ export function pairRound(
   for (const group of recordGroups(records, rules)) {
     const ranked = rankTeams(group, records).map((team) => team.teamId)
     if (ranked.length % 2 !== 0) {
-      throw new Error(`Round ${round}: odd group size ${ranked.length} (${ranked.join(', ')})`)
+      throw new PairingError(
+        `Round ${round}: odd group size ${ranked.length} (${ranked.join(', ')})`,
+      )
     }
     const pairs =
       round >= 4 && ranked.length === 6
@@ -121,7 +135,7 @@ function initialPairings(seeds: readonly string[], rules: SwissRules): Pairing[]
   return rules.initialPairing.map(([seedA, seedB]) => {
     const teamA = seeds[seedA - 1]
     const teamB = seeds[seedB - 1]
-    if (!teamA || !teamB) throw new Error(`Initial pairing ${seedA}v${seedB} has no team`)
+    if (!teamA || !teamB) throw new PairingError(`Initial pairing ${seedA}v${seedB} has no team`)
     return { teamA, teamB }
   })
 }

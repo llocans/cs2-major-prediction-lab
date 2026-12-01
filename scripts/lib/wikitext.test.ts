@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MatchResult } from '../../data/schemas/index.ts'
-import { readBracketPage, readKickoffs } from './liquipedia-results.ts'
+import { readBracketPage, readKickoffs, UnknownMapError } from './liquipedia-results.ts'
 import { matchWinner, parseBracketMatches, parseKickoff } from './wikitext.ts'
 
 // Shape of a Liquipedia Bracket/4 template with a third-place match (trimmed).
@@ -93,13 +93,27 @@ describe('readBracketPage', () => {
       stageId: 'playoffs',
       resolveTeam: (name) => name,
       resolveMap: (name) => {
-        if (name === 'Mirage') throw new Error('not in pool')
+        if (name === 'Mirage') throw new UnknownMapError(name)
         return name.toLowerCase().replace(' ', '')
       },
       source,
     })
     expect(lenient.results).toHaveLength(1)
     expect(lenient.results[0]?.decider).toBeUndefined()
+  })
+
+  it('lets any other map lookup failure through (a bug, not an unknown map)', () => {
+    const broken = () =>
+      readBracketPage(text, {
+        stageId: 'playoffs',
+        resolveTeam: (name) => name,
+        resolveMap: (name) => {
+          if (name === 'Mirage') throw new TypeError('lookup broke')
+          return name.toLowerCase().replace(' ', '')
+        },
+        source,
+      })
+    expect(broken).toThrow(TypeError)
   })
 
   it('reports a match marked finished whose maps decide nothing, and ignores TBD opponents', () => {

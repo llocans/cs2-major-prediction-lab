@@ -3,7 +3,7 @@ import type { MatchModel } from './match-model.ts'
 import { createRng } from './rng.ts'
 import { type PlayMatch, seriesPlayer, seriesWinChance, type VetoRules } from './series.ts'
 import { type SwissFormat, swissMatchFormat } from './swiss/format.ts'
-import { pairRound } from './swiss/pairing.ts'
+import { PairingError, pairRound } from './swiss/pairing.ts'
 import { buildRecords, isActive } from './swiss/records.ts'
 import type { Pairing, SwissMatch, SwissRules } from './swiss/types.ts'
 
@@ -126,9 +126,10 @@ function currentRoundPairs(input: SwissSimInput, current: number): Pairing[] {
   let rulesPairs: Pairing[]
   try {
     rulesPairs = computed()
-  } catch {
+  } catch (error) {
     // The rules cannot pair this round (e.g. a result missing upstream): the announcement stands.
-    return merged
+    if (error instanceof PairingError) return merged
+    throw error
   }
   const rulesKeys = new Set(rulesPairs.map((p) => pairKey(p.teamA, p.teamB)))
   const same =

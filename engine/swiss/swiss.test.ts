@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { difficultyScore } from './difficulty.ts'
 import { swissMatchFormat } from './format.ts'
-import { pairRound } from './pairing.ts'
+import { PairingError, pairRound } from './pairing.ts'
 import { buildRecords } from './records.ts'
 import { rankTeams } from './seeding.ts'
 import type { SwissMatch, SwissRules } from './types.ts'
@@ -155,5 +155,17 @@ describe('swissMatchFormat', () => {
     expect(swissMatchFormat(record(wins, losses), record(wins, losses), rules, format)).toBe(
       expected,
     )
+  })
+})
+
+describe('PairingError', () => {
+  it('is thrown when a result is missing upstream (an odd record group)', () => {
+    // Round 1 with one match missing: the 1-0 and 0-1 groups have 7 teams each.
+    const round1 = rules.initialPairing.slice(0, 7).map(([a, b]) => won(1, `t${a}`, `t${b}`))
+    expect(() => pairRound(2, seeds, round1, rules)).toThrow(PairingError)
+  })
+
+  it('is thrown when a seed is missing for round 1', () => {
+    expect(() => pairRound(1, seeds.slice(0, 15), [], rules)).toThrow(PairingError)
   })
 })

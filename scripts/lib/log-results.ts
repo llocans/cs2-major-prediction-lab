@@ -23,7 +23,7 @@ import { catchUpRatings } from '../../engine/ratings/catch-up.ts'
 import { activeModifiers } from '../../engine/ratings/modifiers.ts'
 import { updateRatings } from '../../engine/ratings/update.ts'
 import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
-import { pairRound } from '../../engine/swiss/pairing.ts'
+import { PairingError, pairRound } from '../../engine/swiss/pairing.ts'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { loadEventData, loadPlayoffContext, loadStageContext } from './event-context.ts'
@@ -403,8 +403,9 @@ function lastChance(
     let engine: Pairing[] = []
     try {
       engine = pairRound(round, seeds, played, rules)
-    } catch {
+    } catch (error) {
       // The rules cannot pair this round: nothing to fill in with.
+      if (!(error instanceof PairingError)) throw error
     }
     const rest = engine.filter((p) => !knownTeams.has(p.teamA) && !knownTeams.has(p.teamB))
     pairs = fullDraw(seeds, played, rules, round, [...known, ...rest])
