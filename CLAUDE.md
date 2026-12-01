@@ -64,8 +64,9 @@ future events too: formats live in config, never in code.
   - `log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> ... --source "<name>|<url>"`
     → margin-free bookmaker odds in `data/events/<id>/bookmaker-odds.json` for the Market odds page,
     decimal odds in git-ignored `local/market-odds.json` (never committed)
-    (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill). `--starts <ISO>,...` stores
-    each pair's kickoff; afterwards it runs `build-slips.ts` for the round
+    (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill). Each pair's kickoff comes from
+    the stage's Liquipedia page (`--kickoffs` refreshes a logged round's kickoffs); afterwards it runs
+    `build-slips.ts` for the round
   - `build-slips.ts <event> <stage> <round>` → one frozen batch of bet slips in
     `data/events/<id>/slips.json` from the round's value picks (`engine/bet-slips.ts`; real odds when
     saved locally) · `build-slips.ts <event> <stage> --replay` prints every round's slips (a check)
@@ -117,7 +118,7 @@ future events too: formats live in config, never in code.
 | Skill           | When                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------- |
 | `log-result`    | Record a real result, update ratings, re-simulate, snapshot (manual fallback to the poller) |
-| `log-odds`      | Read a round's odds and kickoffs (CSGOEmpire, Chrome), log them and build its bet slips     |
+| `log-odds`      | Read a round's odds (CSGOEmpire, Chrome), log them with Liquipedia kickoffs, build slips    |
 | `research-team` | Research one team (or a stage) and update its data, notes and modifiers                     |
 | `simulate`      | Re-run the simulation and report the odds (read-only)                                       |
 | `review-stage`  | Score a finished stage, write lessons, propose capped changes via PR                        |

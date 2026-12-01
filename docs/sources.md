@@ -40,7 +40,8 @@ time of reading. Never in-play odds.
 
 The Market odds page compares the model with one bookmaker, CSGOEmpire. Before a round, its
 match-winner odds are read in Claude in Chrome (the built-in Browser pane cannot open the site) and
-logged with `scripts/log-odds.ts`, or from a screenshot or numbers the user sends (`--date`).
+logged with `scripts/log-odds.ts`, or from a screenshot or numbers the user sends (`--date`). Only
+the odds come from CSGOEmpire: each match's kickoff comes from the Liquipedia stage page (API).
 `pA = (1/oddsA) / (1/oddsA + 1/oddsB)` is committed. The decimal odds themselves go to
 `data/events/<id>/local/market-odds.json`, which is git-ignored: they stay on this Mac (for real
 payouts on bet slips: only the dev server serves them, through `virtual:local-market-odds` in

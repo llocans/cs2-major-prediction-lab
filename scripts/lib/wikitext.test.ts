@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MatchResult } from '../../data/schemas/index.ts'
-import { readBracketPage } from './liquipedia-results.ts'
-import { matchWinner, parseBracketMatches } from './wikitext.ts'
+import { readBracketPage, readKickoffs } from './liquipedia-results.ts'
+import { matchWinner, parseBracketMatches, parseKickoff } from './wikitext.ts'
 
 // Shape of a Liquipedia Bracket/4 template with a third-place match (trimmed).
 const text = `{{Bracket|Bracket/4|id=abc
@@ -158,5 +158,62 @@ describe('parseTeamShortLines', () => {
     expect(result.get('nip')).toEqual({ page: 'Ninjas in Pyjamas', short: 'NIP' })
     expect(result.get('lynn-vision')).toEqual({ page: 'Lynn Vision Gaming', short: 'LVG' })
     expect(result.has('broken')).toBe(false)
+  })
+})
+
+describe('parseKickoff', () => {
+  it('converts the page time and its zone to UTC', () => {
+    expect(parseKickoff('December 1, 2026 - 16:20 {{Abbr/SGT}}')).toBe('2026-12-01T08:20:00Z')
+    expect(parseKickoff('June 3, 2026 - 00:30 {{Abbr/CEST}}')).toBe('2026-06-02T22:30:00Z')
+  })
+
+  it('gives no kickoff without a time or with an unknown zone', () => {
+    expect(parseKickoff('December 1, 2026')).toBeUndefined()
+    expect(parseKickoff('December 1, 2026 - 16:20')).toBeUndefined()
+    expect(parseKickoff('December 1, 2026 - 16:20 {{Abbr/XYZ}}')).toBeUndefined()
+    expect(parseKickoff(undefined)).toBeUndefined()
+  })
+})
+
+describe('readKickoffs', () => {
+  // Shape of a Swiss Matchlist on the PGL Singapore Stage 2 page (trimmed).
+  const swiss = `{{Matchlist|id=x|matchsection=Round 5
+|{{Match
+	|opponent1={{TeamOpponent|100t}}|opponent2={{TeamOpponent|fq}}
+	|date=December 1, 2026 - 16:20 {{Abbr/SGT}} |finished=
+	|map1={{Map|map=Cache|finished=}}|map2={{Map|map=Dust II|finished=}}|map3={{Map|map=Ancient|finished=}}
+	}}
+|{{Match
+	|opponent1={{TeamOpponent|mongolz}}|opponent2={{TeamOpponent|navi}}
+	|date=December 1, 2026 - 19:00 {{Abbr/SGT}} |finished=
+	|map1={{Map|map=}}|map2={{Map|map=}}|map3={{Map|map=}}
+	}}
+|{{Match
+	|opponent1={{TeamOpponent|nemiga}}|opponent2={{TeamOpponent|mibr}}
+	|date=December 1, 2026 |finished=
+	|map1={{Map|map=}}|map2={{Map|map=}}|map3={{Map|map=}}
+	}}
+}}`
+
+  it("reads each match's kickoff with its round, leaving out matches without a time", () => {
+    expect(readKickoffs(swiss, 'swiss', (name) => name)).toEqual([
+      { round: 5, teamA: '100t', teamB: 'fq', startsAt: '2026-12-01T08:20:00Z' },
+      { round: 5, teamA: 'mongolz', teamB: 'navi', startsAt: '2026-12-01T11:00:00Z' },
+    ])
+  })
+
+  it('reads bracket kickoffs and skips TBD opponents', () => {
+    const bracket = text
+      .replace(
+        '|opponent1={{TeamOpponent|vit}}|opponent2={{TeamOpponent|}}',
+        '|opponent1={{TeamOpponent|vit}}|opponent2={{TeamOpponent|}}|date=December 13, 2026 - 18:00 {{Abbr/SGT}}',
+      )
+      .replace(
+        '|opponent1={{TeamOpponent|mouz}}|opponent2={{TeamOpponent|spirit}}',
+        '|opponent1={{TeamOpponent|mouz}}|opponent2={{TeamOpponent|spirit}}|date=December 11, 2026 - 13:00 {{Abbr/SGT}}',
+      )
+    expect(readKickoffs(bracket, 'single-elimination', (name) => name)).toEqual([
+      { round: 1, teamA: 'mouz', teamB: 'spirit', startsAt: '2026-12-11T05:00:00Z' },
+    ])
   })
 })

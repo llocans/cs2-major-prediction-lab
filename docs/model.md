@@ -316,8 +316,8 @@ set of rules.
   run), so each round's prediction starts from all earlier results.
 - **Modifiers:** the nightly research may add or remove one for real news (two independent sources,
   delta within ±`modifiers.maxAbs`, an expiry). It affects only rounds not yet saved.
-- **Market odds:** read by hand the evening before each round, with kickoff times; the round's slips
-  are built from them at that moment.
+- **Market odds:** read by hand the evening before each round; kickoff times come from the
+  Liquipedia stage page. The round's slips are built from them at that moment.
 - **Live page:** the bracket odds, Advance, Playoffs and Title are simulated in the browser from the
   current ratings and results (cached until either changes).
 
