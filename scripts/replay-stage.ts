@@ -84,6 +84,12 @@ interface Score {
   mapChance: number
   bo1: number
   bo1TopRight: number
+  /**
+   * Bo3s with a known decider: sum over their three veto survivors (both picks and the decider,
+   * played or not) of the chance the veto left that map in the series, in any slot.
+   */
+  bo3Maps: number
+  bo3MapCount: number
   maxMatchDiff: number
   maxTeamDiff: number
 }
@@ -94,6 +100,8 @@ const empty = (): Score => ({
   mapChance: 0,
   bo1: 0,
   bo1TopRight: 0,
+  bo3Maps: 0,
+  bo3MapCount: 0,
   maxMatchDiff: 0,
   maxTeamDiff: 0,
 })
@@ -178,6 +186,14 @@ for (const snapshot of snapshots) {
         const top = [...first.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
         if (top === playedMaps[0]) score.bo1TopRight += 1
       }
+      if (match.format === 'bo3' && result.decider) {
+        // Order-free: which maps survived the veto, whoever picked them.
+        const survivors = new Set<MapId>([...playedMaps.slice(0, 2), result.decider])
+        for (const map of survivors) {
+          score.bo3Maps += slots.reduce((sum, slot) => sum + (slot.get(map) ?? 0), 0)
+          score.bo3MapCount += 1
+        }
+      }
     }
   }
 }
@@ -194,17 +210,22 @@ const line = (label: string, s: Score, extra: string) =>
   console.log(
     `${label.padEnd(22)}${String(s.matches).padStart(4)}  ${(s.brier / s.matches).toFixed(3)}  ${`${s.hits}/${s.matches}`.padStart(6)}${extra}`,
   )
-console.log(`${'Model'.padEnd(22)}  n  Brier    hits  map chance  Bo1 top map  max diff vs saved`)
+console.log(
+  `${'Model'.padEnd(22)}  n  Brier    hits  map chance  Bo1 top map  Bo3 maps  max diff vs saved`,
+)
 line(`saved (${[...new Set(snapshots.map((s) => s.modelVersion))].join(', ')})`, saved, '')
 for (const [version, s] of replayed) {
   const map = `${((s.mapChance / s.matches) * 100).toFixed(1).padStart(9)}%`
   const top = `${`${s.bo1TopRight}/${s.bo1}`.padStart(12)}`
+  const bo3 = s.bo3MapCount > 0 ? `${((s.bo3Maps / s.bo3MapCount) * 100).toFixed(1)}%` : '-'
   const diff = `  match ${(s.maxMatchDiff * 100).toFixed(1)} pp, advance ${(s.maxTeamDiff * 100).toFixed(1)} pp`
-  line(`replay ${version}`, s, `  ${map}  ${top}${diff}`)
+  line(`replay ${version}`, s, `  ${map}  ${top}${bo3.padStart(10)}${diff}`)
 }
 console.log(
   '\nBrier: lower is better (always 50% scores 0.250). Map chance: the mean chance the veto gave the' +
-    ' maps actually played (random: 14%). Max diff: the largest change from the saved snapshot.',
+    ' maps actually played (random: 14%). Bo3 maps: the mean chance the veto left each of a Bo3s' +
+    " three maps (both picks and the decider) in the series, in any order (random: 43%; needs the result's" +
+    ' decider). Max diff: the largest change from the saved snapshot.',
 )
 
 if (showMatches) {
