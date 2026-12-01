@@ -153,7 +153,7 @@ Repository settings (set 2026-12-01 with the user's yes; change them only with t
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
 | PreToolUse Edit\|Write  | `guard-edits.ts`: deny docs/core edits on main, deny edits to saved snapshots                                                              | active |
 | PostToolUse Edit\|Write | `validate-data.ts`: validate edited data files against their schema                                                                        | active |
-| Stop                    | `stop-check.ts`: `npm run check` only if code changed since the last pass; blocks on failure, reports after 3 attempts (built-in cap is 8) | active |
+| Stop                    | `stop-check.ts`: `npm run check` only if code changed since the last pass; blocks on failure, reports after 3 attempts (built-in cap is 8); the Stop hooks keep one state file per session in the git-ignored .claude/state folder; this one deletes those older than a week | active |
 | Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (about 20 s, no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; skipped without Chromium | active |
 | SessionStart            | `session-start.ts`: print the newest `data/events/<id>/status.md`, open findings in `data/checkup.md`, and the git state (warns when the folder has uncommitted changes, and lists worktrees and branches whose work is merged: remote branch gone, `scripts/lib/merged-branches.ts`)                                   | active |
 

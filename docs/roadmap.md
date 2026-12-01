@@ -234,8 +234,6 @@ a session of its own, instead of after the event.
 - **Memory and docs disagree.** Memory still describes market odds from OddsPortal by hand while
   `CLAUDE.md` describes CSGOEmpire through `log-odds`; one memory file name says v0.3 but holds the
   v0.4 status. Consolidate memory; plans belong here, not in memory.
-- **The hooks' state folder is never pruned** (.claude/state, ignored by git). One stop-check
-  file per session; let the hooks delete files older than a week.
 
 **Code**
 - **Catch-all error handlers.** `engine/simulate-swiss.ts`, `scripts/lib/log-results.ts` and
@@ -386,6 +384,8 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: The Stop hook deletes per-session state files older than a week in the git-ignored
+  .claude/state folder (`.claude/hooks/stop-check.ts`).
 - 2026-12-01: Coverage measured (`npm run coverage`, `@vitest/coverage-v8`): `engine/veto.ts` 95% of
   lines, `engine/series.ts` 99%, `engine/swiss/pairing.ts` 94% (through the Swiss, veto and series
   tests: no gap), `scripts/lib/log-results.ts` 0% → 16% with tests for the playoff bracket placement
