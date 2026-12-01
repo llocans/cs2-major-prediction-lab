@@ -241,5 +241,20 @@ check(
 const status = readFileSync(`${dir}/status.md`, 'utf8')
 check(status.includes(`${playoffs.name}, finished`), 'status.md says the playoffs are finished')
 
+// 3. The playoffs review routine (docs/automation.md) starts with score-stage.ts on the playoffs.
+const scored = spawnSync(
+  process.execPath,
+  [repoPath('scripts/score-stage.ts'), eventId, playoffs.id],
+  { encoding: 'utf8' },
+)
+const accuracy = readFileSync(`${dir}/accuracy.md`, 'utf8')
+check(
+  scored.status === 0 &&
+    accuracy.includes(`<!-- score:${playoffs.id}:start`) &&
+    accuracy.includes('- Matches scored: 8 from 3 snapshot(s); 0 still to play') &&
+    accuracy.includes('not applicable (single elimination)'),
+  `score-stage.ts scores the playoffs: 8 matches, 3 snapshots (${scored.stderr.trim().slice(0, 200)})`,
+)
+
 console.log(failures === 0 ? 'All playoff flow checks passed.' : `${failures} check(s) failed.`)
 process.exit(failures === 0 ? 0 : 1)
