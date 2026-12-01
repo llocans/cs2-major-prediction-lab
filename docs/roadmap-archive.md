@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Methodology page rewritten short (user's choice from a live preview): one sentence,
+  four steps, the data sources, four facts and the model versions (what each added, which stages
+  use it, from the event config). Formulas, poller steps and limits live in `docs/model.md` only.
+
 - 2026-12-01: Veto candidates tested; none beats v0.4.0, so none was released. `replay-stage.ts`
   got a "Bo3 maps" score: the mean chance the veto left each of a Bo3's three maps (both picks and
   the decider, from the results' `decider`) in the series, in any order (random 43%). v0.4.0:
