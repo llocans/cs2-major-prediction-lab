@@ -196,6 +196,55 @@
       "odds": "margin-free",
       "slips": [],
       "left": []
+    },
+    {
+      "stageId": "stage-3",
+      "round": 1,
+      "builtAt": "2026-12-01T15:23:17Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "nip",
+              "pick": "furia",
+              "chance": 0.8298
+            },
+            {
+              "teamA": "mouz",
+              "teamB": "fut",
+              "pick": "mouz",
+              "chance": 0.7524
+            },
+            {
+              "teamA": "aurora",
+              "teamB": "1win",
+              "pick": "aurora",
+              "chance": 0.7419
+            },
+            {
+              "teamA": "betboom",
+              "teamB": "nemiga",
+              "pick": "betboom",
+              "chance": 0.6823
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "legacy",
+              "teamB": "navi",
+              "pick": "legacy",
+              "chance": 0.4239
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }

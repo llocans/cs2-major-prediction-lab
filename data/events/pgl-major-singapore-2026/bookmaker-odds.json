@@ -880,7 +880,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T06:30:00Z"
     },
     {
       "stageId": "stage-3",
@@ -893,7 +894,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T09:00:00Z"
     },
     {
       "stageId": "stage-3",
@@ -906,7 +908,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T06:30:00Z"
     },
     {
       "stageId": "stage-3",
@@ -919,7 +922,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T04:00:00Z"
     },
     {
       "stageId": "stage-3",
@@ -932,7 +936,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T04:00:00Z"
     },
     {
       "stageId": "stage-3",
@@ -945,7 +950,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T11:30:00Z"
     },
     {
       "stageId": "stage-3",
@@ -958,7 +964,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T11:30:00Z"
     },
     {
       "stageId": "stage-3",
@@ -971,7 +978,8 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:15:13Z"
+      "observedAt": "2026-12-01T15:15:13Z",
+      "startsAt": "2026-12-02T09:00:00Z"
     }
   ]
 }
