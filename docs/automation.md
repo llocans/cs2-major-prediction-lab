@@ -24,7 +24,8 @@ clock. It only starts a chain:
 - **Event window:** idle checks (no stage running today) keep the chain alive from 3 days before any
   stage to 1 day after it (`scripts/event-window.ts`). For PGL Singapore that is Nov 21 - Dec 14
   without a break, so stage changes never wait for a starter. After the window the run ends without a
-  successor. If a run dies, the next starter that fires restarts the chain.
+  successor, unless a stage is still unfinished and polled late (above, up to 7 days after its end).
+  If a run dies, the next starter that fires restarts the chain.
 - **Manual:** "Run workflow" starts a chain only if none is running. An optional stage id applies to
   that run only; once that stage has nothing left to poll, the run switches to the stage by date, and
   successors never inherit it.

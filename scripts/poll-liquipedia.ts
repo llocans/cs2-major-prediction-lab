@@ -78,8 +78,9 @@ const config = readJson(repoPath('data/events', eventId, 'config.json'), EventCo
 const stageName = (id: string) => config.stages.find((s) => s.id === id)?.name ?? id
 const today = new Date().toISOString().slice(0, 10)
 
-// Late-run guardrail: launchd catches up after sleep, so only act on a stage within its dates (±1 day),
-// or up to LATE_DAYS after them while it is unfinished (scripts/lib/pick-stage.ts).
+// Late-run guardrail: a run can start late (a Mac waking up, a dropped schedule), so only act on a
+// stage within its dates (±1 day), or up to LATE_DAYS after them while it is unfinished
+// (scripts/lib/pick-stage.ts).
 let stage: SwissStage | PlayoffStage | undefined
 let revid: number | undefined
 try {

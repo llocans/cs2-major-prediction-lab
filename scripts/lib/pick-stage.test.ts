@@ -130,9 +130,15 @@ describe('pickStage over the PGL Singapore calendar', () => {
     expect(advanced).toEqual(['stage-3'])
   })
 
-  it('polls a late earlier stage first: the next one cannot be seeded before it finishes', () => {
+  it('polls a Swiss stage on its own late days', () => {
     const { state } = eventState(['stage-1'], ['stage-1', 'stage-2'])
     expect(pick('2026-12-03', state)).toBe('stage-2')
+  })
+
+  it('polls a late earlier stage before a later one in its window', () => {
+    // Stage 1 still unfinished on Nov 30 (3 days late) while Stage 2 is in its window and seeded.
+    const { state } = eventState([], ['stage-1', 'stage-2'])
+    expect(pick('2026-11-30', state)).toBe('stage-1')
   })
 
   it('polls the playoffs late while the final is missing, never after it', () => {

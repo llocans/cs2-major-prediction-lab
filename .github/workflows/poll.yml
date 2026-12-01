@@ -4,8 +4,8 @@
 #
 # GitHub drops many scheduled runs, so the schedule only *starts* a chain: one run polls every 15 min
 # for ~5.5 h (.github/poll-loop.sh), then dispatches its successor. The chain runs from 3 days before
-# the event's first stage to 1 day after its last, then ends by itself. Long runs are free because
-# the repository is public.
+# the event's first stage to 1 day after its last (longer while a stage is still unfinished, up to 7
+# days late), then ends by itself. Long runs are free because the repository is public.
 name: poll
 
 on:
