@@ -81,7 +81,7 @@ session. Each prompt runs one skill and pushes data straight to main (the cloud 
 | Task             | Skill                                                                   | When (UTC)                    | Model          |
 | ---------------- | ----------------------------------------------------------------------- | ----------------------------- | -------------- |
 | research refresh | `research-team`: one news search per team still in the event or entering the next stage, follow-up only on leads (no HLTV); news only, storylines dropped 2026-11-28 | daily 21:00, Nov 22 - Dec 12  | Sonnet, medium |
-| stage reviews    | `review-stage`                                                          | 18:00 on Nov 27, Dec 1, Dec 6 | Sonnet, high   |
+| stage reviews    | `review-stage` (the playoffs one also looks back over the whole event)  | 18:00 on Nov 27, Dec 1, Dec 6, Dec 14 (playoffs) | Sonnet, high   |
 | cleanup          | `cleanup` (data tidy, plus a docs checkup written to `data/checkup.md`) | Sundays 18:30                 | Sonnet, low    |
 
 All run in the evening UTC, after the day's matches, so their pushes rarely meet a poller commit. When

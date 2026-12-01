@@ -202,8 +202,6 @@ done now, one PR each; the rest wait for the order agreed with the user.
 - **Stage start tags by hand.** Golden rule 7 says to tag a known-good state before each stage, but
   `stage3-start` was not set and nothing sets it. The poller knows the moment a stage advances its
   teams: let it tag `<stage>-start` itself.
-- **No playoffs review routine.** The Stage 1-3 reviews are scheduled routines; the playoffs have
-  none (also under "Playoffs review" below). Schedule one for Dec 14.
 - **`pickStage` has no test.** The playoffs depend on the poller choosing the playoff stage by date
   from Dec 9; only the live poller exercises that path (also under "Poller stage choice by date").
 - **Snapshots and results are guarded only inside Claude.** The `guard-edits` hook covers Claude's
@@ -275,8 +273,6 @@ done now, one PR each; the rest wait for the order agreed with the user.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
   (`docs/rules.md`).
-- **Playoffs review.** The Stage 1-3 reviews are scheduled (`docs/automation.md`); the playoffs have
-  none. Schedule one for Dec 14 or run the `review-stage` skill by hand after the final.
 - **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14). This has only
   been tested with a forced stage id; check the first poll after Stage 3 advances.
 - **Market odds by hand.** OddsPapi lists no PGL Singapore fixtures after round 1 (its round 1 ones
@@ -384,6 +380,11 @@ done now, one PR each; the rest wait for the order agreed with the user.
 
 ## Done
 
+- 2026-12-01: Playoffs review scheduled: a one-time routine on Dec 14, 18:00 UTC (20:00 Riga), the
+  day after the final. It checks that all 8 playoff matches are in, scores the playoffs, writes
+  lessons and a look back over the whole event, and opens a capped model PR only if a lesson points
+  at a parameter (`docs/automation.md`). `scripts/check-playoff-flow.ts` now also runs
+  `score-stage.ts` on the finished made-up bracket, so the routine's first step is tested.
 - 2026-12-01: `log-odds` takes each match's kickoff from the Liquipedia stage page instead of
   CSGOEmpire (`--starts` removed; `--kickoffs` refreshes a logged round). Stage 2's stored kickoffs
   were corrected from Liquipedia: in round 5, two pairs' times had been swapped. No slip changed:
