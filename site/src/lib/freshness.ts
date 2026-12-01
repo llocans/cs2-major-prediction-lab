@@ -8,6 +8,12 @@ export const POLL_MINUTES = 15
  */
 export const STALE_MINUTES = 45
 
+/**
+ * Days after its end that the poller still checks a stage whose results are not all in
+ * (`LATE_DAYS` in scripts/lib/pick-stage.ts; a test keeps the two equal).
+ */
+export const LATE_DAYS = 7
+
 export type FreshnessState = 'live' | 'waiting' | 'problem' | 'final'
 
 export interface Freshness {
@@ -61,6 +67,10 @@ export function freshness(
   }
   const live = inStageWindow(now, stage.start, stage.end)
   const before = now < Date.parse(stage.start) - DAY
+  // Past its dates but not finished: the poller keeps checking for LATE_DAYS, then stops.
+  const ended = `Stage ended ${dayMonth(Date.parse(stage.end))}`
+  const late = !live && !before
+  const lateStopped = late && now >= Date.parse(stage.end) + (LATE_DAYS + 1) * DAY
 
   if (sync?.outcome === 'error') {
     return {
@@ -69,13 +79,18 @@ export function freshness(
       detail: `The last automatic check failed ${formatAgo(minutesAgo(now, sync.checkedAt))}: ${sync.message ?? 'unknown error'}. Odds may be out of date.`,
     }
   }
-  if (!live) {
+  if (before) {
     return {
       state: 'waiting',
       label: 'Waiting',
-      detail: before
-        ? `Automatic result checks start ${dayMonth(Date.parse(stage.start) - DAY)}.`
-        : 'Stage finished. Results are final.',
+      detail: `Automatic result checks start ${dayMonth(Date.parse(stage.start) - DAY)}.`,
+    }
+  }
+  if (lateStopped) {
+    return {
+      state: 'problem',
+      label: 'Problem',
+      detail: `${ended}, results still missing. Automatic checks have stopped.`,
     }
   }
   if (!sync) {
@@ -94,11 +109,19 @@ export function freshness(
     }
   }
   const next = Math.max(0, POLL_MINUTES - ago)
+  const checked = `Checked ${formatAgo(ago)}, next ${next === 0 ? 'any moment' : `in about ${next} min`}`
+  if (late) {
+    return {
+      state: 'waiting',
+      label: 'Waiting',
+      detail: `${ended}, results still coming in. ${checked}.`,
+    }
+  }
   return {
     state: 'live',
     label: 'Live',
     detail:
-      `Checked ${formatAgo(ago)}, next ${next === 0 ? 'any moment' : `in about ${next} min`}` +
+      checked +
       (lastResultAt ? ` · last new result ${formatAgo(minutesAgo(now, lastResultAt))}` : ''),
   }
 }

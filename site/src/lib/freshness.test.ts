@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { SyncStatus } from '../../../data/schemas/sync.ts'
-import { formatAgo, freshness, nearestQuarterHour } from './freshness.ts'
+import { LATE_DAYS as POLLER_LATE_DAYS } from '../../../scripts/lib/pick-stage.ts'
+import { formatAgo, freshness, LATE_DAYS, nearestQuarterHour } from './freshness.ts'
 
 const stage = { start: '2026-11-24', end: '2026-11-27' }
 const at = (iso: string) => Date.parse(iso)
@@ -30,14 +31,38 @@ describe('freshness', () => {
     expect(f.detail).toContain('No update for 3 h 0 min')
   })
 
-  it('is Waiting before the stage and after it', () => {
+  it('is Waiting before the stage', () => {
     expect(freshness(at('2026-11-21T20:00:00Z'), undefined, stage)).toMatchObject({
       label: 'Waiting',
       detail: 'Automatic result checks start 23 Nov.',
     })
-    expect(freshness(at('2026-12-01T12:00:00Z'), sync('2026-11-28T10:00:00Z'), stage).detail).toBe(
-      'Stage finished. Results are final.',
-    )
+  })
+
+  it('says results are still coming in past the dates while the poller checks late', () => {
+    const f = freshness(at('2026-12-01T12:05:00Z'), sync('2026-12-01T12:00:00Z'), stage)
+    expect(f).toMatchObject({
+      label: 'Waiting',
+      detail:
+        'Stage ended 27 Nov, results still coming in. Checked 5 min ago, next in about 10 min.',
+    })
+  })
+
+  it('is a Problem past the dates when the late checks stop arriving or have ended', () => {
+    const stale = freshness(at('2026-12-01T12:00:00Z'), sync('2026-11-28T10:00:00Z'), stage)
+    expect(stale.label).toBe('Problem')
+    // The poller checks late through 4 Dec (27 Nov + 7 days), not after.
+    const lastDay = freshness(at('2026-12-04T23:50:00Z'), sync('2026-12-04T23:45:00Z'), stage)
+    expect(lastDay.label).toBe('Waiting')
+    expect(
+      freshness(at('2026-12-05T00:10:00Z'), sync('2026-12-04T23:45:00Z'), stage),
+    ).toMatchObject({
+      label: 'Problem',
+      detail: 'Stage ended 27 Nov, results still missing. Automatic checks have stopped.',
+    })
+  })
+
+  it('keeps the late window in step with the poller', () => {
+    expect(LATE_DAYS).toBe(POLLER_LATE_DAYS)
   })
 
   it('is a Problem when the last check failed or none arrived during the stage', () => {
