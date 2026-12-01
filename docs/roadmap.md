@@ -291,13 +291,6 @@ a session of its own, instead of after the event.
   on 2026-11-24) or a reordered draw shows up there only after the next result. Commit it on its own
   when the match lines or confidence change (not on simulation noise), or regenerate it in the PR.
 
-- **Swiss stage left unfinished after its window (found 2026-12-01).** The poller reads a Swiss
-  stage only from the day before its start to the day after its end. If its last result were still
-  missing after that (the poller down for two days, Liquipedia late), nothing would log it, advance
-  its teams or seed the playoffs, and the playoffs would never be polled. Unlikely, but silent:
-  keep an unfinished Swiss stage in play until the next stage's window opens, or flag it in the
-  status. Pinned by a test in `scripts/lib/pick-stage.test.ts` so a fix changes it on purpose.
-
 - **Map guesses (user, 2026-11-24).** The veto in `engine/veto.ts` picks the likely map for every
   match, but the site does not show it since the team panel's "Why" was removed, and nothing scores
   it. Stage 1 rounds 1-2 by hand: right map in 2 of 10 matches (chance about 1 in 7). Known cause: a
@@ -384,6 +377,13 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: A stage left unfinished after its dates is no longer dropped. The poller read a stage
+  only from the day before its start to the day after its end, so a result still missing after that
+  (poller down, Liquipedia late) would never be logged, its teams never advanced and the playoffs
+  never polled. An unfinished stage (Swiss or playoffs) now stays in play up to 7 days after its end,
+  a stage that finished late still advances, and the status says when a stage is polled late
+  (`scripts/lib/pick-stage.ts`; tests over the real calendar; the real poller run in a copy of the
+  repo with the clock set to Dec 8 polled Stage 3 late and flagged it, and went idle on Dec 14).
 - 2026-12-01: "Safe to merge a poller PR now?" is a script: `scripts/merge-window.ts <event>` reads
   the running stage's Liquipedia page and lists live matches and kickoffs within 20 minutes
   (`scripts/lib/merge-window.ts`, tested; checked live during Stage 2 round 5).

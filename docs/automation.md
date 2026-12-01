@@ -7,7 +7,11 @@ research.
 ## 1. Results poller: GitHub Actions (no Claude usage)
 
 `.github/workflows/poll.yml` runs `scripts/poll-liquipedia.ts <event> --commit` every 15 minutes,
-around the clock, while a stage is running (its dates ±1 day).
+around the clock, while a stage is running (its dates ±1 day). A stage still unfinished after that
+(a result missing: the poller was down, Liquipedia was late) stays in play for up to 7 days after its
+end, so the result is still logged and the next stage seeded; the status message then says the stage
+is polled after its dates (`LATE_DAYS` in `scripts/lib/pick-stage.ts`). Such a check is not idle, so
+it also keeps the chain alive past the event window until the stage finishes or the 7 days are up.
 
 GitHub drops many scheduled runs (on 2026-11-22 it started 1 of ~34), so the schedule is not the
 clock. It only starts a chain:

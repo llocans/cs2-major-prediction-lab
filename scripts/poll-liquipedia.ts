@@ -5,8 +5,9 @@
  * stage's round 1 snapshot.
  * Usage: node --env-file-if-exists=.env scripts/poll-liquipedia.ts <event-id> [stage-id] [--commit]
  * Without a stage id it picks the first unfinished, fully seeded Swiss stage whose dates (±1 day)
- * contain today; failing that, the seeded playoffs (±1 day) until the final is decided; or exits
- * quietly.
+ * contain today, or that ended up to a week ago and is still unfinished (flagged in the status);
+ * failing that, the seeded playoffs on the same terms until the final is decided; or exits quietly
+ * (scripts/lib/pick-stage.ts).
  * With --commit it validates all data and commits + pushes data changes to main when something new
  * was logged, a snapshot was saved, or teams advanced.
  */
@@ -34,7 +35,7 @@ import {
   logResults,
 } from './lib/log-results.ts'
 import { collectClosingOdds, isOddsWindow } from './lib/oddspapi.ts'
-import { pickStage as pickStageFor } from './lib/pick-stage.ts'
+import { isLate, pickStage as pickStageFor } from './lib/pick-stage.ts'
 import {
   type AdvanceStep,
   advanceAndSnapshot,
@@ -61,6 +62,8 @@ const heldBack: string[] = []
 const oddsNotes: string[] = []
 /** Stage tags that could not be set this run, for the status. */
 const tagNotes: string[] = []
+/** A stage polled after its dates because results are still missing, for the status. */
+const lateNotes: string[] = []
 
 /** Reports a stage that just finished and moved its teams on (see advanceAndSnapshot). */
 function reportAdvance(stageId: string, step: AdvanceStep): void {
@@ -75,13 +78,19 @@ const config = readJson(repoPath('data/events', eventId, 'config.json'), EventCo
 const stageName = (id: string) => config.stages.find((s) => s.id === id)?.name ?? id
 const today = new Date().toISOString().slice(0, 10)
 
-// Late-run guardrail: launchd catches up after sleep, so only act inside a stage window (±1 day).
+// Late-run guardrail: launchd catches up after sleep, so only act on a stage within its dates (±1 day),
+// or up to LATE_DAYS after them while it is unfinished (scripts/lib/pick-stage.ts).
 let stage: SwissStage | PlayoffStage | undefined
 let revid: number | undefined
 try {
   // Inside the try: advancing a stage or reading the playoff bracket can fail too, and every failure
   // must reach the status file.
   stage = pickStage()
+  if (stage && isLate(stage, today)) {
+    const note = `${stage.name} polled after its dates (ended ${stage.end}): results still missing`
+    log(note)
+    lateNotes.push(note)
+  }
   if (stage?.liquipediaPage) {
     revid = await poll(stage, stage.liquipediaPage)
   } else {
@@ -182,6 +191,7 @@ function statusMessage(): { message?: string } {
   const parts = [
     ...(heldBack.length > 0 ? [`Held back: ${heldBack.join('; ')}`] : []),
     ...oddsNotes,
+    ...lateNotes,
     ...tagNotes,
   ]
   return parts.length > 0 ? { message: parts.join('; ').slice(0, 300) } : {}
