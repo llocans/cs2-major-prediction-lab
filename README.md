@@ -117,8 +117,10 @@ Formats live in config, not code. A new event needs a folder under `data/events/
 - `teams.json`: the participating teams and their seeds
 
 Then run the research scripts to build rosters, form and map data, `scripts/build-ratings.ts` for the
-starting ratings, and `scripts/snapshot.ts` before the first round. The rules each config value encodes
-are documented with sources in [`docs/rules.md`](docs/rules.md).
+starting ratings, and `scripts/snapshot.ts` before the first round. The poller picks the event by its
+stage dates; if they fall outside November and December, add those months to the cron in
+`.github/workflows/poll.yml` (a test fails until you do). The rules each config value encodes are
+documented with sources in [`docs/rules.md`](docs/rules.md).
 
 ## Current limitations
 

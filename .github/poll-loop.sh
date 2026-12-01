@@ -8,13 +8,14 @@
 # idle. A forced STAGE applies to this run only.
 # Exits 1 if any poll failed, so GitHub emails the repo owner.
 #
-# Env: EVENT_ID (required), STAGE (optional stage id), INTERVAL (default 900), MAX_SECONDS (default
-# 19800 = 5.5 h; the job limit is 6 h), BRANCH (default main; only for testing a branch),
+# Env: EVENT_ID (optional; empty = the event whose window is open today, from the event configs'
+# dates: scripts/event-window.ts), STAGE (optional stage id), INTERVAL (default 900), MAX_SECONDS
+# (default 19800 = 5.5 h; the job limit is 6 h), BRANCH (default main; only for testing a branch),
 # THROTTLE_LIMIT (default 2: Liquipedia 429 checks in a row before handing over to a fresh runner),
 # GITHUB_OUTPUT (set by GitHub Actions).
 set -uo pipefail
 
-: "${EVENT_ID:?EVENT_ID is required}"
+EVENT_ID="${EVENT_ID:-}"
 STAGE="${STAGE:-}"
 INTERVAL="${INTERVAL:-900}"
 MAX_SECONDS="${MAX_SECONDS:-19800}"
@@ -38,6 +39,17 @@ publish_status() {
   commit=$(git commit-tree "$tree" -m "poll status")
   git push --quiet --force origin "$commit:refs/heads/poll-status" || log "status push failed"
 }
+
+if [ -z "$EVENT_ID" ]; then
+  # Picked once per run from main's event configs; the chain ends with the event's window, and the
+  # next starter picks again.
+  if ! EVENT_ID=$(node scripts/event-window.ts); then
+    log "no event window open today, nothing to poll"
+    echo "chain=false" >> "$OUTPUT"
+    exit 0
+  fi
+  log "event by date: $EVENT_ID"
+fi
 
 mkdir -p .cache
 if git fetch --quiet origin poll-status; then
