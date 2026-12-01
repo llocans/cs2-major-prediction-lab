@@ -209,14 +209,15 @@ a session of its own, instead of after the event.
   push to main; the poller's own guard has not refused anything live yet.
 
 **Git and merging**
-- **`main` is not protected.** "Merges only with the check green" is a habit, not a setting, and data
-  pushed straight to main (poller, cloud routines) never runs `check.yml`. Run a light check on every
-  push to main and add a ruleset that requires the `check` job on pull requests.
-- **Merged branches and worktrees pile up.** All local and remote feature branches are merged but
-  kept, and the `cs2-lab-v03` worktree sits on the merged `feat/v04-release`. Prune them, and let the
-  session start warn about worktrees whose branch is merged.
-- **Merge commits.** About a third of all commits are merge commits. Squash merges give one
-  conventional commit per PR and one-step reverts (repo setting).
+- **Required checks on pull requests (after the event, user 2026-12-01).** "Merges only with the
+  check green" is still a habit. A ruleset requiring `check` and `history` would also refuse the
+  poller's direct pushes: GitHub does not accept GitHub Actions as a bypass actor on a personal
+  repository (tested 2026-12-01). After the final: give the poller a deploy key of its own (write
+  access; deploy keys can bypass), push with it from `poll.yml` (together with the Actions upgrade
+  under "After the event"), test it on a throwaway ruleset, then add the ruleset (bypass: admin
+  role, deploy keys, the Claude app). Not mid-event: it swaps the poller's push credential.
+- **Merged branches and worktrees.** Pruned on 2026-12-01; let the session start warn about
+  worktrees and branches whose branch is merged (squash merges: the remote branch is gone).
 - **"Poller PRs merge only while no match is live" is a manual rule.** A small script reading the
   draw and Liquipedia kickoffs could answer "safe to merge now?" for the merge step. Since
   2026-12-01 (user) a poller PR may also merge during a live match when it cannot change what a
@@ -385,10 +386,16 @@ a session of its own, instead of after the event.
 - **GitHub Actions versions.** The poll and check workflows use `actions/checkout@v4`,
   `setup-node@v4` and `upload-artifact@v4`, which GitHub already forces from Node 20 onto Node 24
   (warning in every run). v7 is out; upgrade after the event, not mid-event (the poller pushes with
-  the checkout's credentials).
+  the checkout's credentials), together with the poller's deploy key ("Required checks on pull
+  requests", above).
 
 ## Done
 
+- 2026-12-01: Git settings and cleanup (user's yes): squash merges only (one conventional commit per
+  PR; stacked PRs are rebased onto main after their base merges, `docs/automation.md`), a ruleset
+  that forbids force pushes to and deletion of main (no bypass; ordinary pushes unaffected), and a
+  light check on every push to main (`guard.yml` also runs `npm run validate`). 15 merged local
+  branches and the `cs2-lab-v03` worktree removed; remote branches were already deleted on merge.
 - 2026-12-01: History guard: no saved snapshot edited, renamed or deleted, no result removed
   (`scripts/lib/history-guard.ts`). Runs in `.github/workflows/guard.yml` on every pull request and
   push to main, in the poller before each commit (its pushes start no workflows) and in

@@ -96,7 +96,7 @@ All run in the evening UTC, after the day's matches, so their pushes rarely meet
 they do, the poller rebases and retries (above), and its next check starts from the newer main.
 Each prompt keeps its guardrails (date window, "already done", stage complete).
 
-## 3. Pull request checks: GitHub Actions
+## 3. Pull requests and main: GitHub Actions and repository settings
 
 `.github/workflows/check.yml` runs `npm run check`, `npm run validate`, `npm run build` and the UI audit
 (`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark; report and
@@ -110,9 +110,30 @@ result removed from `results.json` (`scripts/check-history.ts`, `scripts/lib/his
 results may change in place, e.g. a decider map added). The poller's own pushes start no workflows
 (GitHub's token), so the poller runs the same guard before each commit, and `npm run validate` runs
 it on uncommitted data, before a session commits. On a pull request it fails before the merge; a
-direct push to main is reported after it lands (main is not protected yet, `docs/roadmap.md`).
-`slips.json` is not covered. A deliberate change to a saved snapshot (e.g. a schema migration) is
-an exception the user approves: its pull request fails the guard, and is merged knowingly.
+direct push to main is reported after it lands. On a push to main it also runs `npm run validate`
+(every data file valid): the light check for data that a person or a cloud task pushes straight
+to main. `slips.json` is not covered. A deliberate change to a saved snapshot (e.g. a schema
+migration) is an exception the user approves: its pull request fails the guard, and is merged
+knowingly.
+
+Repository settings (set 2026-12-01 with the user's yes; change them only with the user):
+
+- **Squash merges only.** Merge commits and rebase merges are off: each PR lands as one commit,
+  titled with the PR title (a conventional commit) and carrying the branch's commit messages, so a
+  revert is one step. Merge with `gh pr merge <n> --squash` once the checks are green (the "Check
+  and merge" step); head branches are deleted on merge. **Stacked PRs** (B built on A's branch):
+  after A is squashed, B's branch still holds A's original commits. Rebase B onto main before
+  merging it: `git rebase --onto origin/main <A's last commit> B`, then push B with
+  `--force-with-lease`.
+- **Ruleset "main: no force push or deletion"**, with no one allowed to bypass it. Ordinary pushes
+  (the poller's rebased pushes, cloud tasks, the owner) are not affected.
+- **No required checks yet.** A ruleset requiring `check` and `history` on pull requests also
+  refuses every direct push without them, unless the pusher may bypass it. On a personal
+  repository GitHub refuses GitHub Actions as a bypass actor (tested 2026-12-01: "must be part of
+  the ruleset source or owner organization"), so the poller's pushes would be blocked. The owner
+  (repository admin role, which also covers cloud tasks: they push as the owner), the Claude
+  GitHub app and deploy keys are accepted. Planned after the event: the poller pushes with a deploy
+  key of its own, then the ruleset requires both checks (`docs/roadmap.md`).
 
 ## 4. Hooks (`.claude/settings.json`)
 

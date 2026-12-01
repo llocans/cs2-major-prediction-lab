@@ -137,8 +137,8 @@ What is planned next is in [`docs/roadmap.md`](docs/roadmap.md).
 ## Contributing
 
 Conventional commits, small and focused. Data updates from scripts go straight to `main` after checks;
-code, docs and model parameter changes go through a pull request with `npm run check` passing. Files in
-`docs/core/` change only on a `core/*` branch.
+code, docs and model parameter changes go through a pull request with `npm run check` passing, merged
+as one squashed commit. Files in `docs/core/` change only on a `core/*` branch.
 
 ## Sources and licence
 
