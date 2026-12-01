@@ -79,6 +79,8 @@ future events too: formats live in config, never in code.
     result removed, between two commits (no head: the working tree); `.github/workflows/guard.yml`
   - `merge-window.ts <event>` → "safe to merge a poller PR now?": live or about-to-start matches
     from the running stage's Liquipedia page (exit 0 safe, 2 not)
+  - `check-docs.ts` → doc findings that depend on today (routines whose dates are all past), for the
+    weekly checkup; the date-free doc checks are tests in `npm run check`
   - `install-launchd.ts pull` (Mac sync of cloud results) / `--uninstall <pull|poll>`
 
 ## Golden rules

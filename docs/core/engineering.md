@@ -41,6 +41,7 @@ Protected file. Change it only on a `core/*` branch with a PR.
 ## Dependencies
 
 Every dependency has a one-line reason. Add one only when it solves a real problem the stack can't.
+A test (`scripts/lib/doc-checks.test.ts`) fails when `package.json` and this table disagree.
 
 | Package                                     | Why                                                 |
 | ------------------------------------------- | --------------------------------------------------- |
@@ -52,6 +53,7 @@ Every dependency has a one-line reason. Add one only when it solves a real probl
 | vitest                                      | Unit and replay tests                               |
 | @biomejs/biome                              | Lint + format in one fast tool                      |
 | @types/node, @types/react, @types/react-dom | Type definitions                                    |
+| playwright                                  | Measured UI audit in Chromium (`npm run ui-audit`)  |
 
 Not used, on purpose: tsx (Node runs TypeScript natively), routers (a small hash router covers the
 static site), state libraries, component kits, chart libraries, databases, Docker.
