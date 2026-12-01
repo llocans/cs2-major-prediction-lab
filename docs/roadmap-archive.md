@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: `status.md` no longer lags after a model change. With no new result, the poller
+  commits `status.md` on its own when its stage, results, next matches (chances, confidence) or model
+  version changed; the generated time, run count and the simulated advance and title odds are
+  ignored, so simulation noise never makes a commit (`statusNeedsCommit`, `scripts/lib/status.ts`).
 - 2026-12-01: Stage 2 reviewed (`data/events/pgl-major-singapore-2026/accuracy.md`): Brier 0.207
   against a coin flip's 0.250; the 60-70% band won 7 of 7 (Stage 1's 5 of 10 was noise); only
   FlyQuest started with a wide rating and caused no upset. Calibration re-fit on every Stage 2 match

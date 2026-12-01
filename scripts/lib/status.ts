@@ -123,3 +123,27 @@ export function writePlayoffStatus(context: PlayoffContext, prediction: PlayoffP
   ]
   writeFileSync(repoPath('data/events', context.eventId, 'status.md'), lines.join('\n'))
 }
+
+/** Sections whose numbers come from the simulation and move a little on every run. */
+const NOISY_SECTIONS = ['## Advance odds', '## Title odds']
+
+/**
+ * The parts of status.md worth a commit of their own: stage and round, results, next matches with
+ * their chances and confidence, and the model version. Left out: the generated time, run count and
+ * standard error, and the simulated advance and title odds (noise from run to run).
+ */
+export function statusSignature(md: string): string {
+  const kept: string[] = []
+  let noisy = false
+  for (const line of md.split('\n')) {
+    if (line.startsWith('## ')) noisy = NOISY_SECTIONS.some((s) => line.startsWith(s))
+    if (noisy || line.startsWith('Generated ')) continue
+    kept.push(line.startsWith('- Model ') ? line.replace(/,.*$/, '') : line)
+  }
+  return kept.join('\n').trim()
+}
+
+/** True when status.md changed in a way a reader would notice (see `statusSignature`). */
+export function statusNeedsCommit(committed: string | undefined, current: string): boolean {
+  return committed === undefined || statusSignature(committed) !== statusSignature(current)
+}
