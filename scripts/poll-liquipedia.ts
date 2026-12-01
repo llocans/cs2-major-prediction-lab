@@ -24,6 +24,7 @@ import { isSwissStageFinished, isSwissStageSeeded } from './lib/advance.ts'
 import { isPlayoffStageSeeded, loadEventData } from './lib/event-context.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { commitData } from './lib/git.ts'
+import { historyViolations } from './lib/history-guard.ts'
 import { getPage } from './lib/liquipedia.ts'
 import { readBracketPage } from './lib/liquipedia-results.ts'
 import {
@@ -225,6 +226,11 @@ function commitIfChanged(changes: readonly string[]): void {
   const { problems } = validateAllData()
   if (problems.length > 0) {
     log(`NOT committing: validation failed\n${problems.join('\n')}`)
+    process.exit(1)
+  }
+  const broken = historyViolations('HEAD')
+  if (broken.length > 0) {
+    log(`NOT committing: a saved snapshot or a result would be lost\n${broken.join('\n')}`)
     process.exit(1)
   }
   const commit = commitData(`data: ${changes.join('; ')} (poller)`)
