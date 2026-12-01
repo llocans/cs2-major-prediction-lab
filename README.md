@@ -111,16 +111,14 @@ automatic change is logged in [`docs/changelog.md`](docs/changelog.md).
 
 ## Adding an event
 
-Formats live in config, not code. A new event needs a folder under `data/events/<id>/` with:
-
-- `config.json`: map pool, veto procedures and stages (format, dates, Bo1/Bo3 rules), each with a source
-- `teams.json`: the participating teams and their seeds
-
-Then run the research scripts to build rosters, form and map data, `scripts/build-ratings.ts` for the
-starting ratings, and `scripts/snapshot.ts` before the first round. The poller picks the event by its
-stage dates; if they fall outside November and December, add those months to the cron in
-`.github/workflows/poll.yml` (a test fails until you do). The rules each config value encodes are
-documented with sources in [`docs/rules.md`](docs/rules.md).
+Formats live in config, not code. A new event is a folder under `data/events/<id>/` with `config.json`
+(map pool, veto procedures and stages: format, dates, Bo1/Bo3 rules, each with a source) and
+`teams.json` (the participating teams and their seeds). The `new-event` Claude skill
+([`.claude/skills/new-event/SKILL.md`](.claude/skills/new-event/SKILL.md)) sets it up end to end: rules
+and config from sources, team research by script, starting ratings, the poller's months, the first
+snapshot, docs and routines. The poller picks the event by its stage dates; a test fails until the
+cron in `.github/workflows/poll.yml` covers the event's months. The rules each config value encodes
+are documented with sources in [`docs/rules.md`](docs/rules.md).
 
 ## Current limitations
 

@@ -222,6 +222,9 @@ a session of its own, instead of after the event.
   and the poller skips a tag origin already has. Prefix them with the event id before the next event.
 - **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
   `research/import-match-history.ts` names the event too. Pick the active event from the event
+  configs' dates (`scripts/event-window.ts` already computes the windows). Stage tags have no event
+  in their name either (`stage1-start`): a second event's tags would collide, and the poller skips a
+  tag origin already has. Prefix them with the event id before the next event.
   configs' dates (`scripts/event-window.ts` already computes the windows).
 - **A `new-event` skill.** Adding an event is a README checklist; a skill would run the research
   scripts in order and set up the folder (no manual steps).
@@ -372,7 +375,7 @@ a session of its own, instead of after the event.
 - **Placeholder pages.** Team, matchup and odds over time (`docs/core/design.md`).
 - **Hosting.** The site is a static build and runs locally only. The repo is public, so GitHub Pages
   is an option.
-- **Next event.** A new folder under `data/events/` (see "Adding an event" in the README).
+- **Next event.** The `new-event` skill sets it up (`.claude/skills/new-event/SKILL.md`).
 - **Round markets (idea, 2026-11-24).** Price round handicaps and total rounds: turn a map chance
   into a per-round win rate and simulate MR12 with overtime. Rough (ignores pistol rounds, economy and
   CT/T sides), so it needs real round scores to check before it is shown.
@@ -385,6 +388,9 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: A `new-event` skill replaces the README checklist: rules and config from sources, the
+  research scripts in order, ratings, the poller's cron months, the first snapshot and tag, docs and
+  routines (`.claude/skills/new-event/SKILL.md`).
 - 2026-12-01: No event id in code: the poller picks the event whose window is open today from the
   event configs (`scripts/event-window.ts` without an id, `activeEvent`; `poll.yml` has an optional
   event input instead of `EVENT_ID`), a test fails when the poll cron's months miss an event's

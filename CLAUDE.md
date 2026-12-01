@@ -88,6 +88,7 @@ future events too: formats live in config, never in code.
 | `review-stage`  | Score a finished stage, write lessons, propose capped changes via PR                        |
 | `cleanup`       | Remove expired modifiers, mark stale facts, check sources                                   |
 | `ui-review`     | After a UI change: audit always; `ui-reviewer` agent only for layout/new components        |
+| `new-event`     | Set up the next event: config and teams from sources, research, ratings, poller, snapshot  |
 
 ## Subagents (`.claude/agents/`)
 

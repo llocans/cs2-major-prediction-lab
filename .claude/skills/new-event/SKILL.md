@@ -1,0 +1,71 @@
+---
+name: new-event
+description: Set up a new CS2 event (the next Major) end to end - config and teams from sources, team research by script, ratings, the poller's months, the first snapshot, docs and routines. Use when the user asks to add, prepare or set up a new event.
+model: sonnet
+effort: high
+disable-model-invocation: true
+---
+
+# new-event
+
+Input: the event's name (and Liquipedia page if known). Formats live in config, never in code
+(`CLAUDE.md`); every value carries a source and a date (`docs/core/data.md`). Verify every fact live:
+rosters, dates and formats change, and memory is not a source.
+
+Work in your own worktree. Data commits go to main after `npm run validate`; any code or docs change
+(`poll.yml` months, `docs/rules.md`, `CLAUDE.md`, routines) goes through one PR.
+
+## 1. Rules and config
+
+1. Read the organizer's and Valve's rules for the event (Valve's Major rulebook, the organizer's
+   announcement, the Liquipedia event page through the API). Write what changed against the last event
+   into `docs/rules.md` with sources: stages and dates, Swiss rules (wins to advance, Bo1/Bo3 per
+   match), pairing and seeding, veto order per format, the Bo5 final, the map pool.
+2. Create `data/events/<id>/config.json` (schema `data/schemas/event-config.ts`), copying the shape of
+   the previous event's config: `id`, `name`, `organizer`, `timezone`, `mapPool` (+ `mapPoolSource`),
+   `veto` (`bo1`, `bo3`, `bo5`), and one entry per stage (`start`/`end` in UTC dates, `teamCount`,
+   `format`, `initialPairing`, `pairingRules`, `rounds`, `liquipediaPage`, `advanceTo`, `model`,
+   `source`). Leave out `stageTagPrefix`: new events get `<event-id>/stage1-start` tags. Add
+   `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only),
+   and `pickem` only with a source.
+3. Create `data/events/<id>/teams.json`: participants with `entryStage`, `stageSeed` and `vrsPoints`
+   from the Liquipedia stage pages and Valve's VRS. New teams also go into `data/teams/registry.json`
+   (id, names, `vrsName`, `liquipedia`).
+4. `npm run validate`.
+
+## 2. Team data (scripts, no tokens spent on copying)
+
+Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the contact):
+
+1. `node --env-file-if-exists=.env scripts/research/liquipedia-rosters.ts <event>`
+2. `node --env-file-if-exists=.env scripts/research/short-names.ts <event>`
+3. `node --env-file-if-exists=.env scripts/research/team-logos.ts <event>`
+4. `node scripts/research/vrs-form.ts <event> <YYYY_MM_DD>` (latest standings date in Valve's repo)
+5. `node scripts/research/team-files.ts <event>` (lean notes for teams without one; never overwrites)
+6. HLTV map stats, pick and ban shares and match histories: interactive only, in Claude in Chrome, as
+   the `research-team` skill describes (step 2). Ask the user before starting: it is long.
+7. `research-team` for news and modifiers, at most 4 `team-researcher` subagents at once.
+
+## 3. Ratings, poller and first snapshot
+
+1. `node scripts/build-ratings.ts <event>` (every rating set the config's stages name), then
+   `npm run validate`.
+2. Poller months: `npm run check` fails (`scripts/lib/event-window.test.ts`) when the event's window
+   (3 days before its first stage to 1 day after its last) touches a month missing from the cron in
+   `.github/workflows/poll.yml`. Add the months there (PR). The poller then picks the event by date;
+   check with `node scripts/event-window.ts` (no id) on a day inside the window.
+3. `node scripts/simulate.ts <event> stage-1` and, before the first round,
+   `node scripts/snapshot.ts <event> stage-1`. Tag that commit `<event-id>/stage1-start` (the poller
+   tags later stages itself).
+
+## 4. Docs and routines (one PR)
+
+- `CLAUDE.md`: the "Current event" line. `README.md`: anything event-specific under "Current
+  limitations". `docs/roadmap.md`: a section for the event; move the last event's open items to "After
+  the event" or Done.
+- Cloud routines (`docs/automation.md`, section 2): their prompts carry date windows of the last event.
+  Show the user the new dates and update the routines with the `schedule` skill only on their yes.
+- Market odds: `log-odds` reads CSGOEmpire by hand; nothing to set up.
+
+Report in a few lines: what was set up, what is still missing (e.g. HLTV stats not read yet), and the
+PR link.
