@@ -82,9 +82,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   flatter gap scored Stage 2 at 0.225 against 0.193). Group the history's maps into series, simulate
   each with the veto, and score that before changing `perVrsPoint` or `shrinkMaps` (both capped at
   10% per stage; a bigger step needs the backtest and a `core/*` decision).
-- **Methodology page reads the latest params.** It shows `params.json` (0.4.0, Stage 3's model
-  since 2026-11-29) but does not yet describe the rating build (match histories, form, margins):
-  add it (UI PR), and make the page read the current stage's version when they differ.
 - **Bo5 final veto.** The Bo5 final is Valve's rule for all Majors; its veto order is not published.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
