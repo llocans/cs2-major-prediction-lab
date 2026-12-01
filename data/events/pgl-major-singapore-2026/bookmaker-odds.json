@@ -874,52 +874,52 @@
       "round": 1,
       "teamA": "mouz",
       "teamB": "fut",
-      "pA": 0.6525,
+      "pA": 0.6361,
       "source": {
         "name": "CSGOEmpire match-winner odds, margin removed",
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
     },
     {
       "stageId": "stage-3",
       "round": 1,
       "teamA": "vitality",
       "teamB": "g2",
-      "pA": 0.7605,
+      "pA": 0.7529,
       "source": {
         "name": "CSGOEmpire match-winner odds, margin removed",
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
     },
     {
       "stageId": "stage-3",
       "round": 1,
       "teamA": "spirit",
       "teamB": "astralis",
-      "pA": 0.7867,
+      "pA": 0.7917,
       "source": {
         "name": "CSGOEmpire match-winner odds, margin removed",
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
     },
     {
       "stageId": "stage-3",
       "round": 1,
       "teamA": "betboom",
       "teamB": "nemiga",
-      "pA": 0.5859,
+      "pA": 0.5714,
       "source": {
         "name": "CSGOEmpire match-winner odds, margin removed",
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
     },
     {
       "stageId": "stage-3",
@@ -932,33 +932,46 @@
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
     },
     {
       "stageId": "stage-3",
       "round": 1,
       "teamA": "furia",
       "teamB": "nip",
-      "pA": 0.744,
+      "pA": 0.7305,
       "source": {
         "name": "CSGOEmpire match-winner odds, margin removed",
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
     },
     {
       "stageId": "stage-3",
       "round": 1,
       "teamA": "aurora",
       "teamB": "1win",
-      "pA": 0.5859,
+      "pA": 0.6667,
       "source": {
         "name": "CSGOEmpire match-winner odds, margin removed",
         "url": "https://csgoempire.com/match-betting",
         "retrievedAt": "2026-12-01"
       },
-      "observedAt": "2026-12-01T15:07:02Z"
+      "observedAt": "2026-12-01T15:15:13Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "legacy",
+      "teamB": "navi",
+      "pA": 0.2739,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-01"
+      },
+      "observedAt": "2026-12-01T15:15:13Z"
     }
   ]
 }
