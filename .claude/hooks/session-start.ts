@@ -2,12 +2,20 @@
  * SessionStart hook: prints the newest event status.md so every session starts with the current state,
  * plus the open findings of the last checkup (data/checkup.md, written by the cleanup skill), plus
  * the git state, with a warning when the folder already has uncommitted changes: several chats in one
- * folder overwrite each other's branch and files (CLAUDE.md, golden rule 13).
+ * folder overwrite each other's branch and files (CLAUDE.md, golden rule 13), and a list of worktrees
+ * and branches whose work is already merged (`scripts/lib/merged-branches.ts`).
  * Output on stdout is added to Claude's context. Silent if there is nothing to show.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, globSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import {
+  BRANCH_FORMAT,
+  mergedBranches,
+  mergedWarning,
+  parseBranches,
+  parseWorktrees,
+} from '../../scripts/lib/merged-branches.ts'
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
 const files = globSync('data/events/*/status.md', { cwd: projectDir })
@@ -31,12 +39,13 @@ if (existsSync(checkup)) {
 }
 
 /** Git output, or undefined when git is unavailable here (then the state is simply not shown). */
-function git(args: string[]): string | undefined {
+function git(args: string[], timeout?: number): string | undefined {
   try {
     return execFileSync('git', args, {
       cwd: projectDir,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
+      timeout,
     }).trimEnd()
   } catch {
     return undefined
@@ -46,9 +55,8 @@ function git(args: string[]): string | undefined {
 const branch = git(['branch', '--show-current'])
 if (branch !== undefined) {
   const changed = (git(['status', '--porcelain']) ?? '').split('\n').filter(Boolean)
-  const worktrees = (git(['worktree', 'list', '--porcelain']) ?? '')
-    .split('\n')
-    .filter((line) => line.startsWith('worktree ')).length
+  const porcelain = git(['worktree', 'list', '--porcelain']) ?? ''
+  const worktrees = porcelain.split('\n').filter((line) => line.startsWith('worktree ')).length
   process.stdout.write(
     `\n\nGit: branch ${branch || '(detached)'}, ${changed.length} uncommitted file(s), ${worktrees} worktree(s).`,
   )
@@ -57,4 +65,18 @@ if (branch !== undefined) {
       `\nThis folder already has uncommitted changes this session did not make: another chat may be working here. Do not switch branches, stash, reset or commit them. Do your work in your own worktree (\`git worktree add <dir> -b <branch> origin/main\`) and commit only your own files by path. Tell the user.\nChanged: ${changed.slice(0, 15).join(', ')}`,
     )
   }
+
+  // Merged work left behind. The fetch drops remote branches deleted on merge (offline: skipped,
+  // then the last known state is used).
+  git(['fetch', '--prune', '--quiet', 'origin'], 5000)
+  const merged = mergedBranches(
+    parseBranches(git(['for-each-ref', `--format=${BRANCH_FORMAT}`, 'refs/heads']) ?? ''),
+    new Set(
+      (git(['branch', '--merged', 'origin/main', '--format=%(refname:short)']) ?? '')
+        .split('\n')
+        .filter(Boolean),
+    ),
+  )
+  const warning = mergedWarning(merged, parseWorktrees(porcelain))
+  if (warning) process.stdout.write(`\n${warning}`)
 }
