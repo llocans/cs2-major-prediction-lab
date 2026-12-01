@@ -95,4 +95,12 @@ describe('repository docs', () => {
     expect([...listedSkills(claude)].sort()).toEqual(skills.sort())
     expect([...listedAgents(claude)].sort()).toEqual(agents.sort())
   })
+
+  it('describe every script in docs/scripts.md', () => {
+    const doc = read('docs/scripts.md')
+    const scripts = globSync('scripts/{*,research/*}.ts', { cwd: repoRoot })
+      .filter((file) => !file.endsWith('.test.ts'))
+      .map((file) => file.replace(/^scripts\//, ''))
+    expect(scripts.filter((name) => !doc.includes(`\`${name}`))).toEqual([])
+  })
 })
