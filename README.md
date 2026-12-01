@@ -48,6 +48,7 @@ Other commands:
 | Command                                    | What it does                                       |
 | ------------------------------------------ | -------------------------------------------------- |
 | `npm run check`                            | Typecheck, lint and tests                          |
+| `npm run coverage`                         | Tests with a coverage report (in `coverage/`)      |
 | `npm run validate`                         | Validate every data file against its schema        |
 | `npm run build`                            | Build the static site into `dist/`                 |
 | `npm run ui-audit`                         | Measure every page in Chromium (desktop + mobile, light + dark); needs `npx playwright install chromium` once |

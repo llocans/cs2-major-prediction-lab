@@ -28,6 +28,7 @@ future events too: formats live in config, never in code.
 
 - `npm run check`: typecheck + lint + tests (run before committing code)
 - `npm run validate`: validate all data files
+- `npm run coverage`: the tests with a line and branch coverage report (`coverage/`, git-ignored)
 - `npm run ui-audit`: build the site and measure every page in Chromium (1440, 1024 and 375 px,
   light + dark): console errors, page scroll, cut-off text, overlaps, tables wider than their box,
   contrast. Report and screenshots in

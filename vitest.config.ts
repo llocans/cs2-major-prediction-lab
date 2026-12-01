@@ -10,5 +10,19 @@ export default defineConfig({
       'site/src/sim/**/*.test.ts',
     ],
     environment: 'node',
+    // `npm run coverage`: line and branch coverage of the code the tests exercise (report in
+    // coverage/, git-ignored). Measured, not enforced: it shows where tests are missing.
+    coverage: {
+      provider: 'v8',
+      include: [
+        'engine/**/*.ts',
+        'scripts/**/*.ts',
+        'data/schemas/**/*.ts',
+        'site/src/lib/**/*.ts',
+      ],
+      exclude: ['**/*.test.ts', '**/fixtures/**'],
+      reporter: ['text-summary', 'json-summary', 'html'],
+      reportsDirectory: 'coverage',
+    },
   },
 })
