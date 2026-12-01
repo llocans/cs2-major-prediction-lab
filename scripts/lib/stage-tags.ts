@@ -13,9 +13,20 @@ import { repoRoot } from './files.ts'
 /** Network calls (ls-remote, push) give up after this, so a hung remote never stalls a poll. */
 const NETWORK_TIMEOUT_MS = 30_000
 
-/** The tag that marks a stage's start: `stage-3` → `stage3-start`, `playoffs` → `playoffs-start`. */
-export function stageStartTag(stageId: string): string {
-  return `${stageId.replaceAll('-', '')}-start`
+/**
+ * The tag that marks a stage's start: `stage-3` → `<prefix>stage3-start`, `playoffs` →
+ * `<prefix>playoffs-start`.
+ */
+export function stageStartTag(stageId: string, prefix = ''): string {
+  return `${prefix}${stageId.replaceAll('-', '')}-start`
+}
+
+/**
+ * An event's tag prefix: its config's `stageTagPrefix`, else `<event id>/` (PGL Singapore 2026 sets
+ * "" and keeps `stage3-start`), so a second event's tags never collide with the first's.
+ */
+export function eventTagPrefix(config: { id: string; stageTagPrefix?: string }): string {
+  return config.stageTagPrefix ?? `${config.id}/`
 }
 
 export type StageTagOutcome =
@@ -38,6 +49,7 @@ export function ensureStageTags(
   eventId: string,
   stages: readonly StageRef[],
   cwd = repoRoot,
+  prefix = `${eventId}/`,
 ): StageTagOutcome[] {
   const git = (args: string[], timeout?: number) =>
     execFileSync('git', args, { cwd, encoding: 'utf8', timeout }).trim()
@@ -59,14 +71,14 @@ export function ensureStageTags(
     const message = `could not list origin's tags: ${String(error).slice(0, 250)}`
     return stages.map((s) => ({
       stageId: s.id,
-      tag: stageStartTag(s.id),
+      tag: stageStartTag(s.id, prefix),
       status: 'failed',
       error: message,
     }))
   }
 
   return stages.map((stage): StageTagOutcome => {
-    const tag = stageStartTag(stage.id)
+    const tag = stageStartTag(stage.id, prefix)
     if (onOrigin.has(tag)) return { stageId: stage.id, tag, status: 'exists' }
     try {
       const snapshot = `data/events/${eventId}/snapshots/${stage.id}-r1.json`

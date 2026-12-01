@@ -4,6 +4,7 @@
   "name": "PGL Major Singapore 2026",
   "organizer": "PGL",
   "timezone": "Asia/Singapore",
+  "stageTagPrefix": "",
   "mapPool": [
     {
       "id": "ancient",

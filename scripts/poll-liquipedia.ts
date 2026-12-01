@@ -42,7 +42,7 @@ import {
   applySwissPage,
   convertOptions,
 } from './lib/poll-stage.ts'
-import { ensureStageTags } from './lib/stage-tags.ts'
+import { ensureStageTags, eventTagPrefix } from './lib/stage-tags.ts'
 import { writeSyncStatus } from './lib/sync-status.ts'
 import { validateAllData } from './lib/validate-data.ts'
 
@@ -257,12 +257,13 @@ function commitIfChanged(changes: readonly string[]): void {
 }
 
 /**
- * Golden rule 7: sets any missing `<stage>-start` tag on the commit that seeded the stage
- * (`scripts/lib/stage-tags.ts`). Runs every check, so a failed tag is retried by the next one; a
+ * Golden rule 7: sets any missing `<stage>-start` tag (with the event's prefix) on the commit that
+ * seeded the stage (`scripts/lib/stage-tags.ts`). Runs every check, so a failed tag is retried by the next one; a
  * failure goes to the status and fails the run, and never touches the data already pushed.
  */
 function tagStageStarts(): void {
-  for (const outcome of ensureStageTags(eventId as string, config.stages)) {
+  const prefix = eventTagPrefix(config)
+  for (const outcome of ensureStageTags(eventId as string, config.stages, undefined, prefix)) {
     if (outcome.status === 'tagged') log(`tag ${outcome.tag} set on ${outcome.sha.slice(0, 7)}`)
     if (outcome.status === 'failed') {
       log(`tag ${outcome.tag} failed: ${outcome.error}`)
