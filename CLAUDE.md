@@ -89,7 +89,8 @@ future events too: formats live in config, never in code.
    bots; read it in Claude in Chrome, read-only). Liquipedia: MediaWiki API
    only, 1 request / 2 s, cached, User-Agent from `.env`.
 7. Data scripts commit to main after checks. Code, docs and `params.json` changes go via a branch + PR.
-   Tag a known-good state before each stage (`stage1-start`, ...).
+   A known-good state is tagged before each stage: the poller tags the commit that seeds a stage
+   (`stage3-start`, `playoffs-start`; `scripts/lib/stage-tags.ts`) and retries a failed tag.
 8. Conventional commits, small and focused. Log automatic changes in `docs/changelog.md`.
 9. Chat replies stay short; results belong in the UI.
 10. `README.md` is the public front page. Update it in the same PR when commands, layout, requirements,
