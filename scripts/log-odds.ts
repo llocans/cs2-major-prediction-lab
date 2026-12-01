@@ -3,14 +3,17 @@
  * `bookmaker-odds.json` gets the margin-free probability; the decimal odds go to the git-ignored
  * `local/market-odds.json` (never committed, docs/sources.md). Re-logging a pair replaces it.
  * Usage:
- *   node scripts/log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> [...] --source "<name>|<url>" [--date YYYY-MM-DD] [--starts <ISO>,<ISO>,...]
+ *   node --env-file-if-exists=.env scripts/log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> [...] --source "<name>|<url>" [--date YYYY-MM-DD]
+ *   node --env-file-if-exists=.env scripts/log-odds.ts <event> <stage> <round> --kickoffs
  * Example:
  *   node scripts/log-odds.ts pgl-major-singapore-2026 stage-1 3 parivision 1.78 faze 2.08 --source "CSGOEmpire match-winner odds, margin removed|https://csgoempire.com/match-betting"
  * `--date` is for odds read on an earlier day (e.g. from a screenshot); without it the odds count as
- * read now and get a timestamp. `--starts` gives each pair's kickoff as the bookmaker lists it, in
- * the same order as the pairs (UTC, e.g. 2026-11-28T04:00Z); odds read after a kickoff never go into
- * a bet slip. Afterwards the round's bet slips are built (`scripts/build-slips.ts`) when the stage's
- * `marketRule` has a slips rule.
+ * read now and get a timestamp. Each pair's kickoff comes from the stage's Liquipedia page (one API
+ * request, cached; never from the bookmaker); odds read after a kickoff never go into a bet slip, and
+ * a pair the page lists no time for stays out of slips until its kickoff is known. `--kickoffs`
+ * only refreshes the round's stored kickoffs from Liquipedia (schedule moved, time listed late).
+ * Afterwards the round's bet slips are built (`scripts/build-slips.ts`) when the stage's `marketRule`
+ * has a slips rule.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -20,9 +23,13 @@ import {
   EventSlips,
   EventTeams,
   LocalMarketOdds,
+  TeamRegistry,
 } from '../data/schemas/index.ts'
 import { marginFree } from '../engine/market-picks.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
+import { getPage } from './lib/liquipedia.ts'
+import { readKickoffs } from './lib/liquipedia-results.ts'
+import { convertOptions } from './lib/poll-stage.ts'
 
 function option(args: string[], name: string): { value?: string; rest: string[] } {
   const index = args.indexOf(name)
@@ -32,40 +39,95 @@ function option(args: string[], name: string): { value?: string; rest: string[] 
   return { value, rest: [...args.slice(0, index), ...args.slice(index + 2)] }
 }
 
-const source = option(process.argv.slice(2), '--source')
+const kickoffsOnly = process.argv.includes('--kickoffs')
+const source = option(
+  process.argv.slice(2).filter((a) => a !== '--kickoffs'),
+  '--source',
+)
 const date = option(source.rest, '--date')
-const starts = option(date.rest, '--starts')
-const [eventId, stageId, roundArg, ...quads] = starts.rest
+const [eventId, stageId, roundArg, ...quads] = date.rest
 
-if (!eventId || !stageId || !roundArg || !source.value || quads.length === 0 || quads.length % 4) {
-  console.error(
-    'Usage: node scripts/log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> [...] --source "<name>|<url>" [--date YYYY-MM-DD] [--starts <ISO>,...]',
-  )
+const usage =
+  'Usage: node --env-file-if-exists=.env scripts/log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> [...] --source "<name>|<url>" [--date YYYY-MM-DD]\n' +
+  '       node --env-file-if-exists=.env scripts/log-odds.ts <event> <stage> <round> --kickoffs'
+if (
+  !eventId ||
+  !stageId ||
+  !roundArg ||
+  (kickoffsOnly ? quads.length > 0 : !source.value || quads.length === 0 || quads.length % 4 !== 0)
+) {
+  console.error(usage)
   process.exit(1)
 }
 
 const round = Number(roundArg)
+const config = readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
+const stage = config.stages.find((s) => s.id === stageId)
+if (!stage) throw new Error(`${eventId}: no stage "${stageId}"`)
 const teams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
 const known = new Set(teams.participants.map((p) => p.teamId))
-const [sourceName, sourceUrl] = source.value.split('|')
+const pair = (a: string, b: string) => [a, b].sort().join('|')
+const keyOf = (e: { stageId: string; round: number; teamA: string; teamB: string }) =>
+  `${e.stageId}|${e.round}|${pair(e.teamA, e.teamB)}`
+
+/** Each pair's kickoff from the stage's Liquipedia page, keyed by pair (never the bookmaker's). */
+async function liquipediaKickoffs(): Promise<Map<string, string>> {
+  if (!stage?.liquipediaPage) {
+    console.warn(`${stageId} has no liquipediaPage in config.json: no kickoffs`)
+    return new Map()
+  }
+  const page = await getPage(stage.liquipediaPage)
+  const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
+  const { resolveTeam } = convertOptions(config, registry, stageId ?? '', {
+    name: page.title,
+    retrievedAt: '',
+  })
+  const kickoffs = readKickoffs(page.text, stage.type, resolveTeam)
+  // Swiss: the round must match (a pair can meet again); a bracket's columns are not config rounds.
+  const inRound = stage.type === 'swiss' ? kickoffs.filter((k) => k.round === round) : kickoffs
+  return new Map(inRound.map((k) => [pair(k.teamA, k.teamB), k.startsAt]))
+}
+
+const path = repoPath('data/events', eventId, 'bookmaker-odds.json')
+const file: BookmakerOdds = existsSync(path)
+  ? readJson(path, BookmakerOdds)
+  : { schemaVersion: 1, eventId, entries: [] }
+
+/** Builds the round's bet slips for this reading, when the stage has a slips rule. */
+function buildRoundSlips(): void {
+  execFileSync(
+    process.execPath,
+    [repoPath('scripts/build-slips.ts'), eventId ?? '', stageId ?? '', String(round)],
+    { stdio: 'inherit' },
+  )
+}
+
+if (kickoffsOnly) {
+  const kickoffs = await liquipediaKickoffs()
+  let changed = 0
+  const entries = file.entries.map((e) => {
+    if (e.stageId !== stageId || e.round !== round) return e
+    const startsAt = kickoffs.get(pair(e.teamA, e.teamB))
+    if (!startsAt) {
+      console.warn(`${e.teamA} vs ${e.teamB}: no kickoff on Liquipedia yet`)
+      return e
+    }
+    if (startsAt === e.startsAt) return e
+    console.log(`${e.teamA} vs ${e.teamB}: ${e.startsAt ?? 'none'} -> ${startsAt}`)
+    changed++
+    return { ...e, startsAt }
+  })
+  if (changed > 0) writeJson(path, BookmakerOdds, { ...file, entries })
+  console.log(`${changed} kickoff(s) updated in ${stageId} round ${round}`)
+  if (changed > 0) buildRoundSlips()
+  process.exit(0)
+}
+
+const [sourceName, sourceUrl] = (source.value ?? '').split('|')
 const now = new Date()
 const retrievedAt = date.value ?? now.toISOString().slice(0, 10)
-const kickoffs = starts.value?.split(',').map((t) => {
-  const iso = new Date(t.trim())
-  if (Number.isNaN(iso.getTime())) throw new Error(`--starts: "${t}" is not a date and time`)
-  return iso.toISOString().replace(/\.\d+Z$/, 'Z')
-})
-// Slips need each kickoff, so odds read after a match starts never go into one.
-const slipsRule = readJson(
-  repoPath('data/events', eventId, 'config.json'),
-  EventConfig,
-).stages.find((s) => s.id === stageId)?.marketRule?.slips
-if (slipsRule && !kickoffs && !date.value) {
-  throw new Error(`${stageId} builds bet slips: give each pair's kickoff with --starts`)
-}
-if (kickoffs && kickoffs.length !== quads.length / 4) {
-  throw new Error(`--starts has ${kickoffs.length} times for ${quads.length / 4} pairs`)
-}
+// Odds read on an earlier day get no kickoff check: they never go into a slip (no observedAt).
+const kickoffs = date.value ? new Map<string, string>() : await liquipediaKickoffs()
 
 const logged = Array.from({ length: quads.length / 4 }, (_, i) => {
   const [teamA = '', oddsA = '', teamB = '', oddsB = ''] = quads.slice(i * 4, i * 4 + 4)
@@ -84,17 +146,20 @@ const logged = Array.from({ length: quads.length / 4 }, (_, i) => {
       retrievedAt,
     },
     ...(date.value ? {} : { observedAt: now.toISOString().replace(/\.\d+Z$/, 'Z') }),
-    ...(kickoffs?.[i] ? { startsAt: kickoffs[i] } : {}),
   }
 })
-
-const path = repoPath('data/events', eventId, 'bookmaker-odds.json')
-const file: BookmakerOdds = existsSync(path)
-  ? readJson(path, BookmakerOdds)
-  : { schemaVersion: 1, eventId, entries: [] }
-const pair = (a: string, b: string) => [a, b].sort().join('|')
-const keyOf = (e: { stageId: string; round: number; teamA: string; teamB: string }) =>
-  `${e.stageId}|${e.round}|${pair(e.teamA, e.teamB)}`
+const withStart = logged.map((e) => {
+  const startsAt = kickoffs.get(pair(e.teamA, e.teamB))
+  return startsAt ? { ...e, startsAt } : e
+})
+const slipsRule = stage.marketRule?.slips
+for (const e of withStart) {
+  if (slipsRule && !date.value && !('startsAt' in e)) {
+    console.warn(
+      `${e.teamA} vs ${e.teamB}: no kickoff on Liquipedia yet, so no bet slip for it until --kickoffs finds one`,
+    )
+  }
+}
 
 // A pair already in a frozen bet slip keeps the odds it was slipped at.
 const slipsPath = repoPath('data/events', eventId, 'slips.json')
@@ -115,8 +180,8 @@ if (existsSync(slipsPath)) {
 const replaced = new Set(logged.map(keyOf))
 const previous = new Map(file.entries.map((e) => [keyOf(e), e]))
 const kept = file.entries.filter((e) => !replaced.has(keyOf(e)))
-// Re-logging without --starts keeps a pair's known kickoff.
-const withKickoff = logged.map((e) => {
+// A pair Liquipedia lists no time for keeps a kickoff it already had.
+const withKickoff = withStart.map((e) => {
   const startsAt = previous.get(keyOf(e))?.startsAt
   return 'startsAt' in e || !startsAt ? e : { ...e, startsAt }
 })
@@ -162,10 +227,4 @@ console.log(
 )
 
 // This reading is a batch: build the round's bet slips from the picks not in a slip yet.
-execFileSync(
-  process.execPath,
-  [repoPath('scripts/build-slips.ts'), eventId, stageId, String(round)],
-  {
-    stdio: 'inherit',
-  },
-)
+buildRoundSlips()

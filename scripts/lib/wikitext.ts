@@ -142,7 +142,8 @@ export interface WikiMatch {
    * (`finished=skip` after a 2-0). Undefined for a Bo1 and while the slot has no map.
    */
   decider?: string
-  date?: string
+  /** Kickoff in UTC (ISO), when the page lists a date, a time and a known time zone. */
+  startsAt?: string
   hltvId?: string
 }
 
@@ -191,6 +192,61 @@ export function parseBracketMatches(text: string): WikiBracketMatch[] {
   )
 }
 
+/** UTC offsets in hours of the time zones Liquipedia writes as {{Abbr/XXX}} after a match time. */
+const ZONE_OFFSETS: Record<string, number> = {
+  UTC: 0,
+  GMT: 0,
+  WET: 0,
+  BST: 1,
+  CET: 1,
+  CEST: 2,
+  EET: 2,
+  EEST: 3,
+  MSK: 3,
+  SGT: 8,
+  KST: 9,
+  JST: 9,
+  AEST: 10,
+  AEDT: 11,
+  EST: -5,
+  EDT: -4,
+  PST: -8,
+  PDT: -7,
+}
+
+const MONTHS = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+]
+
+/**
+ * A Match `date` ("December 1, 2026 - 16:20 {{Abbr/SGT}}") as an ISO time in UTC. Undefined when
+ * the time or the zone is missing or unknown: a kickoff is never guessed.
+ */
+export function parseKickoff(raw: string | undefined): string | undefined {
+  const parts =
+    /^\s*([A-Za-z]+) (\d{1,2}), (\d{4}) - (\d{1,2}):(\d{2})\s*\{\{Abbr\/([A-Za-z]+)\}\}/.exec(
+      raw ?? '',
+    )
+  if (!parts) return undefined
+  const [, monthName = '', day, year, hour, minute, zone = ''] = parts
+  const month = MONTHS.indexOf(monthName.toLowerCase())
+  const offset = ZONE_OFFSETS[zone.toUpperCase()]
+  if (month === -1 || offset === undefined) return undefined
+  const utc = Date.UTC(Number(year), month, Number(day), Number(hour) - offset, Number(minute))
+  return new Date(utc).toISOString().replace(/\.\d+Z$/, 'Z')
+}
+
 function parseMatch(match: Template, round: number): WikiMatch {
   const slots = Object.keys(match.named).filter((key) => /^map\d+$/.test(key))
   slots.sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)))
@@ -214,8 +270,8 @@ function parseMatch(match: Template, round: number): WikiMatch {
   }
   // Some pages leave the match-level "finished" empty although the maps decide it.
   result.finished = match.named.finished === 'true' || matchWinner(result) !== undefined
-  const date = match.named.date?.replace(/\{\{.*?\}\}/g, '').trim()
-  if (date) result.date = date
+  const startsAt = parseKickoff(match.named.date)
+  if (startsAt) result.startsAt = startsAt
   if (match.named.hltv) result.hltvId = match.named.hltv
   if (decider) result.decider = decider
   return result

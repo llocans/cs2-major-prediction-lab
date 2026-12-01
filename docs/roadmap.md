@@ -317,6 +317,10 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 
 ## Done
 
+- 2026-12-01: `log-odds` takes each match's kickoff from the Liquipedia stage page instead of
+  CSGOEmpire (`--starts` removed; `--kickoffs` refreshes a logged round). Stage 2's stored kickoffs
+  were corrected from Liquipedia: in round 5, two pairs' times had been swapped. No slip changed:
+  every reading was before its match's real kickoff.
 - 2026-11-30: The poller saves each Bo3/Bo5's decider (`decider` in `results.json`, Liquipedia's
   last map slot), also when a 2-0 left it unplayed, and adds it to results logged before. Bans and
   who picked are not on Liquipedia.

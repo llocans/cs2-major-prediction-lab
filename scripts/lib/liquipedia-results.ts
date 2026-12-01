@@ -37,6 +37,39 @@ export function readStagePage(text: string, options: ConvertOptions): StagePageD
   return { results, announced }
 }
 
+export interface Kickoff {
+  /** The page's round (Swiss: the round; bracket: the column, not the config's round). */
+  round: number
+  teamA: string
+  teamB: string
+  /** UTC, ISO. */
+  startsAt: string
+}
+
+/**
+ * Each match's kickoff as the stage page lists it (Swiss Matchlists or Bracket templates): matches
+ * with both teams and a time in a known zone only. Pure.
+ */
+export function readKickoffs(
+  text: string,
+  kind: 'swiss' | 'single-elimination',
+  resolveTeam: ConvertOptions['resolveTeam'],
+): Kickoff[] {
+  const matches = kind === 'swiss' ? parseSwissMatches(text) : parseBracketMatches(text)
+  return matches.flatMap((match) =>
+    match.opponent1 && match.opponent2 && match.startsAt
+      ? [
+          {
+            round: match.round,
+            teamA: resolveTeam(match.opponent1),
+            teamB: resolveTeam(match.opponent2),
+            startsAt: match.startsAt,
+          },
+        ]
+      : [],
+  )
+}
+
 /**
  * Finished results of a single-elimination stage page (Bracket template), plus a note for each match
  * marked finished whose maps decide no winner (skipped). Rounds and formats here come from the page;
