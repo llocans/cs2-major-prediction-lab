@@ -125,6 +125,13 @@ Repository settings (set 2026-12-01 with the user's yes; change them only with t
   after A is squashed, B's branch still holds A's original commits. Rebase B onto main before
   merging it: `git rebase --onto origin/main <A's last commit> B`, then push B with
   `--force-with-lease`.
+- **PRs that change the poller** (`scripts/poll-liquipedia.ts`, `scripts/lib/`, `engine/`,
+  `.github/`) merge while no match is live: `node --env-file-if-exists=.env scripts/merge-window.ts
+  <event>` reads the running stage's Liquipedia page (one API request) and lists matches that are
+  live or start within 20 minutes (one poller check), with kickoffs in UTC and Riga time; exit 0
+  means safe. During a live match such a PR may still merge when it cannot change what a running
+  check logs (no change to result parsing, ratings or snapshots; tested end to end; user
+  2026-12-01): the poller picks up main at its next check.
 - **Ruleset "main: no force push or deletion"**, with no one allowed to bypass it. Ordinary pushes
   (the poller's rebased pushes, cloud tasks, the owner) are not affected.
 - **No required checks yet.** A ruleset requiring `check` and `history` on pull requests also
