@@ -15,7 +15,7 @@ future events too: formats live in config, never in code.
 | `docs/automation.md` | launchd jobs, scheduled tasks, hooks                                                              |
 | `docs/scripts.md`    | Every script: arguments, what it reads and writes                                                 |
 | `docs/changelog.md`  | One line per automatic change                                                                     |
-| `docs/roadmap.md`    | What is done, what is open, and ideas for later                                                   |
+| `docs/roadmap.md`    | What is open, and ideas for later; finished work in `docs/roadmap-archive.md`                     |
 | `data/schemas/`      | Zod schemas; `index.ts` maps file paths to schemas                                                |
 | `data/teams/`        | `registry.json` (IDs, aliases, dated rosters) + `<team-id>.md` research notes                     |
 | `data/model/`        | `params.json` (latest weights), `archive/` (older versions in use), `modifiers.json` (judgment)   |
@@ -59,8 +59,9 @@ future events too: formats live in config, never in code.
 10. `README.md` is the public front page. Update it in the same PR when commands, layout, requirements,
     automation, licences or "Current limitations" change (e.g. playoffs built, market odds collected,
     backtests done). Never put live numbers, odds or stage status in it; link to `status.md` and `docs/`.
-11. `docs/roadmap.md` is the to-do list. When work finishes, move it to Done in the same PR; when an
-    open problem or idea comes up, add it there, not only in chat or memory.
+11. `docs/roadmap.md` is the to-do list. When work finishes, move it to Done in `docs/roadmap-archive.md`
+    (newest first) in the same PR; when an open problem or idea comes up, add it to the roadmap, not
+    only in chat or memory.
 12. Docs follow the code. A PR that changes behaviour, commands, files or automation also updates
     everything that describes it: README, this file, `docs/`, skills, agents and the routine prompts
     listed in `docs/automation.md`. `npm run check` fails when a doc names a path that no longer
