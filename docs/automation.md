@@ -7,7 +7,11 @@ research.
 ## 1. Results poller: GitHub Actions (no Claude usage)
 
 `.github/workflows/poll.yml` runs `scripts/poll-liquipedia.ts <event> --commit` every 15 minutes,
-around the clock, while a stage is running (its dates ±1 day).
+around the clock, while a stage is running (its dates ±1 day). A stage still unfinished after that
+(a result missing: the poller was down, Liquipedia was late) stays in play for up to 7 days after its
+end, so the result is still logged and the next stage seeded; the status message then says the stage
+is polled after its dates (`LATE_DAYS` in `scripts/lib/pick-stage.ts`). Such a check is not idle, so
+it also keeps the chain alive past the event window until the stage finishes or the 7 days are up.
 
 GitHub drops many scheduled runs (on 2026-11-22 it started 1 of ~34), so the schedule is not the
 clock. It only starts a chain:
@@ -20,7 +24,8 @@ clock. It only starts a chain:
 - **Event window:** idle checks (no stage running today) keep the chain alive from 3 days before any
   stage to 1 day after it (`scripts/event-window.ts`). For PGL Singapore that is Nov 21 - Dec 14
   without a break, so stage changes never wait for a starter. After the window the run ends without a
-  successor. If a run dies, the next starter that fires restarts the chain.
+  successor, unless a stage is still unfinished and polled late (above, up to 7 days after its end).
+  If a run dies, the next starter that fires restarts the chain.
 - **Manual:** "Run workflow" starts a chain only if none is running. An optional stage id applies to
   that run only; once that stage has nothing left to poll, the run switches to the stage by date, and
   successors never inherit it.

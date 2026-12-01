@@ -271,6 +271,11 @@ a session of its own, instead of after the event.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`.
   If PGL publishes the Singapore procedure before Dec 13, replace it and drop the flag
   (`docs/rules.md`).
+- **Status bar for a late stage (found 2026-12-01).** For a stage past its dates (+1 day) but not
+  finished, `site/src/lib/freshness.ts` says "Waiting: Stage finished. Results are final." That is
+  wrong while results are missing, and it hides the poller's "polled after its dates" message (shown
+  only for errors). Say that results are still coming in, with the message (UI wording: options
+  first).
 - **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14), tested over
   the real calendar since 2026-12-01 (`scripts/lib/pick-stage.test.ts`); still check the first live
   poll after Stage 3 advances.
@@ -290,13 +295,6 @@ a session of its own, instead of after the event.
   commits it with new results, so a merged change to predictions (e.g. the little-data confidence fix
   on 2026-11-24) or a reordered draw shows up there only after the next result. Commit it on its own
   when the match lines or confidence change (not on simulation noise), or regenerate it in the PR.
-
-- **Swiss stage left unfinished after its window (found 2026-12-01).** The poller reads a Swiss
-  stage only from the day before its start to the day after its end. If its last result were still
-  missing after that (the poller down for two days, Liquipedia late), nothing would log it, advance
-  its teams or seed the playoffs, and the playoffs would never be polled. Unlikely, but silent:
-  keep an unfinished Swiss stage in play until the next stage's window opens, or flag it in the
-  status. Pinned by a test in `scripts/lib/pick-stage.test.ts` so a fix changes it on purpose.
 
 - **Map guesses (user, 2026-11-24).** The veto in `engine/veto.ts` picks the likely map for every
   match, but the site does not show it since the team panel's "Why" was removed, and nothing scores
@@ -384,6 +382,13 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: A stage left unfinished after its dates is no longer dropped. The poller read a stage
+  only from the day before its start to the day after its end, so a result still missing after that
+  (poller down, Liquipedia late) would never be logged, its teams never advanced and the playoffs
+  never polled. An unfinished stage (Swiss or playoffs) now stays in play up to 7 days after its end,
+  a stage that finished late still advances, and the poller's status file (`sync-status.json`) says
+  when a stage is polled late (`scripts/lib/pick-stage.ts`; tests over the real calendar; the real poller run in a copy of the
+  repo with the clock set to Dec 8 polled Stage 3 late and flagged it, and went idle on Dec 14).
 - 2026-12-01: "Safe to merge a poller PR now?" is a script: `scripts/merge-window.ts <event>` reads
   the running stage's Liquipedia page and lists live matches and kickoffs within 20 minutes
   (`scripts/lib/merge-window.ts`, tested; checked live during Stage 2 round 5).

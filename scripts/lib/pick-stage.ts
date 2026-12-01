@@ -25,9 +25,25 @@ export function inPollWindow(stage: { start: string; end: string }, today: strin
 }
 
 /**
- * The stage to poll today: the first unfinished, fully seeded Swiss stage in its window (a finished
- * one advances its teams on the way), else the playoffs in their window while still open. A forced
- * stage id replaces the window: only that stage is considered.
+ * Days after its end that a stage still in play is polled late. A result missing after the window
+ * (poller down, Liquipedia late) would otherwise never be logged, and the next stage never seeded.
+ * The cap keeps a stage that can never finish from polling, and keeping the chain alive, forever.
+ */
+export const LATE_DAYS = 7
+
+/** After its poll window but within LATE_DAYS of its end: polled only while still unfinished. */
+export function isLate(stage: { start: string; end: string }, today: string): boolean {
+  return today > shift(stage.end, 1) && today <= shift(stage.end, LATE_DAYS)
+}
+
+const inPlay = (stage: { start: string; end: string }, today: string) =>
+  inPollWindow(stage, today) || isLate(stage, today)
+
+/**
+ * The stage to poll today: the first unfinished, fully seeded Swiss stage in its window or late (a
+ * finished one advances its teams on the way, also when it finished late), else the playoffs in
+ * their window or late while still open. A forced stage id replaces the dates: only that stage is
+ * considered.
  */
 export function pickStage(
   stages: EventConfig['stages'],
@@ -36,7 +52,7 @@ export function pickStage(
   state: StageState,
 ): SwissStage | PlayoffStage | undefined {
   const candidates = stages.filter((s): s is SwissStage =>
-    forced ? s.id === forced && s.type === 'swiss' : s.type === 'swiss' && inPollWindow(s, today),
+    forced ? s.id === forced && s.type === 'swiss' : s.type === 'swiss' && inPlay(s, today),
   )
   for (const candidate of candidates) {
     if (state.isSwissFinished(candidate.id)) {
@@ -49,7 +65,7 @@ export function pickStage(
   return stages.find(
     (s): s is PlayoffStage =>
       s.type === 'single-elimination' &&
-      (forced ? s.id === forced : inPollWindow(s, today)) &&
+      (forced ? s.id === forced : inPlay(s, today)) &&
       state.isPlayoffOpen(s),
   )
 }

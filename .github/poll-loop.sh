@@ -3,7 +3,9 @@
 # up to MAX_SECONDS, then tells the workflow to start its successor (GITHUB_OUTPUT chain=true).
 # Idle checks (no stage running today) keep the chain alive while the event window is open (from 3
 # days before any stage to 1 day after it, scripts/event-window.ts), so stage changes never depend on
-# GitHub's schedule. After that it ends without a successor. A forced STAGE applies to this run only.
+# GitHub's schedule. After that it ends without a successor, unless a stage is still unfinished: it is
+# polled late for up to 7 days (LATE_DAYS, scripts/lib/pick-stage.ts), and a check that polls is not
+# idle. A forced STAGE applies to this run only.
 # Exits 1 if any poll failed, so GitHub emails the repo owner.
 #
 # Env: EVENT_ID (required), STAGE (optional stage id), INTERVAL (default 900), MAX_SECONDS (default
