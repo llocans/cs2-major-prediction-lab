@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { MatchResult } from '../../data/schemas/index.ts'
-import { readStagePage, type StagePageData } from './liquipedia-results.ts'
+import { readStagePage, type StagePageData, UnknownMapError } from './liquipedia-results.ts'
 
 // Finished stage page cached by the fixture pull (gitignored). Skipped on a fresh clone.
 const cached = join(
@@ -37,7 +37,7 @@ function loadCologne(): StagePageData {
     resolveTeam: (name) => name.replaceAll(' ', '-'),
     resolveMap: (name) => {
       const id = mapIds[name]
-      if (!id) throw new Error(`unknown map ${name}`)
+      if (!id) throw new UnknownMapError(name)
       return id
     },
     source,

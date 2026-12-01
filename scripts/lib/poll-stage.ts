@@ -8,7 +8,7 @@ import type { Pairing } from '../../engine/swiss/types.ts'
 import { type AdvanceOutcome, advanceStage } from './advance.ts'
 import { saveDraw } from './draw-store.ts'
 import { loadStageContext } from './event-context.ts'
-import { type ConvertOptions, readStagePage } from './liquipedia-results.ts'
+import { type ConvertOptions, readStagePage, UnknownMapError } from './liquipedia-results.ts'
 import { ensureRoundSnapshot, type LogOutcome, logResults } from './log-results.ts'
 
 /** Liquipedia names → our IDs, through registry.json and the event's map pool. */
@@ -32,7 +32,7 @@ export function convertOptions(
     },
     resolveMap: (name) => {
       const id = mapByName.get(name.toLowerCase())
-      if (!id) throw new Error(`Liquipedia map "${name}" is not in the event map pool`)
+      if (!id) throw new UnknownMapError(name)
       return id
     },
     source,
