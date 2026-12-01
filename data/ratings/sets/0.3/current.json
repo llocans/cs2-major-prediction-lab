@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-01T11:17:04.465Z",
-  "reason": "log-result stage-2-r5-100-thieves-flyquest",
+  "asOf": "2026-12-01T15:02:04.103Z",
+  "reason": "log-result stage-2-r5-navi-the-mongolz",
   "teams": {
     "nip": {
       "rating": 1583.6,
@@ -1064,8 +1064,8 @@
       ]
     },
     "navi": {
-      "rating": 1559,
-      "rd": 55.4,
+      "rating": 1563.8,
+      "rd": 53.5,
       "maps": {
         "ancient": {
           "offset": 71.2,
@@ -1078,14 +1078,14 @@
           "n": 13
         },
         "inferno": {
-          "offset": -30.4,
-          "rd": 59.1,
-          "n": 10
+          "offset": -28,
+          "rd": 57.8,
+          "n": 11
         },
         "cache": {
-          "offset": 8.2,
-          "rd": 61.8,
-          "n": 8
+          "offset": 4.3,
+          "rd": 60.5,
+          "n": 9
         },
         "dust2": {
           "offset": -21.2,
@@ -1093,9 +1093,9 @@
           "n": 8
         },
         "nuke": {
-          "offset": -11.5,
-          "rd": 62.9,
-          "n": 7
+          "offset": -8.8,
+          "rd": 62,
+          "n": 8
         },
         "anubis": {
           "offset": 38.7,
@@ -1170,13 +1170,13 @@
       ]
     },
     "the-mongolz": {
-      "rating": 1530.2,
-      "rd": 55.5,
+      "rating": 1525.4,
+      "rd": 53.6,
       "maps": {
         "inferno": {
-          "offset": -7.9,
-          "rd": 53.3,
-          "n": 15
+          "offset": -9.9,
+          "rd": 52.4,
+          "n": 16
         },
         "dust2": {
           "offset": 43.8,
@@ -1189,14 +1189,14 @@
           "n": 10
         },
         "cache": {
-          "offset": -53.3,
-          "rd": 62,
-          "n": 8
+          "offset": -49.4,
+          "rd": 60.5,
+          "n": 9
         },
         "nuke": {
-          "offset": 17,
-          "rd": 70.2,
-          "n": 4
+          "offset": 13.6,
+          "rd": 67.2,
+          "n": 5
         },
         "ancient": {
           "offset": 57.9,
@@ -1765,6 +1765,7 @@
     "stage-2-r4-100-thieves-parivision",
     "stage-2-r4-navi-nip",
     "stage-2-r5-mibr-nemiga",
-    "stage-2-r5-100-thieves-flyquest"
+    "stage-2-r5-100-thieves-flyquest",
+    "stage-2-r5-navi-the-mongolz"
   ]
 }

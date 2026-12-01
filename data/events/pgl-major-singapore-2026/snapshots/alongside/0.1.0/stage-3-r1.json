@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "eventId": "pgl-major-singapore-2026",
+  "stageId": "stage-3",
+  "beforeRound": 1,
+  "createdAt": "2026-12-01T15:02:55.837Z",
+  "modelVersion": "0.1.0",
+  "seed": 20261124,
+  "runs": 12000,
+  "maxStandardError": 0.004551384608210105,
+  "unverifiedVeto": [
+    "bo5"
+  ],
+  "resultsCount": 0,
+  "ratingsAsOf": "2026-12-01T15:02:04.094Z",
+  "matches": [
+    {
+      "teamA": "mouz",
+      "teamB": "fut",
+      "format": "bo3",
+      "pA": 0.7024618438479705,
+      "confidence": "high",
+      "reason": "MOUZ +114 rating on average; likely maps: Inferno 71%, Dust II 60%, Anubis 61% for MOUZ",
+      "maps": [
+        {
+          "inferno": 0.6104,
+          "nuke": 0.2802,
+          "mirage": 0.0617,
+          "anubis": 0.0177,
+          "ancient": 0.0164,
+          "dust2": 0.0136,
+          "cache": 0.0001
+        },
+        {
+          "dust2": 0.3392,
+          "ancient": 0.283,
+          "anubis": 0.2631,
+          "cache": 0.0993,
+          "nuke": 0.0124,
+          "inferno": 0.003,
+          "mirage": 0
+        },
+        {
+          "anubis": 0.3296,
+          "ancient": 0.3031,
+          "dust2": 0.2426,
+          "nuke": 0.0945,
+          "inferno": 0.0299,
+          "cache": 0.0003,
+          "mirage": 0
+        }
+      ]
+    },
+    {
+      "teamA": "vitality",
+      "teamB": "g2",
+      "format": "bo3",
+      "pA": 0.7667809954875655,
+      "confidence": "high",
+      "reason": "Vitality +147 rating on average; likely maps: Cache 78%, Anubis 58%, Inferno 69% for Vitality",
+      "maps": [
+        {
+          "cache": 0.465,
+          "dust2": 0.4084,
+          "nuke": 0.0947,
+          "inferno": 0.0233,
+          "mirage": 0.008,
+          "anubis": 0.0006,
+          "ancient": 0.0001
+        },
+        {
+          "anubis": 0.6734,
+          "ancient": 0.2299,
+          "mirage": 0.0685,
+          "inferno": 0.0232,
+          "nuke": 0.005,
+          "cache": 0.0001,
+          "dust2": 0.0001
+        },
+        {
+          "inferno": 0.5661,
+          "mirage": 0.2094,
+          "nuke": 0.2071,
+          "cache": 0.0074,
+          "dust2": 0.0049,
+          "anubis": 0.0049,
+          "ancient": 0.0003
+        }
+      ]
+    },
+    {
+      "teamA": "furia",
+      "teamB": "nip",
+      "format": "bo3",
+      "pA": 0.792427940434913,
+      "confidence": "high",
+      "reason": "FURIA +168 rating on average; likely maps: Inferno 80%, Nuke 60%, Anubis 71% for FURIA",
+      "maps": [
+        {
+          "inferno": 0.515,
+          "dust2": 0.3781,
+          "cache": 0.055,
+          "anubis": 0.0303,
+          "mirage": 0.0212,
+          "nuke": 0.0004,
+          "ancient": 0.0001
+        },
+        {
+          "nuke": 0.5885,
+          "ancient": 0.3673,
+          "mirage": 0.0215,
+          "anubis": 0.0148,
+          "cache": 0.0078,
+          "inferno": 0.0001,
+          "dust2": 0
+        },
+        {
+          "anubis": 0.3705,
+          "cache": 0.3241,
+          "mirage": 0.2915,
+          "inferno": 0.0089,
+          "dust2": 0.0037,
+          "nuke": 0.001,
+          "ancient": 0.0003
+        }
+      ]
+    },
+    {
+      "teamA": "aurora",
+      "teamB": "1win",
+      "format": "bo3",
+      "pA": 0.7767921887440591,
+      "confidence": "high",
+      "reason": "Aurora +149 rating on average; likely maps: Ancient 73%, Mirage 62%, Cache 72% for Aurora",
+      "maps": [
+        {
+          "nuke": 0.2916,
+          "ancient": 0.2439,
+          "anubis": 0.2136,
+          "cache": 0.1568,
+          "dust2": 0.0881,
+          "mirage": 0.006,
+          "inferno": 0.0001
+        },
+        {
+          "mirage": 0.7912,
+          "inferno": 0.1044,
+          "dust2": 0.0523,
+          "cache": 0.0241,
+          "anubis": 0.0142,
+          "ancient": 0.0107,
+          "nuke": 0.0032
+        },
+        {
+          "cache": 0.2759,
+          "anubis": 0.2272,
+          "dust2": 0.2103,
+          "ancient": 0.1955,
+          "nuke": 0.0868,
+          "mirage": 0.0042,
+          "inferno": 0
+        }
+      ]
+    },
+    {
+      "teamA": "spirit",
+      "teamB": "astralis",
+      "format": "bo3",
+      "pA": 0.7933118925796426,
+      "confidence": "high",
+      "reason": "Spirit +169 rating on average; likely maps: Nuke 75%, Cache 67%, Inferno 70% for Spirit; Astralis -15: Anlelele plays the Major on loan in place of jabbi; the 3-month map stats were played without him",
+      "maps": [
+        {
+          "nuke": 0.4359,
+          "anubis": 0.2071,
+          "ancient": 0.1973,
+          "inferno": 0.0739,
+          "mirage": 0.0518,
+          "cache": 0.0247,
+          "dust2": 0.0093
+        },
+        {
+          "dust2": 0.3131,
+          "cache": 0.3079,
+          "mirage": 0.1849,
+          "inferno": 0.135,
+          "ancient": 0.0462,
+          "nuke": 0.0127,
+          "anubis": 0.0003
+        },
+        {
+          "inferno": 0.2993,
+          "mirage": 0.2317,
+          "ancient": 0.2276,
+          "cache": 0.1105,
+          "nuke": 0.0913,
+          "dust2": 0.0363,
+          "anubis": 0.0033
+        }
+      ]
+    },
+    {
+      "teamA": "betboom",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "pA": 0.6461727492313926,
+      "confidence": "medium",
+      "reason": "BB Team +79 rating on average; likely maps: Anubis 70%, Ancient 49%, Mirage 60% for BB Team",
+      "maps": [
+        {
+          "anubis": 0.8227,
+          "cache": 0.0734,
+          "nuke": 0.0719,
+          "mirage": 0.0277,
+          "inferno": 0.0032,
+          "ancient": 0.0007,
+          "dust2": 0.0003
+        },
+        {
+          "ancient": 0.4425,
+          "dust2": 0.3547,
+          "inferno": 0.1718,
+          "mirage": 0.0227,
+          "cache": 0.0082,
+          "anubis": 0.0001,
+          "nuke": 0
+        },
+        {
+          "mirage": 0.6157,
+          "cache": 0.2641,
+          "inferno": 0.0953,
+          "ancient": 0.0136,
+          "dust2": 0.0057,
+          "anubis": 0.0056,
+          "nuke": 0
+        }
+      ]
+    },
+    {
+      "teamA": "falcons",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "pA": 0.7499300549480569,
+      "confidence": "high",
+      "reason": "Falcons +129 rating on average; likely maps: Mirage 73%, Cache 60%, Ancient 69% for Falcons",
+      "maps": [
+        {
+          "mirage": 0.3195,
+          "inferno": 0.3158,
+          "anubis": 0.156,
+          "ancient": 0.103,
+          "nuke": 0.098,
+          "cache": 0.0076,
+          "dust2": 0.0001
+        },
+        {
+          "cache": 0.7708,
+          "dust2": 0.0838,
+          "nuke": 0.0551,
+          "ancient": 0.0518,
+          "anubis": 0.0294,
+          "mirage": 0.0057,
+          "inferno": 0.0034
+        },
+        {
+          "ancient": 0.2776,
+          "nuke": 0.2711,
+          "anubis": 0.2692,
+          "mirage": 0.1037,
+          "inferno": 0.0698,
+          "cache": 0.0086,
+          "dust2": 0
+        }
+      ]
+    },
+    {
+      "teamA": "legacy",
+      "teamB": "navi",
+      "format": "bo3",
+      "pA": 0.504984990880722,
+      "confidence": "low",
+      "reason": "Legacy +13 rating on average; likely maps: Cache 56%, Anubis 42%, Nuke 52% for Legacy; Legacy -10: ksloks replaces benched n1ssim (benched 2026-10-28); only 10 maps with the team, most map stats were played with n1ssim",
+      "maps": [
+        {
+          "cache": 0.4298,
+          "dust2": 0.2869,
+          "nuke": 0.1091,
+          "inferno": 0.0864,
+          "mirage": 0.0815,
+          "anubis": 0.0044,
+          "ancient": 0.0018
+        },
+        {
+          "anubis": 0.5278,
+          "ancient": 0.3612,
+          "inferno": 0.0518,
+          "nuke": 0.0403,
+          "dust2": 0.0124,
+          "cache": 0.0065,
+          "mirage": 0
+        },
+        {
+          "nuke": 0.3283,
+          "inferno": 0.2801,
+          "dust2": 0.2305,
+          "cache": 0.1517,
+          "anubis": 0.0069,
+          "ancient": 0.0024,
+          "mirage": 0.0002
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "teamId": "mouz",
+      "record": "0-0",
+      "p30": 0.37625,
+      "pAdvance": 0.8993333333333333,
+      "p03": 0.008,
+      "pEliminated": 0.10066666666666667,
+      "pPlayoffs": 0.8993333333333333,
+      "pTitle": 0.24558333333333332,
+      "confidence": "high",
+      "reason": "strength rank 1 of 16; 70% vs FUT next (BO3)"
+    },
+    {
+      "teamId": "vitality",
+      "record": "0-0",
+      "p30": 0.36475,
+      "pAdvance": 0.8786666666666667,
+      "p03": 0.008916666666666666,
+      "pEliminated": 0.12133333333333333,
+      "pPlayoffs": 0.8786666666666667,
+      "pTitle": 0.18566666666666667,
+      "confidence": "high",
+      "reason": "strength rank 3 of 16; 77% vs G2 next (BO3)"
+    },
+    {
+      "teamId": "furia",
+      "record": "0-0",
+      "p30": 0.35133333333333333,
+      "pAdvance": 0.8926666666666667,
+      "p03": 0.0075,
+      "pEliminated": 0.10733333333333334,
+      "pPlayoffs": 0.8926666666666667,
+      "pTitle": 0.2005,
+      "confidence": "high",
+      "reason": "strength rank 2 of 16; 79% vs Ninjas in Pyjamas next (BO3)"
+    },
+    {
+      "teamId": "aurora",
+      "record": "0-0",
+      "p30": 0.2529166666666667,
+      "pAdvance": 0.8139166666666666,
+      "p03": 0.01225,
+      "pEliminated": 0.18608333333333332,
+      "pPlayoffs": 0.8139166666666666,
+      "pTitle": 0.12075,
+      "confidence": "high",
+      "reason": "strength rank 4 of 16; 78% vs THE ONE next (BO3)"
+    },
+    {
+      "teamId": "spirit",
+      "record": "0-0",
+      "p30": 0.22066666666666668,
+      "pAdvance": 0.7834166666666667,
+      "p03": 0.014916666666666667,
+      "pEliminated": 0.21658333333333332,
+      "pPlayoffs": 0.7834166666666667,
+      "pTitle": 0.10016666666666667,
+      "confidence": "high",
+      "reason": "strength rank 5 of 16; 79% vs Astralis next (BO3)"
+    },
+    {
+      "teamId": "betboom",
+      "record": "0-0",
+      "p30": 0.11775,
+      "pAdvance": 0.6445833333333333,
+      "p03": 0.03275,
+      "pEliminated": 0.35541666666666666,
+      "pPlayoffs": 0.6445833333333333,
+      "pTitle": 0.04741666666666667,
+      "confidence": "medium",
+      "reason": "strength rank 6 of 16; 65% vs Nemiga next (BO3)"
+    },
+    {
+      "teamId": "falcons",
+      "record": "0-0",
+      "p30": 0.11516666666666667,
+      "pAdvance": 0.6249166666666667,
+      "p03": 0.03308333333333333,
+      "pEliminated": 0.3750833333333333,
+      "pPlayoffs": 0.6249166666666667,
+      "pTitle": 0.03783333333333333,
+      "confidence": "medium",
+      "reason": "strength rank 8 of 16; 75% vs 100 Thieves next (BO3)"
+    },
+    {
+      "teamId": "legacy",
+      "record": "0-0",
+      "p30": 0.029833333333333333,
+      "pAdvance": 0.33116666666666666,
+      "p03": 0.11933333333333333,
+      "pEliminated": 0.6688333333333333,
+      "pPlayoffs": 0.33116666666666666,
+      "pTitle": 0.004833333333333334,
+      "confidence": "medium",
+      "reason": "strength rank 11 of 16; 50% vs NAVI next (BO3)"
+    },
+    {
+      "teamId": "fut",
+      "record": "0-0",
+      "p30": 0.05566666666666667,
+      "pAdvance": 0.5376666666666666,
+      "p03": 0.08091666666666666,
+      "pEliminated": 0.4623333333333333,
+      "pPlayoffs": 0.5376666666666666,
+      "pTitle": 0.03333333333333333,
+      "confidence": "medium",
+      "reason": "strength rank 7 of 16; 30% vs MOUZ next (BO3)"
+    },
+    {
+      "teamId": "g2",
+      "record": "0-0",
+      "p30": 0.024583333333333332,
+      "pAdvance": 0.33741666666666664,
+      "p03": 0.15175,
+      "pEliminated": 0.6625833333333333,
+      "pPlayoffs": 0.33741666666666664,
+      "pTitle": 0.008083333333333333,
+      "confidence": "medium",
+      "reason": "strength rank 9 of 16; 23% vs Vitality next (BO3)"
+    },
+    {
+      "teamId": "nip",
+      "record": "0-0",
+      "p30": 0.016,
+      "pAdvance": 0.2520833333333333,
+      "p03": 0.21216666666666667,
+      "pEliminated": 0.7479166666666667,
+      "pPlayoffs": 0.2520833333333333,
+      "pTitle": 0.0033333333333333335,
+      "confidence": "medium",
+      "reason": "strength rank 12 of 16; 21% vs FURIA next (BO3)"
+    },
+    {
+      "teamId": "1win",
+      "record": "0-0",
+      "p30": 0.014583333333333334,
+      "pAdvance": 0.2235,
+      "p03": 0.22608333333333333,
+      "pEliminated": 0.7765,
+      "pPlayoffs": 0.2235,
+      "pTitle": 0.0030833333333333333,
+      "confidence": "high",
+      "reason": "strength rank 14 of 16; 22% vs Aurora next (BO3)"
+    },
+    {
+      "teamId": "astralis",
+      "record": "0-0",
+      "p30": 0.008083333333333333,
+      "pAdvance": 0.14283333333333334,
+      "p03": 0.3209166666666667,
+      "pEliminated": 0.8571666666666666,
+      "pPlayoffs": 0.14283333333333334,
+      "pTitle": 0.0010833333333333333,
+      "confidence": "high",
+      "reason": "strength rank 15 of 16; 21% vs Spirit next (BO3)"
+    },
+    {
+      "teamId": "nemiga",
+      "record": "0-0",
+      "p30": 0.021166666666666667,
+      "pAdvance": 0.28683333333333333,
+      "p03": 0.18608333333333332,
+      "pEliminated": 0.7131666666666666,
+      "pPlayoffs": 0.28683333333333333,
+      "pTitle": 0.005,
+      "confidence": "medium",
+      "reason": "strength rank 10 of 16; 35% vs BB Team next (BO3)"
+    },
+    {
+      "teamId": "100-thieves",
+      "record": "0-0",
+      "p30": 0.006416666666666667,
+      "pAdvance": 0.10716666666666666,
+      "p03": 0.3779166666666667,
+      "pEliminated": 0.8928333333333334,
+      "pPlayoffs": 0.10716666666666666,
+      "pTitle": 0.00025,
+      "confidence": "high",
+      "reason": "strength rank 16 of 16; 25% vs Falcons next (BO3)"
+    },
+    {
+      "teamId": "navi",
+      "record": "0-0",
+      "p30": 0.024833333333333332,
+      "pAdvance": 0.24383333333333335,
+      "p03": 0.20741666666666667,
+      "pEliminated": 0.7561666666666667,
+      "pPlayoffs": 0.24383333333333335,
+      "pTitle": 0.0030833333333333333,
+      "confidence": "high",
+      "reason": "strength rank 13 of 16; 50% vs Legacy next (BO3)"
+    }
+  ]
+}

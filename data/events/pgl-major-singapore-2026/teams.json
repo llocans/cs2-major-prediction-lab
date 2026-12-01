@@ -8,7 +8,8 @@
       "entryStage": "stage-1",
       "stageSeed": 1,
       "advancedSeeds": {
-        "stage-2": 10
+        "stage-2": 10,
+        "stage-3": 11
       },
       "vrsPoints": 1564
     },
@@ -62,7 +63,8 @@
       "entryStage": "stage-1",
       "stageSeed": 7,
       "advancedSeeds": {
-        "stage-2": 16
+        "stage-2": 16,
+        "stage-3": 15
       },
       "vrsPoints": 1511
     },
@@ -153,6 +155,9 @@
       "displayName": "FUT",
       "entryStage": "stage-2",
       "stageSeed": 1,
+      "advancedSeeds": {
+        "stage-3": 9
+      },
       "vrsPoints": 1721
     },
     {
@@ -160,6 +165,9 @@
       "displayName": "Nemiga",
       "entryStage": "stage-2",
       "stageSeed": 2,
+      "advancedSeeds": {
+        "stage-3": 14
+      },
       "vrsPoints": 1650
     },
     {
@@ -167,6 +175,9 @@
       "displayName": "G2",
       "entryStage": "stage-2",
       "stageSeed": 3,
+      "advancedSeeds": {
+        "stage-3": 10
+      },
       "vrsPoints": 1616
     },
     {
@@ -185,6 +196,9 @@
       },
       "entryStage": "stage-2",
       "stageSeed": 4,
+      "advancedSeeds": {
+        "stage-3": 12
+      },
       "vrsPoints": 1598
     },
     {
@@ -192,6 +206,9 @@
       "displayName": "NAVI",
       "entryStage": "stage-2",
       "stageSeed": 5,
+      "advancedSeeds": {
+        "stage-3": 16
+      },
       "vrsPoints": 1589
     },
     {
@@ -199,6 +216,9 @@
       "displayName": "Astralis",
       "entryStage": "stage-2",
       "stageSeed": 6,
+      "advancedSeeds": {
+        "stage-3": 13
+      },
       "vrsPoints": 1572
     },
     {
