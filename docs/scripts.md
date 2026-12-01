@@ -1,0 +1,62 @@
+# Scripts
+
+Every script in `scripts/`, one entry each. Scripts run as `node scripts/<name>.ts` (Node runs
+TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia need the contact from
+`.env`: `node --env-file-if-exists=.env scripts/<name>.ts`. The npm commands (`check`, `validate`,
+`coverage`, `ui-audit`, `dev`, `build`) are in `CLAUDE.md`.
+
+- `research/vrs-form.ts <event> <YYYY_MM_DD>` → `data/teams/form/` (Valve VRS match tables)
+- `research/team-files.ts <event>` → lean `data/teams/<id>.md` (never overwrites)
+- `research/liquipedia-rosters.ts <event>` → dated rosters in `registry.json` (Liquipedia API)
+- `research/short-names.ts <event>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
+  API call); teams renamed for the event get `shortName` in its `teams.json`
+- `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 120x80) in
+  `site/public/logos/` + `logo` in `registry.json`; a team renamed for the event (GOSH) gets its
+  event logo in `logos/<event>/` + `logo` in its `teams.json`. Downloads only new or changed logos
+- `research/import-map-stats.ts <file> <from> <to> Top50` → `data/teams/maps/` (HLTV counts)
+- `research/import-veto-stats.ts <file> <from> <to> Top50` → pick and ban shares per map (HLTV,
+  the same page and window as the map stats) in a `vetoes` folder in `data/teams/`
+- `research/import-match-history.ts <file> <from> <to> <vrs YYYY_MM_DD>` → one row per map a team
+  played (HLTV team matches page, LAN marked; opponents' VRS rank) in a `matches` folder in `data/teams/`
+- `research/oddspapi-setup.ts [pattern]` → prints OddsPapi ids for `marketOdds` in event config
+  (market odds are then collected by the poller; benchmark only)
+- `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
+  `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams)
+- `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
+  into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
+- `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`
+- `simulate.ts <event> <stage> [--model <version>]` (prints odds; Swiss or playoffs) · `snapshot.ts <event> <stage>`
+  (pre-round, once; round 2+ waits for the full draw unless `--engine-draw`)
+- `replay-stage.ts <event> <stage> [version ...]` → replays a stage's saved rounds with each model
+  version and scores them (Brier, hits, map guesses); used before releasing a version (`docs/model.md`)
+- `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan]` → predicts each map (or with
+  `--series` each whole series, with the veto) between history teams from the data before it and
+  scores rating-build variants (`docs/model.md`, "Rating build")
+- `log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> ... --source "<name>|<url>"`
+  → margin-free bookmaker odds in `data/events/<id>/bookmaker-odds.json` for the Market odds page,
+  decimal odds in git-ignored `local/market-odds.json` (never committed)
+  (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill). Each pair's kickoff comes from
+  the stage's Liquipedia page (`--kickoffs` refreshes a logged round's kickoffs); afterwards it runs
+  `build-slips.ts` for the round
+- `build-slips.ts <event> <stage> <round>` → one frozen batch of bet slips in
+  `data/events/<id>/slips.json` from the round's value picks (`engine/bet-slips.ts`; real odds when
+  saved locally) · `build-slips.ts <event> <stage> --replay` prints every round's slips (a check)
+- `log-result.ts ...` (manual) · `poll-liquipedia.ts <event>` (runs in GitHub Actions; needs `LIQUIPEDIA_CONTACT`;
+  Swiss stages, then the playoff bracket once Stage 3 has advanced)
+- `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
+  through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
+  run in `npm run check`)
+- `check-history.ts <base> [head]` → fails when a saved snapshot was edited, renamed or deleted, or a
+  result removed, between two commits (no head: the working tree); `.github/workflows/guard.yml`
+- `merge-window.ts <event>` → "safe to merge a poller PR now?": live or about-to-start matches
+  from the running stage's Liquipedia page (exit 0 safe, 2 not)
+- `check-docs.ts` → doc findings that depend on today (routines whose dates are all past), for the
+  weekly checkup; the date-free doc checks are tests in `npm run check`
+- `install-launchd.ts pull` (Mac sync of cloud results) / `--uninstall <pull|poll>`
+- `event-window.ts <event>` → exit 0 while the event's keep-alive window is open (3 days before a
+  stage to 1 day after it), else 1; the poll loop uses it to end its chain (`docs/automation.md`)
+- `pull-latest.ts` → the Mac's local sync: fast-forwards main to what the poller pushed and mirrors
+  the cloud run status into `.cache/sync-status.json` (run by launchd, `install-launchd.ts pull`)
+- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (`CLAUDE.md`, "Commands")
+- `build-swiss-fixtures.ts` / `build-playoff-fixtures.ts` → replay fixtures of past Majors for the
+  engine tests (`engine/swiss/fixtures/`, `engine/playoffs/fixtures/`) from Liquipedia (cached)

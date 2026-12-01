@@ -229,8 +229,6 @@ a session of its own, instead of after the event.
 **Docs and token cost**
 - **This roadmap is long (about 530 lines).** Keep open items here; move Done and finished plans
   (the v0.2/v0.3 upgrade plan) to an archive or an event retrospective. The weekly cleanup reads it all.
-- **`CLAUDE.md` loads in every session (about 11 KB).** Most of it is the script list; move that to
-  a `docs/` page and keep rules and pointers.
 - **Memory and docs disagree.** Memory still describes market odds from OddsPortal by hand while
   `CLAUDE.md` describes CSGOEmpire through `log-odds`; one memory file name says v0.3 but holds the
   v0.4 status. Consolidate memory; plans belong here, not in memory.
@@ -387,6 +385,8 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: `CLAUDE.md` (loaded in every session) from about 12 KB to 8 KB: the script list moved to
+  `docs/scripts.md`, with a test that every script in `scripts/` is described there.
 - 2026-12-01: Catch-all error handlers replaced by named errors: `PairingError` (the Valve rules
   cannot pair a round; `engine/swiss/pairing.ts`) in `engine/simulate-swiss.ts` and
   `scripts/lib/log-results.ts`, `UnknownMapError` (a decider outside the pool;
