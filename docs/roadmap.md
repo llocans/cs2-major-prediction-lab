@@ -20,10 +20,8 @@ Open from v0.4:
   the decider but not who picked; that needs each match's HLTV veto (interactive only).
 - **Calibration.** Re-fit the sharpening factor at the Stage 2 review with every Stage 2 match; act
   (a capped sharpening) only if its 95% range excludes 1 and the series backtest does not disagree.
-- **Veto too sure** (2026-11-30: top guesses claimed 39%, were right 20%). Flattening the whole veto
-  did worse; test the specific causes on the replays before the playoffs: strength uncertainty for
-  teams with little map data, the unplayed-map rule under 15 maps, a strength-only team's first
-  ban, which team bans first.
+- **Veto re-test after Stage 3.** The veto candidates of 2026-12-01 (archive, Done) did not beat
+  v0.4.0 on 23 Bo3s; replay them again with Stage 3's deciders (`replay-stage.ts`, "Bo3 maps").
 - **Player form.** HLTV team or player ratings as a capped rating adjustment; new data, so last.
 
 Next steps:

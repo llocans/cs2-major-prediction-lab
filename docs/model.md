@@ -283,7 +283,9 @@ stage runs on.
   only. An alongside snapshot that fails is reported and skipped; it never stops the poller.
 - `node scripts/replay-stage.ts <event> <stage> [version ...]` replays a stage's saved rounds with
   each version, from the ratings, earlier results, modifiers and draw each snapshot had, and scores
-  them: Brier, hits, the mean chance the veto gave the maps actually played, and the Bo1 top map.
+  them: Brier, hits, the mean chance the veto gave the maps actually played, the Bo1 top map, and
+  "Bo3 maps": the mean chance the veto left each of a Bo3's three maps (both picks and the
+  decider, from the result's `decider`) in the series, in any order (random 43%).
   Replaying the version a snapshot was made with gives its numbers back (Stage 1, v0.1.0: same
   Brier and hits, match odds within 1.2 pp because rounds 1-4 counted match odds from the runs).
 

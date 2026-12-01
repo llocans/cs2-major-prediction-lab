@@ -5,6 +5,21 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Veto candidates tested; none beats v0.4.0, so none was released. `replay-stage.ts`
+  got a "Bo3 maps" score: the mean chance the veto left each of a Bo3's three maps (both picks and
+  the decider, from the results' `decider`) in the series, in any order (random 43%). v0.4.0:
+  58.5% (Stage 1, 13 Bo3s) and 51.9% (Stage 2, 10). So the veto finds the right maps far better
+  than chance; the "top guess claimed 39%, right 20%" finding was mostly slot order and Bo1
+  deciders. Tested on v0.4.0 over Stage 1-2 replays (Brier S1/S2, Bo3 maps S1/S2; v0.4.0: 0.245/
+  0.202, 58.5%/51.9%): map-strength uncertainty shrinking each map's advantage by
+  rd²/(rd² + rd_map² + rd_map²) with rd 60/100/150 (0.245-0.247/0.202, 57.7-58.1%/52.1-52.9%);
+  every team's average habit for teams without veto data at weight 0.5/0.9 (0.248-0.252/
+  0.204-0.206, 57.5-58.0%/53.2-54.3%: better Stage 2 maps, worse odds); an unplayed map's ban share
+  growing with the sample (0.245/0.202, 58.7%/51.7%); both veto role orders at 50% instead of the
+  higher seed's choice (0.245/0.202, 58.6%/52.1%); combinations no better. Re-test after Stage 3
+  with more Bo3 deciders. Earlier the same day a flatter veto (temperature 50-120) or lower habit
+  weight also scored worse.
+
 - 2026-12-01: Memory consolidated (the user's memory folder, with their OK): 19 files to 16; market
   odds memories merged and matching the docs (CSGOEmpire via `log-odds`, OddsPortal closing lines),
   the v0.3-named file replaced by a model-versions memory, finished plans dropped (they live here).
