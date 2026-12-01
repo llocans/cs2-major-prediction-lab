@@ -4,7 +4,7 @@ description: Tidy the CS2 lab data (expired modifiers, stale facts, sources) and
 model: sonnet
 effort: low
 disable-model-invocation: true
-allowed-tools: Read, Edit, Grep, Glob, Agent, Bash(npm run validate), Bash(npm run check), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git status:*)
+allowed-tools: Read, Edit, Grep, Glob, Agent, Bash(npm run validate), Bash(npm run check), Bash(node scripts/check-docs.ts), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git status:*)
 ---
 
 # cleanup
@@ -19,10 +19,14 @@ allowed-tools: Read, Edit, Grep, Glob, Agent, Bash(npm run validate), Bash(npm r
 4. In `data/model/modifiers.json`, remove modifiers whose `expires` is in the past, and note each
    removal in the team file's Modifiers section.
 5. **Docs checkup (report only).** Docs and code change only through a PR, so never edit them here.
-   - `npm run check`: it includes a test that every path the docs mention still exists.
+   - `npm run check`: its tests fail when a path the docs mention no longer exists, when
+     `package.json` and the dependency table in `docs/core/engineering.md` disagree, or when the
+     skills and agents in `CLAUDE.md` differ from `.claude/skills/` and `.claude/agents/`.
+   - `node scripts/check-docs.ts`: routines in `docs/automation.md` whose dates are all past (it
+     depends on today, so it is not a test). Each line it prints is a finding.
    - `docs/roadmap.md`: items that look done (compare with `git log` since the last checkup), items
      whose date has passed, and problems you met that are not on it.
-   - README "Current limitations", `docs/automation.md` (routines and their dates) and the skills:
+   - README "Current limitations", `docs/automation.md` (what each routine does) and the skills:
      anything that no longer matches the repo or what the scripts print.
 6. Overwrite `data/checkup.md` (generated; never edit it by hand):
    ```

@@ -231,10 +231,6 @@ a session of its own, instead of after the event.
   (the v0.2/v0.3 upgrade plan) to an archive or an event retrospective. The weekly cleanup reads it all.
 - **`CLAUDE.md` loads in every session (about 11 KB).** Most of it is the script list; move that to
   a `docs/` page and keep rules and pointers.
-- **The checkup misses drift.** It reported no findings on 2026-11-29, but `playwright` is missing
-  from the dependency table in `docs/core/engineering.md`. Make more of it mechanical tests: every
-  dependency listed, every skill and agent in the CLAUDE.md tables exists (and the other way round),
-  no routine dates in the past.
 - **Memory and docs disagree.** Memory still describes market odds from OddsPortal by hand while
   `CLAUDE.md` describes CSGOEmpire through `log-odds`; one memory file name says v0.3 but holds the
   v0.4 status. Consolidate memory; plans belong here, not in memory.
@@ -382,6 +378,10 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: The checkup's doc checks are mechanical: tests fail when `package.json` and the
+  dependency table in `docs/core/engineering.md` disagree (`playwright` added there) or when the
+  skills and agents in `CLAUDE.md` differ from the folders (`scripts/lib/doc-checks.ts`);
+  `scripts/check-docs.ts` lists routines whose dates are all past for the `cleanup` skill.
 - 2026-12-01: A stage left unfinished after its dates is no longer dropped. The poller read a stage
   only from the day before its start to the day after its end, so a result still missing after that
   (poller down, Liquipedia late) would never be logged, its teams never advanced and the playoffs
