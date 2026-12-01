@@ -61,12 +61,16 @@ export function roundSlips(
     })),
   )
   const left = batches.flatMap((b) => b.left)
-  const noSlip =
-    slips.length > 0
-      ? undefined
-      : left.length > 0
-        ? 'no pick has enough edge at the real odds'
-        : 'no value picks'
+  // A match without a kickoff never goes in a slip, so an unplayed one still waiting for its time
+  // explains an empty batch better than "no value picks".
+  const waitingForTimes = event.bookmakerOdds.some(
+    (o) =>
+      o.stageId === stageId &&
+      o.round === round &&
+      o.startsAt === undefined &&
+      !winners.has(pairKey(o.teamA, o.teamB)),
+  )
+  const noSlip = noSlipReason(slips.length, left.length, waitingForTimes)
   return { slips, odds: useReal ? 'real' : 'margin-free', ...(noSlip ? { noSlip } : {}) }
 }
 
@@ -95,4 +99,15 @@ export function stageSlipRecord(
     }
   }
   return record
+}
+
+/** Why a round shows no slip, or undefined when it has one. */
+export function noSlipReason(
+  slips: number,
+  left: number,
+  waitingForTimes: boolean,
+): string | undefined {
+  if (slips > 0) return undefined
+  if (waitingForTimes) return 'match times are not listed yet'
+  return left > 0 ? 'no pick has enough edge at the real odds' : 'no value picks'
 }
