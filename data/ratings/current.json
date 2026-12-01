@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-01T08:32:04.472Z",
-  "reason": "log-result stage-2-r5-mibr-nemiga",
+  "asOf": "2026-12-01T11:17:04.458Z",
+  "reason": "log-result stage-2-r5-100-thieves-flyquest",
   "teams": {
     "nip": {
       "rating": 1582.4,
@@ -322,13 +322,13 @@
       ]
     },
     "100-thieves": {
-      "rating": 1523.2,
-      "rd": 51.3,
+      "rating": 1535.1,
+      "rd": 49.8,
       "maps": {
         "dust2": {
-          "offset": 120,
-          "rd": 52.4,
-          "n": 16
+          "offset": 117.9,
+          "rd": 51.5,
+          "n": 17
         },
         "inferno": {
           "offset": -44.8,
@@ -336,14 +336,14 @@
           "n": 9
         },
         "ancient": {
-          "offset": -58.8,
-          "rd": 63.6,
-          "n": 7
+          "offset": -55,
+          "rd": 62,
+          "n": 8
         },
         "cache": {
-          "offset": 1.1,
-          "rd": 63.6,
-          "n": 7
+          "offset": 4.1,
+          "rd": 62,
+          "n": 8
         },
         "mirage": {
           "offset": -60.4,
@@ -693,18 +693,18 @@
       ]
     },
     "flyquest": {
-      "rating": 1521.3,
-      "rd": 79.1,
+      "rating": 1493.8,
+      "rd": 73.9,
       "maps": {
         "dust2": {
-          "offset": 42.7,
-          "rd": 71.6,
-          "n": 3
+          "offset": 51.6,
+          "rd": 69.3,
+          "n": 4
         },
         "cache": {
-          "offset": 8.1,
-          "rd": 74.1,
-          "n": 2
+          "offset": -1.5,
+          "rd": 71.6,
+          "n": 3
         },
         "inferno": {
           "offset": -8.6,
@@ -712,9 +712,9 @@
           "n": 3
         },
         "ancient": {
-          "offset": 14,
-          "rd": 76.9,
-          "n": 1
+          "offset": 1.4,
+          "rd": 74.1,
+          "n": 2
         },
         "anubis": {
           "offset": 9.1,

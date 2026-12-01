@@ -1998,6 +1998,60 @@
         "retrievedAt": "2026-12-01",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-2-r5-100-thieves-flyquest",
+      "stageId": "stage-2",
+      "round": 5,
+      "teamA": "100-thieves",
+      "teamB": "flyquest",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 5,
+          "sides": {
+            "aCt": 9,
+            "aT": 4,
+            "bCt": 2,
+            "bT": 3,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 10,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 4,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 7,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 1,
+          "sides": {
+            "aCt": 11,
+            "aT": 2,
+            "bCt": 0,
+            "bT": 1,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "ancient",
+      "winner": "100-thieves",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (rev 3477362)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+        "retrievedAt": "2026-12-01",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
