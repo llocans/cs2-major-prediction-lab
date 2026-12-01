@@ -199,9 +199,6 @@ A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent
 done now, one PR each; the rest wait for the order agreed with the user.
 
 **Urgent, before Stage 3 and the playoffs**
-- **Stage start tags by hand.** Golden rule 7 says to tag a known-good state before each stage, but
-  `stage3-start` was not set and nothing sets it. The poller knows the moment a stage advances its
-  teams: let it tag `<stage>-start` itself.
 - **`pickStage` has no test.** The playoffs depend on the poller choosing the playoff stage by date
   from Dec 9; only the live poller exercises that path (also under "Poller stage choice by date").
 - **Snapshots and results are guarded only inside Claude.** The `guard-edits` hook covers Claude's
@@ -224,7 +221,9 @@ done now, one PR each; the rest wait for the order agreed with the user.
 **Future events**
 - **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
   `research/import-match-history.ts` names the event too. Pick the active event from the event
-  configs' dates (`scripts/event-window.ts` already computes the windows).
+  configs' dates (`scripts/event-window.ts` already computes the windows). Stage tags have no event
+  in their name either (`stage1-start`): a second event's tags would collide, and the poller skips a
+  tag origin already has. Prefix them with the event id before the next event.
 - **A `new-event` skill.** Adding an event is a README checklist; a skill would run the research
   scripts in order and set up the folder (no manual steps).
 
@@ -380,6 +379,11 @@ done now, one PR each; the rest wait for the order agreed with the user.
 
 ## Done
 
+- 2026-12-01: The poller sets `<stage>-start` on the commit that seeded each stage (the one that
+  first added its round 1 snapshot), annotated, never moved, retried by every check until it is set
+  (`scripts/lib/stage-tags.ts`; tests against a throwaway origin, and the real poller run end to end
+  in a copy of the repo against a local origin). Golden rule 7 no longer depends on someone
+  remembering.
 - 2026-12-01: Playoffs review scheduled: a one-time routine on Dec 14, 18:00 UTC (20:00 Riga), the
   day after the final. It checks that all 8 playoff matches are in, scores the playoffs, writes
   lessons and a look back over the whole event, and opens a capped model PR only if a lesson points

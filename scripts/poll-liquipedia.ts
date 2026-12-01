@@ -39,6 +39,7 @@ import {
   applySwissPage,
   convertOptions,
 } from './lib/poll-stage.ts'
+import { ensureStageTags } from './lib/stage-tags.ts'
 import { writeSyncStatus } from './lib/sync-status.ts'
 import { validateAllData } from './lib/validate-data.ts'
 
@@ -58,6 +59,8 @@ const changes: string[] = []
 const heldBack: string[] = []
 /** Market-odds notes this run (unmatched teams, a failed call), for the status. */
 const oddsNotes: string[] = []
+/** Stage tags that could not be set this run, for the status. */
+const tagNotes: string[] = []
 
 /** Reports a stage that just finished and moved its teams on (see advanceAndSnapshot). */
 function reportAdvance(stageId: string, step: AdvanceStep): void {
@@ -86,6 +89,7 @@ try {
   }
   // Results first, in their own commit: the market-odds step can never delay or block them.
   commitIfChanged(changes)
+  if (shouldCommit) tagStageStarts()
   commitIfChanged(await collectMarketOdds())
 } catch (error) {
   // Record the failure for the site's freshness bar, then fail loudly for launchd's log.
@@ -192,6 +196,7 @@ function statusMessage(): { message?: string } {
   const parts = [
     ...(heldBack.length > 0 ? [`Held back: ${heldBack.join('; ')}`] : []),
     ...oddsNotes,
+    ...tagNotes,
   ]
   return parts.length > 0 ? { message: parts.join('; ').slice(0, 300) } : {}
 }
@@ -246,5 +251,21 @@ function commitIfChanged(changes: readonly string[]): void {
     if (!commit.pushed) process.exitCode = 1
   } else {
     log(`commit ${commit.status}${commit.status === 'skipped' ? `: ${commit.reason}` : ''}`)
+  }
+}
+
+/**
+ * Golden rule 7: sets any missing `<stage>-start` tag on the commit that seeded the stage
+ * (`scripts/lib/stage-tags.ts`). Runs every check, so a failed tag is retried by the next one; a
+ * failure goes to the status and fails the run, and never touches the data already pushed.
+ */
+function tagStageStarts(): void {
+  for (const outcome of ensureStageTags(eventId as string, config.stages)) {
+    if (outcome.status === 'tagged') log(`tag ${outcome.tag} set on ${outcome.sha.slice(0, 7)}`)
+    if (outcome.status === 'failed') {
+      log(`tag ${outcome.tag} failed: ${outcome.error}`)
+      tagNotes.push(`tag ${outcome.tag} not set yet`)
+      process.exitCode = 1
+    }
   }
 }
