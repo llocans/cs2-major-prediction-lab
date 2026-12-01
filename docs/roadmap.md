@@ -57,12 +57,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   under "After the event"), test it on a throwaway ruleset, then add the ruleset (bypass: admin
   role, deploy keys, the Claude app). Not mid-event: it swaps the poller's push credential.
 
-**Docs and token cost**
-- **Memory and docs disagree.** Memory still describes market odds from OddsPortal by hand while
-  `CLAUDE.md` describes CSGOEmpire through `log-odds`; one memory file name says v0.3 but holds the
-  v0.4 status. Consolidate memory (the user's memory folder, not the repo: on the user's OK); plans
-  belong here, not in memory.
-
 **Code**
 - **`scripts/lib/log-results.ts` in unit tests.** 16% of its lines run in unit tests (the bracket
   placement); the rest runs only in the end-to-end flow checks, which start a subprocess in a copy

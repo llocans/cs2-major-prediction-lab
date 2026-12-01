@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Memory consolidated (the user's memory folder, with their OK): 19 files to 16; market
+  odds memories merged and matching the docs (CSGOEmpire via `log-odds`, OddsPortal closing lines),
+  the v0.3-named file replaced by a model-versions memory, finished plans dropped (they live here).
 - 2026-12-01: The roadmap keeps open items only (about 630 lines → 210): the Done list and the
   finished v0.2-v0.4 upgrade plan moved here; the plan's open candidates and next steps stayed.
   Golden rule 11 and the skills point here for Done.
