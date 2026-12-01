@@ -5,6 +5,16 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-01: Playoff bracket in the new bracket style (option C, picked by the user from three on
+  the preview). Each match is a small panel naming it (Quarterfinal 1, Semifinal 2, Final, Third
+  place) with its format, so no round labels above the columns, around the Swiss bracket's card:
+  20 px logos, short names, score or chance, a dashed outline for a what-if win. "Simulating
+  changes…" moved from the header to a reserved line above the bracket, as on the Stage page, with
+  the what-if key and the reset; before seeding that line says which stage sets the seeds
+  (`PlayoffBracket.tsx`, `PlayoffsPage.tsx`). The ui-reviewer's fixes: connectors on the card
+  middle, even padding, room for the final's note always kept, match panels as groups rather than
+  landmarks, and the idle `SimStatus` reserve takes no space under 640 px (it wrapped to a blank
+  line there, on the Stage page too).
 - 2026-12-01: Market pick rule and bet slips reviewed on Stages 1+2 (margin-free odds; script in
   the session, numbers from `stageMarketPicks`). Rule +5 pp, skip little data: 33 picks, 16-17,
   +6.8 units (Stage 1 +3.1, Stage 2 +3.8), about 21% return, but one bet's spread makes the 95% range
