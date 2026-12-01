@@ -15,7 +15,13 @@ describe('freshness', () => {
   it('is Live with the next check during the stage', () => {
     const f = freshness(at('2026-11-24T06:04:00Z'), sync('2026-11-24T06:00:00Z'), stage)
     expect(f.label).toBe('Live')
-    expect(f.detail).toBe('Results checked 4 min ago, next check in about 11 min.')
+    expect(f.detail).toBe('Checked 4 min ago, next in about 11 min')
+  })
+
+  it('adds the last new result when known', () => {
+    const now = at('2026-11-24T06:04:00Z')
+    const f = freshness(now, sync('2026-11-24T06:00:00Z'), stage, false, '2026-11-24T05:24:00Z')
+    expect(f.detail).toBe('Checked 4 min ago, next in about 11 min · last new result 40 min ago')
   })
 
   it('is a Problem when no update arrived for too long during the stage', () => {

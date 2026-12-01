@@ -49,6 +49,8 @@ export function freshness(
   sync: SyncStatus | undefined,
   stage: { start: string; end: string },
   finished = false,
+  /** When the last new result arrived; Live mentions it. */
+  lastResultAt?: string,
 ): Freshness {
   if (finished) {
     return {
@@ -95,7 +97,9 @@ export function freshness(
   return {
     state: 'live',
     label: 'Live',
-    detail: `Results checked ${formatAgo(ago)}, next check ${next === 0 ? 'any moment' : `in about ${next} min`}.`,
+    detail:
+      `Checked ${formatAgo(ago)}, next ${next === 0 ? 'any moment' : `in about ${next} min`}` +
+      (lastResultAt ? ` · last new result ${formatAgo(minutesAgo(now, lastResultAt))}` : ''),
   }
 }
 
