@@ -216,8 +216,6 @@ a session of its own, instead of after the event.
   access; deploy keys can bypass), push with it from `poll.yml` (together with the Actions upgrade
   under "After the event"), test it on a throwaway ruleset, then add the ruleset (bypass: admin
   role, deploy keys, the Claude app). Not mid-event: it swaps the poller's push credential.
-- **Merged branches and worktrees.** Pruned on 2026-12-01; let the session start warn about
-  worktrees and branches whose branch is merged (squash merges: the remote branch is gone).
 - **"Poller PRs merge only while no match is live" is a manual rule.** A small script reading the
   draw and Liquipedia kickoffs could answer "safe to merge now?" for the merge step. Since
   2026-12-01 (user) a poller PR may also merge during a live match when it cannot change what a
@@ -391,6 +389,9 @@ a session of its own, instead of after the event.
 
 ## Done
 
+- 2026-12-01: The session start lists worktrees and local branches whose work is merged (remote
+  branch gone after a squash merge, or a pushed branch that is an ancestor of main;
+  `scripts/lib/merged-branches.ts`) and asks to offer removing them.
 - 2026-12-01: Git settings and cleanup (user's yes): squash merges only (one conventional commit per
   PR; stacked PRs are rebased onto main after their base merges, `docs/automation.md`), a ruleset
   that forbids force pushes to and deletion of main (no bypass; ordinary pushes unaffected), and a
