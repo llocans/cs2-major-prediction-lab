@@ -128,6 +128,21 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   no change, the playoffs keep +5 pp and skip little data. Check again with Stage 3 added (the
   playoffs have only about 8 matches, so a new rule would start with the next event).
   - **Per-confidence split on the Market odds page**, so the record shows which kinds of picks work.
+- **Score picks by closing-line value (idea, 2026-12-01).** Slips win or lose mostly by luck (Stage
+  2: 1 of 8 slips, 8 of 17 legs), so a stage of results says little about whether the edges are
+  real. Closing-line value does: for each pick, compare the odds it was built from (CSGOEmpire, the
+  evening before) with the closing odds (OddsPortal, already read after each round). If the line
+  keeps moving toward the model's picks, the model knows something the market learns later; if it
+  moves away, the "edge" is only disagreement. Add the closing odds and the move per pick to the
+  Market odds page and the `review-stage` scoring. Scoring only: no prediction changes.
+- **Shrink toward the market before picking (idea, 2026-12-01).** The market is as accurate as the
+  model (Stage 2, 36 matches with odds: Brier 0.223 against 0.222), and in Stage 3 round 1 every
+  pick sat 7-15 pp above the market on the same side (favourites), which looks like one slope
+  problem (see "Series-level backtest") rather than several pieces of information. Candidate rule:
+  blend the model with the margin-free market (e.g. 50/50, or a weight fitted on the logged odds)
+  and pick only where the blend still clears `minEdge`. Fewer, smaller picks. A pick-rule change:
+  score it on all logged rounds first (replay with `build-slips.ts --replay`), and it starts with
+  the next event at the earliest (the rule is fixed per stage, `docs/model.md`).
 - **Bet slips: later steps.** Built 2026-11-27 (`docs/roadmap-archive.md`). Open: review the
   safer/riskier split again after Stage 3 (Stage 2, archive: 8 slips, too few to change it);
   per-slip notes on why a pick was left out.
