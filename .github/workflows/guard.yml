@@ -1,6 +1,7 @@
 # The record honest scoring rests on: saved snapshots are never edited, renamed or deleted, and a
 # logged result is never removed (scripts/lib/history-guard.ts). The Claude hook only sees Claude's
 # own edits; this sees every pull request and every push to main from a person or a cloud task.
+# Pushes to main also get a light check: every data file valid (pull requests run it in check.yml).
 # The poller's own pushes start no workflows (GitHub's token), so the poller runs the same guard
 # before each commit.
 name: guard
@@ -46,3 +47,7 @@ jobs:
             base="HEAD^"
           fi
           node scripts/check-history.ts "$base" HEAD
+
+      - name: Data valid (pushes to main; pull requests run it in check.yml)
+        if: github.event_name == 'push'
+        run: npm run validate
