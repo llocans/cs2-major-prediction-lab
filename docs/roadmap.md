@@ -193,6 +193,73 @@ matches to tell skill from luck, so each upgrade is small, checked and run next 
 6. After the event: LPDB backtests (the user applies for access), real retuning, CT/T sides in the
    model, round markets; site and chore items under "After the event".
 
+### Project review (2026-12-01)
+
+A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent items are being
+done now, one PR each; the rest wait for the order agreed with the user.
+
+**Urgent, before Stage 3 and the playoffs**
+- **Stage start tags by hand.** Golden rule 7 says to tag a known-good state before each stage, but
+  `stage3-start` was not set and nothing sets it. The poller knows the moment a stage advances its
+  teams: let it tag `<stage>-start` itself.
+- **No playoffs review routine.** The Stage 1-3 reviews are scheduled routines; the playoffs have
+  none (also under "Playoffs review" below). Schedule one for Dec 14.
+- **`pickStage` has no test.** The playoffs depend on the poller choosing the playoff stage by date
+  from Dec 9; only the live poller exercises that path (also under "Poller stage choice by date").
+- **Snapshots and results are guarded only inside Claude.** The `guard-edits` hook covers Claude's
+  Edit and Write tools; a shell command, a cloud routine or a script bug can change a saved snapshot or
+  drop a result unnoticed. A CI check should fail when an existing snapshot changes or disappears, or a
+  result is removed, on pull requests and on every push to main.
+
+**Git and merging (after the event)**
+- **`main` is not protected.** "Merges only with the check green" is a habit, not a setting, and data
+  pushed straight to main (poller, cloud routines) never runs `check.yml`. Run a light check on every
+  push to main and add a ruleset that requires the `check` job on pull requests.
+- **Merged branches and worktrees pile up.** All local and remote feature branches are merged but
+  kept, and the `cs2-lab-v03` worktree sits on the merged `feat/v04-release`. Prune them, and let the
+  session start warn about worktrees whose branch is merged.
+- **Merge commits.** About a third of all commits are merge commits. Squash merges give one
+  conventional commit per PR and one-step reverts (repo setting).
+- **"Poller PRs merge only while no match is live" is a manual rule.** A small script reading the
+  draw and Liquipedia kickoffs could answer "safe to merge now?" for the merge step.
+
+**Future events**
+- **The event is named in code.** `poll.yml` sets `EVENT_ID` and runs only in November and December;
+  `research/import-match-history.ts` names the event too. Pick the active event from the event
+  configs' dates (`scripts/event-window.ts` already computes the windows).
+- **A `new-event` skill.** Adding an event is a README checklist; a skill would run the research
+  scripts in order and set up the folder (no manual steps).
+
+**Docs and token cost**
+- **This roadmap is long (about 530 lines).** Keep open items here; move Done and finished plans
+  (the v0.2/v0.3 upgrade plan) to an archive or an event retrospective. The weekly cleanup reads it all.
+- **`CLAUDE.md` loads in every session (about 11 KB).** Most of it is the script list; move that to
+  a `docs/` page and keep rules and pointers.
+- **The checkup misses drift.** It reported no findings on 2026-11-29, but `playwright` is missing
+  from the dependency table in `docs/core/engineering.md`. Make more of it mechanical tests: every
+  dependency listed, every skill and agent in the CLAUDE.md tables exists (and the other way round),
+  no routine dates in the past.
+- **Memory and docs disagree.** Memory still describes market odds from OddsPortal by hand while
+  `CLAUDE.md` describes CSGOEmpire through `log-odds`; one memory file name says v0.3 but holds the
+  v0.4 status. Consolidate memory; plans belong here, not in memory.
+- **The hooks' state folder is never pruned** (.claude/state, ignored by git). One stop-check
+  file per session; let the hooks delete files older than a week.
+
+**Code**
+- **Catch-all error handlers.** `engine/simulate-swiss.ts`, `scripts/lib/log-results.ts` and
+  `scripts/lib/liquipedia-results.ts` catch every error where they mean one case, which also hides bugs
+  (`docs/core/engineering.md`: a catch handles a specific case or rethrows). Throw a named error and
+  catch only that.
+- **Test gaps.** `scripts/lib/log-results.ts` (the poller's core, about 480 lines) is covered only
+  by the end-to-end flow checks; `engine/veto.ts`, `engine/series.ts` and `engine/swiss/pairing.ts`
+  have no tests of their own. Add a coverage report to measure instead of guessing.
+- **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 520) and
+  `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix.
+
+**Model and research**
+- **Request LPDB access now.** Real tuning needs backtests on past Majors (see "Backtests on past
+  Majors"); access takes time to be granted, so ask before the event ends.
+
 ### Other open items
 
 - **Series-level backtest; VRS gap on maps (found 2026-11-29).** The map backtest
