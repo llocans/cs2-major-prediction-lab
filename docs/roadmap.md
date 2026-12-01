@@ -199,10 +199,6 @@ A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent
 done now, one PR each; the rest wait for the order agreed with the user.
 
 **Urgent, before Stage 3 and the playoffs**
-- **Snapshots and results are guarded only inside Claude.** The `guard-edits` hook covers Claude's
-  Edit and Write tools; a shell command, a cloud routine or a script bug can change a saved snapshot or
-  drop a result unnoticed. A CI check should fail when an existing snapshot changes or disappears, or a
-  result is removed, on pull requests and on every push to main.
 
 **Git and merging (after the event)**
 - **`main` is not protected.** "Merges only with the check green" is a habit, not a setting, and data
@@ -382,6 +378,12 @@ done now, one PR each; the rest wait for the order agreed with the user.
 
 ## Done
 
+- 2026-12-01: History guard: no saved snapshot edited, renamed or deleted, no result removed
+  (`scripts/lib/history-guard.ts`). Runs in `.github/workflows/guard.yml` on every pull request and
+  push to main, in the poller before each commit (its pushes start no workflows) and in
+  `npm run validate` on uncommitted data. Checked against all 96 data commits in the history (none
+  flagged), and shown to block an edited snapshot (validate), a deleted one (the real poller refused
+  to commit) and a bad commit (each base the workflow picks).
 - 2026-12-01: The poller's stage choice (`pickStage`: Swiss → Swiss → playoffs by date, or a forced
   stage) moved to `scripts/lib/pick-stage.ts` with its state passed in, and tested over the real
   PGL Singapore calendar: Stage 2's last day, the move to Stage 3, the Dec 7-8 gap, the playoffs

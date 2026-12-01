@@ -33,7 +33,8 @@ Each check inside a run:
   update every rating set the event uses, re-simulate, store the current round's draw once the page lists all of it
   (`draw.json`), save the next-round snapshot (round 2 on: once the full draw is listed, at the latest
   just before the round's first results), move advancing teams on when a stage ends,
-  validate everything, commit only `data/` and `docs/changelog.md` to main, push.
+  validate everything (including the history guard: no snapshot edited or removed, no result
+  removed), commit only `data/` and `docs/changelog.md` to main, push.
 - Stage tags (golden rule 7), at the end of every check that got this far: any missing
   `<stage>-start` tag (`stage-3` → `stage3-start`, `playoffs` → `playoffs-start`) is set, annotated,
   on the commit on main that first added the stage's round 1 snapshot (the commit that seeded it) and
@@ -102,6 +103,16 @@ Each prompt keeps its guardrails (date window, "already done", stage complete).
 screenshots uploaded as the `ui-audit` artifact) on every pull request to main (free: public
 repository). The poller's data commits go straight to main and are
 validated by the poller itself.
+
+`.github/workflows/guard.yml` checks the record honest scoring rests on, on every pull request and
+every push to main (a person or a cloud task): no saved snapshot edited, renamed or deleted, no
+result removed from `results.json` (`scripts/check-history.ts`, `scripts/lib/history-guard.ts`;
+results may change in place, e.g. a decider map added). The poller's own pushes start no workflows
+(GitHub's token), so the poller runs the same guard before each commit, and `npm run validate` runs
+it on uncommitted data, before a session commits. On a pull request it fails before the merge; a
+direct push to main is reported after it lands (main is not protected yet, `docs/roadmap.md`).
+`slips.json` is not covered. A deliberate change to a saved snapshot (e.g. a schema migration) is
+an exception the user approves: its pull request fails the guard, and is merged knowingly.
 
 ## 4. Hooks (`.claude/settings.json`)
 

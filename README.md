@@ -102,7 +102,8 @@ While a stage is running, a GitHub Actions workflow (`.github/workflows/poll.yml
 every 15 minutes, around the clock. New results are logged, ratings updated, the stage re-simulated, the next round's snapshot
 saved, and advancing teams seeded into the next stage. Each run commits only data and a changelog line
 to `main`. Research refreshes, stage reviews and a weekly data and docs checkup run as scheduled Claude Code
-tasks.
+tasks. A guard (`.github/workflows/guard.yml` on pull requests and pushes, and the poller before each
+commit) flags any change that edits or removes a saved snapshot or removes a logged result.
 
 Details, schedules and the local fallback are in [`docs/automation.md`](docs/automation.md); every
 automatic change is logged in [`docs/changelog.md`](docs/changelog.md).

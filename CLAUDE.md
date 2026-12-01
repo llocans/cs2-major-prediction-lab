@@ -75,6 +75,8 @@ future events too: formats live in config, never in code.
   - `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
     through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
     run in `npm run check`)
+  - `check-history.ts <base> [head]` → fails when a saved snapshot was edited, renamed or deleted, or a
+    result removed, between two commits (no head: the working tree); `.github/workflows/guard.yml`
   - `install-launchd.ts pull` (Mac sync of cloud results) / `--uninstall <pull|poll>`
 
 ## Golden rules
@@ -84,6 +86,7 @@ future events too: formats live in config, never in code.
 3. Never invent stats. Every fact and derived number carries a source and a date. Verify current facts;
    never rely on memory for rosters or results.
 4. `results.json` holds real results only. Snapshots are never edited. UI overrides never write files.
+   Guarded outside Claude too: `check-history.ts` in CI, the poller and `npm run validate`.
 5. Judgment enters the model only through `data/model/modifiers.json` (capped, sourced, expiring).
 6. HLTV, bo3.gg and CSGOEmpire: interactive only, never in scheduled runs (CSGOEmpire's terms forbid
    bots; read it in Claude in Chrome, read-only). Liquipedia: MediaWiki API

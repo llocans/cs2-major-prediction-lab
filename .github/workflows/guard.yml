@@ -1,0 +1,48 @@
+# The record honest scoring rests on: saved snapshots are never edited, renamed or deleted, and a
+# logged result is never removed (scripts/lib/history-guard.ts). The Claude hook only sees Claude's
+# own edits; this sees every pull request and every push to main from a person or a cloud task.
+# The poller's own pushes start no workflows (GitHub's token), so the poller runs the same guard
+# before each commit.
+name: guard
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-fund --no-audit
+
+      - name: Snapshots and results kept
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$PR_BASE" ]; then
+            base="$PR_BASE"
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] \
+            && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            base="$PUSH_BEFORE"
+          else
+            # A new branch, or a force-push whose old head is gone: only the last commit is checked.
+            base="HEAD^"
+          fi
+          node scripts/check-history.ts "$base" HEAD
