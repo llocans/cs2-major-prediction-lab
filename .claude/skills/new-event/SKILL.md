@@ -26,7 +26,8 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    `veto` (`bo1`, `bo3`, `bo5`), and one entry per stage (`start`/`end` in UTC dates, `teamCount`,
    `format`, `initialPairing`, `pairingRules`, `rounds`, `liquipediaPage`, `advanceTo`, `model`,
    `source`). Leave out `stageTagPrefix`: new events get `<event-id>/stage1-start` tags. Add
-   `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only),
+   `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only;
+   take the id from its "next 7 days" list, OddsPapi can re-list an event under a new id),
    and `pickem` only with a source.
 3. Create `data/events/<id>/teams.json`: participants with `entryStage`, `stageSeed` and `vrsPoints`
    from the Liquipedia stage pages and Valve's VRS. New teams also go into `data/teams/registry.json`

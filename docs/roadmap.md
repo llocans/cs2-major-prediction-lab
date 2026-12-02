@@ -25,6 +25,30 @@ Open from v0.4:
   v0.4.0 on 23 Bo3s; replay them again with Stage 3's deciders (`replay-stage.ts`, "Bo3 maps").
 - **Player form.** HLTV team or player ratings as a capped rating adjustment; new data, so last.
 
+v0.5.0 candidates (user, 2026-12-02; from a review of cs2pickems.com, a friend's Pick'Em
+simulator that fits ratings to Pinnacle closing prices). Aim: alongside v0.4.0 in the playoffs if
+merged before Stage 3's last match, official only for the next event with a backtest gain:
+- **Day form per series.** One random form draw `e ~ N(0, τ²)` (logit) shared by all maps of a
+  series. We play maps independently, which makes Bo3 favourites too strong: a 65% map favourite
+  wins a Bo3 71.8% independent, 68.0% with τ 0.75 (their fitted value). Our favourites sat about
+  10 pp above the market in Stage 3 round 1. Fit τ on our own series backtest, then replay Stages
+  1-3. Changes only the simulation, so it can share rating set `0.4`.
+- **Strength draws per batch.** Draw each team's rating from its `rd` once per batch of runs (they
+  use every 25 runs) instead of only flattening each match with `g`, so one team's matches move
+  together: wider 3-0 / 0-3, playoff and title odds. Simulation only.
+- **Closing lines as the tuning target.** Fit `perVrsPoint`, form `k` and `shrinkMaps` to Pinnacle
+  closing lines (log loss against the margin-free price) instead of results alone: each line is
+  a sharp target, a stage of results is mostly noise. Needs a set of past CS2 closing lines from
+  OddsPapi's historical odds (free of quota; 1 request per tournament's fixture list).
+- **Map-pick advantage (test only).** They fit +0.12 logit for a team on its own pick
+  (`cs2pickems.com/ratings.json`, 2026-11-21, 1,942 prices). Replay with it as a candidate value;
+  ship only with our own evidence (see "Map-pick advantage" above).
+
+Pick'Em (same review): solve the recommended lineup exactly as an assignment problem
+(`modelSwissPicks` is greedy plus pair swaps and says it can miss gains), and show the "before
+start" lineup each stage locked with, with each pick's chance then and now (fits "Fix the Pick'Em
+page" below).
+
 Next steps:
 - Before the playoffs (Dec 2-9): the Bo5 veto check (again before Dec 13) and the playoff stage by
   date check (below). The playoffs review is a routine on Dec 14, after the final (archive).
@@ -85,10 +109,8 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Playoff stage by date.** The poller picks the playoff stage by its dates (Dec 9-14), tested over
   the real calendar since 2026-12-01 (`scripts/lib/pick-stage.test.ts`); still check the first live
   poll after Stage 3 advances.
-- **Market odds by hand.** OddsPapi lists no PGL Singapore fixtures after round 1 (its round 1 ones
-  are marked cancelled, checked 2026-11-24), so the poller adds nothing. Each round's odds are read
-  from OddsPortal in the Browser pane after the round (`docs/sources.md`), in a session after each
-  round. Free automatic sources checked on 2026-11-24, none usable:
+- **Other free odds sources (checked 2026-11-24, none usable).** Closing lines now come from
+  OddsPapi (archive, 2026-12-02). For the record:
   [Kalshi](https://kalshi-public-docs.s3.amazonaws.com/Kalshi-Developer-Agreement.pdf) has a market
   for every game of this Major and a public API, but its Developer Agreement (v1.1, §3) limits the
   API to a member's own trading and forbids storing, sharing or benchmarking with its data;

@@ -5,6 +5,13 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-02: Market odds automatic again. OddsPapi had re-listed PGL Singapore under tournament
+  400014 (74 fixtures, Pinnacle price history for every match); our config pointed at 51216, which
+  holds only 8 cancelled round 1 fixtures, so since 2026-11-24 closing lines were read from
+  OddsPortal by hand (24 of 68 results). Found through cs2pickems.com's public data. Config fixed,
+  `oddspapi-setup.ts` now also lists the tournaments of the next seven days' fixtures, and
+  `scripts/backfill-market-odds.ts` filled every result without a benchmark once.
+
 - 2026-12-01: The playoffs review routine ("CS2 lab: Playoffs review", Dec 14) no longer has the
   Google Calendar, Claude Docs and Claude Code Remote connectors it got by default; like the Stage
   1-3 review routines it now has none (user's OK, same day).

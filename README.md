@@ -123,12 +123,10 @@ are documented with sources in [`docs/rules.md`](docs/rules.md).
 ## Current limitations
 
 - The Bo5 grand-final veto is assumed from earlier PGL events until PGL publishes the Singapore one.
-- Market odds for the current Major are read by hand: CSGOEmpire before a round when someone has
-  time, OddsPortal's closing line (about 10 bookmakers averaged) after it. The site shows the pre-match
-  odds where logged, otherwise the closing line, and labels which kind it is; the track record uses
-  OddsPortal.
-  OddsPapi does not cover this Major past its first round, and CSGOEmpire's terms forbid automated
-  reading.
+- Pre-match odds for value picks are read by hand (CSGOEmpire, before a round when someone has
+  time; its terms forbid automated reading). Closing lines come automatically from OddsPapi
+  (Pinnacle); the earliest matches keep the OddsPortal closing line read by hand. The site shows the
+  pre-match odds where logged, otherwise the closing line, and labels which kind it is.
 - Ratings are tuned on reasoning, not yet on backtests of past Majors.
 - The team, matchup and odds-over-time pages are placeholders.
 - The site runs locally; it is not hosted anywhere yet.

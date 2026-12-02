@@ -19,7 +19,11 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `research/import-match-history.ts <file> <from> <to> <vrs YYYY_MM_DD>` → one row per map a team
   played (HLTV team matches page, LAN marked; opponents' VRS rank) in a `matches` folder in `data/teams/`
 - `research/oddspapi-setup.ts [pattern]` → prints OddsPapi ids for `marketOdds` in event config
-  (market odds are then collected by the poller; benchmark only)
+  (market odds are then collected by the poller; benchmark only). Take the tournament id from its
+  "next 7 days" list: OddsPapi can re-list an event under a new id
+- `backfill-market-odds.ts <event>` → OddsPapi closing lines in `benchmarks.json` for every logged
+  result without one (the poller only looks at the last two days); once, after setting or fixing
+  `marketOdds` mid-event
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
   `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams)
 - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
