@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T14:47:04.141Z",
-  "reason": "log-result stage-3-r1-1win-aurora",
+  "asOf": "2026-12-02T15:17:04.689Z",
+  "reason": "log-result stage-3-r1-furia-nip",
   "teams": {
     "nip": {
-      "rating": 1565.1,
-      "rd": 53.1,
+      "rating": 1555.7,
+      "rd": 52.2,
       "maps": {
         "cache": {
           "offset": -36.7,
@@ -13,14 +13,14 @@
           "n": 22
         },
         "ancient": {
-          "offset": 42.1,
-          "rd": 51.5,
-          "n": 17
+          "offset": 40.8,
+          "rd": 50.6,
+          "n": 18
         },
         "inferno": {
-          "offset": -27.6,
-          "rd": 56.6,
-          "n": 12
+          "offset": -28.3,
+          "rd": 55.4,
+          "n": 13
         },
         "mirage": {
           "offset": 8.4,
@@ -1382,8 +1382,8 @@
       ]
     },
     "furia": {
-      "rating": 1764.9,
-      "rd": 60,
+      "rating": 1776.8,
+      "rd": 58.7,
       "maps": {
         "mirage": {
           "offset": 17.9,
@@ -1396,14 +1396,14 @@
           "n": 21
         },
         "ancient": {
-          "offset": -97.4,
-          "rd": 50.2,
-          "n": 19
+          "offset": -95.8,
+          "rd": 49,
+          "n": 20
         },
         "inferno": {
-          "offset": 28.3,
-          "rd": 54.1,
-          "n": 14
+          "offset": 29.1,
+          "rd": 53.3,
+          "n": 15
         },
         "nuke": {
           "offset": -16.3,
@@ -1773,6 +1773,7 @@
     "stage-3-r1-astralis-spirit",
     "stage-3-r1-legacy-navi",
     "stage-3-r1-g2-vitality",
-    "stage-3-r1-1win-aurora"
+    "stage-3-r1-1win-aurora",
+    "stage-3-r1-furia-nip"
   ]
 }
