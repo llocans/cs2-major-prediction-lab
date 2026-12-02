@@ -980,6 +980,118 @@
       },
       "observedAt": "2026-12-01T15:15:13Z",
       "startsAt": "2026-12-02T09:00:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "mouz",
+      "teamB": "100-thieves",
+      "pA": 0.7815,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T04:00:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "spirit",
+      "teamB": "nemiga",
+      "pA": 0.74,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T04:00:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "fut",
+      "teamB": "g2",
+      "pA": 0.5787,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T06:30:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "betboom",
+      "teamB": "legacy",
+      "pA": 0.6225,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T06:30:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "vitality",
+      "teamB": "astralis",
+      "pA": 0.8219,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T09:00:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "falcons",
+      "teamB": "1win",
+      "pA": 0.7261,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T09:00:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "navi",
+      "pA": 0.5751,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T11:30:00Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "aurora",
+      "teamB": "nip",
+      "pA": 0.5464,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T22:00:02Z",
+      "startsAt": "2026-12-03T11:30:00Z"
     }
   ]
 }
