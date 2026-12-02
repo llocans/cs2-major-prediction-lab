@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T11:32:03.954Z",
-  "reason": "log-result stage-3-r1-legacy-navi",
+  "asOf": "2026-12-02T12:47:03.998Z",
+  "reason": "log-result stage-3-r1-g2-vitality",
   "teams": {
     "nip": {
       "rating": 1565.1,
@@ -958,8 +958,8 @@
       ]
     },
     "g2": {
-      "rating": 1615.4,
-      "rd": 56.9,
+      "rating": 1633.3,
+      "rd": 55.1,
       "maps": {
         "anubis": {
           "offset": -9.3,
@@ -967,14 +967,14 @@
           "n": 6
         },
         "mirage": {
-          "offset": 22.2,
-          "rd": 60.5,
-          "n": 9
+          "offset": 19.8,
+          "rd": 59.1,
+          "n": 10
         },
         "dust2": {
-          "offset": 9.4,
-          "rd": 56.6,
-          "n": 12
+          "offset": 13.1,
+          "rd": 55.4,
+          "n": 13
         },
         "ancient": {
           "offset": 53.4,
@@ -987,9 +987,9 @@
           "n": 8
         },
         "inferno": {
-          "offset": 37.2,
-          "rd": 55.4,
-          "n": 13
+          "offset": 39.9,
+          "rd": 54.3,
+          "n": 14
         },
         "cache": {
           "offset": -55.4,
@@ -1329,8 +1329,8 @@
       ]
     },
     "vitality": {
-      "rating": 1741.1,
-      "rd": 60,
+      "rating": 1721.3,
+      "rd": 57.8,
       "maps": {
         "cache": {
           "offset": -8.1,
@@ -1338,19 +1338,19 @@
           "n": 13
         },
         "mirage": {
-          "offset": 1.6,
-          "rd": 54,
-          "n": 14
+          "offset": 3.7,
+          "rd": 53.3,
+          "n": 15
         },
         "dust2": {
-          "offset": 31,
-          "rd": 51.3,
-          "n": 17
+          "offset": 27.7,
+          "rd": 50.6,
+          "n": 18
         },
         "inferno": {
-          "offset": 56.7,
-          "rd": 59.9,
-          "n": 9
+          "offset": 53.1,
+          "rd": 59.1,
+          "n": 10
         },
         "anubis": {
           "offset": -36.8,
@@ -1771,6 +1771,7 @@
     "stage-3-r1-100-thieves-falcons",
     "stage-3-r1-fut-mouz",
     "stage-3-r1-astralis-spirit",
-    "stage-3-r1-legacy-navi"
+    "stage-3-r1-legacy-navi",
+    "stage-3-r1-g2-vitality"
   ]
 }
