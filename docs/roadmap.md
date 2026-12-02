@@ -167,14 +167,22 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   keeps moving toward the model's picks, the model knows something the market learns later; if it
   moves away, the "edge" is only disagreement. Add the closing odds and the move per pick to the
   Market odds page and the `review-stage` scoring. Scoring only: no prediction changes.
-- **Shrink toward the market before picking (idea, 2026-12-01).** The market is as accurate as the
-  model (Stage 2, 36 matches with odds: Brier 0.223 against 0.222), and in Stage 3 round 1 every
-  pick sat 7-15 pp above the market on the same side (favourites), which looks like one slope
-  problem (see "Series-level backtest") rather than several pieces of information. Candidate rule:
-  blend the model with the margin-free market (e.g. 50/50, or a weight fitted on the logged odds)
-  and pick only where the blend still clears `minEdge`. Fewer, smaller picks. A pick-rule change:
-  score it on all logged rounds first (replay with `build-slips.ts --replay`), and it starts with
-  the next event at the earliest (the rule is fixed per stage, `docs/model.md`).
+- **Why the model differs from the market (user, 2026-12-03; replaces the 2026-12-01 idea "shrink
+  toward the market").** The model is not meant to follow the market: a value pick is worth taking
+  because the model has its own reason to see a match differently. The work is to make those
+  reasons visible and test them, not to blend them away. Today the model has few reasons: the
+  rating gap, the likely maps and modifiers. In Stage 3 round 1 every pick was a favourite 7-15 pp
+  above the market, the gap came almost only from the rating, and 3 of the 4 safer legs lost
+  (model Brier 0.312 against the market's 0.254 on 8 matches). Round 2 repeats it (FURIA 80% against
+  57.5%, Aurora 71% against 55%). Steps:
+  1. Split each pick's gap into its parts (rating, maps, each modifier, in pp: re-run the match
+     with maps off and modifiers off) and show the split on the Market odds page.
+  2. Score picks per main reason at each `review-stage`, together with closing-line value (above),
+     to see which reasons hold up and which are only disagreement.
+  3. If a reason does not hold up (for example the rating gap alone), the pick rule asks for a
+     reason that does. A pick-rule change: score it on all logged rounds first
+     (`build-slips.ts --replay`); it starts with the next event at the earliest (the rule is fixed
+     per stage, `docs/model.md`).
 - **Bet slips: later steps.** Built 2026-11-27 (`docs/roadmap-archive.md`). Open: review the
   safer/riskier split again after Stage 3 (Stage 2, archive: 8 slips, too few to change it);
   per-slip notes on why a pick was left out.
