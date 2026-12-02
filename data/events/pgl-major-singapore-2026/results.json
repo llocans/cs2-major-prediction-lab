@@ -2106,6 +2106,114 @@
         "retrievedAt": "2026-12-01",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r1-betboom-nemiga",
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "betboom",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 6,
+          "sides": {
+            "aCt": 6,
+            "aT": 7,
+            "bCt": 0,
+            "bT": 6,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "nuke",
+          "scoreA": 5,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 1,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 5,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 8,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 5,
+            "aT": 3,
+            "bCt": 6,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "nemiga",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477646)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-02",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "id": "stage-3-r1-100-thieves-falcons",
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "falcons",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 4,
+          "sides": {
+            "aCt": 10,
+            "aT": 3,
+            "bCt": 2,
+            "bT": 2,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 11,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 8,
+            "aT": 3,
+            "bCt": 9,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 6,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 2,
+            "bT": 4,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "nuke",
+      "winner": "falcons",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477646)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-02",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
