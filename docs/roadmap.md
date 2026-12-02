@@ -40,9 +40,13 @@ ratings to Pinnacle closing prices). Two were built and tested on 2026-12-02 (br
   at most 1.4 pp. Pre-round team odds of Stages 1-2 (32 teams) scored within noise either way.
 - **Closing lines as the tuning target.** Fit `perVrsPoint`, form `k` and `shrinkMaps` to Pinnacle
   closing lines (log loss against the margin-free price) instead of results alone: each line is
-  a sharp target, a stage of results is mostly noise. Needs a set of past CS2 closing lines from
-  OddsPapi's historical odds (free of quota; 1 request per tournament's fixture list). After the
-  event. First number: v0.4.0 replayed on the 65 Major matches with a closing line diverges 0.0128
+  a sharp target, a stage of results is mostly noise. Past lines are collected in groups (user,
+  2026-12-02) with `scripts/research/closing-lines.ts <from> <to>` (about 4 OddsPapi requests a
+  group; local cache only, `docs/scripts.md`). By date, not by tournament id: past seasons sit
+  under older ids (ESL Pro League 2026 is 2392, not 400108). Groups, matching the team histories'
+  window (Aug 21 - Nov 19): [x] 1: Sep 21 - Oct 19 · [ ] 2: Oct 19 - Nov 19 · [ ] 3: Aug 21 - Sep 21.
+  Only matches between the 32 registry teams are kept (the ones the model can rate). The fit
+  itself is after the event. First number: v0.4.0 replayed on the 65 Major matches with a closing line diverges 0.0128
   from it (mean KL, market against model); the Major's results scored the model 0.2251 and the
   market 0.2320 (Brier, 65-68 matches: noise).
 - **Map-pick advantage (test only).** They fit +0.12 logit for a team on its own pick
