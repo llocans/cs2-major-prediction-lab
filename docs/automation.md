@@ -56,8 +56,8 @@ Each check inside a run:
   set by hand as plain tags. A failed tag goes to the status message and marks
   the run failed (GitHub emails the owner); the next check tries again. Tags are not logged in
   `docs/changelog.md`: the tag itself is the record.
-- Market odds (benchmark only; PGL Singapore: by hand, OddsPapi has no fixtures for it, `docs/sources.md`):
-  on the first check of every even UTC hour, closing lines for results
+- Market odds (benchmark only; PGL Singapore: OddsPapi tournament 400014 since 2026-12-02,
+  `docs/sources.md`): on the first check of every even UTC hour, closing lines for results
   of the last two days that have none (OddsPapi, `docs/sources.md`). Needs the `ODDSPAPI_KEY` secret
   and `marketOdds` in the event config; otherwise skipped. A failure goes to the status message and
   never fails the check.

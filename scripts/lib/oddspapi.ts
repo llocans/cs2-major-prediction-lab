@@ -75,8 +75,16 @@ export interface OddsOutcome {
   notes: string[]
 }
 
-/** Adds closing-line benchmarks for recently logged results that have none. Writes benchmarks.json. */
-export async function collectClosingOdds(eventId: string, today: string): Promise<OddsOutcome> {
+/**
+ * Adds closing-line benchmarks for recently logged results that have none. Writes benchmarks.json.
+ * `all` (the one-off backfill, `scripts/backfill-market-odds.ts`): every result without one, not
+ * only the last two days', and no time budget. Still 1 request of the allowance.
+ */
+export async function collectClosingOdds(
+  eventId: string,
+  today: string,
+  options: { all?: boolean } = {},
+): Promise<OddsOutcome> {
   const dir = repoPath('data/events', eventId)
   const config = readJson(`${dir}/config.json`, EventConfig)
   const market: MarketOddsConfig | undefined = config.marketOdds
@@ -88,7 +96,7 @@ export async function collectClosingOdds(eventId: string, today: string): Promis
   // Only results logged today or yesterday: a result that never finds odds stops costing quota.
   const since = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10)
   const missing = resultsWithoutBenchmark(results, benchmarks.entries).filter(
-    (r) => r.source.retrievedAt >= since,
+    (r) => options.all === true || r.source.retrievedAt >= since,
   )
   if (missing.length === 0) return { added: 0, notes: [] }
 
@@ -101,7 +109,7 @@ export async function collectClosingOdds(eventId: string, today: string): Promis
   const added: Benchmarks['entries'] = []
   for (const match of matched) {
     const label = `${match.result.teamA} v ${match.result.teamB}`
-    if (Date.now() - started > STEP_BUDGET_MS) {
+    if (options.all !== true && Date.now() - started > STEP_BUDGET_MS) {
       notes.push(`market odds: time budget used, ${label} and later wait for the next window`)
       break
     }

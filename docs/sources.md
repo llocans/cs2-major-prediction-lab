@@ -24,11 +24,15 @@ is each bookmaker's last price before the start (`trueStartTime`, else `startTim
 bookmaker, then the mean. Only `pA` and the fixture id are stored, never the raw prices (the terms
 forbid redistributing their data "as a standalone product": [terms](https://oddspapi.io/legal/terms),
 read 2026-11-23). Setup per event: `scripts/research/oddspapi-setup.ts`
-prints the tournament id and market ids for `marketOdds` in `config.json`.
-For PGL Singapore it finds nothing: OddsPapi marks its 8 round 1 fixtures as cancelled with no odds
-and lists none after them (checked 2026-11-24), so this event's odds are read by hand.
+prints the tournament id and market ids for `marketOdds` in `config.json`. Take the id from its
+list of the next seven days' fixtures: OddsPapi can re-list an event under a new id and leave the
+old one empty. For PGL Singapore the old id 51216 holds only 8 cancelled round 1 fixtures, while
+400014 holds all 74 (Stage 1 to Stage 3) with Pinnacle's price history (found 2026-12-02, after
+another site's data showed the fixture ids). From then on the poller fills every match; Stage 1 to
+Stage 3 round 1 were filled once with `scripts/backfill-market-odds.ts` (results that had an
+OddsPortal benchmark kept it).
 
-**By hand (Stage 1 round 1 on; Browser pane only):**
+**By hand (fallback; Browser pane only):** only for a match OddsPapi has no closing line for.
 
 Before a round, or after a match from OddsPortal's final listed odds (its last prices before the
 start), read every bookmaker listed on each match's OddsPortal page. Per bookmaker,
