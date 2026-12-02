@@ -25,21 +25,26 @@ Open from v0.4:
   v0.4.0 on 23 Bo3s; replay them again with Stage 3's deciders (`replay-stage.ts`, "Bo3 maps").
 - **Player form.** HLTV team or player ratings as a capped rating adjustment; new data, so last.
 
-v0.5.0 candidates (user, 2026-12-02; from a review of cs2pickems.com, a friend's Pick'Em
-simulator that fits ratings to Pinnacle closing prices). Aim: alongside v0.4.0 in the playoffs if
-merged before Stage 3's last match, official only for the next event with a backtest gain:
-- **Day form per series.** One random form draw `e ~ N(0, τ²)` (logit) shared by all maps of a
-  series. We play maps independently, which makes Bo3 favourites too strong: a 65% map favourite
-  wins a Bo3 71.8% independent, 68.0% with τ 0.75 (their fitted value). Our favourites sat about
-  10 pp above the market in Stage 3 round 1. Fit τ on our own series backtest, then replay Stages
-  1-3. Changes only the simulation, so it can share rating set `0.4`.
-- **Strength draws per batch.** Draw each team's rating from its `rd` once per batch of runs (they
-  use every 25 runs) instead of only flattening each match with `g`, so one team's matches move
-  together: wider 3-0 / 0-3, playoff and title odds. Simulation only.
+Ideas from a review of cs2pickems.com (user, 2026-12-02; a friend's Pick'Em simulator that fits
+ratings to Pinnacle closing prices). Two were built and tested on 2026-12-02 (branch
+`feat/model-v0.5-day-form`, engine options off by default) and did not earn a version:
+- **Day form per series: no.** One form draw shared by all maps of a series flattens a Bo3
+  favourite (65% per map: 71.8% independent, 68.0% at 0.75 logit, their fitted value). Replayed
+  over all 68 Major matches, v0.4.0 is already flatter than Pinnacle's closing line (mean
+  |p − 0.5| 2.6 pp below the market's; Bo3s 3.5 pp), and every size made it worse on results and
+  against the market (Brier 0.2251 → 0.2255-0.2272; divergence from the market 0.0128 →
+  0.0129-0.0147). Their ratings are fitted with day form built in; ours are not, so adding it on
+  top only flattens more. Revisit only inside a joint refit (next item). The history series
+  backtest favours any flattening (the model scores worse than 50/50 there), so it cannot judge this.
+- **Strength draws per batch: no evidence.** Match odds unchanged by design; advance odds move by
+  at most 1.4 pp. Pre-round team odds of Stages 1-2 (32 teams) scored within noise either way.
 - **Closing lines as the tuning target.** Fit `perVrsPoint`, form `k` and `shrinkMaps` to Pinnacle
   closing lines (log loss against the margin-free price) instead of results alone: each line is
   a sharp target, a stage of results is mostly noise. Needs a set of past CS2 closing lines from
-  OddsPapi's historical odds (free of quota; 1 request per tournament's fixture list).
+  OddsPapi's historical odds (free of quota; 1 request per tournament's fixture list). After the
+  event. First number: v0.4.0 replayed on the 65 Major matches with a closing line diverges 0.0128
+  from it (mean KL, market against model); the Major's results scored the model 0.2251 and the
+  market 0.2320 (Brier, 65-68 matches: noise).
 - **Map-pick advantage (test only).** They fit +0.12 logit for a team on its own pick
   (`cs2pickems.com/ratings.json`, 2026-11-21, 1,942 prices). Replay with it as a candidate value;
   ship only with our own evidence (see "Map-pick advantage" above).
