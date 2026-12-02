@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T12:47:04.000Z",
-  "reason": "log-result stage-3-r1-g2-vitality",
+  "asOf": "2026-12-02T14:47:04.144Z",
+  "reason": "log-result stage-3-r1-1win-aurora",
   "teams": {
     "nip": {
       "rating": 1583.6,
@@ -1011,8 +1011,8 @@
       ]
     },
     "1win": {
-      "rating": 1570.8,
-      "rd": 54.9,
+      "rating": 1593.6,
+      "rd": 53.8,
       "maps": {
         "dust2": {
           "offset": 1.8,
@@ -1020,9 +1020,9 @@
           "n": 24
         },
         "anubis": {
-          "offset": 22.9,
-          "rd": 58.2,
-          "n": 11
+          "offset": 25.9,
+          "rd": 56.6,
+          "n": 12
         },
         "mirage": {
           "offset": 25.4,
@@ -1035,9 +1035,9 @@
           "n": 6
         },
         "cache": {
-          "offset": -5.8,
-          "rd": 62,
-          "n": 8
+          "offset": -2.3,
+          "rd": 60.5,
+          "n": 9
         },
         "ancient": {
           "offset": -52.1,
@@ -1435,13 +1435,13 @@
       ]
     },
     "aurora": {
-      "rating": 1716,
-      "rd": 60,
+      "rating": 1688.9,
+      "rd": 58.6,
       "maps": {
         "cache": {
-          "offset": 4.7,
-          "rd": 58.3,
-          "n": 11
+          "offset": 1,
+          "rd": 56.6,
+          "n": 12
         },
         "mirage": {
           "offset": 12.7,
@@ -1464,9 +1464,9 @@
           "n": 8
         },
         "anubis": {
-          "offset": 47.1,
-          "rd": 57,
-          "n": 12
+          "offset": 43.7,
+          "rd": 55.4,
+          "n": 13
         },
         "ancient": {
           "offset": -40,
@@ -1772,6 +1772,7 @@
     "stage-3-r1-fut-mouz",
     "stage-3-r1-astralis-spirit",
     "stage-3-r1-legacy-navi",
-    "stage-3-r1-g2-vitality"
+    "stage-3-r1-g2-vitality",
+    "stage-3-r1-1win-aurora"
   ]
 }

@@ -1,47 +1,46 @@
 # PGL Major Singapore 2026: status
 
-Generated 2026-12-02T14:02:09.685Z by scripts. Do not edit by hand.
+Generated 2026-12-02T14:47:09.335Z by scripts. Do not edit by hand.
 
 - Stage: Stage 3, round 1 next
-- Results logged in this stage: 6
+- Results logged in this stage: 7
 - Model 0.4.0, 12000 runs, max SE 0.46 pp
 
 ## Latest results
-- R1: FUT beat MOUZ (bo3)
 - R1: Spirit beat Astralis (bo3)
 - R1: NAVI beat Legacy (bo3)
 - R1: G2 beat Vitality (bo3)
+- R1: THE ONE beat Aurora (bo3)
 
 ## Next matches
 - FURIA 83% vs Ninjas in Pyjamas (bo3, high)
-- Aurora 74% vs THE ONE (bo3, high)
 
 ## Advance odds
-- FURIA (0-0): 90%
-- Spirit (1-0): 84%
-- FUT (1-0): 82%
-- Aurora (0-0): 77%
+- FURIA (0-0): 91%
+- Spirit (1-0): 85%
+- FUT (1-0): 81%
 - MOUZ (0-1): 74%
-- G2 (1-0): 69%
-- Falcons (1-0): 68%
-- Vitality (0-1): 64%
-- NAVI (1-0): 48%
-- Nemiga (1-0): 46%
-- BB Team (0-1): 34%
-- Ninjas in Pyjamas (0-0): 22%
-- THE ONE (0-0): 22%
-- Legacy (0-1): 9%
+- Falcons (1-0): 71%
+- G2 (1-0): 71%
+- Vitality (0-1): 65%
+- THE ONE (1-0): 47%
+- NAVI (1-0): 47%
+- Aurora (0-1): 47%
+- Nemiga (1-0): 45%
+- BB Team (0-1): 36%
+- Ninjas in Pyjamas (0-0): 19%
 - 100 Thieves (0-1): 8%
-- Astralis (0-1): 7%
+- Legacy (0-1): 7%
+- Astralis (0-1): 6%
 
 ## Title odds (whole event, top 8)
-- FURIA: 27.2% (playoffs 90%)
-- MOUZ: 17.8% (playoffs 74%)
-- Spirit: 13.0% (playoffs 84%)
-- Aurora: 9.9% (playoffs 77%)
-- Vitality: 9.4% (playoffs 64%)
-- FUT: 9.2% (playoffs 82%)
-- Falcons: 4.3% (playoffs 68%)
-- G2: 3.9% (playoffs 69%)
+- FURIA: 28.3% (playoffs 91%)
+- MOUZ: 17.9% (playoffs 74%)
+- Spirit: 14.2% (playoffs 85%)
+- Vitality: 10.5% (playoffs 65%)
+- FUT: 9.6% (playoffs 81%)
+- Falcons: 4.7% (playoffs 71%)
+- G2: 4.2% (playoffs 71%)
+- Aurora: 3.9% (playoffs 47%)
 
 The final is BO5 (confirmed); title odds assume its ban/pick order, not published yet (docs/rules.md).
