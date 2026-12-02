@@ -2,7 +2,7 @@ import type { MapId, MatchFormat } from '../data/schemas/common.ts'
 import { winsNeeded } from '../data/schemas/common.ts'
 import type { VetoProcedure } from '../data/schemas/event-config.ts'
 import type { MatchModel } from './match-model.ts'
-import type { Rng } from './rng.ts'
+import { normal, type Rng } from './rng.ts'
 import { type Advantage, runVeto, type VetoHabit, vetoOutcomes } from './veto.ts'
 
 export type VetoRules = Partial<Record<MatchFormat, VetoProcedure>>
@@ -32,6 +32,51 @@ export function seriesWinProbability(
     walk(index + 1, wins, losses + 1, p * (1 - q))
   }
   walk(0, 0, 0, 1)
+  return total
+}
+
+/** A map chance moved by `form` rating points toward the first team (after rd has flattened it). */
+export function withForm(p: number, form: number, scale: number): number {
+  if (form === 0) return p
+  const clamped = Math.min(Math.max(p, 1e-12), 1 - 1e-12)
+  const gap = scale * Math.log10(clamped / (1 - clamped)) + form
+  return 1 / (1 + 10 ** (-gap / scale))
+}
+
+/**
+ * Standard normal quadrature for the day form: nodes every 0.25 sd from -6 to 6 with normal
+ * density weights (normalised). The integrand is smooth, so this is exact to far below a 0.01 pp.
+ */
+const FORM_NODES: ReadonlyArray<{ z: number; w: number }> = (() => {
+  const nodes = Array.from({ length: 49 }, (_, i) => {
+    const z = -6 + i * 0.25
+    return { z, w: Math.exp((-z * z) / 2) }
+  })
+  const total = nodes.reduce((sum, n) => sum + n.w, 0)
+  return nodes.map((n) => ({ z: n.z, w: n.w / total }))
+})()
+
+/**
+ * Series win chance from per-map chances, averaged over the day form shared by the series
+ * (`model.dayFormSd`; 0: maps independent, `seriesWinProbability`).
+ */
+export function seriesWinProbabilityWithForm(
+  mapProbabilities: readonly number[],
+  format: MatchFormat,
+  dayFormSd: number,
+  scale: number,
+): number {
+  if (dayFormSd <= 0) return seriesWinProbability(mapProbabilities, format)
+  let total = 0
+  for (const { z, w } of FORM_NODES) {
+    const form = z * dayFormSd
+    total +=
+      w *
+      seriesWinProbability(
+        mapProbabilities.map((p) => withForm(p, form, scale)),
+        format,
+      )
+  }
   return total
 }
 
@@ -90,13 +135,17 @@ export function chooseVetoRoles(
 ): [string, string] {
   const asA = vetoMaps(higherSeed, lowerSeed, format, model, veto)
   const asB = vetoMaps(lowerSeed, higherSeed, format, model, veto)
-  const pAsA = seriesWinProbability(
+  const pAsA = seriesWinProbabilityWithForm(
     asA.map((map) => model.mapWin(higherSeed, lowerSeed, map)),
     format,
+    model.dayFormSd,
+    model.scale,
   )
-  const pAsB = seriesWinProbability(
+  const pAsB = seriesWinProbabilityWithForm(
     asB.map((map) => model.mapWin(higherSeed, lowerSeed, map)),
     format,
+    model.dayFormSd,
+    model.scale,
   )
   return pAsA >= pAsB ? [higherSeed, lowerSeed] : [lowerSeed, higherSeed]
 }
@@ -111,9 +160,11 @@ export function expectedSeries(
 ): { maps: MapId[]; pHigher: number } {
   const [a, b] = chooseVetoRoles(higherSeed, lowerSeed, format, model, veto)
   const maps = vetoMaps(a, b, format, model, veto)
-  const pHigher = seriesWinProbability(
+  const pHigher = seriesWinProbabilityWithForm(
     maps.map((map) => model.mapWin(higherSeed, lowerSeed, map)),
     format,
+    model.dayFormSd,
+    model.scale,
   )
   return { maps, pHigher }
 }
@@ -142,9 +193,11 @@ export function seriesWinChance(
   for (const { maps, p } of outcomes) {
     total +=
       p *
-      seriesWinProbability(
+      seriesWinProbabilityWithForm(
         maps.map((map) => model.mapWin(higherSeed, lowerSeed, map)),
         format,
+        model.dayFormSd,
+        model.scale,
       )
   }
   return total
@@ -210,12 +263,15 @@ export function playSeries(
 ): SeriesResult {
   const [a, b] = roles ?? chooseVetoRoles(higherSeed, lowerSeed, format, model, veto)
   const order = vetoMaps(a, b, format, model, veto, rng)
+  // Day form: one draw per series, shared by its maps (none drawn when off, so v0.4 runs unchanged).
+  const form = model.dayFormSd > 0 ? model.dayFormSd * normal(rng) : 0
   const needed = winsNeeded[format]
   const maps: SeriesResult['maps'] = []
   let winsHigher = 0
   let winsLower = 0
   for (const map of order) {
-    const higherWins = rng.next() < model.mapWin(higherSeed, lowerSeed, map)
+    const higherWins =
+      rng.next() < withForm(model.mapWin(higherSeed, lowerSeed, map), form, model.scale)
     maps.push({ map, winner: higherWins ? higherSeed : lowerSeed })
     if (higherWins) winsHigher++
     else winsLower++
@@ -230,17 +286,30 @@ export type PlayMatch = (higherSeed: string, lowerSeed: string, format: MatchFor
 
 /**
  * A series player for Monte Carlo runs: plays map by map with a randomized veto drawn from `rng`,
- * caching the deterministic veto-role choice per pairing and format.
+ * caching the deterministic veto-role choice per pairing and format. `model` may be a function
+ * that returns the model of the current run (strength draws, `engine/strength-draws.ts`); roles
+ * are cached per model.
  */
-export function seriesPlayer(model: MatchModel, veto: VetoRules, rng: Rng): PlayMatch {
-  const roles = new Map<string, [string, string]>()
+export function seriesPlayer(
+  model: MatchModel | (() => MatchModel),
+  veto: VetoRules,
+  rng: Rng,
+): PlayMatch {
+  const current = typeof model === 'function' ? model : () => model
+  let rolesFor: MatchModel | undefined
+  let roles = new Map<string, [string, string]>()
   return (higherSeed, lowerSeed, format) => {
+    const m = current()
+    if (m !== rolesFor) {
+      rolesFor = m
+      roles = new Map()
+    }
     const key = `${higherSeed}|${lowerSeed}|${format}`
     let value = roles.get(key)
     if (!value) {
-      value = chooseVetoRoles(higherSeed, lowerSeed, format, model, veto)
+      value = chooseVetoRoles(higherSeed, lowerSeed, format, m, veto)
       roles.set(key, value)
     }
-    return playSeries(higherSeed, lowerSeed, format, model, veto, rng, value).winner
+    return playSeries(higherSeed, lowerSeed, format, m, veto, rng, value).winner
   }
 }

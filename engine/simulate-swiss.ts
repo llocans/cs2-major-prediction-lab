@@ -2,6 +2,7 @@ import type { MatchFormat } from '../data/schemas/common.ts'
 import type { MatchModel } from './match-model.ts'
 import { createRng } from './rng.ts'
 import { type PlayMatch, seriesPlayer, seriesWinChance, type VetoRules } from './series.ts'
+import { modelsByRun } from './strength-draws.ts'
 import { type SwissFormat, swissMatchFormat } from './swiss/format.ts'
 import { PairingError, pairRound } from './swiss/pairing.ts'
 import { buildRecords, isActive } from './swiss/records.ts'
@@ -204,11 +205,14 @@ export function simulateSwiss(
       { p30: 0, adv: 0, p03: 0, elim: 0, records: new Map<string, number>() },
     ]),
   )
-  const play = seriesPlayer(model, veto, rng)
+  // With strength draws, each batch of runs plays with its own drawn strengths (by run number).
+  const models = modelsByRun(model, input.seed)
+  let run = 0
+  const play = seriesPlayer(() => models(run), veto, rng)
   const pairings = (round: number, matches: readonly SwissMatch[]) =>
     round === current ? currentPairs : pairRound(round, input.seeds, matches, input.rules)
 
-  for (let run = 0; run < runs; run++) {
+  for (run = 0; run < runs; run++) {
     const matches = playSwissRounds({ ...input, fromRound: current, pairings, play })
     for (const record of buildRecords(seeds, matches).values()) {
       const count = counts.get(record.teamId)

@@ -61,6 +61,12 @@ function fakeModel(strength: Record<string, number>): MatchModel {
     modifiersFor: () => [],
     vetoTemperature: 25,
     vetoHabit: () => undefined,
+    scale: 400,
+    dayFormSd: 0,
+    strengthDrawEvery: 0,
+    drawStrengths() {
+      return this
+    },
   }
 }
 const equal = fakeModel({})

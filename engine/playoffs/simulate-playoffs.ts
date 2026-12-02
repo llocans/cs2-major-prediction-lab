@@ -2,6 +2,7 @@ import type { MatchFormat } from '../../data/schemas/common.ts'
 import type { MatchModel } from '../match-model.ts'
 import { createRng } from '../rng.ts'
 import { type PlayMatch, seriesPlayer, seriesWinChance, type VetoRules } from '../series.ts'
+import { modelsByRun } from '../strength-draws.ts'
 import {
   type BracketMatch,
   type PlayoffResult,
@@ -126,7 +127,9 @@ export function simulatePlayoffs(input: PlayoffSimInput): PlayoffSimResult {
   const real = realResultsByPair(input.played)
   const rounds = roundCount(rules)
   const rng = createRng(input.seed)
-  const play = seriesPlayer(input.model, input.veto, rng)
+  const models = modelsByRun(input.model, input.seed)
+  let run = 0
+  const play = seriesPlayer(() => models(run), input.veto, rng)
 
   const open = bracket.filter(
     (m): m is BracketMatch & { teamA: string; teamB: string } =>
@@ -135,7 +138,7 @@ export function simulatePlayoffs(input: PlayoffSimInput): PlayoffSimResult {
   const counts = new Map(seeds.map((id) => [id, { semi: 0, final: 0, title: 0, third: 0 }]))
   const count = (team: string | undefined) => (team === undefined ? undefined : counts.get(team))
 
-  for (let run = 0; run < runs; run++) {
+  for (run = 0; run < runs; run++) {
     for (const match of playPlayoffsOnce(seeds, rules, real, play)) {
       if (match.thirdPlace) {
         const c = count(match.winner)

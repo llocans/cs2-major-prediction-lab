@@ -9,6 +9,7 @@ import {
   type SwissSimResult,
   simulateSwiss,
 } from './simulate-swiss.ts'
+import { modelsByRun } from './strength-draws.ts'
 import type { SwissFormat } from './swiss/format.ts'
 import { pairRound } from './swiss/pairing.ts'
 import { advancingTeams } from './swiss/standings.ts'
@@ -71,7 +72,11 @@ export function simulateEvent(
   const { observe, onStageRun } = hooks
   const { model, veto, runs } = input
   const rng = createRng((input.seed ^ CHAIN_SEED_SALT) >>> 0)
-  const play = seriesPlayer(model, veto, rng)
+  // The later stages of run k play with run k's strengths, the same as simulateSwiss's run k
+  // (strength draws are keyed by seed and run number, not by either random stream).
+  const models = modelsByRun(model, input.seed)
+  let run = -1
+  const play = seriesPlayer(() => models(run), veto, rng)
 
   const teamIds = [...input.seeds, ...chain.next.flatMap((stage) => stage.invited)]
   if (new Set(teamIds).size !== teamIds.length) {
@@ -81,6 +86,7 @@ export function simulateEvent(
   const finalRound = chain.playoffs ? roundCount(chain.playoffs.rules) : 0
 
   const stage = simulateSwiss(input, (matches) => {
+    run++
     onStageRun?.(matches)
     let advancing = advancingTeams(input.seeds, matches, input.rules)
     for (const next of chain.next) {

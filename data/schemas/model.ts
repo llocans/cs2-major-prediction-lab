@@ -140,7 +140,21 @@ export const ModelParams = z.object({
       })
       .optional(),
   }),
-  sim: z.object({ runs: z.number().int().positive(), seed: z.number().int() }),
+  sim: z.object({
+    runs: z.number().int().positive(),
+    seed: z.number().int(),
+    /**
+     * Day form (since v0.5.0): one draw from N(0, sd²), in rating points, shared by every map of a
+     * series, so a team's maps in one series go well or badly together. Absent: maps independent.
+     */
+    dayForm: z.object({ sd: z.number().positive() }).optional(),
+    /**
+     * Strength draws (since v0.5.0): every `every` runs, each team's rating is drawn from
+     * N(rating, rd²) and used without its rd, so one team's matches in a run move together.
+     * Match odds stay exact (rd flattens each match instead). Absent: rd flattens every match.
+     */
+    strengthDraws: z.object({ every: z.number().int().positive() }).optional(),
+  }),
   modifiers: z.object({ maxAbs: z.number().positive() }),
   /** Max change of any weight per stage review (see docs/model.md). */
   retuneCapPerStage: z.number().positive(),

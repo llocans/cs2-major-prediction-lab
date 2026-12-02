@@ -39,6 +39,13 @@ export function createRng(seed: number): Rng {
   }
 }
 
+/** A standard normal draw (Box-Muller; uses two uniforms, keeps no spare). */
+export function normal(rng: Rng): number {
+  const u = 1 - rng.next() // (0, 1]: log(u) stays finite
+  const v = rng.next()
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)
+}
+
 function rotl(x: number, k: number): number {
   return ((x << k) | (x >>> (32 - k))) >>> 0
 }

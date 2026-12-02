@@ -202,6 +202,18 @@ if (args.includes('--v04')) {
     variants.push(at(`slope ${slope}: no offsets, no form`, slope, {}, true))
   }
 }
+if (args.includes('--day-form')) {
+  // v0.5 candidates: the base version (default params.json) with a day form shared by the maps of
+  // a series (`params.sim.dayForm`, rating points; 130 ≈ 0.75 logit). Only series mode sees it.
+  variants.length = 0
+  for (const sd of [0, 40, 60, 80, 100, 130, 160, 200]) {
+    const { dayForm: _, ...sim } = base.sim
+    variants.push({
+      name: `${base.version} + day form sd ${sd}`,
+      params: { ...base, sim: sd > 0 ? { ...sim, dayForm: { sd } } : sim },
+    })
+  }
+}
 if (args.includes('--grid')) {
   for (const halfLifeDays of [30, 60, 120]) {
     for (const onlineWeight of [0.5, 0.75, 1]) {

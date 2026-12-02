@@ -3,6 +3,7 @@ import type { ModelParams, Modifier, Ratings } from '../data/schemas/model.ts'
 import type { TeamVetoStats } from '../data/schemas/team-stats.ts'
 import { activeModifiers, modifierDelta } from './ratings/modifiers.ts'
 import { winProbability } from './ratings/probability.ts'
+import { normal, type Rng } from './rng.ts'
 
 /** Percentage points added to every habit share (see `vetoHabit`). */
 const HABIT_FLOOR = 1
@@ -21,6 +22,24 @@ export interface MatchModel {
   /** Active modifiers for a team, for explanations. */
   modifiersFor(team: string): readonly Modifier[]
   vetoTemperature: number
+  /** Rating points per factor of 10 in win odds (params.scale). */
+  scale: number
+  /**
+   * Spread of the day form shared by all maps of one series, in rating points (params.sim.dayForm;
+   * 0 = off: maps are independent). See `engine/series.ts`.
+   */
+  dayFormSd: number
+  /**
+   * Runs per batch of drawn team strengths (params.sim.strengthDraws; 0 = off). See
+   * `engine/strength-draws.ts`.
+   */
+  strengthDrawEvery: number
+  /**
+   * The same model with every team's rating drawn once from N(rating, rd²) and its rd set to 0, so
+   * the uncertainty moves all of a team's matches together instead of flattening each one.
+   * Map offsets and their rd stay as they are. Teams are drawn in id order (reproducible).
+   */
+  drawStrengths(rng: Rng): MatchModel
   /**
    * A team's real habit for a veto action over the remaining maps (params.veto.habits), or
    * undefined without habit data or without the setting. Shares are HLTV's percentages; a map the
@@ -87,6 +106,18 @@ export function buildMatchModel(
   return {
     mapPool,
     vetoTemperature: params.veto.temperature,
+    scale: params.scale,
+    dayFormSd: params.sim.dayForm?.sd ?? 0,
+    strengthDrawEvery: params.sim.strengthDraws?.every ?? 0,
+    drawStrengths(rng) {
+      const teams: Ratings['teams'] = {}
+      for (const id of Object.keys(ratings.teams).sort()) {
+        const team = ratings.teams[id]
+        if (!team) continue
+        teams[id] = { ...team, rating: team.rating + team.rd * normal(rng), rd: 0 }
+      }
+      return buildMatchModel({ ...ratings, teams }, modifiers, params, mapPool, today, vetoStats)
+    },
     strength: (team, map) => lookup(team, map).strength,
     rd: (team) => {
       const rating = ratings.teams[team]
