@@ -2214,6 +2214,90 @@
         "retrievedAt": "2026-12-02",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r1-fut-mouz",
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "mouz",
+      "teamB": "fut",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 5,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 3,
+            "aT": 2,
+            "bCt": 4,
+            "bT": 9,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 9,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 2,
+            "aT": 7,
+            "bCt": 5,
+            "bT": 8,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "fut",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477655)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-02",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "id": "stage-3-r1-astralis-spirit",
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "spirit",
+      "teamB": "astralis",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 4,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 0,
+            "bT": 4,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "nuke",
+      "winner": "spirit",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477655)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-02",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

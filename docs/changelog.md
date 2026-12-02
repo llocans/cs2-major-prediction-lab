@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-02 09:17 UTC · poll-liquipedia · logged 2 result(s) in stage-3; ratings updated; snapshot not-due
 - 2026-12-02 07:02 UTC · poll-liquipedia · logged 2 result(s) in stage-3; ratings updated; snapshot not-due
 - 2026-12-01 15:02 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot done
 - 2026-12-01 11:17 UTC · poll-liquipedia · logged 1 result(s) in stage-2; ratings updated; snapshot not-due

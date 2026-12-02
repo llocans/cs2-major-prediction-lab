@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T07:02:04.242Z",
-  "reason": "log-result stage-3-r1-100-thieves-falcons",
+  "asOf": "2026-12-02T09:17:04.333Z",
+  "reason": "log-result stage-3-r1-astralis-spirit",
   "teams": {
     "nip": {
       "rating": 1582.4,
@@ -827,8 +827,8 @@
       ]
     },
     "fut": {
-      "rating": 1657.7,
-      "rd": 57.1,
+      "rating": 1686.2,
+      "rd": 55.9,
       "maps": {
         "dust2": {
           "offset": -1.7,
@@ -841,9 +841,9 @@
           "n": 7
         },
         "ancient": {
-          "offset": 14.4,
-          "rd": 63.5775531391221,
-          "n": 7
+          "offset": 18.8,
+          "rd": 62,
+          "n": 8
         },
         "cache": {
           "offset": 44.7,
@@ -856,9 +856,9 @@
           "n": 4
         },
         "mirage": {
-          "offset": -22.6,
-          "rd": 69.3,
-          "n": 4
+          "offset": -17.1,
+          "rd": 67.2,
+          "n": 5
         },
         "inferno": {
           "offset": -40,
@@ -1092,13 +1092,13 @@
       ]
     },
     "astralis": {
-      "rating": 1551,
-      "rd": 54.9,
+      "rating": 1540.2,
+      "rd": 53.9,
       "maps": {
         "ancient": {
-          "offset": 19.6,
-          "rd": 53.3,
-          "n": 15
+          "offset": 18.3,
+          "rd": 52.4,
+          "n": 16
         },
         "cache": {
           "offset": 39.2,
@@ -1116,9 +1116,9 @@
           "n": 6
         },
         "mirage": {
-          "offset": -35.8,
-          "rd": 65.3,
-          "n": 6
+          "offset": -37.4,
+          "rd": 63.6,
+          "n": 7
         },
         "inferno": {
           "offset": -27.8,
@@ -1251,13 +1251,13 @@
       ]
     },
     "mouz": {
-      "rating": 1776,
-      "rd": 60,
+      "rating": 1744.5,
+      "rd": 58.6,
       "maps": {
         "mirage": {
-          "offset": 105.8,
-          "rd": 48.241815132442184,
-          "n": 21
+          "offset": 102.9,
+          "rd": 47.5,
+          "n": 22
         },
         "nuke": {
           "offset": 8.8,
@@ -1280,9 +1280,9 @@
           "n": 10
         },
         "ancient": {
-          "offset": -24.8,
-          "rd": 59.08391567007971,
-          "n": 10
+          "offset": -29,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
           "offset": -40,
@@ -1463,18 +1463,18 @@
       ]
     },
     "spirit": {
-      "rating": 1705.2,
-      "rd": 60,
+      "rating": 1718.1,
+      "rd": 58.6,
       "maps": {
         "mirage": {
-          "offset": -56,
-          "rd": 55.42562584220407,
-          "n": 13
+          "offset": -54.6,
+          "rd": 54.3,
+          "n": 14
         },
         "ancient": {
-          "offset": 30.9,
-          "rd": 55.42562584220407,
-          "n": 13
+          "offset": 32.6,
+          "rd": 54.3,
+          "n": 14
         },
         "dust2": {
           "offset": -4.3,
