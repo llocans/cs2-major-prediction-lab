@@ -846,6 +846,45 @@
         "retrievedAt": "2026-12-02"
       },
       "observedAt": "2026-12-02T04:02:17.075Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "mouz",
+      "teamB": "fut",
+      "pA": 0.642,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476337",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T07:14:04.796Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "spirit",
+      "teamB": "astralis",
+      "pA": 0.8169,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476339",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T07:16:02.436Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "legacy",
+      "teamB": "navi",
+      "pA": 0.2989,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476344",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-02"
+      },
+      "observedAt": "2026-12-02T09:23:50.233Z"
     }
   ]
 }
