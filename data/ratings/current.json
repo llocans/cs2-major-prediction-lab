@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T09:17:04.333Z",
-  "reason": "log-result stage-3-r1-astralis-spirit",
+  "asOf": "2026-12-02T11:32:03.951Z",
+  "reason": "log-result stage-3-r1-legacy-navi",
   "teams": {
     "nip": {
       "rating": 1582.4,
@@ -1039,13 +1039,13 @@
       ]
     },
     "navi": {
-      "rating": 1564.7,
-      "rd": 53.6,
+      "rating": 1585.6,
+      "rd": 52.5,
       "maps": {
         "mirage": {
-          "offset": -63.2,
-          "rd": 54.3,
-          "n": 14
+          "offset": -59.9,
+          "rd": 53.3,
+          "n": 15
         },
         "inferno": {
           "offset": -31,
@@ -1058,9 +1058,9 @@
           "n": 9
         },
         "ancient": {
-          "offset": 62.8,
-          "rd": 57.8,
-          "n": 11
+          "offset": 64.6,
+          "rd": 56.6,
+          "n": 12
         },
         "dust2": {
           "offset": -22.9,
@@ -1622,8 +1622,8 @@
       ]
     },
     "legacy": {
-      "rating": 1597.2,
-      "rd": 60,
+      "rating": 1571.2,
+      "rd": 58.4,
       "maps": {
         "dust2": {
           "offset": -9.8,
@@ -1631,14 +1631,14 @@
           "n": 18
         },
         "mirage": {
-          "offset": 37.7,
-          "rd": 52.37229365663816,
-          "n": 16
+          "offset": 33.9,
+          "rd": 51.5,
+          "n": 17
         },
         "ancient": {
-          "offset": -30.4,
-          "rd": 55.42562584220407,
-          "n": 13
+          "offset": -32.4,
+          "rd": 54.3,
+          "n": 14
         },
         "inferno": {
           "offset": -47.5,

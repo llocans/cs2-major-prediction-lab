@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T09:17:04.335Z",
-  "reason": "log-result 2 results (catch-up)",
+  "asOf": "2026-12-02T11:32:03.954Z",
+  "reason": "log-result stage-3-r1-legacy-navi",
   "teams": {
     "nip": {
       "rating": 1565.1,
@@ -1064,18 +1064,18 @@
       ]
     },
     "navi": {
-      "rating": 1595.7,
-      "rd": 53.6,
+      "rating": 1612.8,
+      "rd": 52.5,
       "maps": {
         "ancient": {
-          "offset": 59.2,
-          "rd": 54.3,
-          "n": 14
+          "offset": 60.4,
+          "rd": 53.3,
+          "n": 15
         },
         "mirage": {
-          "offset": -42.1,
-          "rd": 55.4,
-          "n": 13
+          "offset": -39.3,
+          "rd": 54.3,
+          "n": 14
         },
         "inferno": {
           "offset": -25.9,
@@ -1647,13 +1647,13 @@
       ]
     },
     "legacy": {
-      "rating": 1564.6,
-      "rd": 60,
+      "rating": 1543.3,
+      "rd": 58.4,
       "maps": {
         "mirage": {
-          "offset": 33.3,
-          "rd": 50,
-          "n": 19
+          "offset": 30.5,
+          "rd": 49,
+          "n": 20
         },
         "dust2": {
           "offset": -16.5,
@@ -1671,9 +1671,9 @@
           "n": 5
         },
         "ancient": {
-          "offset": -34.3,
-          "rd": 57.6,
-          "n": 11
+          "offset": -36.1,
+          "rd": 56.6,
+          "n": 12
         },
         "nuke": {
           "offset": 25.9,
@@ -1770,6 +1770,7 @@
     "stage-3-r1-betboom-nemiga",
     "stage-3-r1-100-thieves-falcons",
     "stage-3-r1-fut-mouz",
-    "stage-3-r1-astralis-spirit"
+    "stage-3-r1-astralis-spirit",
+    "stage-3-r1-legacy-navi"
   ]
 }

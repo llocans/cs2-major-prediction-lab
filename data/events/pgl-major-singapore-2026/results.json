@@ -2298,6 +2298,48 @@
         "retrievedAt": "2026-12-02",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r1-legacy-navi",
+      "stageId": "stage-3",
+      "round": 1,
+      "teamA": "legacy",
+      "teamB": "navi",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 16,
+          "sides": {
+            "aCt": 6,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 6,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 2,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 0,
+            "aT": 2,
+            "bCt": 10,
+            "bT": 3,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "inferno",
+      "winner": "navi",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477701)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-02",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
