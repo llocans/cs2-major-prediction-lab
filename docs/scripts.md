@@ -24,6 +24,10 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `backfill-market-odds.ts <event>` → OddsPapi closing lines in `benchmarks.json` for every logged
   result without one (the poller only looks at the last two days); once, after setting or fixing
   `marketOdds` mid-event
+- `research/closing-lines.ts <from> <to>` → past Pinnacle closing lines (SharpXch when Pinnacle has
+  none) for settled matches between registry teams, by 7-day windows (1 OddsPapi request each;
+  price histories free), into git-ignored `.cache/closing-lines/lines.json` (OddsPapi's terms: no
+  redistribution; margin-free probabilities only). Resumable; the tuning target for after the event
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
   `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams)
 - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams

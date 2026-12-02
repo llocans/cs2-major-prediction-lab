@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { MatchResult } from '../../data/schemas/index.ts'
 import {
   benchmarkEntry,
+  closingLineByBook,
   closingPrice,
   closingProbability,
   type MarketOddsConfig,
@@ -135,6 +136,13 @@ describe('closing line', () => {
   it('skips a bookmaker without both prices', () => {
     const one = { ...config, outcomes: ['171', '999'] as [string, string] }
     expect(closingProbability(historical, one, '2026-11-24T06:00:00.000Z')).toBeUndefined()
+  })
+  it('takes the first bookmaker in order that has a line', () => {
+    const start = '2026-11-24T06:00:00.000Z'
+    const line = closingLineByBook(historical, config, start, ['pinnacle', 'pinnacle+30'])
+    expect(line?.book).toBe('pinnacle+30')
+    expect(line?.p1).toBeCloseTo(0.625 / 1.025, 6)
+    expect(closingLineByBook(historical, config, start, ['sharpxch'])).toBeUndefined()
   })
 })
 

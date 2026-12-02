@@ -219,3 +219,22 @@ export function benchmarkEntry(
     observedAt: new Date(Date.parse(closing.observedAt)).toISOString(),
   }
 }
+
+/**
+ * The closing line from the first bookmaker in `books` that has one (e.g. Pinnacle, then an
+ * exchange for matches Pinnacle did not price), margin removed. Undefined if none has.
+ */
+export function closingLineByBook(
+  historical: OddsPapiHistorical,
+  config: Pick<MarketOddsConfig, 'marketId' | 'outcomes'>,
+  start: string,
+  books: readonly string[],
+): { p1: number; book: string; observedAt: string } | undefined {
+  for (const book of books) {
+    const odds = historical.bookmakers[book]
+    if (!odds) continue
+    const line = closingProbability({ ...historical, bookmakers: { [book]: odds } }, config, start)
+    if (line) return { p1: line.p1, book, observedAt: line.observedAt }
+  }
+  return undefined
+}
