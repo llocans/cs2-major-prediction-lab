@@ -44,7 +44,8 @@ ratings to Pinnacle closing prices). Two were built and tested on 2026-12-02 (br
   2026-12-02) with `scripts/research/closing-lines.ts <from> <to>` (about 4 OddsPapi requests a
   group; local cache only, `docs/scripts.md`). By date, not by tournament id: past seasons sit
   under older ids (ESL Pro League 2026 is 2392, not 400108). Groups, matching the team histories'
-  window (Aug 21 - Nov 19): [x] 1: Sep 21 - Oct 19 · [ ] 2: Oct 19 - Nov 19 · [ ] 3: Aug 21 - Sep 21.
+  window (Aug 21 - Nov 19): [x] 1: Sep 21 - Oct 19 · [x] 2: Oct 19 - Nov 19 · [x] 3: Aug 21 - Sep 21
+  (all collected 2026-12-02: 193 matches, 187 with a closing line, 184 of them Pinnacle).
   Only matches between the 32 registry teams are kept (the ones the model can rate). The fit
   itself is after the event. First number: v0.4.0 replayed on the 65 Major matches with a closing line diverges 0.0128
   from it (mean KL, market against model); the Major's results scored the model 0.2251 and the
