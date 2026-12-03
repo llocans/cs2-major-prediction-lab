@@ -22,6 +22,8 @@ export interface Freshness {
   label: string
   /** One short sentence with the detail. */
   detail: string
+  /** A second line under the detail: what happens next (a failed check's retry). */
+  followUp?: string
 }
 
 const DAY = 86_400_000
@@ -41,6 +43,12 @@ export function formatAgo(minutes: number): string {
   const hours = Math.floor(minutes / 60)
   if (hours < 48) return `${hours} h ${minutes % 60} min ago`
   return `${Math.floor(hours / 24)} days ago`
+}
+
+/** When the next poller check is due, given minutes since the last one. */
+function nextCheck(ago: number): string {
+  const next = Math.max(0, POLL_MINUTES - ago)
+  return next === 0 ? 'any moment' : `in about ${next} min`
 }
 
 const dayMonth = (ms: number) =>
@@ -73,10 +81,14 @@ export function freshness(
   const lateStopped = late && now >= Date.parse(stage.end) + (LATE_DAYS + 1) * DAY
 
   if (sync?.outcome === 'error') {
+    const failedAgo = minutesAgo(now, sync.checkedAt)
+    // The poller retries on its usual beat; past STALE_MINUTES it may be down, so no promise.
+    const retry = failedAgo <= STALE_MINUTES ? `Next check ${nextCheck(failedAgo)}. ` : ''
     return {
       state: 'problem',
       label: 'Problem',
-      detail: `The last automatic check failed ${formatAgo(minutesAgo(now, sync.checkedAt))}: ${sync.message ?? 'unknown error'}. Odds may be out of date.`,
+      detail: `The last automatic check failed ${formatAgo(failedAgo)}: ${sync.message ?? 'unknown error'}.`,
+      followUp: `${retry}Odds may be out of date.`,
     }
   }
   if (before) {
@@ -108,8 +120,7 @@ export function freshness(
       detail: `No update for ${formatAgo(ago).replace(' ago', '')}. Odds may be out of date.`,
     }
   }
-  const next = Math.max(0, POLL_MINUTES - ago)
-  const checked = `Checked ${formatAgo(ago)}, next ${next === 0 ? 'any moment' : `in about ${next} min`}`
+  const checked = `Checked ${formatAgo(ago)}, next ${nextCheck(ago)}`
   if (late) {
     return {
       state: 'waiting',

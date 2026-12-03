@@ -71,6 +71,20 @@ describe('freshness', () => {
     expect(freshness(at('2026-11-24T06:00:00Z'), undefined, stage).label).toBe('Problem')
   })
 
+  it('says when a failed check is retried, while the poller is still expected to run', () => {
+    const failed = { ...sync('2026-11-24T05:52:00Z', 'error'), message: 'HTTP 503' }
+    expect(freshness(at('2026-11-24T06:00:00Z'), failed, stage)).toMatchObject({
+      detail: 'The last automatic check failed 8 min ago: HTTP 503.',
+      followUp: 'Next check in about 7 min. Odds may be out of date.',
+    })
+    expect(freshness(at('2026-11-24T06:20:00Z'), failed, stage).followUp).toBe(
+      'Next check any moment. Odds may be out of date.',
+    )
+    expect(freshness(at('2026-11-24T07:00:00Z'), failed, stage).followUp).toBe(
+      'Odds may be out of date.',
+    )
+  })
+
   it('formats durations', () => {
     expect(formatAgo(0)).toBe('just now')
     expect(formatAgo(125)).toBe('2 h 5 min ago')
