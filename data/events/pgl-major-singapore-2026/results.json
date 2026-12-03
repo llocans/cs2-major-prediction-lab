@@ -2712,6 +2712,48 @@
         "retrievedAt": "2026-12-03",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r2-astralis-vitality",
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "vitality",
+      "teamB": "astralis",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 16,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 9,
+            "aT": 3,
+            "bCt": 9,
+            "bT": 3,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 16,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 6,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 6,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "nuke",
+      "winner": "vitality",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477981)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-03",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

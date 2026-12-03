@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T11:17:04.395Z",
-  "reason": "log-result stage-3-r2-1win-falcons",
+  "asOf": "2026-12-03T13:17:04.292Z",
+  "reason": "log-result stage-3-r2-astralis-vitality",
   "teams": {
     "nip": {
       "rating": 1555.7,
@@ -1117,13 +1117,13 @@
       ]
     },
     "astralis": {
-      "rating": 1543.9,
-      "rd": 53.9,
+      "rating": 1535.2,
+      "rd": 53,
       "maps": {
         "cache": {
-          "offset": -27,
-          "rd": 52.4,
-          "n": 16
+          "offset": -27.9,
+          "rd": 51.5,
+          "n": 17
         },
         "ancient": {
           "offset": -6.6,
@@ -1131,9 +1131,9 @@
           "n": 18
         },
         "dust2": {
-          "offset": 56,
-          "rd": 60.5,
-          "n": 9
+          "offset": 54.7,
+          "rd": 59.1,
+          "n": 10
         },
         "mirage": {
           "offset": -12.8,
@@ -1329,13 +1329,13 @@
       ]
     },
     "vitality": {
-      "rating": 1721.3,
-      "rd": 57.8,
+      "rating": 1731.3,
+      "rd": 56.6,
       "maps": {
         "cache": {
-          "offset": -8.1,
-          "rd": 55.6,
-          "n": 13
+          "offset": -7,
+          "rd": 54.3,
+          "n": 14
         },
         "mirage": {
           "offset": 3.7,
@@ -1343,9 +1343,9 @@
           "n": 15
         },
         "dust2": {
-          "offset": 27.7,
-          "rd": 50.6,
-          "n": 18
+          "offset": 28.8,
+          "rd": 49.8,
+          "n": 19
         },
         "inferno": {
           "offset": 53.1,
@@ -1779,6 +1779,7 @@
     "stage-3-r2-100-thieves-mouz",
     "stage-3-r2-fut-g2",
     "stage-3-r2-betboom-legacy",
-    "stage-3-r2-1win-falcons"
+    "stage-3-r2-1win-falcons",
+    "stage-3-r2-astralis-vitality"
   ]
 }

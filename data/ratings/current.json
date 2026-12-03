@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T11:17:04.392Z",
-  "reason": "log-result stage-3-r2-1win-falcons",
+  "asOf": "2026-12-03T13:17:04.288Z",
+  "reason": "log-result stage-3-r2-astralis-vitality",
   "teams": {
     "nip": {
       "rating": 1573,
@@ -1092,8 +1092,8 @@
       ]
     },
     "astralis": {
-      "rating": 1540.2,
-      "rd": 53.9,
+      "rating": 1531.8,
+      "rd": 53,
       "maps": {
         "ancient": {
           "offset": 18.3,
@@ -1101,9 +1101,9 @@
           "n": 16
         },
         "cache": {
-          "offset": 39.2,
-          "rd": 55.4,
-          "n": 13
+          "offset": 38.1,
+          "rd": 54.3,
+          "n": 14
         },
         "nuke": {
           "offset": -14.6,
@@ -1111,9 +1111,9 @@
           "n": 6
         },
         "dust2": {
-          "offset": 47.7,
-          "rd": 65.3,
-          "n": 6
+          "offset": 46.4,
+          "rd": 63.6,
+          "n": 7
         },
         "mirage": {
           "offset": -37.4,
@@ -1304,13 +1304,13 @@
       ]
     },
     "vitality": {
-      "rating": 1730.7,
-      "rd": 58,
+      "rating": 1740.4,
+      "rd": 56.9,
       "maps": {
         "dust2": {
-          "offset": 55.4,
-          "rd": 50.6,
-          "n": 18
+          "offset": 56.3,
+          "rd": 49.8,
+          "n": 19
         },
         "mirage": {
           "offset": 4.1,
@@ -1318,9 +1318,9 @@
           "n": 15
         },
         "cache": {
-          "offset": 11,
-          "rd": 56.568542494923804,
-          "n": 12
+          "offset": 12.3,
+          "rd": 55.4,
+          "n": 13
         },
         "anubis": {
           "offset": -63.3,
