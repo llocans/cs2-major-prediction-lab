@@ -242,14 +242,21 @@ chance for teamA layer by layer from the snapshot's own inputs:
 3. **maps:** plus the map offsets, so the veto and the maps it leads to count;
 4. **news:** plus the modifiers active that day. This is the full model.
 
-The rd is the one at prediction time in every layer, so only the means change. A pick's **reason**
-is the layer from which on the picked side stays at least `minEdge` above the market: a pick the
-rating alone makes is a different view of the teams' strength, a later part is a reason the market
-may have missed. `scripts/gap-parts.ts` stores the splits in `data/events/<id>/gap-parts.json`
-(the ratings saved at the snapshot's `ratingsAsOf`, the modifiers committed at its `createdAt`);
-the last layer must equal the snapshot's chance, else the round is left unsplit. Stage 1 rounds 1-4
-(v0.1.0) are: their chances came from code since changed. The Market odds page shows the parts
-under each pick and the stage's picks by reason; `score-stage.ts` scores them for `review-stage`.
+The rd is the one at prediction time in every layer, so only the means change. For the picked side
+the gap over the market splits into four **terms** that add up to it exactly (`gapTerms`): the
+pre-event rating minus the market, then what results, maps and news each add on top (a term can be
+negative: that part works against the pick). A pick's **reason** is the term that adds the most
+(`pickReason`): a rating reason is a different view of the teams' strength, a later part is a
+reason the market may have missed. `scripts/gap-parts.ts` stores the splits in
+`data/events/<id>/gap-parts.json` (the ratings saved at the snapshot's `ratingsAsOf`, the
+modifiers committed at its `createdAt`); the last layer must equal the snapshot's chance, else the
+round is left unsplit. Stage 1 rounds 1-4 (v0.1.0) are: their chances came from code since changed.
+On the Market odds page a tap on a picked match shows its reasons as tags (`reasonTags`): every
+term of at least 3 points toward the pick, strongest first ("Stronger on paper +23", "Form at this
+Major", "Better maps", "Team news"), or only the strongest when all are smaller; then grey tags for
+terms of 3+ points against it, worded the other way round ("Worse form at this Major −10"). Each
+tag is rounded on its own, so the tags need not add up to the shown gap. `score-stage.ts` scores
+picks by their main reason for `review-stage`.
 The model never reads market odds; this is scoring only.
 
 ## Scoring and retuning

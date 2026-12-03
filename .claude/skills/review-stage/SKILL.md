@@ -18,7 +18,7 @@ Input: event ID and stage ID. Run only when every match of the stage is in `resu
 2. Read the block, the stage's snapshots and `docs/model.md`. Write 3-6 short **Lessons** under the
    block: where the model was over/under-confident, which inputs (map offsets, cold start, modifiers)
    helped or hurt, and what to watch next stage. Include the value picks by reason table: which part
-   of the model (pre-event rating, results, maps, news) made picks that held up against the
+   of the model (pre-event rating, results, maps, news) was the main reason for picks that held up against the
    market, and which only disagreed with it (`docs/roadmap.md`, "Pick rule by reason"). A Swiss stage has 33 matches and the playoffs 8, both
    small samples: say how confident each lesson is. After the playoffs, also look back over the whole
    event (all stages' blocks) and say what to change before the next Major.

@@ -86,26 +86,54 @@ export function gapChances(
   }
 }
 
+/** Parts smaller than this (probability units) are not shown as a reason. */
+export const MIN_REASON = 0.03
+
+export interface GapTerm {
+  part: GapLayer
+  /** Points this part adds to the pick's gap over the market (negative: works against it). */
+  value: number
+}
+
 /**
- * The part that made a pick: the layer from which on the picked side's chance stays at least
- * `minEdge` above the market. Earlier layers are the model's base view; a later one is the
- * extra reason. Undefined when even the full model does not clear the edge (no pick).
+ * The gap between model and market for the picked side, split into its four parts. They add up to
+ * the gap exactly: the pre-event rating against the market, then what results, maps and news each
+ * add on top.
+ */
+export function gapTerms(chances: GapChances, pickIsA: boolean, marketPick: number): GapTerm[] {
+  const p = (layer: GapLayer) => (pickIsA ? chances[layer] : 1 - chances[layer])
+  return [
+    { part: 'rating', value: p('rating') - marketPick },
+    { part: 'results', value: p('results') - p('rating') },
+    { part: 'maps', value: p('maps') - p('results') },
+    { part: 'news', value: p('news') - p('maps') },
+  ]
+}
+
+/**
+ * The reasons worth showing: parts that add at least `MIN_REASON` toward the pick, strongest
+ * first, and parts that take at least as much away, largest first. The strongest part that adds
+ * anything is always shown (it is `pickReason`), even when every part is under `MIN_REASON`.
+ */
+export function reasonTags(terms: readonly GapTerm[]): { pros: GapTerm[]; cons: GapTerm[] } {
+  const tolerance = 1e-9
+  const toward = terms.filter((t) => t.value > 0).sort((a, b) => b.value - a.value)
+  const big = toward.filter((t) => t.value >= MIN_REASON - tolerance)
+  return {
+    pros: big.length > 0 ? big : toward.slice(0, 1),
+    cons: terms.filter((t) => t.value <= -MIN_REASON + tolerance).sort((a, b) => a.value - b.value),
+  }
+}
+
+/**
+ * The part that made a pick: the one that adds the most to its gap over the market. Undefined when
+ * no part adds anything (no gap toward the pick).
  */
 export function pickReason(
   chances: GapChances,
   pickIsA: boolean,
   marketPick: number,
-  minEdge: number,
 ): GapLayer | undefined {
-  const clears = (layer: GapLayer) => {
-    const p = pickIsA ? chances[layer] : 1 - chances[layer]
-    // The same tolerance as the pick rule (market-picks.ts).
-    return p - marketPick >= minEdge - 1e-9
-  }
-  let reason: GapLayer | undefined
-  for (const layer of GAP_LAYERS) {
-    if (!clears(layer)) reason = undefined
-    else reason ??= layer
-  }
-  return reason
+  const [strongest] = [...gapTerms(chances, pickIsA, marketPick)].sort((a, b) => b.value - a.value)
+  return strongest && strongest.value > 0 ? strongest.part : undefined
 }

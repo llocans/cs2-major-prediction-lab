@@ -55,8 +55,9 @@ const advanced = complete
   : undefined
 const record = stageTrackRecord(stageId, snapshots, results, benchmarks, advanced)
 
-// Value picks by the part of the model that made them (docs/model.md, "Why the model differs
-// from the market"): the same prices and picks as the Market odds page.
+// Value picks by their main reason, the part of the model that adds the most to the gap
+// (docs/model.md, "Why the model differs from the market"): the same prices and picks as the
+// Market odds page.
 const bookmaker = existsSync(`${dir}/bookmaker-odds.json`)
   ? readJson(`${dir}/bookmaker-odds.json`, BookmakerOdds).entries
   : []
@@ -85,7 +86,7 @@ const pickLines = (() => {
   const played = picks.rounds.flatMap((r) => r.matches).filter((m) => m.pickWon !== undefined)
   const unsplit = played.filter((m) => m.pickReason === undefined).length
   return [
-    'Value picks by the part of the model that made them (played picks):',
+    'Value picks by main reason, the part of the model that adds the most to the gap (played picks):',
     '',
     '| Part | Picks | Won | Model expected | Market expected | Units |',
     '|---|---|---|---|---|---|',

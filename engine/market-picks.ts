@@ -48,7 +48,7 @@ export interface MarketMatch {
   result?: { winner: string; score: string }
   /** The model's chance for teamA layer by layer (`engine/gap-parts.ts`), when it was split. */
   parts?: GapChances
-  /** The part of the model that made the pick (`pickReason`), when the prediction was split. */
+  /** The part that adds the most to the pick's gap (`pickReason`), when the prediction was split. */
   pickReason?: GapLayer
   /** Set once a picked match is played. */
   pickWon?: boolean
@@ -80,7 +80,7 @@ export interface MarketStage extends Tally {
   stageId: string
   rule: MarketRule
   rounds: MarketRound[]
-  /** Picks by the part of the model that made them; picks whose prediction was not split are left out. */
+  /** Picks by their main reason (the part that adds the most to the gap); picks whose prediction was not split are left out. */
   byReason: Array<{ reason: GapLayer } & Tally>
 }
 
@@ -132,7 +132,7 @@ export function stageMarketPicks(
   snapshots: readonly Snapshot[],
   odds: readonly OddsEntry[],
   results: readonly MatchResult[],
-  /** Split predictions (`gap-parts.json`), to say which part of the model made each pick. */
+  /** Split predictions (`gap-parts.json`), to name each pick's main reason. */
   gapParts: readonly GapEntry[] = [],
 ): MarketStage {
   const stageOdds = odds.filter((o) => o.stageId === stageId)
@@ -182,7 +182,7 @@ export function stageMarketPicks(
         if (littleData && rule.skipLittleData) return { ...priced, skip: 'little-data' }
         const pickIsA = edge.team === prediction.teamA
         const marketPick = pickIsA ? marketA : 1 - marketA
-        const reason = split && pickReason(split.chances, pickIsA, marketPick, rule.minEdge)
+        const reason = split && pickReason(split.chances, pickIsA, marketPick)
         const picked = { ...priced, pick: edge.team, ...(reason ? { pickReason: reason } : {}) }
         if (!result) return picked
         const pickWon = result.winner === edge.team

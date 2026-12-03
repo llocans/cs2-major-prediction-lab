@@ -1,6 +1,6 @@
-import { Fragment, type ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { MarketRule } from '../../../data/schemas/event-config.ts'
-import { GAP_LAYERS, type GapLayer } from '../../../engine/gap-parts.ts'
+import { type GapLayer, type GapTerm, gapTerms, reasonTags } from '../../../engine/gap-parts.ts'
 import {
   type MarketMatch,
   type MarketRound,
@@ -21,18 +21,18 @@ const SKIP_LABEL: Record<SkipReason, string> = {
   'little-data': 'little data',
 }
 
-/** The parts of a prediction, in the order they are added (`engine/gap-parts.ts`). */
-const REASON_LABEL: Record<GapLayer, string> = {
-  rating: 'Rating before the event',
-  results: 'Results at this event',
-  maps: 'Maps',
-  news: 'News',
+/** A part of the model that works for the pick, and the same part working against it. */
+const WHY_FOR: Record<GapLayer, string> = {
+  rating: 'Stronger on paper',
+  results: 'Form at this Major',
+  maps: 'Better maps',
+  news: 'Team news',
 }
-const REASON_SHORT: Record<GapLayer, string> = {
-  rating: 'rating',
-  results: '+ results',
-  maps: '+ maps',
-  news: '+ news',
+const WHY_AGAINST: Record<GapLayer, string> = {
+  rating: 'Weaker on paper',
+  results: 'Worse form at this Major',
+  maps: 'Worse maps',
+  news: 'Bad team news',
 }
 
 const CONFIDENCE_ORDER: Record<MarketMatch['confidence'], number> = { high: 0, medium: 1, low: 2 }
@@ -112,42 +112,25 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
           {record.rule.note && (
             <p className="max-w-2xl text-sm font-semibold text-ink">{record.rule.note}</p>
           )}
-          <p className="max-w-2xl text-sm text-ink-2">
-            A value pick is the team the model gives at least{' '}
-            {Math.round(record.rule.minEdge * 100)} points more than the market. It can be the
-            underdog: it is picked for the price, not because it is expected to win. Units is the
-            profit from 1 unit on every pick at the market's margin-free odds.
-          </p>
-          {/* The stage's totals, then the same picks by reason and the slips: one group. */}
-          <div className="flex flex-col gap-2">
-            <dl className="num flex flex-wrap gap-x-6 gap-y-1 text-sm">
-              <Stat label="Picks" value={record.picks} />
-              <Stat label="Won" value={record.won} />
-              <Stat label="Lost" value={record.lost} />
-              <Stat label="To play" value={record.pending} />
-              {record.won + record.lost > 0 && (
-                <Stat label="Units" value={unitsText(record.units)} />
-              )}
-            </dl>
-            <ReasonRecord byReason={record.byReason} />
-            <SlipRecord
-              record={stageSlipRecord(
-                event,
-                record.stageId,
-                record.rounds.map((r) => r.round),
-              )}
-            />
+          <div>
+            <p className="text-base">
+              <span className="font-semibold">Value pick:</span> the team the model rates at least{' '}
+              {Math.round(record.rule.minEdge * 100)} points higher than the betting market.
+            </p>
+            <p className="mt-0.5 text-sm text-ink-3">Can be the underdog: it's about the price.</p>
           </div>
+          <StageSummary
+            won={record.won}
+            lost={record.lost}
+            pending={record.pending}
+            units={record.units}
+            slips={stageSlipRecord(
+              event,
+              record.stageId,
+              record.rounds.map((r) => r.round),
+            )}
+          />
           <div className="flex max-w-4xl flex-col gap-3">
-            <details className="text-sm text-ink-2">
-              <summary className="cursor-pointer font-semibold text-ink">How to read this</summary>
-              <p className="mt-1 max-w-2xl">
-                Under each pick, the model's chance is built up part by part: the rating before the
-                event, then this event's results, the maps and the news. The part in bold is the one
-                that put the pick over the line. A pick only the rating makes is a different view of
-                the teams' strength; a later part is a reason the market may have missed.
-              </p>
-            </details>
             {[...record.rounds].reverse().map((round, i) => (
               <RoundSection
                 key={round.round}
@@ -156,6 +139,7 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
                 slips={roundSlips(event, record.stageId, round.round)}
                 open={i === 0}
                 name={name}
+                plainName={(id) => teamName(event, id)}
               />
             ))}
           </div>
@@ -165,26 +149,45 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
   )
 }
 
-function Stat({ label, value }: { label: string; value: number | string }) {
+/** The stage in three numbers: picks won and lost, units, slips won. */
+function StageSummary(props: {
+  won: number
+  lost: number
+  pending: number
+  units: number
+  slips: Map<SlipView['kind'], { slips: number; won: number; lost: number }>
+}) {
+  const slips = [...props.slips.values()].reduce(
+    (t, s) => ({ slips: t.slips + s.slips, won: t.won + s.won, lost: t.lost + s.lost }),
+    { slips: 0, won: 0, lost: 0 },
+  )
+  const slipsDecided = slips.won + slips.lost
+  const slipsPending = slips.slips - slipsDecided
+  const decided = props.won + props.lost > 0
   return (
-    <div className="flex items-baseline gap-1.5">
-      <dt className="font-display text-xs uppercase tracking-wider text-ink-3">{label}</dt>
-      <dd className="font-semibold">{value}</dd>
+    <div className="grid max-w-xl grid-cols-3 gap-2">
+      <BigStat
+        value={`${props.won}–${props.lost}`}
+        label="picks won–lost"
+        note={props.pending > 0 ? `${props.pending} to play` : undefined}
+      />
+      <BigStat value={decided ? unitsText(props.units) : '–'} label="units" />
+      <BigStat
+        value={slipsDecided > 0 ? `${slips.won} of ${slipsDecided}` : '–'}
+        label="slips won"
+        note={slipsPending > 0 ? `${slipsPending} to play` : undefined}
+      />
     </div>
   )
 }
 
-/** The stage's picks by the part of the model that made them. */
-function ReasonRecord({ byReason }: { byReason: ReadonlyArray<{ reason: GapLayer } & Tally> }) {
-  if (byReason.length === 0) return null
+function BigStat(props: { value: string; label: string; note?: string }) {
   return (
-    <p className="num flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-2">
-      {byReason.map((t) => (
-        <span key={t.reason}>
-          <span className="font-semibold text-ink">{REASON_LABEL[t.reason]}</span> {tallyText(t)}
-        </span>
-      ))}
-    </p>
+    <div className="rounded-md bg-paper-2 px-3 py-2">
+      <p className="num font-display text-3xl font-bold">{props.value}</p>
+      <p className="text-xs text-ink-2">{props.label}</p>
+      {props.note && <p className="text-xs text-ink-3">{props.note}</p>}
+    </div>
   )
 }
 
@@ -207,8 +210,9 @@ function RoundSection(props: {
   slips: RoundSlips | undefined
   open: boolean
   name: (id: string) => ReactNode
+  plainName: (id: string) => string
 }) {
-  const { round, rule, slips, open, name } = props
+  const { round, rule, slips, open, name, plainName } = props
   return (
     <details open={open} className="border-b border-rule pb-2">
       <summary className="cursor-pointer py-1">
@@ -258,7 +262,12 @@ function RoundSection(props: {
             </tr>
           </thead>
           {[...round.matches].sort(byConfidence).map((match) => (
-            <MatchRows key={`${match.teamA}-${match.teamB}`} match={match} name={name} />
+            <MatchRows
+              key={`${match.teamA}-${match.teamB}`}
+              match={match}
+              name={name}
+              plainName={plainName}
+            />
           ))}
         </table>
       </div>
@@ -267,7 +276,17 @@ function RoundSection(props: {
   )
 }
 
-function MatchRows({ match, name }: { match: MarketMatch; name: (id: string) => ReactNode }) {
+function MatchRows(props: {
+  match: MarketMatch
+  name: (id: string) => ReactNode
+  plainName: (id: string) => string
+}) {
+  const { match, name, plainName } = props
+  const reasons = matchReasons(match)
+  const [open, setOpen] = useState(false)
+  const toggle = () => setOpen(!open)
+  // A picked match opens and closes its reasons with a tap anywhere on it.
+  const rowToggle = reasons !== undefined
   const sides = [
     { team: match.teamA, model: match.modelA, market: match.marketA },
     {
@@ -277,11 +296,33 @@ function MatchRows({ match, name }: { match: MarketMatch; name: (id: string) => 
     },
   ]
   return (
-    <tbody className="border-b border-rule" title={match.reason}>
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the chevron button is the keyboard path; a row click is a mouse shortcut
+    <tbody
+      className={`border-b border-rule ${rowToggle ? 'cursor-pointer hover:bg-paper-2' : ''}`}
+      title={match.reason}
+      onClick={rowToggle ? toggle : undefined}
+    >
       {sides.map((side, i) => (
         <tr key={side.team}>
           <td className={`whitespace-nowrap pr-2.5 sm:pr-2 ${i === 0 ? 'pt-1.5' : 'pb-1.5'}`}>
-            <TeamLogo teamId={side.team} className="mr-2 align-middle" />
+            {rowToggle && i === 0 && (
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-label={`Why ${match.pick ? plainName(match.pick) : 'this pick'}`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  toggle()
+                }}
+                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
+              >
+                {open ? '▾' : '▸'}
+              </button>
+            )}
+            {!(rowToggle && i === 0) && (
+              <span className="mr-0.5 inline-block w-2.5 sm:mr-1 sm:w-3" />
+            )}
+            <TeamLogo teamId={side.team} className="mr-1.5 align-middle sm:mr-2" />
             <span className={match.result?.winner === side.team ? 'font-semibold' : ''}>
               {name(side.team)}
             </span>
@@ -323,37 +364,41 @@ function MatchRows({ match, name }: { match: MarketMatch; name: (id: string) => 
           )}
         </tr>
       ))}
-      <PartsRow match={match} name={name} />
+      {reasons && open && (
+        <tr>
+          <td colSpan={6} className="pt-0.5 pb-2">
+            <span className="flex flex-wrap items-center gap-1">
+              {[...reasons.pros, ...reasons.cons].map((term) => (
+                <ReasonTag key={term.part} term={term} />
+              ))}
+            </span>
+          </td>
+        </tr>
+      )}
     </tbody>
   )
 }
 
-/** A pick's chance built up part by part, the part that made the pick in bold. */
-function PartsRow({ match, name }: { match: MarketMatch; name: (id: string) => ReactNode }) {
+/** The pick's reasons: parts that add 3+ points toward it, and parts that take 3+ away. */
+function matchReasons(match: MarketMatch): { pros: GapTerm[]; cons: GapTerm[] } | undefined {
   const { parts, pick, marketA } = match
-  if (!parts || pick === undefined || marketA === undefined) return null
-  const forPick = (pA: number) => (pick === match.teamA ? pA : 1 - pA)
+  if (!parts || pick === undefined || marketA === undefined) return undefined
+  const pickIsA = pick === match.teamA
+  const tags = reasonTags(gapTerms(parts, pickIsA, pickIsA ? marketA : 1 - marketA))
+  return tags.pros.length + tags.cons.length > 0 ? tags : undefined
+}
+
+const signedPoints = (value: number) =>
+  `${value > 0 ? '+' : '−'}${Math.abs(Math.round(value * 100))}`
+
+function ReasonTag({ term }: { term: GapTerm }) {
+  const pro = term.value > 0
   return (
-    <tr>
-      <td colSpan={6} className="num pb-1.5 text-xs text-ink-3">
-        <span className="text-ink-2">{name(pick)}:</span>{' '}
-        {/* Separators sit outside the no-wrap parts and keep to the part before them (a no-break
-            space before the dot), so a narrow screen breaks after a dot, never before one. */}
-        {GAP_LAYERS.map((layer, i) => (
-          <Fragment key={layer}>
-            {i > 0 && '\u00a0· '}
-            <span
-              className={`whitespace-nowrap ${layer === match.pickReason ? 'font-semibold text-ink' : ''}`}
-              title={REASON_LABEL[layer]}
-            >
-              {REASON_SHORT[layer]} {pct(forPick(parts[layer]))}
-            </span>
-          </Fragment>
-        ))}
-        {'\u00a0· '}
-        <span className="whitespace-nowrap">market {pct(forPick(marketA))}</span>
-      </td>
-    </tr>
+    <span
+      className={`num inline-block whitespace-nowrap rounded-sm px-1.5 py-0.5 text-xs border ${pro ? 'border-transparent bg-accent-soft text-ink' : 'border-rule text-ink-3'}`}
+    >
+      {pro ? WHY_FOR[term.part] : WHY_AGAINST[term.part]} {signedPoints(term.value)}
+    </span>
   )
 }
 
@@ -423,34 +468,6 @@ const SLIP_TITLE: Record<SlipView['kind'], string> = {
   safer: 'Value picks the model expects to win (High or Medium confidence), combined',
   riskier: 'Value picks with less chance but a better price: underdogs and Low confidence picks',
   extra: 'Value picks left over after the first two slips',
-}
-
-/** The stage's slip record by kind, when it has slips. */
-function SlipRecord({
-  record,
-}: {
-  record: Map<SlipView['kind'], { slips: number; won: number; lost: number; units: number }>
-}) {
-  if (record.size === 0) return null
-  return (
-    <p className="num flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-2">
-      {(['safer', 'riskier', 'extra'] as const).map((kind) => {
-        const t = record.get(kind)
-        if (!t) return null
-        const decided = t.won + t.lost
-        return (
-          <span key={kind}>
-            <span className="font-semibold text-ink">
-              {SLIP_LABEL[kind]}
-              {t.slips === 1 ? '' : 's'}
-            </span>{' '}
-            {t.slips}
-            {decided > 0 && ` · ${t.won} won · ${t.lost} lost · ${unitsText(t.units)} units`}
-          </span>
-        )
-      })}
-    </p>
-  )
 }
 
 /** A round's bet slips: picks, the model's chance that all win, combined odds and the result. */

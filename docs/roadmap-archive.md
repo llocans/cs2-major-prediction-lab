@@ -5,6 +5,14 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-03: Market odds page redone (user: too long, too many numbers, not intuitive). One line
+  says what a value pick is; the stage shows three big numbers (picks won–lost, units, slips won)
+  instead of the stats strip, the by-reason line, the slip split and the "How to read this" fold.
+  A tap on a picked match (▸) opens its reasons as tags with points: coloured for parts adding 3+
+  points toward the pick, strongest first, grey for parts taking 3+ away, worded the other way
+  round. Picked by the user from previews of placement (row under the match) and look (tags over a
+  list, bars or a sentence). A pick's reason is now the part that adds the most, not the first
+  layer that clears the edge.
 - 2026-12-03: Why the model differs from the market (user: the model should not follow the market;
   its disagreement is the point, so make the reasons visible and test them). Every saved prediction
   is split into parts, pre-event rating → this event's results → maps → news
