@@ -1,8 +1,10 @@
 # CS2 Major Prediction Lab
 
-**Live, self-scoring predictions for Counter-Strike 2 Majors.** Every match is simulated map by map,
-whole tournaments are run thousands of times, and every forecast is saved before the round starts and
-graded against what really happened, next to the betting market.
+**Live, self-scoring predictions for Counter-Strike 2 Majors.** 
+- Every match is simulated map by map
+- Whole tournaments are run thousands of times
+- Every forecast is saved before the round starts
+- Graded against what really happened, next to the betting market.
 
 [![check](https://github.com/llocans/cs2-major-prediction-lab/actions/workflows/check.yml/badge.svg)](https://github.com/llocans/cs2-major-prediction-lab/actions/workflows/check.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -10,7 +12,11 @@ graded against what really happened, next to the betting market.
 ![Node](https://img.shields.io/badge/Node-24-5fa04e)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 
+---
+
 ![Stage bracket with the model's win chance for every match and the real results](docs/images/stage.png)
+
+---
 
 <table>
   <tr>
@@ -23,18 +29,15 @@ graded against what really happened, next to the betting market.
   </tr>
 </table>
 
+<br><br>
 ## What it does
 
-- **Predicts every match and every stage** of a Major: win chances per match, chances to advance,
-  go 3-0 or 0-3, reach the playoffs and win the event.
-- **Runs itself during the event.** A GitHub Actions job checks for new results every 15 minutes,
-  updates the ratings, re-simulates and commits the new numbers.
-- **Keeps an honest record.** Forecasts are frozen before each round and scored afterwards (Brier
-  score, upsets, how often the favourite won) against a coin flip and the betting market. Old forecasts
-  can never be edited; CI blocks it.
-- **Lets you play what-if.** Click a match on the site to force a winner and watch the whole bracket's
-  odds change; a Pick'Em page builds your own picks.
+- **Predicts every match and every stage of a Major**
+- **Runs itself during the event.**
+- **Keeps an honest record.**
+- **Lets you play what-if.**
 
+<br><br>
 ## How it works
 
 ```mermaid
@@ -59,6 +62,7 @@ Human judgment (a stand-in, a visa problem) can only enter through one file,
 [`modifiers.json`](data/model/modifiers.json), where every entry is capped, sourced and expires.
 Full spec: [`docs/model.md`](docs/model.md).
 
+<br><br>
 ## Engineering highlights
 
 - **Pure engine, side effects at the edges.** `engine/` has no file, network or UI access, so the same
@@ -79,6 +83,7 @@ Full spec: [`docs/model.md`](docs/model.md).
   cloud routines for research and weekly checkups. The agents follow the same rules and pull requests
   as the code ([`CLAUDE.md`](CLAUDE.md), [`docs/automation.md`](docs/automation.md)).
 
+<br><br>
 ## Tech stack
 
 | Area       | Tools                                                                    |
@@ -90,6 +95,7 @@ Full spec: [`docs/model.md`](docs/model.md).
 | Automation | GitHub Actions poller, Claude Code skills, agents and scheduled routines |
 | Sources    | Liquipedia MediaWiki API, Valve Regional Standings and Major rulebook    |
 
+<br><br>
 ## Run it locally
 
 Needs Node.js 24 or later.
@@ -114,6 +120,7 @@ Every script, its arguments and what it writes: [`docs/scripts.md`](docs/scripts
 Liquipedia need a contact address: copy `.env.example` to `.env` and fill in `LIQUIPEDIA_CONTACT`.
 Market odds are optional and need a free OddsPapi key (`ODDSPAPI_KEY`).
 
+<br><br>
 ## Repository layout
 
 | Path                | Contents                                                                     |
@@ -131,21 +138,14 @@ every result. A new event is set up by the `new-event` skill
 ([`.claude/skills/new-event/SKILL.md`](.claude/skills/new-event/SKILL.md)). What is planned next:
 [`docs/roadmap.md`](docs/roadmap.md).
 
-## Current limitations
-
-- The site runs locally; it is not hosted anywhere yet.
-- Ratings are tuned on reasoning; backtests on past Majors are still to come.
-- The Bo5 grand-final veto is assumed from earlier PGL events until PGL publishes the Singapore one.
-- Pre-match bookmaker odds are read by hand (the bookmaker's terms forbid bots); closing lines come
-  automatically from OddsPapi. Bookmaker odds are a benchmark only and never feed the model.
-- The team, matchup and odds-over-time pages are placeholders.
-
+<br><br>
 ## Contributing
 
 Conventional commits, small and focused. Code, docs and model changes go through a pull request with
 `npm run check` passing, merged as one squashed commit; data updates from scripts go straight to `main`
 after checks. Files in `docs/core/` change only on a `core/*` branch.
 
+<br><br>
 ## Sources and licence
 
 Match data from [Liquipedia](https://liquipedia.net/counterstrike/) (CC BY-SA 3.0, through its API
