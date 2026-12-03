@@ -1002,6 +1002,32 @@
         "retrievedAt": "2026-12-03"
       },
       "observedAt": "2026-12-03T10:45:11.385Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "navi",
+      "pA": 0.5507,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476353",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-03"
+      },
+      "observedAt": "2026-12-03T11:22:04.858Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "aurora",
+      "teamB": "nip",
+      "pA": 0.5646,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476349",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-03"
+      },
+      "observedAt": "2026-12-03T13:38:33.389Z"
     }
   ]
 }
