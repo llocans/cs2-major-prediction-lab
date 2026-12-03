@@ -1,161 +1,159 @@
 # CS2 Major Prediction Lab
 
-Probabilistic predictions for Counter-Strike 2 Majors. Team ratings and map strengths are built from
-public match data, each match is simulated map by map through the event's real veto, and whole stages
-are run as a Monte Carlo. Predictions are saved before every round and scored afterwards, so the track
-record is honest and visible.
+**Live, self-scoring predictions for Counter-Strike 2 Majors.** 
+- Every match is simulated map by map
+- Whole tournaments are run thousands of times
+- Every forecast is saved before the round starts
+- Graded against what really happened, next to the betting market.
 
-The site is a static React app that reads the data in this repository. The current event and its latest
-odds are in [`data/events/<event>/status.md`](data/events/), which the scripts regenerate after every
-result.
+[![check](https://github.com/llocans/cs2-major-prediction-lab/actions/workflows/check.yml/badge.svg)](https://github.com/llocans/cs2-major-prediction-lab/actions/workflows/check.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![React](https://img.shields.io/badge/React-19-61dafb)
+![Node](https://img.shields.io/badge/Node-24-5fa04e)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 
-## How a prediction is made
+---
 
-1. **Ratings.** Each team starts from a prior derived from Valve's Regional Standings (VRS) and carries
-   an uncertainty. Teams with little tier-1 history start with a wider one, which pulls their odds
-   toward 50%.
-2. **Map strengths.** Per-map offsets from recent map results, shrunk toward the team's overall rate
-   when samples are small.
-3. **Veto.** Each match follows the event's pick/ban procedure from its config; teams ban weak maps and
-   pick strong ones, with some randomness.
-4. **Simulation.** The rest of the stage is played out thousands of times with seeded randomness,
-   following Valve's Swiss pairing rules. Outputs include advance, 3-0 and 0-3 odds per team and a win
-   probability per match. Each run then continues through the remaining stages and the playoffs, which
-   gives every team's odds of reaching the playoffs and winning the event.
-5. **Updates.** Every real result updates the ratings, and the stage is re-simulated from the actual
-   standings.
-6. **Scoring.** Each round's saved snapshot is compared with what happened: Brier score, calibration,
-   upsets, and how often the favourite won, against a coin-flip baseline.
+![Stage bracket with the model's win chance for every match and the real results](docs/images/stage.png)
 
-Human judgment (a roster change, a stand-in, visa problems) enters only through
-[`data/model/modifiers.json`](data/model/modifiers.json): every entry is capped in size, sourced, and
-has an expiry date. Nothing else adjusts a prediction by hand.
+---
 
-The full specification is in [`docs/model.md`](docs/model.md) and the principles behind it in
-[`docs/core/model-principles.md`](docs/core/model-principles.md).
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/market-odds.png" alt="Model against the betting market, with value picks"></td>
+    <td width="50%"><img src="docs/images/track-record.png" alt="Track record: every saved prediction scored after the match"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Market odds</b>: model vs bookmakers, value picks and their results</td>
+    <td align="center"><b>Track record</b>: every saved forecast, scored after the match</td>
+  </tr>
+</table>
 
-## Getting started
+<br><br>
+## What it does
 
-Requires Node.js 24 or later (scripts are TypeScript run directly by Node, without a build step).
+- **Predicts every match and every stage of a Major**
+- **Runs itself during the event.**
+- **Keeps an honest record.**
+- **Lets you play what-if.**
+
+<br><br>
+## How it works
+
+```mermaid
+flowchart LR
+    A["Liquipedia API<br/>Valve standings"] -->|scripts| B[("data/<br/>JSON + Markdown<br/>in git")]
+    B --> C["engine/<br/>pure TypeScript"]
+    C -->|Monte Carlo| D["site/<br/>React, Web Worker"]
+    E["GitHub Actions<br/>every 15 min"] -->|new results| B
+```
+
+1. **Ratings.** Each team gets a Glicko-style rating and an uncertainty, starting from Valve's
+   Regional Standings. Teams with little top-level history get a wider uncertainty.
+2. **Map strengths.** Per-map strengths come from recent map results, weighted by age, opponent and
+   LAN vs online, and shrunk toward the team average when the sample is small.
+3. **Veto.** Each match follows the event's real pick/ban order: teams ban their weak maps and pick
+   strong ones.
+4. **Simulation.** The rest of the tournament is played thousands of times with Valve's Swiss pairing
+   rules, then the playoff bracket.
+5. **Updates and scoring.** Each real result updates the ratings; each finished round is scored.
+
+Human judgment (a stand-in, a visa problem) can only enter through one file,
+[`modifiers.json`](data/model/modifiers.json), where every entry is capped, sourced and expires.
+Full spec: [`docs/model.md`](docs/model.md).
+
+<br><br>
+## Engineering highlights
+
+- **Pure engine, side effects at the edges.** `engine/` has no file, network or UI access, so the same
+  code runs in Node scripts, in tests and in the browser (in a Web Worker). Seeded randomness makes
+  every simulation reproducible.
+- **Git as the database.** All data is plain JSON and Markdown, validated with Zod schemas at every
+  boundary. The commit history is the audit log; a guard in CI rejects any change that edits a saved
+  forecast or removes a real result.
+- **Formats in config, not code.** Stages, Bo1/Bo3 rules, map pool and veto order live in each
+  event's `config.json`, each value with a source, so the next Major is a new folder, not new code.
+- **Tested and measured.** Strict TypeScript (no `any`), Biome, and Vitest unit and end-to-end tests.
+  Every UI change is measured in Chromium with Playwright at three widths in light and dark mode
+  (contrast, overflow, cut-off text, overlaps) before it can merge.
+- **No invented numbers.** Every fact and derived number carries a source and a date
+  ([`docs/sources.md`](docs/sources.md)).
+- **Built with AI agents, under rules.** Developed with Claude Code: project skills for recurring jobs
+  (logging results, researching teams, reviewing a stage), read-only reviewer agents, and scheduled
+  cloud routines for research and weekly checkups. The agents follow the same rules and pull requests
+  as the code ([`CLAUDE.md`](CLAUDE.md), [`docs/automation.md`](docs/automation.md)).
+
+<br><br>
+## Tech stack
+
+| Area       | Tools                                                                    |
+| ---------- | ------------------------------------------------------------------------ |
+| Language   | TypeScript (strict), run directly by Node 24, no build step for scripts  |
+| Site       | React 19, Vite, Tailwind CSS v4, static build with hash routing          |
+| Data       | JSON + Markdown in git, Zod schemas                                      |
+| Quality    | Vitest, Biome, Playwright UI audit, GitHub Actions on every pull request |
+| Automation | GitHub Actions poller, Claude Code skills, agents and scheduled routines |
+| Sources    | Liquipedia MediaWiki API, Valve Regional Standings and Major rulebook    |
+
+<br><br>
+## Run it locally
+
+Needs Node.js 24 or later.
 
 ```bash
 npm ci
 npm run dev        # site at http://localhost:5173
 ```
 
-Other commands:
+Viewing the site and running simulations need no keys. Main commands:
 
-| Command                                    | What it does                                       |
-| ------------------------------------------ | -------------------------------------------------- |
-| `npm run check`                            | Typecheck, lint and tests                          |
-| `npm run coverage`                         | Tests with a coverage report (in `coverage/`)      |
-| `npm run validate`                         | Validate every data file against its schema        |
-| `npm run build`                            | Build the static site into `dist/`                 |
-| `npm run ui-audit`                         | Measure every page in Chromium (desktop + mobile, light + dark); needs `npx playwright install chromium` once |
-| `node scripts/simulate.ts <event> <stage>` | Print the current odds for a stage or the playoffs (`--model <version>` for another model version) |
-| `node scripts/replay-stage.ts <event> <stage> [version ...]` | Replay a stage's saved rounds with each model version and score them |
-| `node scripts/backtest.ts [--series] [--v04]` | Score rating-build variants on past maps or whole series between history teams |
-| `node scripts/log-odds.ts <event> <stage> <round> ...` | Log a round's bookmaker odds (margin removed) for the Market odds page |
-| `node scripts/gap-parts.ts <event>` | Split saved predictions into their parts (pre-event rating, results, maps, news) for the Market odds page |
+| Command                                    | What it does                                                         |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| `npm run check`                            | Typecheck, lint and tests                                            |
+| `npm run validate`                         | Validate every data file against its schema                          |
+| `npm run build`                            | Build the static site into `dist/`                                   |
+| `npm run ui-audit`                         | Measure every page in Chromium (`npx playwright install chromium` once) |
+| `node scripts/simulate.ts <event> <stage>` | Print the current odds for a stage or the playoffs                   |
+| `node scripts/readme-screenshots.ts`       | Refresh the screenshots above (`docs/images/`)                       |
 
-Scripts that fetch from Liquipedia need a contact address for the API User-Agent. Copy `.env.example`
-to `.env` and fill in `LIQUIPEDIA_CONTACT`. Market odds (a benchmark, never a model input) are optional:
-with a free OddsPapi key in `ODDSPAPI_KEY` and the ids from `scripts/research/oddspapi-setup.ts` in the
-event config, the poller adds each match's closing line. Viewing the site and running simulations need
-nothing.
+Every script, its arguments and what it writes: [`docs/scripts.md`](docs/scripts.md). Scripts that call
+Liquipedia need a contact address: copy `.env.example` to `.env` and fill in `LIQUIPEDIA_CONTACT`.
+Market odds are optional and need a free OddsPapi key (`ODDSPAPI_KEY`).
 
+<br><br>
 ## Repository layout
 
-| Path                | Contents                                                                       |
-| ------------------- | ------------------------------------------------------------------------------ |
-| `engine/`           | Pure TypeScript: Swiss pairing, playoffs, veto, ratings, simulation, scoring   |
-| `scripts/`          | Everything with side effects: fetching, logging results, snapshots, validation |
-| `site/`             | React + Vite + Tailwind static site; runs the engine in a Web Worker           |
-| `data/schemas/`     | Zod schemas for every data file                                                |
-| `data/teams/`       | Team registry (IDs, aliases, dated rosters) and one research note per team     |
-| `data/ratings/`     | Current ratings and their history, one set per way of rating teams             |
-| `data/model/`       | Model parameters and judgment modifiers                                        |
-| `data/events/<id>/` | Event config, teams, real results, announced Swiss draws, round snapshots, market and bookmaker odds, accuracy, generated status |
-| `docs/`             | Rules, model spec, sources, automation, changelog, roadmap                     |
+| Path                | Contents                                                                     |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `engine/`           | Pure TypeScript: Swiss pairing, playoffs, veto, ratings, simulation, scoring |
+| `scripts/`          | Everything with side effects: fetching, logging results, snapshots           |
+| `site/`             | React static site                                                            |
+| `data/events/<id>/` | Event config, teams, real results, saved forecasts, market odds, accuracy    |
+| `data/teams/`       | Team registry (dated rosters) and one research note per team                 |
+| `data/model/`       | Model parameters and judgment modifiers                                      |
+| `docs/`             | Rules, model spec, sources, automation, roadmap                              |
 
-The engine never touches files, the network or the UI; scripts and the site are the only places with
-side effects. Data is plain JSON and Markdown validated at every boundary, so the repository itself is
-the database and its history is the audit log.
+Current event status: each event's `status.md` in [`data/events/`](data/events/), regenerated after
+every result. A new event is set up by the `new-event` skill
+([`.claude/skills/new-event/SKILL.md`](.claude/skills/new-event/SKILL.md)). What is planned next:
+[`docs/roadmap.md`](docs/roadmap.md).
 
-## Data rules
-
-- **No invented numbers.** Every fact and derived number carries a source and a date.
-- **Real results only** in `results.json`. Snapshots are never edited after they are saved.
-- **What-if results** set in the site (forced winners) live only in the page URL, so they
-  can be shared as a link and never write to the data.
-- **Bookmaker odds** on the Market odds page are committed as margin-free percentages only; the
-  bookmaker's own decimal odds stay in a git-ignored local file and are never published. The model never reads them; its value picks there follow a fixed rule set per stage in the event config
-  (`marketRule`: a minimum edge over the market, so a pick can be the underdog; a later change never
-  rewrites a finished stage's record), scored in won, lost and units at the margin-free odds. From
-  Stage 2 the picks are also combined into bet slips (a safer and a riskier one per round), frozen in
-  `slips.json` when the odds are read; real payouts show only on the computer that holds the local
-  odds.
-- **Pick'Em picks** made on the site's Pick'Em page stay in the viewer's browser (local storage) and
-  never write to the data.
-
-## Automation
-
-While a stage is running, a GitHub Actions workflow (`.github/workflows/poll.yml`) checks Liquipedia
-every 15 minutes, around the clock. New results are logged, ratings updated, the stage re-simulated, the next round's snapshot
-saved, and advancing teams seeded into the next stage. Each run commits only data and a changelog line
-to `main`. Research refreshes, stage reviews and a weekly data and docs checkup run as scheduled Claude Code
-tasks. A guard (`.github/workflows/guard.yml` on pull requests and pushes, and the poller before each
-commit) flags any change that edits or removes a saved snapshot or removes a logged result.
-
-Details, schedules and the local fallback are in [`docs/automation.md`](docs/automation.md); every
-automatic change is logged in [`docs/changelog.md`](docs/changelog.md).
-
-## Adding an event
-
-Formats live in config, not code. A new event is a folder under `data/events/<id>/` with `config.json`
-(map pool, veto procedures and stages: format, dates, Bo1/Bo3 rules, each with a source) and
-`teams.json` (the participating teams and their seeds). The `new-event` Claude skill
-([`.claude/skills/new-event/SKILL.md`](.claude/skills/new-event/SKILL.md)) sets it up end to end: rules
-and config from sources, team research by script, starting ratings, the poller's months, the first
-snapshot, docs and routines. The poller picks the event by its stage dates; a test fails until the
-cron in `.github/workflows/poll.yml` covers the event's months. The rules each config value encodes
-are documented with sources in [`docs/rules.md`](docs/rules.md).
-
-## Current limitations
-
-- The Bo5 grand-final veto is assumed from earlier PGL events until PGL publishes the Singapore one.
-- Pre-match odds for value picks are read by hand (CSGOEmpire, before a round when someone has
-  time; its terms forbid automated reading). Closing lines come automatically from OddsPapi
-  (Pinnacle); the earliest matches keep the OddsPortal closing line read by hand. The site shows the
-  pre-match odds where logged, otherwise the closing line, and labels which kind it is.
-- Ratings are tuned on reasoning, not yet on backtests of past Majors.
-- Picks from Stage 1 rounds 1-4 show no reasons on the Market odds page: those predictions came from
-  code since changed and cannot be rebuilt exactly.
-- The team, matchup and odds-over-time pages are placeholders.
-- The site runs locally; it is not hosted anywhere yet.
-
-What is planned next is in [`docs/roadmap.md`](docs/roadmap.md).
-
+<br><br>
 ## Contributing
 
-Conventional commits, small and focused. Data updates from scripts go straight to `main` after checks;
-code, docs and model parameter changes go through a pull request with `npm run check` passing, merged
-as one squashed commit. Files in `docs/core/` change only on a `core/*` branch.
+Conventional commits, small and focused. Code, docs and model changes go through a pull request with
+`npm run check` passing, merged as one squashed commit; data updates from scripts go straight to `main`
+after checks. Files in `docs/core/` change only on a `core/*` branch.
 
+<br><br>
 ## Sources and licence
 
-Match data comes from [Liquipedia](https://liquipedia.net/counterstrike/) (CC BY-SA 3.0), used through
-its API within the published rate limits, and Valve's
+Match data from [Liquipedia](https://liquipedia.net/counterstrike/) (CC BY-SA 3.0, through its API
+within the rate limits) and Valve's
 [Regional Standings](https://github.com/ValveSoftware/counter-strike_regional_standings) and
-[Major rulebook](https://github.com/ValveSoftware/counter-strike_rules_and_regs). Every source used is
-listed in [`docs/sources.md`](docs/sources.md) and cited next to the facts it supports.
+[Major rulebook](https://github.com/ValveSoftware/counter-strike_rules_and_regs).
 
-Not affiliated with Valve, PGL, Liquipedia or any team.
-
-Code is released under the [MIT licence](LICENSE). The data in `data/` is released under
-[CC BY-SA 4.0](data/LICENSE.md), as required by the share-alike terms of the Liquipedia content it
-adapts.
-
-Team logos in `site/public/logos/` are trademarks of their teams, taken from Liquipedia's team
-templates (`scripts/research/team-logos.ts`) and shown only to identify the teams. Neither licence
-above covers them.
+Code: [MIT](LICENSE). Data in `data/`: [CC BY-SA 4.0](data/LICENSE.md), as Liquipedia's share-alike
+terms require. Team logos in `site/public/logos/` are their teams' trademarks, shown only to identify
+the teams, and covered by neither licence. Not affiliated with Valve, PGL, Liquipedia or any team.
+Predictions are model output, not betting advice.
