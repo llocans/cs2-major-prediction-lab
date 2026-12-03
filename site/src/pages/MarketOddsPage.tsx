@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import type { MarketRule } from '../../../data/schemas/event-config.ts'
 import { GAP_LAYERS, type GapLayer } from '../../../engine/gap-parts.ts'
 import {
@@ -180,13 +180,17 @@ function ReasonRecord({ byReason }: { byReason: ReadonlyArray<{ reason: GapLayer
   )
 }
 
+/** Joins tally parts so a line breaks only after a dot: "2 won" or "3 to play" stay whole. */
+const joinParts = (parts: readonly string[]) =>
+  parts.map((part) => part.replaceAll(' ', '\u00a0')).join('\u00a0· ')
+
 function tallyText(t: Tally): string {
   if (t.picks === 0) return 'no picks'
   const parts = [`${t.picks} ${t.picks === 1 ? 'pick' : 'picks'}`]
   if (t.won + t.lost > 0) parts.push(`${t.won} won`, `${t.lost} lost`)
   if (t.pending > 0 && t.won + t.lost > 0) parts.push(`${t.pending} to play`)
   if (t.won + t.lost > 0) parts.push(`${unitsText(t.units)} units`)
-  return parts.join(' · ')
+  return joinParts(parts)
 }
 
 function RoundSection(props: {
@@ -325,18 +329,21 @@ function PartsRow({ match, name }: { match: MarketMatch; name: (id: string) => R
     <tr>
       <td colSpan={6} className="num pb-1.5 text-xs text-ink-3">
         <span className="text-ink-2">{name(pick)}:</span>{' '}
+        {/* Separators sit outside the no-wrap parts and keep to the part before them (a no-break
+            space before the dot), so a narrow screen breaks after a dot, never before one. */}
         {GAP_LAYERS.map((layer, i) => (
-          <span key={layer} className="whitespace-nowrap">
-            {i > 0 && ' · '}
+          <Fragment key={layer}>
+            {i > 0 && '\u00a0· '}
             <span
-              className={layer === match.pickReason ? 'font-semibold text-ink' : ''}
+              className={`whitespace-nowrap ${layer === match.pickReason ? 'font-semibold text-ink' : ''}`}
               title={REASON_LABEL[layer]}
             >
               {REASON_SHORT[layer]} {pct(forPick(parts[layer]))}
             </span>
-          </span>
+          </Fragment>
         ))}
-        <span className="whitespace-nowrap"> · market {pct(forPick(marketA))}</span>
+        {'\u00a0· '}
+        <span className="whitespace-nowrap">market {pct(forPick(marketA))}</span>
       </td>
     </tr>
   )
