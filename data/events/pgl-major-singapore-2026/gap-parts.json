@@ -729,6 +729,118 @@
         "news": 0.7052419966062288
       },
       "computedAt": "2026-12-03T10:20:49.916Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "furia",
+      "teamB": "1win",
+      "chances": {
+        "rating": 0.8483107136252478,
+        "results": 0.8008753782987638,
+        "maps": 0.8146534029804545,
+        "news": 0.8146534029804545
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "fut",
+      "teamB": "spirit",
+      "chances": {
+        "rating": 0.3625896864135299,
+        "results": 0.46162240690742823,
+        "maps": 0.46573657447879485,
+        "news": 0.46573657447879485
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "g2",
+      "teamB": "legacy",
+      "chances": {
+        "rating": 0.5363725492113764,
+        "results": 0.6089347607010701,
+        "maps": 0.6702766996434898,
+        "news": 0.6878558715228629
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "navi",
+      "teamB": "vitality",
+      "chances": {
+        "rating": 0.2286947023538416,
+        "results": 0.2728459154440207,
+        "maps": 0.26746009869165355,
+        "news": 0.26746009869165355
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "mouz",
+      "teamB": "nemiga",
+      "chances": {
+        "rating": 0.8357870812331823,
+        "results": 0.7827542458552766,
+        "maps": 0.7849668548018445,
+        "news": 0.7849668548018445
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "falcons",
+      "teamB": "nip",
+      "chances": {
+        "rating": 0.7542053247773205,
+        "results": 0.6151237993600809,
+        "maps": 0.5927611949547297,
+        "news": 0.5927611949547297
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "aurora",
+      "teamB": "100-thieves",
+      "chances": {
+        "rating": 0.8028564964989918,
+        "results": 0.6882715706020156,
+        "maps": 0.6703282724016159,
+        "news": 0.6703282724016159
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "astralis",
+      "teamB": "betboom",
+      "chances": {
+        "rating": 0.27689998622600603,
+        "results": 0.31787390473737354,
+        "maps": 0.29491358022482783,
+        "news": 0.2698875908916469
+      },
+      "computedAt": "2026-12-03T18:17:08.009Z"
     }
   ]
 }
