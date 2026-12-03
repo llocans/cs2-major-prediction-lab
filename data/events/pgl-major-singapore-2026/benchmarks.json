@@ -924,6 +924,32 @@
         "retrievedAt": "2026-12-02"
       },
       "observedAt": "2026-12-02T12:57:02.087Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "spirit",
+      "teamB": "nemiga",
+      "pA": 0.7633,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476354",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-03"
+      },
+      "observedAt": "2026-12-03T03:58:09.563Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "mouz",
+      "teamB": "100-thieves",
+      "pA": 0.7983,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476355",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-03"
+      },
+      "observedAt": "2026-12-03T04:01:14.762Z"
     }
   ]
 }

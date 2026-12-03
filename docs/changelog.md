@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-03 08:02 UTC · poll-liquipedia · market odds for 2 matches (OddsPapi closing line)
 - 2026-12-03 07:02 UTC · poll-liquipedia · logged 1 result(s) in stage-3; ratings updated; snapshot not-due
 - 2026-12-03 06:32 UTC · poll-liquipedia · logged 1 result(s) in stage-3; ratings updated; snapshot not-due
 - 2026-12-02 16:02 UTC · poll-liquipedia · market odds for 2 matches (OddsPapi closing line)
