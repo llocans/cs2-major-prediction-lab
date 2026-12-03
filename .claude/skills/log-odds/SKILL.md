@@ -36,7 +36,9 @@ only: the model never reads them.
    slip yet. A later reading of the same round pools every pick not in a slip yet again, including
    ones left out before (no value, over the limit). A pair already in a slip cannot be re-logged.
 5. Run `npm run validate`, then commit data straight to main:
-   `git add data/events/<id>/bookmaker-odds.json`, plus `data/events/<id>/slips.json` if it exists, and
+   `git add data/events/<id>/bookmaker-odds.json`, plus `data/events/<id>/slips.json` and
+   `data/events/<id>/gap-parts.json` if they changed (the script splits any new prediction into its
+   parts before building slips), and
    `git commit -m "data: <stage> round <n> bookmaker odds"`.
 6. Reply in two or three lines (the round's value picks and slips) and point to `#/market/<stage>`.
 

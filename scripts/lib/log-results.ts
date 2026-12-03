@@ -28,6 +28,7 @@ import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { loadEventData, loadPlayoffContext, loadStageContext } from './event-context.ts'
 import { readJson, repoPath, writeJson } from './files.ts'
+import { splitSnapshotsQuietly } from './gap-parts.ts'
 import { loadEventRatingSets, loadParams, loadStageVersions } from './model-versions.ts'
 import { loadRatings, ratingSetPaths, saveRatings } from './ratings-store.ts'
 import { savePlayoffSnapshot, saveRoundSnapshot, snapshotPath } from './snapshot.ts'
@@ -359,6 +360,8 @@ export function ensureRoundSnapshot(
     return existsSync(snapshotPath(eventId, stageId, round)) ? 'exists' : 'waiting'
   }
   const status = saveRoundSnapshot(context, prediction, options.lateSave).status
+  // Split the new prediction into its parts while its inputs are the current files.
+  if (status === 'saved') splitSnapshotsQuietly(eventId)
   for (const other of loadStageVersions(config, stageId).alongside) {
     const versionOptions = { version: other.version, ...(pageDraw ? { announced: pageDraw } : {}) }
     alongsideSnapshot(eventId, other.version, () =>

@@ -3,6 +3,7 @@ import { BookmakerOdds, LocalMarketOdds } from './bookmaker-odds.ts'
 import { EventDraw } from './draw.ts'
 import { EventConfig } from './event-config.ts'
 import { EventTeams } from './event-teams.ts'
+import { EventGapParts } from './gap-parts.ts'
 import { TeamMatchHistory } from './match-history.ts'
 import { ModelParams, Modifiers, Ratings } from './model.ts'
 import { EventResults } from './results.ts'
@@ -16,6 +17,7 @@ export * from './common.ts'
 export * from './draw.ts'
 export * from './event-config.ts'
 export * from './event-teams.ts'
+export * from './gap-parts.ts'
 export * from './match-history.ts'
 export * from './model.ts'
 export * from './results.ts'
@@ -34,6 +36,7 @@ const routes: Array<[RegExp, ZodType]> = [
   [/^data\/events\/[^/]+\/bookmaker-odds\.json$/, BookmakerOdds],
   [/^data\/events\/[^/]+\/local\/market-odds\.json$/, LocalMarketOdds],
   [/^data\/events\/[^/]+\/slips\.json$/, EventSlips],
+  [/^data\/events\/[^/]+\/gap-parts\.json$/, EventGapParts],
   [/^data\/events\/[^/]+\/snapshots\/[^/]+\.json$/, Snapshot],
   [/^data\/events\/[^/]+\/snapshots\/alongside\/[^/]+\/[^/]+\.json$/, Snapshot],
   [/^data\/teams\/registry\.json$/, TeamRegistry],

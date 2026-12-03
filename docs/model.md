@@ -231,6 +231,27 @@ The Bo5 grand-final veto is unverified for PGL Singapore (`veto.bo5.unverified`;
 - Reasons name the largest contributors: rating gap, the expected maps from the veto, active modifiers,
   and uncertainty.
 
+### Why the model differs from the market
+
+Every saved match prediction is split into parts (`engine/gap-parts.ts`), rebuilding the series
+chance for teamA layer by layer from the snapshot's own inputs:
+
+1. **rating:** the pre-event rating only (VRS, form, cold start; a named set's `prior.json`, the
+   default set's last `prior` build), every map offset 0, no modifiers;
+2. **results:** plus this event's results (the rating at prediction time);
+3. **maps:** plus the map offsets, so the veto and the maps it leads to count;
+4. **news:** plus the modifiers active that day. This is the full model.
+
+The rd is the one at prediction time in every layer, so only the means change. A pick's **reason**
+is the layer from which on the picked side stays at least `minEdge` above the market: a pick the
+rating alone makes is a different view of the teams' strength, a later part is a reason the market
+may have missed. `scripts/gap-parts.ts` stores the splits in `data/events/<id>/gap-parts.json`
+(the ratings saved at the snapshot's `ratingsAsOf`, the modifiers committed at its `createdAt`);
+the last layer must equal the snapshot's chance, else the round is left unsplit. Stage 1 rounds 1-4
+(v0.1.0) are: their chances came from code since changed. The Market odds page shows the parts
+under each pick and the stage's picks by reason; `score-stage.ts` scores them for `review-stage`.
+The model never reads market odds; this is scoring only.
+
 ## Scoring and retuning
 - `engine/track-record.ts` compares each round's snapshot with the results: hit or miss, upsets (the
   winner had under 40%), Brier per match and round, calibration, and pre-stage advance odds once the

@@ -5,6 +5,15 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-03: Why the model differs from the market (user: the model should not follow the market;
+  its disagreement is the point, so make the reasons visible and test them). Every saved prediction
+  is split into parts, pre-event rating → this event's results → maps → news
+  (`engine/gap-parts.ts`, `scripts/gap-parts.ts`, `gap-parts.json`), rebuilt from the snapshot's own
+  inputs and checked to equal its chance (Stage 1 rounds 1-4 cannot be: older code). Each pick on the
+  Market odds page shows its chance part by part with the part that made it in bold, the stage shows
+  picks by reason, and `score-stage.ts` adds a "value picks by reason" table for `review-stage`.
+  The poller splits each new snapshot; `log-odds.ts` splits before building slips. Step 3 (a pick
+  rule by reason) stays open in `docs/roadmap.md`.
 - 2026-12-02: Market odds automatic again. OddsPapi had re-listed PGL Singapore under tournament
   400014 (74 fixtures, Pinnacle price history for every match); our config pointed at 51216, which
   holds only 8 cancelled round 1 fixtures, so since 2026-11-24 closing lines were read from

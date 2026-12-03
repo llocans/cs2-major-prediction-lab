@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import type { MarketRule } from '../../../data/schemas/event-config.ts'
+import { GAP_LAYERS, type GapLayer } from '../../../engine/gap-parts.ts'
 import {
   type MarketMatch,
   type MarketRound,
@@ -18,6 +19,20 @@ const SKIP_LABEL: Record<SkipReason, string> = {
   'no-odds': 'no odds',
   'small-edge': 'small edge',
   'little-data': 'little data',
+}
+
+/** The parts of a prediction, in the order they are added (`engine/gap-parts.ts`). */
+const REASON_LABEL: Record<GapLayer, string> = {
+  rating: 'Rating before the event',
+  results: 'Results at this event',
+  maps: 'Maps',
+  news: 'News',
+}
+const REASON_SHORT: Record<GapLayer, string> = {
+  rating: 'rating',
+  results: '+ results',
+  maps: '+ maps',
+  news: '+ news',
 }
 
 const CONFIDENCE_ORDER: Record<MarketMatch['confidence'], number> = { high: 0, medium: 1, low: 2 }
@@ -52,7 +67,16 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
   // has odds).
   const records = stages.flatMap((s) =>
     s.marketRule
-      ? [stageMarketPicks(s.id, s.marketRule, event.snapshots, odds, event.results.matches)]
+      ? [
+          stageMarketPicks(
+            s.id,
+            s.marketRule,
+            event.snapshots,
+            odds,
+            event.results.matches,
+            event.gapParts,
+          ),
+        ]
       : [],
   )
   const latestWithOdds = [...records].reverse().find((r) => r.rounds.length > 0)
@@ -94,21 +118,36 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
             underdog: it is picked for the price, not because it is expected to win. Units is the
             profit from 1 unit on every pick at the market's margin-free odds.
           </p>
-          <dl className="num flex flex-wrap gap-x-6 gap-y-1 text-sm">
-            <Stat label="Picks" value={record.picks} />
-            <Stat label="Won" value={record.won} />
-            <Stat label="Lost" value={record.lost} />
-            <Stat label="To play" value={record.pending} />
-            {record.won + record.lost > 0 && <Stat label="Units" value={unitsText(record.units)} />}
-          </dl>
-          <SlipRecord
-            record={stageSlipRecord(
-              event,
-              record.stageId,
-              record.rounds.map((r) => r.round),
-            )}
-          />
+          {/* The stage's totals, then the same picks by reason and the slips: one group. */}
+          <div className="flex flex-col gap-2">
+            <dl className="num flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              <Stat label="Picks" value={record.picks} />
+              <Stat label="Won" value={record.won} />
+              <Stat label="Lost" value={record.lost} />
+              <Stat label="To play" value={record.pending} />
+              {record.won + record.lost > 0 && (
+                <Stat label="Units" value={unitsText(record.units)} />
+              )}
+            </dl>
+            <ReasonRecord byReason={record.byReason} />
+            <SlipRecord
+              record={stageSlipRecord(
+                event,
+                record.stageId,
+                record.rounds.map((r) => r.round),
+              )}
+            />
+          </div>
           <div className="flex max-w-4xl flex-col gap-3">
+            <details className="text-sm text-ink-2">
+              <summary className="cursor-pointer font-semibold text-ink">How to read this</summary>
+              <p className="mt-1 max-w-2xl">
+                Under each pick, the model's chance is built up part by part: the rating before the
+                event, then this event's results, the maps and the news. The part in bold is the one
+                that put the pick over the line. A pick only the rating makes is a different view of
+                the teams' strength; a later part is a reason the market may have missed.
+              </p>
+            </details>
             {[...record.rounds].reverse().map((round, i) => (
               <RoundSection
                 key={round.round}
@@ -135,13 +174,31 @@ function Stat({ label, value }: { label: string; value: number | string }) {
   )
 }
 
+/** The stage's picks by the part of the model that made them. */
+function ReasonRecord({ byReason }: { byReason: ReadonlyArray<{ reason: GapLayer } & Tally> }) {
+  if (byReason.length === 0) return null
+  return (
+    <p className="num flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-2">
+      {byReason.map((t) => (
+        <span key={t.reason}>
+          <span className="font-semibold text-ink">{REASON_LABEL[t.reason]}</span> {tallyText(t)}
+        </span>
+      ))}
+    </p>
+  )
+}
+
+/** Joins tally parts so a line breaks only after a dot: "2 won" or "3 to play" stay whole. */
+const joinParts = (parts: readonly string[]) =>
+  parts.map((part) => part.replaceAll(' ', '\u00a0')).join('\u00a0· ')
+
 function tallyText(t: Tally): string {
   if (t.picks === 0) return 'no picks'
   const parts = [`${t.picks} ${t.picks === 1 ? 'pick' : 'picks'}`]
   if (t.won + t.lost > 0) parts.push(`${t.won} won`, `${t.lost} lost`)
   if (t.pending > 0 && t.won + t.lost > 0) parts.push(`${t.pending} to play`)
   if (t.won + t.lost > 0) parts.push(`${unitsText(t.units)} units`)
-  return parts.join(' · ')
+  return joinParts(parts)
 }
 
 function RoundSection(props: {
@@ -266,7 +323,37 @@ function MatchRows({ match, name }: { match: MarketMatch; name: (id: string) => 
           )}
         </tr>
       ))}
+      <PartsRow match={match} name={name} />
     </tbody>
+  )
+}
+
+/** A pick's chance built up part by part, the part that made the pick in bold. */
+function PartsRow({ match, name }: { match: MarketMatch; name: (id: string) => ReactNode }) {
+  const { parts, pick, marketA } = match
+  if (!parts || pick === undefined || marketA === undefined) return null
+  const forPick = (pA: number) => (pick === match.teamA ? pA : 1 - pA)
+  return (
+    <tr>
+      <td colSpan={6} className="num pb-1.5 text-xs text-ink-3">
+        <span className="text-ink-2">{name(pick)}:</span>{' '}
+        {/* Separators sit outside the no-wrap parts and keep to the part before them (a no-break
+            space before the dot), so a narrow screen breaks after a dot, never before one. */}
+        {GAP_LAYERS.map((layer, i) => (
+          <Fragment key={layer}>
+            {i > 0 && '\u00a0· '}
+            <span
+              className={`whitespace-nowrap ${layer === match.pickReason ? 'font-semibold text-ink' : ''}`}
+              title={REASON_LABEL[layer]}
+            >
+              {REASON_SHORT[layer]} {pct(forPick(parts[layer]))}
+            </span>
+          </Fragment>
+        ))}
+        {'\u00a0· '}
+        <span className="whitespace-nowrap">market {pct(forPick(marketA))}</span>
+      </td>
+    </tr>
   )
 }
 

@@ -167,22 +167,18 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   keeps moving toward the model's picks, the model knows something the market learns later; if it
   moves away, the "edge" is only disagreement. Add the closing odds and the move per pick to the
   Market odds page and the `review-stage` scoring. Scoring only: no prediction changes.
-- **Why the model differs from the market (user, 2026-12-03; replaces the 2026-12-01 idea "shrink
-  toward the market").** The model is not meant to follow the market: a value pick is worth taking
-  because the model has its own reason to see a match differently. The work is to make those
-  reasons visible and test them, not to blend them away. Today the model has few reasons: the
-  rating gap, the likely maps and modifiers. In Stage 3 round 1 every pick was a favourite 7-15 pp
-  above the market, the gap came almost only from the rating, and 3 of the 4 safer legs lost
-  (model Brier 0.312 against the market's 0.254 on 8 matches). Round 2 repeats it (FURIA 80% against
-  57.5%, Aurora 71% against 55%). Steps:
-  1. Split each pick's gap into its parts (rating, maps, each modifier, in pp: re-run the match
-     with maps off and modifiers off) and show the split on the Market odds page.
-  2. Score picks per main reason at each `review-stage`, together with closing-line value (above),
-     to see which reasons hold up and which are only disagreement.
-  3. If a reason does not hold up (for example the rating gap alone), the pick rule asks for a
-     reason that does. A pick-rule change: score it on all logged rounds first
-     (`build-slips.ts --replay`); it starts with the next event at the earliest (the rule is fixed
-     per stage, `docs/model.md`).
+- **Pick rule by reason (user, 2026-12-03).** The model is not meant to follow the market: a value
+  pick is worth taking because the model has its own reason to see a match differently. Each pick
+  now shows which part of the model made it (rating before the event, this event's results, maps,
+  news; archive, Done 2026-12-03), and `score-stage.ts` scores picks by that part. Open: if a part
+  does not hold up over Stage 3 and the playoffs, the pick rule asks for one that does (for example
+  no picks made by the pre-event rating alone). First numbers (`score-stage.ts`, 2026-12-03, Stage 3
+  round 2 under way; Stage 1 rounds 1-4 cannot be split, see `docs/model.md`): in Stages 2-3, 18
+  of 23 played picks came from the pre-event rating alone and won 8 (model expected 10.7, market
+  8.7, +0.2 units: Stage 2 +3.6, Stage 3 −3.4); results, maps and news made 5 (2 won). A
+  pick-rule change: score it on all logged rounds first (`build-slips.ts --replay`); it starts with
+  the next event at the earliest (the rule is fixed per stage, `docs/model.md`). Decide at the
+  playoffs review, with closing-line value (above) next to it.
 - **Bet slips: later steps.** Built 2026-11-27 (`docs/roadmap-archive.md`). Open: review the
   safer/riskier split again after Stage 3 (Stage 2, archive: 8 slips, too few to change it);
   per-slip notes on why a pick was left out.
