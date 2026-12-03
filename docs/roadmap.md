@@ -169,13 +169,14 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   Market odds page and the `review-stage` scoring. Scoring only: no prediction changes.
 - **Pick rule by reason (user, 2026-12-03).** The model is not meant to follow the market: a value
   pick is worth taking because the model has its own reason to see a match differently. Each pick
-  now shows which part of the model made it (rating before the event, this event's results, maps,
-  news; archive, Done 2026-12-03), and `score-stage.ts` scores picks by that part. Open: if a part
+  now shows its reasons (rating before the event, this event's results, maps, news; archive, Done
+  2026-12-03), and `score-stage.ts` scores picks by the part that adds the most. Open: if a part
   does not hold up over Stage 3 and the playoffs, the pick rule asks for one that does (for example
-  no picks made by the pre-event rating alone). First numbers (`score-stage.ts`, 2026-12-03, Stage 3
-  round 2 under way; Stage 1 rounds 1-4 cannot be split, see `docs/model.md`): in Stages 2-3, 18
-  of 23 played picks came from the pre-event rating alone and won 8 (model expected 10.7, market
-  8.7, +0.2 units: Stage 2 +3.6, Stage 3 −3.4); results, maps and news made 5 (2 won). A
+  no picks made mainly by the pre-event rating). First numbers (`score-stage.ts`, 2026-12-03, Stage 3
+  round 2 under way; Stage 1 rounds 1-4 cannot be split, see `docs/model.md`): in Stages 2-3 the
+  pre-event rating was the main reason for 19 of 25 played picks, which won 8 (model expected
+  11.4, market 9.3, −0.8 units: Stage 2 +3.6, Stage 3 −4.4); results or maps for 6 (3 won, +2.9
+  units). A
   pick-rule change: score it on all logged rounds first (`build-slips.ts --replay`); it starts with
   the next event at the earliest (the rule is fixed per stage, `docs/model.md`). Decide at the
   playoffs review, with closing-line value (above) next to it.

@@ -93,7 +93,7 @@ describe('stageMarketPicks', () => {
     expect(stage.units).toBeCloseTo(1 / 0.35 - 1)
   })
 
-  it('names the part of the model that made each pick and tallies picks by it', () => {
+  it("names each pick's main reason and tallies picks by it", () => {
     const split = (teamA: string, teamB: string, rating: number, news: number) => ({
       stageId: 's1',
       round: 1,

@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { VetoProcedure } from '../data/schemas/event-config.ts'
 import type { ModelParams, Modifier, Ratings } from '../data/schemas/model.ts'
-import { type GapChances, gapChances, pickReason } from './gap-parts.ts'
+import {
+  type GapChances,
+  type GapTerm,
+  gapChances,
+  gapTerms,
+  pickReason,
+  reasonTags,
+} from './gap-parts.ts'
 import { buildMatchModel } from './match-model.ts'
 import { seriesWinChance } from './series.ts'
 
@@ -123,28 +130,91 @@ describe('gapChances', () => {
   })
 })
 
-describe('pickReason', () => {
+describe('gapTerms', () => {
   const chances: GapChances = { rating: 0.6, results: 0.66, maps: 0.64, news: 0.7 }
 
-  it('names the layer from which the pick clears the edge for good', () => {
-    // Market 0.55: the rating alone clears 5 pp and every later layer stays clear.
-    expect(pickReason(chances, true, 0.55, 0.05)).toBe('rating')
-    // Market 0.58: the rating does not clear (2 pp), results does and the rest stay clear.
-    expect(pickReason(chances, true, 0.58, 0.05)).toBe('results')
-    // Market 0.6: results clears (6 pp), maps does not (4 pp), news does: news made the pick.
-    expect(pickReason(chances, true, 0.6, 0.05)).toBe('news')
+  it('splits the gap into parts that add up to model minus market', () => {
+    const terms = gapTerms(chances, true, 0.55)
+    expect(terms.map((t) => t.part)).toEqual(['rating', 'results', 'maps', 'news'])
+    const values = terms.map((t) => t.value)
+    for (const [got, want] of values.map((v, i) => [v, [0.05, 0.06, -0.02, 0.06][i]])) {
+      expect(got).toBeCloseTo(want ?? Number.NaN, 12)
+    }
+    expect(values.reduce((a, b) => a + b, 0)).toBeCloseTo(0.7 - 0.55, 12)
   })
 
   it('works for the second team', () => {
-    // teamB's chances are 0.4, 0.34, 0.36, 0.3. Against a market of 0.3 the full model has no
-    // edge at all: no pick, so no reason.
-    expect(pickReason(chances, false, 0.3, 0.05)).toBeUndefined()
-    expect(pickReason(chances, false, 0.2, 0.05)).toBe('rating')
+    // teamB's chances are 0.4, 0.34, 0.36, 0.3 against a market of 0.2.
+    const values = gapTerms(chances, false, 0.2).map((t) => t.value)
+    for (const [got, want] of values.map((v, i) => [v, [0.2, -0.06, 0.02, -0.06][i]])) {
+      expect(got).toBeCloseTo(want ?? Number.NaN, 12)
+    }
+  })
+})
+
+describe('reasonTags', () => {
+  const term = (part: GapTerm['part'], value: number): GapTerm => ({ part, value })
+
+  it('keeps parts of 3+ points, strongest first, and parts that take 3+ away', () => {
+    const tags = reasonTags([
+      term('rating', 0.05),
+      term('results', -0.1),
+      term('maps', 0.02),
+      term('news', 0.12),
+    ])
+    expect(tags.pros.map((t) => t.part)).toEqual(['news', 'rating'])
+    expect(tags.cons.map((t) => t.part)).toEqual(['results'])
   })
 
-  it('counts an edge that prints as 5.0 pp', () => {
+  it('counts a part that prints as 3 points', () => {
+    // 0.58 − 0.55 and 0.35 − 0.38 fall a hair short of ±0.03 in floating point.
+    const tags = reasonTags([
+      term('rating', 0.58 - 0.55),
+      term('results', 0.01),
+      term('maps', 0.35 - 0.38),
+      term('news', -0.029),
+    ])
+    expect(tags.pros.map((t) => t.part)).toEqual(['rating'])
+    expect(tags.cons.map((t) => t.part)).toEqual(['maps'])
+  })
+
+  it('still shows the strongest part when every part is small', () => {
+    const tags = reasonTags([
+      term('rating', 0.02),
+      term('results', 0.025),
+      term('maps', -0.029),
+      term('news', 0.01),
+    ])
+    expect(tags).toEqual({ pros: [term('results', 0.025)], cons: [] })
+  })
+
+  it('shows nothing toward a side no part favours', () => {
+    expect(reasonTags([term('rating', -0.01), term('news', -0.04)])).toEqual({
+      pros: [],
+      cons: [term('news', -0.04)],
+    })
+  })
+})
+
+describe('pickReason', () => {
+  const chances: GapChances = { rating: 0.6, results: 0.66, maps: 0.64, news: 0.7 }
+
+  it('names the part that adds the most to the gap', () => {
+    // Market 0.5: the rating adds 10 points, results 6, maps −2, news 6.
+    expect(pickReason(chances, true, 0.5)).toBe('rating')
+    // Market 0.58, news at 0.69: the rating adds 2, results 6, maps −2, news 5.
+    expect(pickReason({ ...chances, news: 0.69 }, true, 0.58)).toBe('results')
+    // Market 0.62: the rating takes 2 away, news adds the most among the rest.
+    expect(pickReason({ ...chances, news: 0.74 }, true, 0.62)).toBe('news')
+  })
+
+  it('works for the second team', () => {
+    expect(pickReason(chances, false, 0.2)).toBe('rating')
+  })
+
+  it('has no reason when no part adds anything', () => {
     expect(
-      pickReason({ rating: 0.55, results: 0.55, maps: 0.55, news: 0.55 }, true, 0.5, 0.05),
-    ).toBe('rating')
+      pickReason({ rating: 0.5, results: 0.48, maps: 0.48, news: 0.48 }, true, 0.5),
+    ).toBeUndefined()
   })
 })
