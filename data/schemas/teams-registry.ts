@@ -42,6 +42,8 @@ export const Team = z.object({
   logo: LogoFiles.optional(),
   /** Short team name used in Liquipedia's TeamOpponent template (e.g. "tl" for Liquid). */
   liquipedia: z.string().optional(),
+  /** Other names Liquipedia pages use for the same team (e.g. "betboom" next to "bb team"). */
+  liquipediaAliases: z.array(z.string().min(1)).optional(),
   /** Title of the team's Liquipedia page (MediaWiki API), once resolved. */
   liquipediaPage: z.string().optional(),
   /** Team name as written in Valve's VRS standings files. */

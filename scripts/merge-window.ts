@@ -14,6 +14,7 @@
 import { EventConfig, TeamRegistry } from '../data/schemas/index.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { getPage } from './lib/liquipedia.ts'
+import { liquipediaTeamIds } from './lib/liquipedia-teams.ts'
 import { type ListedMatch, mergeWindow, SOON_MINUTES, stagesNear } from './lib/merge-window.ts'
 import { parseBracketMatches, parseSwissMatches } from './lib/wikitext.ts'
 
@@ -32,9 +33,7 @@ const config = readJson(repoPath('data/events', eventId, 'config.json'), EventCo
 const stages = stagesNear(config.stages, now)
 // The page's short names (`100t`) as team ids where the registry knows them.
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
-const byLiquipedia = new Map(
-  registry.teams.flatMap((t) => (t.liquipedia ? [[t.liquipedia.toLowerCase(), t.id]] : [])),
-)
+const byLiquipedia = liquipediaTeamIds(registry)
 const team = (name: string) => byLiquipedia.get(name.toLowerCase()) ?? name
 const matches: ListedMatch[] = []
 for (const stage of stages) {
