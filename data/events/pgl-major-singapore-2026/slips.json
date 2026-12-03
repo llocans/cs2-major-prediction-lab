@@ -294,6 +294,61 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "builtAt": "2026-12-03T18:51:15Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "1win",
+              "pick": "furia",
+              "chance": 0.8147
+            },
+            {
+              "teamA": "navi",
+              "teamB": "vitality",
+              "pick": "vitality",
+              "chance": 0.7325
+            },
+            {
+              "teamA": "astralis",
+              "teamB": "betboom",
+              "pick": "betboom",
+              "chance": 0.7301
+            },
+            {
+              "teamA": "g2",
+              "teamB": "legacy",
+              "pick": "g2",
+              "chance": 0.6879
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "aurora",
+              "teamB": "100-thieves",
+              "pick": "aurora",
+              "chance": 0.6703
+            },
+            {
+              "teamA": "falcons",
+              "teamB": "nip",
+              "pick": "nip",
+              "chance": 0.4072
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
