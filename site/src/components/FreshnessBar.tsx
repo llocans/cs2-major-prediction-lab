@@ -58,7 +58,15 @@ export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt }: Props) {
         <span className={`font-display text-base font-bold uppercase tracking-wider ${style.word}`}>
           {status.label}
         </span>
-        <span className="text-ink-2">{detail}</span>
+        <span className="text-ink-2">
+          {detail}
+          {!lockedAt && status.followUp && (
+            <>
+              <br />
+              {status.followUp}
+            </>
+          )}
+        </span>
       </p>
     </div>
   )
