@@ -112,13 +112,6 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
           {record.rule.note && (
             <p className="max-w-2xl text-sm font-semibold text-ink">{record.rule.note}</p>
           )}
-          <div>
-            <p className="text-base">
-              <span className="font-semibold">Value pick:</span> the team the model rates at least{' '}
-              {Math.round(record.rule.minEdge * 100)} points higher than the betting market.
-            </p>
-            <p className="mt-0.5 text-sm text-ink-3">Can be the underdog: it's about the price.</p>
-          </div>
           <StageSummary
             won={record.won}
             lost={record.lost}
@@ -149,7 +142,7 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
   )
 }
 
-/** The stage in three numbers: picks won and lost, units, slips won. */
+/** The stage as a scoreboard: picks won and lost, units, slips won. */
 function StageSummary(props: {
   won: number
   lost: number
@@ -157,36 +150,70 @@ function StageSummary(props: {
   units: number
   slips: Map<SlipView['kind'], { slips: number; won: number; lost: number }>
 }) {
+  const { won, lost, pending, units } = props
   const slips = [...props.slips.values()].reduce(
     (t, s) => ({ slips: t.slips + s.slips, won: t.won + s.won, lost: t.lost + s.lost }),
     { slips: 0, won: 0, lost: 0 },
   )
   const slipsDecided = slips.won + slips.lost
   const slipsPending = slips.slips - slipsDecided
-  const decided = props.won + props.lost > 0
+  const decided = won + lost
+  // Units: profit from staking 1 on every played pick at the market's fair price; the return is
+  // that profit over the stakes.
+  const roi = decided > 0 ? units / decided : 0
+  const roiPoints = Math.round(roi * 100)
   return (
-    <div className="grid max-w-xl grid-cols-3 gap-2">
-      <BigStat
-        value={`${props.won}–${props.lost}`}
-        label="picks won–lost"
-        note={props.pending > 0 ? `${props.pending} to play` : undefined}
+    <div className="flex max-w-xl divide-x divide-rule border-y border-rule py-3">
+      <Score
+        label="Picks"
+        value={
+          <>
+            <span className="text-win">{won}</span>
+            <span className="mx-1.5 text-ink-3">–</span>
+            <span className="text-loss">{lost}</span>
+          </>
+        }
+        note={pending > 0 ? `${pending} to play` : 'won – lost'}
       />
-      <BigStat value={decided ? unitsText(props.units) : '–'} label="units" />
-      <BigStat
-        value={slipsDecided > 0 ? `${slips.won} of ${slipsDecided}` : '–'}
-        label="slips won"
-        note={slipsPending > 0 ? `${slipsPending} to play` : undefined}
+      <Score
+        label="Units"
+        value={decided > 0 ? unitsText(units) : '–'}
+        note={
+          decided > 0 && (
+            <span
+              className={roiPoints < 0 ? 'text-loss' : roiPoints > 0 ? 'text-win' : ''}
+              title="Profit over what was staked, 1 on every pick"
+            >
+              {roiPoints > 0 ? '+' : roiPoints < 0 ? '−' : ''}
+              {Math.abs(roiPoints)}% return
+            </span>
+          )
+        }
+      />
+      <Score
+        label="Slips"
+        value={slipsDecided > 0 ? `${slips.won}/${slipsDecided}` : '–'}
+        note={
+          slips.slips === 0
+            ? 'none'
+            : slipsPending > 0
+              ? `${slipsDecided > 0 ? 'won · ' : ''}${slipsPending} to play`
+              : 'won'
+        }
       />
     </div>
   )
 }
 
-function BigStat(props: { value: string; label: string; note?: string }) {
+/** One scoreboard cell: label above, number, short note. */
+function Score(props: { label: string; value: ReactNode; note?: ReactNode }) {
   return (
-    <div className="rounded-md bg-paper-2 px-3 py-2">
-      <p className="num font-display text-3xl font-bold">{props.value}</p>
-      <p className="text-xs text-ink-2">{props.label}</p>
-      {props.note && <p className="text-xs text-ink-3">{props.note}</p>}
+    <div className="flex flex-1 flex-col items-center px-2 text-center">
+      <span className="font-display text-xs font-semibold uppercase tracking-wider text-ink-3">
+        {props.label}
+      </span>
+      <span className="num mt-1 font-display text-4xl font-bold leading-none">{props.value}</span>
+      {props.note && <span className="num mt-1 text-xs text-ink-3">{props.note}</span>}
     </div>
   )
 }
@@ -459,9 +486,9 @@ function ConfidenceCell({ confidence }: { confidence: MarketMatch['confidence'] 
 }
 
 const SLIP_LABEL: Record<SlipView['kind'], string> = {
-  safer: 'Safer slip',
-  riskier: 'Riskier slip',
-  extra: 'Extra slip',
+  safer: 'Safer',
+  riskier: 'Risky',
+  extra: 'Extra',
 }
 
 const SLIP_TITLE: Record<SlipView['kind'], string> = {
@@ -472,10 +499,14 @@ const SLIP_TITLE: Record<SlipView['kind'], string> = {
 
 /** A round's bet slips: picks, the model's chance that all win, combined odds and the result. */
 function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => ReactNode }) {
+  const oddsTitle =
+    slips.odds === 'real'
+      ? "Combined odds: the picks' odds multiplied"
+      : "Combined odds: the picks' margin-free odds multiplied (real payouts are a little lower)"
   return (
-    <div className="mt-4">
+    <div className="mt-5">
       <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-ink-2">
-        Bet slips
+        Bet slip combos
       </h4>
       {slips.noSlip ? (
         <p className="mt-1 text-sm text-ink-3">No slip this round: {slips.noSlip}.</p>
@@ -483,68 +514,78 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
         <ul className="mt-1">
           {slips.slips.map((slip) => (
             <li
-              key={`${slip.kind}-${slip.legs.map((l) => l.pick).join('-')}`}
-              className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 border-b border-rule py-2 text-sm"
+              key={slipKey(slip)}
+              className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-rule py-3 text-sm last:border-b-0"
             >
-              <span className="w-full shrink-0 font-semibold sm:w-28" title={SLIP_TITLE[slip.kind]}>
-                {SLIP_LABEL[slip.kind]}
-                {slip.legs.length === 1 && (
-                  <span className="ml-1 text-xs font-normal text-ink-3">one pick</span>
-                )}
+              <span className="w-full shrink-0 sm:w-20" title={SLIP_TITLE[slip.kind]}>
+                <SlipKind slip={slip} />
               </span>
               {/* flex-auto, not flex-1: sized by its names, so on a narrow screen the numbers
                   wrap to their own line instead of squeezing the picks under them. */}
               <span className="min-w-0 flex-auto">
-                {slip.legs.map((leg, i) => {
-                  const winner = slip.winners[i]
-                  const style =
-                    winner === undefined
-                      ? 'text-accent'
-                      : winner === leg.pick
-                        ? 'text-win'
-                        : 'text-loss line-through'
-                  return (
-                    <span key={leg.pick}>
-                      {i > 0 && <span className="text-ink-3"> + </span>}
-                      <span className={style}>{name(leg.pick)}</span>
-                    </span>
-                  )
-                })}
+                {slip.legs.map((leg, i) => (
+                  <span key={leg.pick}>
+                    {i > 0 && <span className="mx-1 text-ink-3">+</span>}
+                    <span className={legStyle(slip, i)}>{name(leg.pick)}</span>
+                  </span>
+                ))}
               </span>
               {/* One group, so the numbers wrap together and line up from slip to slip. */}
-              <span className="num ml-auto flex gap-x-4 whitespace-nowrap">
+              <span className="num flex w-full justify-between gap-x-5 whitespace-nowrap sm:ml-auto sm:w-auto sm:justify-start">
                 <span
-                  className="w-24 text-right text-ink-2"
+                  className="text-ink-2 sm:w-24 sm:text-right"
                   title="The model's chance that every pick wins"
                 >
                   all win {pct(slip.outcome.chanceAll)}
                 </span>
-                <span
-                  className="w-24 text-right text-ink-2"
-                  title="Combined odds: the picks' odds multiplied"
-                >
+                <span className="text-ink-2 sm:w-20 sm:text-right" title={oddsTitle}>
                   {slip.outcome.odds !== undefined && `odds ${slip.outcome.odds.toFixed(2)}`}
                 </span>
-                <span className="w-24 text-right">
-                  {slip.outcome.status === 'pending' ? (
-                    <span className="text-ink-3">to play</span>
-                  ) : (
-                    <span className={slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}>
-                      {slip.outcome.status === 'won' ? 'won' : 'lost'}
-                      {slip.outcome.units !== undefined && ` ${unitsText(slip.outcome.units)}`}
-                    </span>
-                  )}
+                <span className="text-right sm:w-24">
+                  <SlipResult slip={slip} />
                 </span>
               </span>
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-1 text-xs text-ink-3">
-        {slips.odds === 'real'
-          ? 'Odds as the bookmaker listed them (shown on this computer only).'
-          : 'Margin-free odds; real payouts are a little lower.'}
-      </p>
     </div>
+  )
+}
+
+const slipKey = (slip: SlipView) => `${slip.kind}-${slip.legs.map((l) => l.pick).join('-')}`
+
+/** A leg's colour: accent while to play, then won or lost (crossed out). */
+function legStyle(slip: SlipView, i: number): string {
+  const winner = slip.winners[i]
+  const pick = slip.legs[i]?.pick
+  return winner === undefined
+    ? 'text-accent'
+    : winner === pick
+      ? 'text-win'
+      : 'text-loss line-through'
+}
+
+/** "SAFER" in small caps, with "one pick" when the slip has a single leg. */
+function SlipKind({ slip }: { slip: SlipView }) {
+  return (
+    <span className="font-display text-xs font-semibold uppercase tracking-wider text-ink">
+      {SLIP_LABEL[slip.kind]}
+      {slip.legs.length === 1 && (
+        <span className="ml-1 font-sans font-normal normal-case tracking-normal text-ink-3">
+          one pick
+        </span>
+      )}
+    </span>
+  )
+}
+
+function SlipResult({ slip }: { slip: SlipView }) {
+  if (slip.outcome.status === 'pending') return <span className="text-ink-3">to play</span>
+  return (
+    <span className={slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}>
+      {slip.outcome.status === 'won' ? 'won' : 'lost'}
+      {slip.outcome.units !== undefined && ` ${unitsText(slip.outcome.units)}`}
+    </span>
   )
 }
