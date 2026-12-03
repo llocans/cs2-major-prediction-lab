@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T10:47:04.041Z",
-  "reason": "log-result stage-3-r2-betboom-legacy",
+  "asOf": "2026-12-03T11:17:04.398Z",
+  "reason": "log-result stage-3-r2-1win-falcons",
   "teams": {
     "nip": {
       "rating": 1573.2,
@@ -1011,8 +1011,8 @@
       ]
     },
     "1win": {
-      "rating": 1593.6,
-      "rd": 53.8,
+      "rating": 1611,
+      "rd": 52.6,
       "maps": {
         "dust2": {
           "offset": 1.8,
@@ -1020,14 +1020,14 @@
           "n": 24
         },
         "anubis": {
-          "offset": 25.9,
-          "rd": 56.6,
-          "n": 12
+          "offset": 28.1,
+          "rd": 55.4,
+          "n": 13
         },
         "mirage": {
-          "offset": 25.4,
-          "rd": 56.6,
-          "n": 12
+          "offset": 27.6,
+          "rd": 55.4,
+          "n": 13
         },
         "inferno": {
           "offset": 5.5,
@@ -1594,8 +1594,8 @@
       ]
     },
     "falcons": {
-      "rating": 1662.1,
-      "rd": 57.8,
+      "rating": 1642,
+      "rd": 56.3,
       "maps": {
         "dust2": {
           "offset": -0.6,
@@ -1608,14 +1608,14 @@
           "n": 10
         },
         "anubis": {
-          "offset": 19,
-          "rd": 59,
-          "n": 10
+          "offset": 16.3,
+          "rd": 57.8,
+          "n": 11
         },
         "mirage": {
-          "offset": -9.2,
-          "rd": 52.4,
-          "n": 16
+          "offset": -11.4,
+          "rd": 51.5,
+          "n": 17
         },
         "inferno": {
           "offset": -10.4,
@@ -1778,6 +1778,7 @@
     "stage-3-r2-nemiga-spirit",
     "stage-3-r2-100-thieves-mouz",
     "stage-3-r2-fut-g2",
-    "stage-3-r2-betboom-legacy"
+    "stage-3-r2-betboom-legacy",
+    "stage-3-r2-1win-falcons"
   ]
 }
