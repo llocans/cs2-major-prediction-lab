@@ -25,6 +25,7 @@ import type { SwissMatch } from '../engine/swiss/types.ts'
 import { advanceStage, isSwissStageFinished } from './lib/advance.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
 import { type ConvertOptions, readBracketPage, UnknownMapError } from './lib/liquipedia-results.ts'
+import { liquipediaTeamIds } from './lib/liquipedia-teams.ts'
 import { ensureRoundSnapshot, logResults } from './lib/log-results.ts'
 import { enterTempCopy, resetEventProgress } from './lib/temp-copy.ts'
 
@@ -150,12 +151,13 @@ const page = (slots: Slot[]) =>
         `|${s.key}={{Match|opponent1={{TeamOpponent|${liquipedia(s.a)}}}|opponent2={{TeamOpponent|${liquipedia(s.b)}}}|finished=true\n${Array.from({ length: s.slots }, (_, k) => mapText(k, s)).join('\n')}\n}}`,
     )
     .join('\n')}\n}}`
+const teamIds = liquipediaTeamIds(registry)
 const convert: ConvertOptions = {
   stageId: playoffs.id,
   resolveTeam: (name) => {
-    const team = registry.teams.find((t) => t.liquipedia?.toLowerCase() === name)
-    if (!team) throw new Error(`unknown team ${name}`)
-    return team.id
+    const id = teamIds.get(name.toLowerCase())
+    if (!id) throw new Error(`unknown team ${name}`)
+    return id
   },
   resolveMap: (name) => {
     const map = config.mapPool.find((m) => m.name === name)

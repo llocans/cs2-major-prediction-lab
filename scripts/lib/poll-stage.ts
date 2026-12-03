@@ -9,6 +9,7 @@ import { type AdvanceOutcome, advanceStage } from './advance.ts'
 import { saveDraw } from './draw-store.ts'
 import { loadStageContext } from './event-context.ts'
 import { type ConvertOptions, readStagePage, UnknownMapError } from './liquipedia-results.ts'
+import { liquipediaTeamIds } from './liquipedia-teams.ts'
 import { ensureRoundSnapshot, type LogOutcome, logResults } from './log-results.ts'
 
 /** Liquipedia names → our IDs, through registry.json and the event's map pool. */
@@ -18,16 +19,16 @@ export function convertOptions(
   stageId: string,
   source: MatchResult['source'],
 ): ConvertOptions {
-  const teamByLiquipedia = new Map(
-    registry.teams.filter((t) => t.liquipedia).map((t) => [t.liquipedia?.toLowerCase(), t.id]),
-  )
+  const teamByLiquipedia = liquipediaTeamIds(registry)
   const mapByName = new Map(config.mapPool.map((map) => [map.name.toLowerCase(), map.id]))
   return {
     stageId,
     resolveTeam: (name) => {
       const id = teamByLiquipedia.get(name.toLowerCase())
       if (!id)
-        throw new Error(`Liquipedia team "${name}" has no "liquipedia" entry in registry.json`)
+        throw new Error(
+          `Liquipedia team "${name}" is not a "liquipedia" name or "liquipediaAliases" entry in registry.json`,
+        )
       return id
     },
     resolveMap: (name) => {
