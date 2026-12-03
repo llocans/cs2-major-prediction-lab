@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-03: README rewritten for public readers (user): short pitch, dark-mode screenshots
+  (`scripts/readme-screenshots.ts` refreshes them into `docs/images/`), a Mermaid data-flow diagram,
+  engineering highlights and tech stack; long rule text moved out to the docs it links.
 - 2026-12-03: Market odds page, second pass (user, picked from previews). The value pick line is
   gone; the stage numbers are a scoreboard (Picks 3 – 5 with won in green and lost in red, Units
   with the return over the stakes in green or red, Slips won), centred between thin rules, no

@@ -74,6 +74,8 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   none (`docs/automation.md`)
 - `pull-latest.ts` → the Mac's local sync: fast-forwards main to what the poller pushed and mirrors
   the cloud run status into `.cache/sync-status.json` (run by launchd, `install-launchd.ts pull`)
+- `readme-screenshots.ts [--no-build]` → `docs/images/*.png` (the README's screenshots: builds the
+  site, dark theme, 1440x900; re-run after a visible site change)
 - `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (`CLAUDE.md`, "Commands")
 - `build-swiss-fixtures.ts` / `build-playoff-fixtures.ts` → replay fixtures of past Majors for the
   engine tests (`engine/swiss/fixtures/`, `engine/playoffs/fixtures/`) from Liquipedia (cached)
