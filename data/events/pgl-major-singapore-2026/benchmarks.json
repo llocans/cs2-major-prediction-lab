@@ -950,6 +950,19 @@
         "retrievedAt": "2026-12-03"
       },
       "observedAt": "2026-12-03T04:01:14.762Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "fut",
+      "teamB": "g2",
+      "pA": 0.6037,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476352",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-03"
+      },
+      "observedAt": "2026-12-03T06:31:15.484Z"
     }
   ]
 }
