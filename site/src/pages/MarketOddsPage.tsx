@@ -118,28 +118,36 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
             underdog: it is picked for the price, not because it is expected to win. Units is the
             profit from 1 unit on every pick at the market's margin-free odds.
           </p>
-          <p className="max-w-2xl text-sm text-ink-2">
-            Under each pick, the model's chance is built up part by part: the rating before the
-            event, then this event's results, the maps and the news. The part in bold is the one
-            that put the pick over the line. A pick only the rating makes is a different view of the
-            teams' strength; a later part is a reason the market may have missed.
-          </p>
-          <dl className="num flex flex-wrap gap-x-6 gap-y-1 text-sm">
-            <Stat label="Picks" value={record.picks} />
-            <Stat label="Won" value={record.won} />
-            <Stat label="Lost" value={record.lost} />
-            <Stat label="To play" value={record.pending} />
-            {record.won + record.lost > 0 && <Stat label="Units" value={unitsText(record.units)} />}
-          </dl>
-          <ReasonRecord byReason={record.byReason} />
-          <SlipRecord
-            record={stageSlipRecord(
-              event,
-              record.stageId,
-              record.rounds.map((r) => r.round),
-            )}
-          />
+          {/* The stage's totals, then the same picks by reason and the slips: one group. */}
+          <div className="flex flex-col gap-2">
+            <dl className="num flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              <Stat label="Picks" value={record.picks} />
+              <Stat label="Won" value={record.won} />
+              <Stat label="Lost" value={record.lost} />
+              <Stat label="To play" value={record.pending} />
+              {record.won + record.lost > 0 && (
+                <Stat label="Units" value={unitsText(record.units)} />
+              )}
+            </dl>
+            <ReasonRecord byReason={record.byReason} />
+            <SlipRecord
+              record={stageSlipRecord(
+                event,
+                record.stageId,
+                record.rounds.map((r) => r.round),
+              )}
+            />
+          </div>
           <div className="flex max-w-4xl flex-col gap-3">
+            <details className="text-sm text-ink-2">
+              <summary className="cursor-pointer font-semibold text-ink">How to read this</summary>
+              <p className="mt-1 max-w-2xl">
+                Under each pick, the model's chance is built up part by part: the rating before the
+                event, then this event's results, the maps and the news. The part in bold is the one
+                that put the pick over the line. A pick only the rating makes is a different view of
+                the teams' strength; a later part is a reason the market may have missed.
+              </p>
+            </details>
             {[...record.rounds].reverse().map((round, i) => (
               <RoundSection
                 key={round.round}
