@@ -28,7 +28,8 @@ Hierarchy comes from type size, weight, spacing and alignment, not from boxes an
 
 - Colors: `paper`, `paper-2` (subtle fill), `ink`, `ink-2` (secondary), `ink-3` (muted), `rule` (lines),
   `accent`, `accent-ink` (text on accent), `win`, `loss` (muted, used sparingly for W/L marks, the model's pick marks, the Swiss bracket's winner/loser
-  connectors and its Advanced/Eliminated boxes, and the up/down change of a chance since round 1),
+  connectors and its Advanced/Eliminated boxes, the up/down change of a chance since round 1, and
+  on the Market odds scoreboard the won/lost numbers of the picks record and the sign of the return),
   `win-soft`, `loss-soft` (win/loss mixed into `paper`; only the fill of the Swiss bracket's
   Advanced/Eliminated boxes).
 - Fonts: a condensed sans for headings and numbers, a neutral sans for text, both self-hosted or
