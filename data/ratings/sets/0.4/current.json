@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T07:02:04.631Z",
-  "reason": "log-result stage-3-r2-100-thieves-mouz",
+  "asOf": "2026-12-03T08:47:03.800Z",
+  "reason": "log-result stage-3-r2-fut-g2",
   "teams": {
     "nip": {
       "rating": 1555.7,
@@ -852,8 +852,8 @@
       ]
     },
     "fut": {
-      "rating": 1688.9,
-      "rd": 55.9,
+      "rating": 1708.6,
+      "rd": 54.6,
       "maps": {
         "nuke": {
           "offset": -5.5,
@@ -861,9 +861,9 @@
           "n": 8
         },
         "mirage": {
-          "offset": -39.8,
-          "rd": 65.3,
-          "n": 6
+          "offset": -36.5,
+          "rd": 63.6,
+          "n": 7
         },
         "cache": {
           "offset": 42.2,
@@ -876,9 +876,9 @@
           "n": 6
         },
         "dust2": {
-          "offset": 10.2,
-          "rd": 62,
-          "n": 8
+          "offset": 13.1,
+          "rd": 60.5,
+          "n": 9
         },
         "anubis": {
           "offset": 32.5,
@@ -958,8 +958,8 @@
       ]
     },
     "g2": {
-      "rating": 1633.3,
-      "rd": 55.1,
+      "rating": 1614.1,
+      "rd": 53.8,
       "maps": {
         "anubis": {
           "offset": -9.3,
@@ -967,14 +967,14 @@
           "n": 6
         },
         "mirage": {
-          "offset": 19.8,
-          "rd": 59.1,
-          "n": 10
+          "offset": 17.2,
+          "rd": 57.8,
+          "n": 11
         },
         "dust2": {
-          "offset": 13.1,
-          "rd": 55.4,
-          "n": 13
+          "offset": 10.8,
+          "rd": 54.3,
+          "n": 14
         },
         "ancient": {
           "offset": 53.4,
@@ -1776,6 +1776,7 @@
     "stage-3-r1-1win-aurora",
     "stage-3-r1-furia-nip",
     "stage-3-r2-nemiga-spirit",
-    "stage-3-r2-100-thieves-mouz"
+    "stage-3-r2-100-thieves-mouz",
+    "stage-3-r2-fut-g2"
   ]
 }
