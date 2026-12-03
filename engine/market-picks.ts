@@ -1,9 +1,11 @@
 import type { BookmakerOdds } from '../data/schemas/bookmaker-odds.ts'
 import type { MatchFormat } from '../data/schemas/common.ts'
 import type { MarketRule } from '../data/schemas/event-config.ts'
+import type { EventGapParts } from '../data/schemas/gap-parts.ts'
 import type { MatchResult } from '../data/schemas/results.ts'
 import type { Confidence, Snapshot } from '../data/schemas/snapshot.ts'
 import { LITTLE_DATA_NOTE } from './explain.ts'
+import { GAP_LAYERS, type GapChances, type GapLayer, pickReason } from './gap-parts.ts'
 
 /**
  * The model's picks against one bookmaker's prices: back a side when the model gives it at least
@@ -44,6 +46,10 @@ export interface MarketMatch {
   skip?: SkipReason
   /** Winner and score from the winner's side: rounds for one map, maps for a series. */
   result?: { winner: string; score: string }
+  /** The model's chance for teamA layer by layer (`engine/gap-parts.ts`), when it was split. */
+  parts?: GapChances
+  /** The part of the model that made the pick (`pickReason`), when the prediction was split. */
+  pickReason?: GapLayer
   /** Set once a picked match is played. */
   pickWon?: boolean
   /**
@@ -74,11 +80,27 @@ export interface MarketStage extends Tally {
   stageId: string
   rule: MarketRule
   rounds: MarketRound[]
+  /** Picks by the part of the model that made them; picks whose prediction was not split are left out. */
+  byReason: Array<{ reason: GapLayer } & Tally>
 }
 
 type OddsEntry = BookmakerOdds['entries'][number]
+type GapEntry = EventGapParts['entries'][number]
 
 const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
+
+/**
+ * One price per match: every entry of `preferred` (odds read before the round), plus the
+ * `fallback` entries (closing lines) for matches `preferred` does not have. The Market odds page
+ * and the stage scoring use the same prices.
+ */
+export function displayOdds<
+  T extends { stageId: string; round?: number; teamA: string; teamB: string },
+>(preferred: readonly T[], fallback: readonly T[]): T[] {
+  const key = (o: T) => `${o.stageId}|${o.round}|${pairKey(o.teamA, o.teamB)}`
+  const have = new Set(preferred.map(key))
+  return [...preferred, ...fallback.filter((o) => o.round !== undefined && !have.has(key(o)))]
+}
 
 function seriesScore(result: MatchResult): string {
   const winnerIsA = result.winner === result.teamA
@@ -110,6 +132,8 @@ export function stageMarketPicks(
   snapshots: readonly Snapshot[],
   odds: readonly OddsEntry[],
   results: readonly MatchResult[],
+  /** Split predictions (`gap-parts.json`), to say which part of the model made each pick. */
+  gapParts: readonly GapEntry[] = [],
 ): MarketStage {
   const stageOdds = odds.filter((o) => o.stageId === stageId)
   const rounds = snapshots
@@ -124,6 +148,14 @@ export function stageMarketPicks(
         const result = results.find(
           (r) => r.stageId === stageId && r.round === round && pairKey(r.teamA, r.teamB) === key,
         )
+        const split = gapParts.find(
+          (g) =>
+            g.stageId === stageId &&
+            g.round === round &&
+            g.modelVersion === snapshot.modelVersion &&
+            g.teamA === prediction.teamA &&
+            g.teamB === prediction.teamB,
+        )
         const littleData = prediction.reason.includes(LITTLE_DATA_NOTE)
         const match: MarketMatch = {
           teamA: prediction.teamA,
@@ -134,6 +166,7 @@ export function stageMarketPicks(
           confidence: littleData ? 'low' : prediction.confidence,
           reason: prediction.reason,
           modelA: prediction.pA,
+          ...(split ? { parts: split.chances } : {}),
           ...(result ? { result: { winner: result.winner, score: seriesScore(result) } } : {}),
         }
         if (!entry) return { ...match, skip: 'no-odds' }
@@ -147,12 +180,14 @@ export function stageMarketPicks(
         // A small tolerance so an edge that prints as 5.0 pp counts as 5 pp.
         if (edge.value < rule.minEdge - 1e-9) return { ...priced, skip: 'small-edge' }
         if (littleData && rule.skipLittleData) return { ...priced, skip: 'little-data' }
-        if (!result) return { ...priced, pick: edge.team }
+        const pickIsA = edge.team === prediction.teamA
+        const marketPick = pickIsA ? marketA : 1 - marketA
+        const reason = split && pickReason(split.chances, pickIsA, marketPick, rule.minEdge)
+        const picked = { ...priced, pick: edge.team, ...(reason ? { pickReason: reason } : {}) }
+        if (!result) return picked
         const pickWon = result.winner === edge.team
-        const marketPick = edge.team === prediction.teamA ? marketA : 1 - marketA
         return {
-          ...priced,
-          pick: edge.team,
+          ...picked,
           pickWon,
           units: pickWon ? 1 / marketPick - 1 : -1,
         }
@@ -169,5 +204,10 @@ export function stageMarketPicks(
         ...tally(matches),
       }
     })
-  return { stageId, rule, rounds, ...tally(rounds.flatMap((r) => r.matches)) }
+  const all = rounds.flatMap((r) => r.matches)
+  const byReason = GAP_LAYERS.map((reason) => ({
+    reason,
+    ...tally(all.filter((m) => m.pickReason === reason)),
+  })).filter((t) => t.picks > 0)
+  return { stageId, rule, rounds, ...tally(all), byReason }
 }

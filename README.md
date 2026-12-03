@@ -56,6 +56,7 @@ Other commands:
 | `node scripts/replay-stage.ts <event> <stage> [version ...]` | Replay a stage's saved rounds with each model version and score them |
 | `node scripts/backtest.ts [--series] [--v04]` | Score rating-build variants on past maps or whole series between history teams |
 | `node scripts/log-odds.ts <event> <stage> <round> ...` | Log a round's bookmaker odds (margin removed) for the Market odds page |
+| `node scripts/gap-parts.ts <event>` | Split saved predictions into their parts (pre-event rating, results, maps, news) for the Market odds page |
 
 Scripts that fetch from Liquipedia need a contact address for the API User-Agent. Copy `.env.example`
 to `.env` and fill in `LIQUIPEDIA_CONTACT`. Market odds (a benchmark, never a model input) are optional:
@@ -128,6 +129,8 @@ are documented with sources in [`docs/rules.md`](docs/rules.md).
   (Pinnacle); the earliest matches keep the OddsPortal closing line read by hand. The site shows the
   pre-match odds where logged, otherwise the closing line, and labels which kind it is.
 - Ratings are tuned on reasoning, not yet on backtests of past Majors.
+- Picks from Stage 1 rounds 1-4 show no parts on the Market odds page: those predictions came from
+  code since changed and cannot be rebuilt exactly.
 - The team, matchup and odds-over-time pages are placeholders.
 - The site runs locally; it is not hosted anywhere yet.
 

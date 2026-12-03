@@ -93,6 +93,50 @@ describe('stageMarketPicks', () => {
     expect(stage.units).toBeCloseTo(1 / 0.35 - 1)
   })
 
+  it('names the part of the model that made each pick and tallies picks by it', () => {
+    const split = (teamA: string, teamB: string, rating: number, news: number) => ({
+      stageId: 's1',
+      round: 1,
+      modelVersion: 't',
+      teamA,
+      teamB,
+      chances: { rating, results: rating, maps: rating, news },
+      computedAt: '2026-11-24T00:00:00Z',
+    })
+    const stage = stageMarketPicks(
+      's1',
+      RULE,
+      [
+        snapshot(1, [
+          ['a', 'b', 0.7],
+          ['c', 'd', 0.7],
+          ['e', 'f', 0.7],
+        ]),
+      ],
+      [odds(1, 'a', 'b', 0.6), odds(1, 'c', 'd', 0.6), odds(1, 'e', 'f', 0.6)],
+      [result(1, 'a', 'b', [[13, 6]]), result(1, 'c', 'd', [[6, 13]])],
+      // a-b: the rating alone is 70%; c-d: 55% until the news; e-f: not split.
+      [split('a', 'b', 0.7, 0.7), split('c', 'd', 0.55, 0.7)],
+    )
+    const [ab, cd, ef] = stage.rounds[0]?.matches ?? []
+    expect(ab?.pickReason).toBe('rating')
+    expect(ab?.parts?.rating).toBe(0.7)
+    expect(cd?.pickReason).toBe('news')
+    expect(ef?.pick).toBe('e')
+    expect(ef?.pickReason).toBeUndefined()
+    expect(stage.byReason).toEqual([
+      {
+        reason: 'rating',
+        picks: 1,
+        won: 1,
+        lost: 0,
+        pending: 0,
+        units: expect.closeTo(1 / 0.6 - 1),
+      },
+      { reason: 'news', picks: 1, won: 0, lost: 1, pending: 0, units: -1 },
+    ])
+  })
+
   it('reads odds logged with the teams in the other order', () => {
     const stage = stageMarketPicks(
       's1',

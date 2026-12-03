@@ -44,7 +44,7 @@ Each check inside a run:
   playoffs: the Bracket template, once Stage 3 has advanced its 8 teams), log new results,
   update every rating set the event uses, re-simulate, store the current round's draw once the page lists all of it
   (`draw.json`), save the next-round snapshot (round 2 on: once the full draw is listed, at the latest
-  just before the round's first results), move advancing teams on when a stage ends,
+  just before the round's first results) and split it into its parts (`gap-parts.json`), move advancing teams on when a stage ends,
   validate everything (including the history guard: no snapshot edited or removed, no result
   removed), commit only `data/` and `docs/changelog.md` to main, push.
 - Stage tags (golden rule 7), at the end of every check that got this far: any missing

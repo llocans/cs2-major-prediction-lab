@@ -44,8 +44,13 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   → margin-free bookmaker odds in `data/events/<id>/bookmaker-odds.json` for the Market odds page,
   decimal odds in git-ignored `local/market-odds.json` (never committed)
   (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill). Each pair's kickoff comes from
-  the stage's Liquipedia page (`--kickoffs` refreshes a logged round's kickoffs); afterwards it runs
-  `build-slips.ts` for the round
+  the stage's Liquipedia page (`--kickoffs` refreshes a logged round's kickoffs); afterwards it splits
+  any unsplit prediction (`gap-parts.ts`) and runs `build-slips.ts` for the round
+- `gap-parts.ts <event> [--check]` → splits every saved prediction not split yet into its parts
+  (pre-event rating, results, maps, news; `docs/model.md`, "Why the model differs from the market")
+  in `data/events/<id>/gap-parts.json`, from the snapshot's own ratings and modifiers; a round whose
+  rebuilt chance differs from the snapshot is skipped with a warning. The poller runs it after
+  saving a snapshot and `log-odds.ts` before building slips · `--check` prints only
 - `build-slips.ts <event> <stage> <round>` → one frozen batch of bet slips in
   `data/events/<id>/slips.json` from the round's value picks (`engine/bet-slips.ts`; real odds when
   saved locally) · `build-slips.ts <event> <stage> --replay` prints every round's slips (a check)

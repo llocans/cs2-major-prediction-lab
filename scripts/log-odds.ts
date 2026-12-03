@@ -27,6 +27,7 @@ import {
 } from '../data/schemas/index.ts'
 import { marginFree } from '../engine/market-picks.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
+import { splitSnapshotsQuietly } from './lib/gap-parts.ts'
 import { getPage } from './lib/liquipedia.ts'
 import { readKickoffs } from './lib/liquipedia-results.ts'
 import { convertOptions } from './lib/poll-stage.ts'
@@ -93,8 +94,12 @@ const file: BookmakerOdds = existsSync(path)
   ? readJson(path, BookmakerOdds)
   : { schemaVersion: 1, eventId, entries: [] }
 
-/** Builds the round's bet slips for this reading, when the stage has a slips rule. */
+/**
+ * Builds the round's bet slips for this reading, when the stage has a slips rule, after splitting
+ * any prediction not split yet (the Market odds page shows each pick's parts).
+ */
 function buildRoundSlips(): void {
+  splitSnapshotsQuietly(eventId ?? '')
   execFileSync(
     process.execPath,
     [repoPath('scripts/build-slips.ts'), eventId ?? '', stageId ?? '', String(round)],

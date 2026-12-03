@@ -13,6 +13,7 @@ import {
   type DrawRound,
   EventConfig,
   EventDraw,
+  EventGapParts,
   EventResults,
   EventSlips,
   EventTeams,
@@ -60,6 +61,10 @@ const bookmakerFiles = import.meta.glob('../../../data/events/*/bookmaker-odds.j
   import: 'default',
 })
 const slipsFiles = import.meta.glob('../../../data/events/*/slips.json', {
+  eager: true,
+  import: 'default',
+})
+const gapPartsFiles = import.meta.glob('../../../data/events/*/gap-parts.json', {
   eager: true,
   import: 'default',
 })
@@ -159,6 +164,8 @@ export interface EventData {
   draw: DrawRound[]
   /** Bet slips built from each round's value picks (frozen batches). */
   slips: EventSlips['batches']
+  /** Saved predictions split into their parts (rating, results, maps, news). */
+  gapParts: EventGapParts['entries']
   /** The bookmaker's own decimal odds: the dev server on this Mac only, empty in a built site. */
   realOdds: LocalMarketOdds['entries']
 }
@@ -173,6 +180,7 @@ export const events: EventData[] = Object.entries(configs).map(([path, raw]) => 
   const bookmakerOdds = find(bookmakerFiles)
   const draw = find(drawFiles)
   const slips = find(slipsFiles)
+  const gapParts = find(gapPartsFiles)
   const realOdds = localOddsByEvent[id]
   return {
     config: EventConfig.parse(raw),
@@ -188,6 +196,7 @@ export const events: EventData[] = Object.entries(configs).map(([path, raw]) => 
     bookmakerOdds: bookmakerOdds ? BookmakerOdds.parse(bookmakerOdds).entries : [],
     draw: draw ? EventDraw.parse(draw).rounds : [],
     slips: slips ? EventSlips.parse(slips).batches : [],
+    gapParts: gapParts ? EventGapParts.parse(gapParts).entries : [],
     realOdds: realOdds ? LocalMarketOdds.parse(realOdds).entries : [],
   }
 })

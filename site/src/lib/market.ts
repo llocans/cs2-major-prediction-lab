@@ -6,6 +6,10 @@
  * filled after the round). The site shows one price per match: the pre-match odds if logged,
  * otherwise the closing line, and labels which kind it is.
  */
+import { displayOdds } from '../../../engine/market-picks.ts'
+
+export { displayOdds }
+
 interface Pair {
   teamA: string
   teamB: string
@@ -31,19 +35,6 @@ export interface MarketData {
 }
 
 const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
-const matchKey = (o: OddsLike) => `${o.stageId}|${o.round}|${pairKey(o.teamA, o.teamB)}`
-
-/**
- * One price per match: every entry of `preferred` (odds read before the round), plus the
- * `fallback` entries (closing lines) for matches `preferred` does not have.
- */
-export function displayOdds<T extends OddsLike>(
-  preferred: readonly T[],
-  fallback: readonly T[],
-): T[] {
-  const have = new Set(preferred.map(matchKey))
-  return [...preferred, ...fallback.filter((o) => o.round !== undefined && !have.has(matchKey(o)))]
-}
 
 /** Which kind of market price a source is, for labels: "closing avg" or "pre-match". */
 export function sourceLabel(name: string | undefined): string | undefined {

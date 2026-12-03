@@ -7,11 +7,14 @@
 import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs'
 import {
   Benchmarks,
+  BookmakerOdds,
   EventConfig,
+  EventGapParts,
   EventResults,
   EventTeams,
   Snapshot,
 } from '../data/schemas/index.ts'
+import { displayOdds, stageMarketPicks } from '../engine/market-picks.ts'
 import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
 import { swissStandings } from '../engine/swiss/standings.ts'
 import { stageTrackRecord } from '../engine/track-record.ts'
@@ -52,6 +55,60 @@ const advanced = complete
   : undefined
 const record = stageTrackRecord(stageId, snapshots, results, benchmarks, advanced)
 
+// Value picks by the part of the model that made them (docs/model.md, "Why the model differs
+// from the market"): the same prices and picks as the Market odds page.
+const bookmaker = existsSync(`${dir}/bookmaker-odds.json`)
+  ? readJson(`${dir}/bookmaker-odds.json`, BookmakerOdds).entries
+  : []
+const gapParts = existsSync(`${dir}/gap-parts.json`)
+  ? readJson(`${dir}/gap-parts.json`, EventGapParts).entries
+  : []
+const picks = stage.marketRule
+  ? stageMarketPicks(
+      stageId,
+      stage.marketRule,
+      snapshots,
+      displayOdds(bookmaker, benchmarks),
+      results,
+      gapParts,
+    )
+  : undefined
+const REASON_NAME = {
+  rating: 'Rating before the event',
+  results: 'Results at this event',
+  maps: 'Maps',
+  news: 'News',
+} as const
+const units = (x: number) => `${x >= 0 ? '+' : ''}${x.toFixed(1)}`
+const pickLines = (() => {
+  if (!picks || picks.picks === 0) return ['Value picks: none']
+  const played = picks.rounds.flatMap((r) => r.matches).filter((m) => m.pickWon !== undefined)
+  const unsplit = played.filter((m) => m.pickReason === undefined).length
+  return [
+    'Value picks by the part of the model that made them (played picks):',
+    '',
+    '| Part | Picks | Won | Model expected | Market expected | Units |',
+    '|---|---|---|---|---|---|',
+    ...picks.byReason
+      .map((t) => {
+        const rows = played.filter((m) => m.pickReason === t.reason)
+        const chance = (m: (typeof rows)[number], p: number) => (m.pick === m.teamA ? p : 1 - p)
+        const model = rows.reduce((sum, m) => sum + chance(m, m.modelA), 0)
+        const market = rows.reduce((sum, m) => sum + chance(m, m.marketA ?? 0.5), 0)
+        return rows.length === 0
+          ? undefined
+          : `| ${REASON_NAME[t.reason]} | ${rows.length} | ${t.won} | ${model.toFixed(1)} | ${market.toFixed(1)} | ${units(t.units)} |`
+      })
+      .filter((line) => line !== undefined),
+    ...(unsplit > 0
+      ? [
+          '',
+          `${unsplit} played pick(s) without a split prediction (gap-parts.json) are not in the table.`,
+        ]
+      : []),
+  ]
+})()
+
 const name = (id: string) => teams.participants.find((p) => p.teamId === id)?.displayName ?? id
 const f3 = (x: number | undefined) => (x === undefined ? 'n/a' : x.toFixed(3))
 const pct = (x: number | undefined) => (x === undefined ? 'n/a' : `${Math.round(x * 100)}%`)
@@ -87,6 +144,8 @@ const lines = [
     (b) =>
       `| ${pct(b.from)}-${pct(b.to)} | ${b.count} | ${pct(b.predicted)} | ${pct(b.observed)} |`,
   ),
+  '',
+  ...pickLines,
   '',
   'Upsets (the winner had under 40%):',
   ...(record.upsets.length
