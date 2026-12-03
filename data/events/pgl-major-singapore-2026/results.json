@@ -2478,6 +2478,48 @@
         "retrievedAt": "2026-12-02",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r2-nemiga-spirit",
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "spirit",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 8,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 3,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "nuke",
+          "scoreA": 16,
+          "scoreB": 12,
+          "sides": {
+            "aCt": 8,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "spirit",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477887)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-03",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

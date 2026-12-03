@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-02T15:17:04.684Z",
-  "reason": "log-result stage-3-r1-furia-nip",
+  "asOf": "2026-12-03T06:32:03.843Z",
+  "reason": "log-result stage-3-r2-nemiga-spirit",
   "teams": {
     "nip": {
       "rating": 1573,
@@ -880,8 +880,8 @@
       ]
     },
     "nemiga": {
-      "rating": 1604,
-      "rd": 53,
+      "rating": 1594.1,
+      "rd": 52.1,
       "maps": {
         "ancient": {
           "offset": 64.4,
@@ -899,14 +899,14 @@
           "n": 14
         },
         "cache": {
-          "offset": -23.5,
-          "rd": 56.6,
-          "n": 12
+          "offset": -24.9,
+          "rd": 55.4,
+          "n": 13
         },
         "nuke": {
-          "offset": -51.8,
-          "rd": 59.1,
-          "n": 10
+          "offset": -53,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
           "offset": -55,
@@ -1463,8 +1463,8 @@
       ]
     },
     "spirit": {
-      "rating": 1718.1,
-      "rd": 58.6,
+      "rating": 1730.2,
+      "rd": 57.3,
       "maps": {
         "mirage": {
           "offset": -54.6,
@@ -1482,9 +1482,9 @@
           "n": 10
         },
         "nuke": {
-          "offset": 17.1,
-          "rd": 60.474315681476355,
-          "n": 9
+          "offset": 18.6,
+          "rd": 59.1,
+          "n": 10
         },
         "anubis": {
           "offset": 17.1,
@@ -1492,9 +1492,9 @@
           "n": 9
         },
         "cache": {
-          "offset": 3.6,
-          "rd": 61.96773353931867,
-          "n": 8
+          "offset": 5.7,
+          "rd": 60.5,
+          "n": 9
         },
         "inferno": {
           "offset": -40,
