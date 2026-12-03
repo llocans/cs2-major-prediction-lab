@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T08:47:03.797Z",
-  "reason": "log-result stage-3-r2-fut-g2",
+  "asOf": "2026-12-03T10:47:04.035Z",
+  "reason": "log-result stage-3-r2-betboom-legacy",
   "teams": {
     "nip": {
       "rating": 1573,
@@ -1516,8 +1516,8 @@
       ]
     },
     "betboom": {
-      "rating": 1653.8,
-      "rd": 57.8,
+      "rating": 1638.5,
+      "rd": 55.8,
       "maps": {
         "mirage": {
           "offset": 9.3,
@@ -1525,9 +1525,9 @@
           "n": 18
         },
         "ancient": {
-          "offset": -26.2,
-          "rd": 57.78520948116921,
-          "n": 11
+          "offset": -29.2,
+          "rd": 56.6,
+          "n": 12
         },
         "anubis": {
           "offset": 21.3,
@@ -1540,14 +1540,14 @@
           "n": 9
         },
         "nuke": {
-          "offset": 80.2,
-          "rd": 62,
-          "n": 8
+          "offset": 82,
+          "rd": 60.5,
+          "n": 9
         },
         "cache": {
-          "offset": -7.7,
-          "rd": 65.31972647421809,
-          "n": 6
+          "offset": -11.1,
+          "rd": 63.6,
+          "n": 7
         },
         "inferno": {
           "offset": -34.3,
@@ -1622,8 +1622,8 @@
       ]
     },
     "legacy": {
-      "rating": 1571.2,
-      "rd": 58.4,
+      "rating": 1586.9,
+      "rd": 56.3,
       "maps": {
         "dust2": {
           "offset": -9.8,
@@ -1636,9 +1636,9 @@
           "n": 17
         },
         "ancient": {
-          "offset": -32.4,
-          "rd": 54.3,
-          "n": 14
+          "offset": -29.7,
+          "rd": 53.3,
+          "n": 15
         },
         "inferno": {
           "offset": -47.5,
@@ -1646,14 +1646,14 @@
           "n": 7
         },
         "cache": {
-          "offset": 49.1,
-          "rd": 69.28203230275508,
-          "n": 4
+          "offset": 53,
+          "rd": 67.2,
+          "n": 5
         },
         "nuke": {
-          "offset": 5.6,
-          "rd": 69.28203230275508,
-          "n": 4
+          "offset": 3.3,
+          "rd": 67.2,
+          "n": 5
         },
         "anubis": {
           "offset": -40,

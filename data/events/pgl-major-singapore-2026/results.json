@@ -2616,6 +2616,60 @@
         "retrievedAt": "2026-12-03",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r2-betboom-legacy",
+      "stageId": "stage-3",
+      "round": 2,
+      "teamA": "betboom",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 11,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 6,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 6,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 3,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 10,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 5,
+            "aT": 5,
+            "bCt": 6,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "ancient",
+      "winner": "legacy",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3477926)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-03",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

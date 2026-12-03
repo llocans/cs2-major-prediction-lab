@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T08:47:03.800Z",
-  "reason": "log-result stage-3-r2-fut-g2",
+  "asOf": "2026-12-03T10:47:04.038Z",
+  "reason": "log-result stage-3-r2-betboom-legacy",
   "teams": {
     "nip": {
       "rating": 1555.7,
@@ -1541,13 +1541,13 @@
       ]
     },
     "betboom": {
-      "rating": 1644.8,
-      "rd": 57.7,
+      "rating": 1628.7,
+      "rd": 55.7,
       "maps": {
         "ancient": {
-          "offset": -6.5,
-          "rd": 57,
-          "n": 12
+          "offset": -9.6,
+          "rd": 55.4,
+          "n": 13
         },
         "mirage": {
           "offset": 8.3,
@@ -1555,9 +1555,9 @@
           "n": 18
         },
         "nuke": {
-          "offset": 61,
-          "rd": 62,
-          "n": 8
+          "offset": 63,
+          "rd": 60.5,
+          "n": 9
         },
         "dust2": {
           "offset": -79.8,
@@ -1570,9 +1570,9 @@
           "n": 9
         },
         "cache": {
-          "offset": 2.5,
-          "rd": 66.1,
-          "n": 6
+          "offset": -1.1,
+          "rd": 63.6,
+          "n": 7
         },
         "inferno": {
           "offset": -34.2,
@@ -1647,8 +1647,8 @@
       ]
     },
     "legacy": {
-      "rating": 1543.3,
-      "rd": 58.4,
+      "rating": 1559.8,
+      "rd": 56.3,
       "maps": {
         "mirage": {
           "offset": 30.5,
@@ -1666,19 +1666,19 @@
           "n": 8
         },
         "cache": {
-          "offset": 62.3,
-          "rd": 67,
-          "n": 5
+          "offset": 66.1,
+          "rd": 65.3,
+          "n": 6
         },
         "ancient": {
-          "offset": -36.1,
-          "rd": 56.6,
-          "n": 12
+          "offset": -32.9,
+          "rd": 55.4,
+          "n": 13
         },
         "nuke": {
-          "offset": 25.9,
-          "rd": 69.3,
-          "n": 4
+          "offset": 23.4,
+          "rd": 67.2,
+          "n": 5
         },
         "anubis": {
           "offset": -40,
@@ -1777,6 +1777,7 @@
     "stage-3-r1-furia-nip",
     "stage-3-r2-nemiga-spirit",
     "stage-3-r2-100-thieves-mouz",
-    "stage-3-r2-fut-g2"
+    "stage-3-r2-fut-g2",
+    "stage-3-r2-betboom-legacy"
   ]
 }
