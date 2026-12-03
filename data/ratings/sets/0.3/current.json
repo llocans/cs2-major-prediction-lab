@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T06:32:03.849Z",
-  "reason": "log-result stage-3-r2-nemiga-spirit",
+  "asOf": "2026-12-03T07:02:04.634Z",
+  "reason": "log-result stage-3-r2-100-thieves-mouz",
   "teams": {
     "nip": {
       "rating": 1573.2,
@@ -322,18 +322,18 @@
       ]
     },
     "100-thieves": {
-      "rating": 1532.1,
-      "rd": 48.7,
+      "rating": 1536.3,
+      "rd": 47.7,
       "maps": {
         "inferno": {
-          "offset": -29.6,
-          "rd": 56.6,
-          "n": 12
+          "offset": -30.6,
+          "rd": 55.4,
+          "n": 13
         },
         "dust2": {
-          "offset": 113.5,
-          "rd": 45.6,
-          "n": 25
+          "offset": 112.6,
+          "rd": 45,
+          "n": 26
         },
         "ancient": {
           "offset": -74.8,
@@ -346,9 +346,9 @@
           "n": 11
         },
         "mirage": {
-          "offset": -13.8,
-          "rd": 55.4,
-          "n": 13
+          "offset": -10.5,
+          "rd": 54.3,
+          "n": 14
         },
         "nuke": {
           "offset": -57.3,
@@ -1276,8 +1276,8 @@
       ]
     },
     "mouz": {
-      "rating": 1743.8,
-      "rd": 58.6,
+      "rating": 1737.8,
+      "rd": 56.9,
       "maps": {
         "ancient": {
           "offset": -40,
@@ -1285,9 +1285,9 @@
           "n": 11
         },
         "mirage": {
-          "offset": 71.1,
-          "rd": 46.8,
-          "n": 23
+          "offset": 67.7,
+          "rd": 46.2,
+          "n": 24
         },
         "cache": {
           "offset": -60.3,
@@ -1300,14 +1300,14 @@
           "n": 13
         },
         "inferno": {
-          "offset": -28.4,
-          "rd": 58.8,
-          "n": 10
+          "offset": -26.8,
+          "rd": 57.8,
+          "n": 11
         },
         "dust2": {
-          "offset": -18.1,
-          "rd": 59.3,
-          "n": 10
+          "offset": -15.9,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
           "offset": -40,
@@ -1775,6 +1775,7 @@
     "stage-3-r1-g2-vitality",
     "stage-3-r1-1win-aurora",
     "stage-3-r1-furia-nip",
-    "stage-3-r2-nemiga-spirit"
+    "stage-3-r2-nemiga-spirit",
+    "stage-3-r2-100-thieves-mouz"
   ]
 }
