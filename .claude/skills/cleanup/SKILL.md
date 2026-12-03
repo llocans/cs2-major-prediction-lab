@@ -26,7 +26,7 @@ allowed-tools: Read, Edit, Grep, Glob, Agent, Bash(npm run validate), Bash(npm r
      depends on today, so it is not a test). Each line it prints is a finding.
    - `docs/roadmap.md`: items that look done (compare with `git log` since the last checkup), items
      whose date has passed, and problems you met that are not on it.
-   - README "Current limitations", `docs/automation.md` (what each routine does) and the skills:
+   - README (commands, layout, claims about what the project does), `docs/automation.md` (what each routine does) and the skills:
      anything that no longer matches the repo or what the scripts print.
 6. Overwrite `data/checkup.md` (generated; never edit it by hand):
    ```

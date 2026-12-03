@@ -59,8 +59,9 @@ future events too: formats live in config, never in code.
 8. Conventional commits, small and focused. Log automatic changes in `docs/changelog.md`.
 9. Chat replies stay short; results belong in the UI.
 10. `README.md` is the public front page. Update it in the same PR when commands, layout, requirements,
-    automation, licences or "Current limitations" change (e.g. playoffs built, market odds collected,
-    backtests done). Never put live numbers, odds or stage status in it; link to `status.md` and `docs/`.
+    automation, licences or what it says the project does change (e.g. site hosted, backtests done).
+    Keep it short, with screenshots (`scripts/readme-screenshots.ts`); limitations live in
+    `docs/roadmap.md`. Never put live numbers, odds or stage status in it; link to `status.md` and `docs/`.
 11. `docs/roadmap.md` is the to-do list. When work finishes, move it to Done in `docs/roadmap-archive.md`
     (newest first) in the same PR; when an open problem or idea comes up, add it to the roadmap, not
     only in chat or memory.
