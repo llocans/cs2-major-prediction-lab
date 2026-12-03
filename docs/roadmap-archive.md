@@ -5,6 +5,11 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-03: Market odds page, second pass (user, picked from previews). The value pick line is
+  gone; the stage numbers are a scoreboard (Picks 3 – 5 with won in green and lost in red, Units
+  with the return over the stakes in green or red, Slips won), centred between thin rules, no
+  boxes. The slips block is "Bet slip combos" with SAFER / RISKY in small caps, roomier rows, and
+  no odds footnote (the margin-free note moved to the odds tooltip).
 - 2026-12-03: Market odds page redone (user: too long, too many numbers, not intuitive). One line
   says what a value pick is; the stage shows three big numbers (picks won–lost, units, slips won)
   instead of the stats strip, the by-reason line, the slip split and the "How to read this" fold.
