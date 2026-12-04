@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T10:47:04.457Z",
-  "reason": "log-result stage-3-r3-navi-vitality",
+  "asOf": "2026-12-04T12:47:04.317Z",
+  "reason": "log-result stage-3-r3-astralis-betboom",
   "teams": {
     "nip": {
       "rating": 1612.6,
@@ -1092,8 +1092,8 @@
       ]
     },
     "astralis": {
-      "rating": 1531.8,
-      "rd": 53,
+      "rating": 1530.3,
+      "rd": 51.4,
       "maps": {
         "ancient": {
           "offset": 18.3,
@@ -1101,9 +1101,9 @@
           "n": 16
         },
         "cache": {
-          "offset": 38.1,
-          "rd": 54.3,
-          "n": 14
+          "offset": 36,
+          "rd": 53.3,
+          "n": 15
         },
         "nuke": {
           "offset": -14.6,
@@ -1111,14 +1111,14 @@
           "n": 6
         },
         "dust2": {
-          "offset": 46.4,
-          "rd": 63.6,
-          "n": 7
+          "offset": 43.9,
+          "rd": 62,
+          "n": 8
         },
         "mirage": {
-          "offset": -37.4,
-          "rd": 63.6,
-          "n": 7
+          "offset": -32.4,
+          "rd": 62,
+          "n": 8
         },
         "inferno": {
           "offset": -27.8,
@@ -1516,13 +1516,13 @@
       ]
     },
     "betboom": {
-      "rating": 1638.5,
-      "rd": 55.8,
+      "rating": 1640.1,
+      "rd": 53.9,
       "maps": {
         "mirage": {
-          "offset": 9.3,
-          "rd": 50.59644256269407,
-          "n": 18
+          "offset": 5.8,
+          "rd": 49.8,
+          "n": 19
         },
         "ancient": {
           "offset": -29.2,
@@ -1535,9 +1535,9 @@
           "n": 10
         },
         "dust2": {
-          "offset": -82.2,
-          "rd": 60.5,
-          "n": 9
+          "offset": -79.7,
+          "rd": 59.1,
+          "n": 10
         },
         "nuke": {
           "offset": 82,
@@ -1545,9 +1545,9 @@
           "n": 9
         },
         "cache": {
-          "offset": -11.1,
-          "rd": 63.6,
-          "n": 7
+          "offset": -7.8,
+          "rd": 62,
+          "n": 8
         },
         "inferno": {
           "offset": -34.3,

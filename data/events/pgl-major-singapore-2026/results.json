@@ -3053,6 +3053,60 @@
         "retrievedAt": "2026-12-04",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r3-astralis-betboom",
+      "stageId": "stage-3",
+      "round": 3,
+      "teamA": "astralis",
+      "teamB": "betboom",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 2,
+          "sides": {
+            "aCt": 10,
+            "aT": 3,
+            "bCt": 0,
+            "bT": 2,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "cache",
+          "scoreA": 3,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 0,
+            "aT": 3,
+            "bCt": 9,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 11,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 9,
+            "aT": 2,
+            "bCt": 10,
+            "bT": 3,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "betboom",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478350)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-04",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
