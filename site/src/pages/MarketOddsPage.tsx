@@ -148,20 +148,21 @@ function StageSummary(props: {
   lost: number
   pending: number
   units: number
-  slips: Map<SlipView['kind'], { slips: number; won: number; lost: number }>
+  slips: Map<SlipView['kind'], { slips: number; won: number; lost: number; units: number }>
 }) {
   const { won, lost, pending, units } = props
   const slips = [...props.slips.values()].reduce(
-    (t, s) => ({ slips: t.slips + s.slips, won: t.won + s.won, lost: t.lost + s.lost }),
-    { slips: 0, won: 0, lost: 0 },
+    (t, s) => ({
+      slips: t.slips + s.slips,
+      won: t.won + s.won,
+      lost: t.lost + s.lost,
+      units: t.units + s.units,
+    }),
+    { slips: 0, won: 0, lost: 0, units: 0 },
   )
   const slipsDecided = slips.won + slips.lost
   const slipsPending = slips.slips - slipsDecided
   const decided = won + lost
-  // Units: profit from staking 1 on every played pick at the market's fair price; the return is
-  // that profit over the stakes.
-  const roi = decided > 0 ? units / decided : 0
-  const roiPoints = Math.round(roi * 100)
   return (
     <div className="flex max-w-xl divide-x divide-rule border-y border-rule py-3">
       <Score
@@ -173,47 +174,76 @@ function StageSummary(props: {
             <span className="text-loss">{lost}</span>
           </>
         }
-        note={pending > 0 ? `${pending} to play` : 'won – lost'}
+        notes={[pending > 0 ? `${pending} to play` : 'won – lost']}
       />
       <Score
         label="Units"
         value={decided > 0 ? unitsText(units) : '–'}
-        note={
+        notes={[
           decided > 0 && (
-            <span
-              className={roiPoints < 0 ? 'text-loss' : roiPoints > 0 ? 'text-win' : ''}
+            <ReturnText
+              units={units}
+              stakes={decided}
               title="Profit over what was staked, 1 on every pick"
-            >
-              {roiPoints > 0 ? '+' : roiPoints < 0 ? '−' : ''}
-              {Math.abs(roiPoints)}% return
-            </span>
-          )
-        }
+            />
+          ),
+        ]}
       />
       <Score
         label="Slips"
         value={slipsDecided > 0 ? `${slips.won}/${slipsDecided}` : '–'}
-        note={
+        title="Slips won of slips played"
+        notes={
           slips.slips === 0
-            ? 'none'
-            : slipsPending > 0
-              ? `${slipsDecided > 0 ? 'won · ' : ''}${slipsPending} to play`
-              : 'won'
+            ? ['none']
+            : [
+                slipsDecided > 0 && (
+                  <ReturnText
+                    units={slips.units}
+                    stakes={slipsDecided}
+                    title="Profit over what was staked, 1 on every slip"
+                  />
+                ),
+                slipsPending > 0 && `${slipsPending} to play`,
+              ]
         }
       />
     </div>
   )
 }
 
-/** One scoreboard cell: label above, number, short note. */
-function Score(props: { label: string; value: ReactNode; note?: ReactNode }) {
+/**
+ * "+9% return": profit from staking 1 on each played pick or slip at the odds used, over the
+ * stakes. Green when up, red when down.
+ */
+function ReturnText(props: { units: number; stakes: number; title: string }) {
+  const points = Math.round((props.units / props.stakes) * 100)
+  return (
+    <span className={points < 0 ? 'text-loss' : points > 0 ? 'text-win' : ''} title={props.title}>
+      {points > 0 ? '+' : points < 0 ? '−' : ''}
+      {Math.abs(points)}% return
+    </span>
+  )
+}
+
+/** One scoreboard cell: label above, number, then a short note on each line. */
+function Score(props: { label: string; value: ReactNode; title?: string; notes: ReactNode[] }) {
+  const notes = props.notes.filter((n) => n !== false && n !== undefined && n !== '')
   return (
     <div className="flex flex-1 flex-col items-center px-2 text-center">
       <span className="font-display text-xs font-semibold uppercase tracking-wider text-ink-3">
         {props.label}
       </span>
-      <span className="num mt-1 font-display text-4xl font-bold leading-none">{props.value}</span>
-      {props.note && <span className="num mt-1 text-xs text-ink-3">{props.note}</span>}
+      <span className="num mt-1 font-display text-4xl font-bold leading-none" title={props.title}>
+        {props.value}
+      </span>
+      {notes.map((note, i) => (
+        // The notes are fixed lines in a fixed order.
+        // biome-ignore lint/suspicious/noArrayIndexKey: fixed order, never reordered
+        <span key={i} className={`num text-xs text-ink-3 ${i === 0 ? 'mt-1' : ''}`}>
+          {note}
+        </span>
+      ))}
     </div>
   )
 }
