@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T07:47:04.370Z",
-  "reason": "log-result stage-3-r3-mouz-nemiga",
+  "asOf": "2026-12-04T09:47:04.275Z",
+  "reason": "log-result stage-3-r3-falcons-nip",
   "teams": {
     "nip": {
-      "rating": 1593,
-      "rd": 51.1,
+      "rating": 1612.6,
+      "rd": 50.1,
       "maps": {
         "cache": {
           "offset": -13.9,
@@ -18,14 +18,14 @@
           "n": 16
         },
         "ancient": {
-          "offset": 17.7,
-          "rd": 52.4,
-          "n": 16
+          "offset": 19.6,
+          "rd": 51.5,
+          "n": 17
         },
         "dust2": {
-          "offset": -70.4,
-          "rd": 61.96773353931867,
-          "n": 8
+          "offset": -67.2,
+          "rd": 60.5,
+          "n": 9
         },
         "inferno": {
           "offset": -18.4,
@@ -1569,13 +1569,13 @@
       ]
     },
     "falcons": {
-      "rating": 1642,
-      "rd": 56.4,
+      "rating": 1618.2,
+      "rd": 55.1,
       "maps": {
         "dust2": {
-          "offset": 9.5,
-          "rd": 53.33333333333333,
-          "n": 15
+          "offset": 6.6,
+          "rd": 52.4,
+          "n": 16
         },
         "mirage": {
           "offset": -8.7,
@@ -1583,9 +1583,9 @@
           "n": 16
         },
         "ancient": {
-          "offset": -34.4,
-          "rd": 59.08391567007971,
-          "n": 10
+          "offset": -37.3,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
           "offset": 11,

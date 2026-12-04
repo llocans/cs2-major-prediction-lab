@@ -1,0 +1,1790 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-04T09:47:04.279Z",
+  "reason": "log-result stage-3-r3-falcons-nip",
+  "teams": {
+    "nip": {
+      "rating": 1595,
+      "rd": 50.2,
+      "maps": {
+        "cache": {
+          "offset": -36.7,
+          "rd": 47.6,
+          "n": 22
+        },
+        "ancient": {
+          "offset": 42.6,
+          "rd": 49.8,
+          "n": 19
+        },
+        "inferno": {
+          "offset": -28.3,
+          "rd": 55.4,
+          "n": 13
+        },
+        "mirage": {
+          "offset": 10.7,
+          "rd": 51.5,
+          "n": 17
+        },
+        "dust2": {
+          "offset": 7.6,
+          "rd": 59.1,
+          "n": 10
+        },
+        "nuke": {
+          "offset": 39.3,
+          "rd": 56.6,
+          "n": 12
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0015--ninjas_in_pyjamas--adamb-krimbo-sjuush-stavn-xkacpersky.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0015--ninjas_in_pyjamas--adamb-krimbo-sjuush-stavn-xkacpersky.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/4411/ninjas-in-pyjamas?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "parivision": {
+      "rating": 1502.6,
+      "rd": 52.3,
+      "maps": {
+        "cache": {
+          "offset": -20.6,
+          "rd": 65.3,
+          "n": 6
+        },
+        "ancient": {
+          "offset": 59,
+          "rd": 49,
+          "n": 20
+        },
+        "dust2": {
+          "offset": -78.2,
+          "rd": 55.4,
+          "n": 13
+        },
+        "inferno": {
+          "offset": 22.6,
+          "rd": 54.3,
+          "n": 14
+        },
+        "anubis": {
+          "offset": -7.8,
+          "rd": 66.9,
+          "n": 5
+        },
+        "mirage": {
+          "offset": -1.6,
+          "rd": 59.1,
+          "n": 10
+        },
+        "nuke": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0016--parivision--fl1t-hobbit-jame-xielo-zweih.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0016--parivision--fl1t-hobbit-jame-xielo-zweih.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/12467/parivision?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "heroic": {
+      "rating": 1505.7,
+      "rd": 54.7,
+      "maps": {
+        "dust2": {
+          "offset": -58.2,
+          "rd": 55.4,
+          "n": 13
+        },
+        "ancient": {
+          "offset": 50.4,
+          "rd": 56.6,
+          "n": 12
+        },
+        "inferno": {
+          "offset": 39,
+          "rd": 57.8,
+          "n": 11
+        },
+        "cache": {
+          "offset": -20.9,
+          "rd": 61.96773353931867,
+          "n": 8
+        },
+        "mirage": {
+          "offset": -36.4,
+          "rd": 60.5,
+          "n": 9
+        },
+        "nuke": {
+          "offset": 24.7,
+          "rd": 60.5,
+          "n": 9
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0018--heroic--brollan-chr1zn-martinezsa-nilo-susp.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0018--heroic--brollan-chr1zn-martinezsa-nilo-susp.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/7175/heroic?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "faze": {
+      "rating": 1494.2,
+      "rd": 55.7,
+      "maps": {
+        "ancient": {
+          "offset": -58.7,
+          "rd": 56.6,
+          "n": 12
+        },
+        "dust2": {
+          "offset": -21.9,
+          "rd": 61.96773353931867,
+          "n": 8
+        },
+        "mirage": {
+          "offset": 43.2,
+          "rd": 57.8,
+          "n": 11
+        },
+        "nuke": {
+          "offset": 60,
+          "rd": 60.5,
+          "n": 9
+        },
+        "cache": {
+          "offset": -36,
+          "rd": 69.28203230275508,
+          "n": 4
+        },
+        "anubis": {
+          "offset": 8.3,
+          "rd": 69.28203230275508,
+          "n": 4
+        },
+        "inferno": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0020--faze--frozen-jboen-jcobbb-neityu-twistzz.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0020--faze--frozen-jboen-jcobbb-neityu-twistzz.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/6667/faze?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "liquid": {
+      "rating": 1493.4,
+      "rd": 52.6,
+      "maps": {
+        "mirage": {
+          "offset": 40.6,
+          "rd": 53.3,
+          "n": 15
+        },
+        "nuke": {
+          "offset": -44.7,
+          "rd": 59.1,
+          "n": 10
+        },
+        "anubis": {
+          "offset": 23.9,
+          "rd": 55.4,
+          "n": 13
+        },
+        "inferno": {
+          "offset": 83.3,
+          "rd": 54.3,
+          "n": 14
+        },
+        "ancient": {
+          "offset": -23.6,
+          "rd": 65.3,
+          "n": 6
+        },
+        "cache": {
+          "offset": -39.2,
+          "rd": 56.6,
+          "n": 12
+        },
+        "dust2": {
+          "offset": -89.1,
+          "rd": 66.7,
+          "n": 5
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0021--liquid--elige-jorko-jt-malbsmd-naf.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0021--liquid--elige-jorko-jt-malbsmd-naf.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/5973/liquid?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "eternal-fire": {
+      "rating": 1498.4,
+      "rd": 51.6,
+      "maps": {
+        "ancient": {
+          "offset": 46.1,
+          "rd": 42.3,
+          "n": 31
+        },
+        "mirage": {
+          "offset": -105.9,
+          "rd": 50.6,
+          "n": 18
+        },
+        "inferno": {
+          "offset": 4.8,
+          "rd": 55.4,
+          "n": 13
+        },
+        "cache": {
+          "offset": 37,
+          "rd": 45,
+          "n": 26
+        },
+        "dust2": {
+          "offset": 28,
+          "rd": 48.2,
+          "n": 21
+        },
+        "anubis": {
+          "offset": -37.6,
+          "rd": 50.6,
+          "n": 18
+        },
+        "nuke": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0022--eternal_fire--jottaaa-kvem-mistem-regali-soulfly.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0022--eternal_fire--jottaaa-kvem-mistem-regali-soulfly.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/11251/eternal-fire?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "100-thieves": {
+      "rating": 1546.8,
+      "rd": 47.5,
+      "maps": {
+        "inferno": {
+          "offset": -30.7,
+          "rd": 55.4,
+          "n": 13
+        },
+        "dust2": {
+          "offset": 112.6,
+          "rd": 45,
+          "n": 26
+        },
+        "ancient": {
+          "offset": -75.2,
+          "rd": 56.6,
+          "n": 12
+        },
+        "cache": {
+          "offset": 7.5,
+          "rd": 57.8,
+          "n": 11
+        },
+        "mirage": {
+          "offset": -11.6,
+          "rd": 54.3,
+          "n": 14
+        },
+        "nuke": {
+          "offset": -53.2,
+          "rd": 57.8,
+          "n": 11
+        },
+        "anubis": {
+          "offset": -2.5,
+          "rd": 70.6,
+          "n": 3
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0023--100_thieves--device-gizmy-poiii-rain-sirah.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0023--100_thieves--device-gizmy-poiii-rain-sirah.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/8474/100-thieves?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "9z": {
+      "rating": 1491.6,
+      "rd": 54.8,
+      "maps": {
+        "nuke": {
+          "offset": -23.5,
+          "rd": 57.8,
+          "n": 11
+        },
+        "mirage": {
+          "offset": 39.1,
+          "rd": 59.1,
+          "n": 10
+        },
+        "dust2": {
+          "offset": 48.4,
+          "rd": 62,
+          "n": 8
+        },
+        "inferno": {
+          "offset": 17.2,
+          "rd": 63.6,
+          "n": 7
+        },
+        "cache": {
+          "offset": -73.7,
+          "rd": 65.3,
+          "n": 6
+        },
+        "ancient": {
+          "offset": -40.3,
+          "rd": 71.6,
+          "n": 3
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0024--9z--dgt-huasopeek-luchov-max-meyern.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0024--9z--dgt-huasopeek-luchov-max-meyern.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/9996/9z?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "m80": {
+      "rating": 1482.4,
+      "rd": 53.7,
+      "maps": {
+        "cache": {
+          "offset": 20.6,
+          "rd": 59.1,
+          "n": 10
+        },
+        "mirage": {
+          "offset": -13.5,
+          "rd": 56.6,
+          "n": 12
+        },
+        "dust2": {
+          "offset": 17.9,
+          "rd": 60.5,
+          "n": 9
+        },
+        "inferno": {
+          "offset": -31.5,
+          "rd": 63.6,
+          "n": 7
+        },
+        "anubis": {
+          "offset": 1.6,
+          "rd": 65.3,
+          "n": 6
+        },
+        "ancient": {
+          "offset": -5.3,
+          "rd": 71.55417527999327,
+          "n": 3
+        },
+        "nuke": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0025--m80--jba-lake-s1n-slaxz--swisher.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0025--m80--jba-lake-s1n-slaxz--swisher.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/12376/m80?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "dendele": {
+      "rating": 1440.1,
+      "rd": 57,
+      "maps": {
+        "mirage": {
+          "offset": 36.1,
+          "rd": 60.5,
+          "n": 9
+        },
+        "cache": {
+          "offset": -25.8,
+          "rd": 62,
+          "n": 8
+        },
+        "inferno": {
+          "offset": 72.6,
+          "rd": 65.31972647421809,
+          "n": 6
+        },
+        "ancient": {
+          "offset": -53.8,
+          "rd": 63.6,
+          "n": 7
+        },
+        "nuke": {
+          "offset": -21.7,
+          "rd": 69.28203230275508,
+          "n": 4
+        },
+        "anubis": {
+          "offset": -44,
+          "rd": 71.6,
+          "n": 3
+        },
+        "dust2": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0029--dendele--doc-gafolo-koala-maxxkor-rdnzao.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0029--dendele--doc-gafolo-koala-maxxkor-rdnzao.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/13926/dendele?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "imperial": {
+      "rating": 1424,
+      "rd": 51,
+      "maps": {
+        "cache": {
+          "offset": 5.3,
+          "rd": 49.8,
+          "n": 19
+        },
+        "inferno": {
+          "offset": -42,
+          "rd": 50.6,
+          "n": 18
+        },
+        "mirage": {
+          "offset": -16.6,
+          "rd": 49.8,
+          "n": 19
+        },
+        "nuke": {
+          "offset": 78,
+          "rd": 53.3,
+          "n": 15
+        },
+        "anubis": {
+          "offset": -44.9,
+          "rd": 56.6,
+          "n": 12
+        },
+        "dust2": {
+          "offset": 16.7,
+          "rd": 55.4,
+          "n": 13
+        },
+        "ancient": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0035--imperial--chelo-decenty-noway-saadzin-vini.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0035--imperial--chelo-decenty-noway-saadzin-vini.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/9455/imperial?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "wildcard": {
+      "rating": 1426.4,
+      "rd": 53.7,
+      "maps": {
+        "cache": {
+          "offset": 2.8,
+          "rd": 60.5,
+          "n": 9
+        },
+        "mirage": {
+          "offset": 9.8,
+          "rd": 60.5,
+          "n": 9
+        },
+        "inferno": {
+          "offset": -27.8,
+          "rd": 67.21344403334447,
+          "n": 5
+        },
+        "nuke": {
+          "offset": 44.9,
+          "rd": 65.3,
+          "n": 6
+        },
+        "dust2": {
+          "offset": -31.6,
+          "rd": 65.3,
+          "n": 6
+        },
+        "anubis": {
+          "offset": -3.6,
+          "rd": 74.0656079818041,
+          "n": 2
+        },
+        "ancient": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0038--wildcard--cxzi-fr3nd-hext-nemanha-reck.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0038--wildcard--cxzi-fr3nd-hext-nemanha-reck.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/12257/wildcard?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "bc-game": {
+      "rating": 1375.6,
+      "rd": 56.4,
+      "maps": {
+        "nuke": {
+          "offset": 27.2,
+          "rd": 63.6,
+          "n": 7
+        },
+        "ancient": {
+          "offset": -53.2,
+          "rd": 65.3,
+          "n": 6
+        },
+        "cache": {
+          "offset": 11.5,
+          "rd": 69.28203230275508,
+          "n": 4
+        },
+        "mirage": {
+          "offset": 9.3,
+          "rd": 67.2,
+          "n": 5
+        },
+        "dust2": {
+          "offset": 35.7,
+          "rd": 69.3,
+          "n": 4
+        },
+        "inferno": {
+          "offset": -44.9,
+          "rd": 74.0656079818041,
+          "n": 2
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0045--bc_game--asap-magisk-mzinho-s1mple-senzu.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0045--bc_game--asap-magisk-mzinho-s1mple-senzu.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/12878/bcgame?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "flyquest": {
+      "rating": 1495.3,
+      "rd": 73.8,
+      "maps": {
+        "anubis": {
+          "offset": 12.8,
+          "rd": 59.1,
+          "n": 10
+        },
+        "ancient": {
+          "offset": -52.7,
+          "rd": 57.8,
+          "n": 11
+        },
+        "inferno": {
+          "offset": -15.6,
+          "rd": 46.2,
+          "n": 24
+        },
+        "nuke": {
+          "offset": 18.5,
+          "rd": 72.5,
+          "n": 3
+        },
+        "dust2": {
+          "offset": 65.2,
+          "rd": 51.5,
+          "n": 17
+        },
+        "cache": {
+          "offset": 5.1,
+          "rd": 65.3,
+          "n": 6
+        },
+        "mirage": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0048--flyquest--alistair-ins-jks-nettik-vexite.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0048--flyquest--alistair-ins-jks-nettik-vexite.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/12774/flyquest?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "chinggis-warriors": {
+      "rating": 1349.2,
+      "rd": 84.4,
+      "maps": {
+        "nuke": {
+          "offset": 68.5,
+          "rd": 59.1,
+          "n": 10
+        },
+        "ancient": {
+          "offset": 44.9,
+          "rd": 65.3,
+          "n": 6
+        },
+        "inferno": {
+          "offset": -79.8,
+          "rd": 69.28203230275508,
+          "n": 4
+        },
+        "dust2": {
+          "offset": -82.5,
+          "rd": 65.3,
+          "n": 6
+        },
+        "cache": {
+          "offset": 19.1,
+          "rd": 71.6,
+          "n": 3
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        },
+        "mirage": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0055--chinggis_warriors--cool4st-fury5k-roux-sk0r-tikuak.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0055--chinggis_warriors--cool4st-fury5k-roux-sk0r-tikuak.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+          "url": "https://www.hltv.org/stats/teams/maps/12646/chinggis-warriors?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+          "retrievedAt": "2026-11-21"
+        }
+      ]
+    },
+    "lynn-vision": {
+      "rating": 1364.5,
+      "rd": 53.1,
+      "maps": {
+        "cache": {
+          "offset": 3.7,
+          "rd": 66.2,
+          "n": 6
+        },
+        "dust2": {
+          "offset": 11.7,
+          "rd": 50.6,
+          "n": 18
+        },
+        "nuke": {
+          "offset": -23.7,
+          "rd": 62,
+          "n": 8
+        },
+        "inferno": {
+          "offset": 27.7,
+          "rd": 60.5,
+          "n": 9
+        },
+        "ancient": {
+          "offset": 10.6,
+          "rd": 57.8,
+          "n": 11
+        },
+        "anubis": {
+          "offset": -44.6,
+          "rd": 75,
+          "n": 2
+        },
+        "mirage": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0056--lynn_vision--c4llm3su3-emiliaqaq-starry-westmelon-z4kr.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0056--lynn_vision--c4llm3su3-emiliaqaq-starry-westmelon-z4kr.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/8840/lynn-vision?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "fut": {
+      "rating": 1708.6,
+      "rd": 54.6,
+      "maps": {
+        "nuke": {
+          "offset": -5.5,
+          "rd": 61.3,
+          "n": 8
+        },
+        "mirage": {
+          "offset": -36.5,
+          "rd": 63.6,
+          "n": 7
+        },
+        "cache": {
+          "offset": 42.2,
+          "rd": 62,
+          "n": 8
+        },
+        "ancient": {
+          "offset": -20,
+          "rd": 65.3,
+          "n": 6
+        },
+        "dust2": {
+          "offset": 13.1,
+          "rd": 60.5,
+          "n": 9
+        },
+        "anubis": {
+          "offset": 32.5,
+          "rd": 72.5,
+          "n": 3
+        },
+        "inferno": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0008--fut--cmtry-dem0n-dziugss-krabeni-xfl0ud.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0008--fut--cmtry-dem0n-dziugss-krabeni-xfl0ud.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/13286/fut?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "nemiga": {
+      "rating": 1594.5,
+      "rd": 50.4,
+      "maps": {
+        "nuke": {
+          "offset": -17.9,
+          "rd": 47.5,
+          "n": 22
+        },
+        "mirage": {
+          "offset": -19.7,
+          "rd": 48.2,
+          "n": 21
+        },
+        "cache": {
+          "offset": -11,
+          "rd": 46.8,
+          "n": 23
+        },
+        "dust2": {
+          "offset": 35,
+          "rd": 44.4,
+          "n": 27
+        },
+        "ancient": {
+          "offset": 56.2,
+          "rd": 43.8,
+          "n": 28
+        },
+        "anubis": {
+          "offset": -66,
+          "rd": 52.4,
+          "n": 16
+        },
+        "inferno": {
+          "offset": 4.9,
+          "rd": 74.1,
+          "n": 2
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0010--nemiga--kair0n--khan-robo-syph0-xant3r.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0010--nemiga--kair0n--khan-robo-syph0-xant3r.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/7969/nemiga?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "g2": {
+      "rating": 1617.2,
+      "rd": 52.1,
+      "maps": {
+        "anubis": {
+          "offset": -9.3,
+          "rd": 65.4,
+          "n": 6
+        },
+        "mirage": {
+          "offset": 14.8,
+          "rd": 56.6,
+          "n": 12
+        },
+        "dust2": {
+          "offset": 12.4,
+          "rd": 53.3,
+          "n": 15
+        },
+        "ancient": {
+          "offset": 53.4,
+          "rd": 53.3,
+          "n": 15
+        },
+        "nuke": {
+          "offset": -88.6,
+          "rd": 62.6,
+          "n": 8
+        },
+        "inferno": {
+          "offset": 41.1,
+          "rd": 53.3,
+          "n": 15
+        },
+        "cache": {
+          "offset": -55.4,
+          "rd": 70.6,
+          "n": 3
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0011--g2--heavygod-hunter--matys-nertz-r1nkle.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0011--g2--heavygod-hunter--matys-nertz-r1nkle.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/5995/g2?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "1win": {
+      "rating": 1610.2,
+      "rd": 52.6,
+      "maps": {
+        "dust2": {
+          "offset": -1.5,
+          "rd": 46.2,
+          "n": 24
+        },
+        "anubis": {
+          "offset": 27.6,
+          "rd": 55.4,
+          "n": 13
+        },
+        "mirage": {
+          "offset": 30.4,
+          "rd": 55.4,
+          "n": 13
+        },
+        "inferno": {
+          "offset": 4.3,
+          "rd": 65.3,
+          "n": 6
+        },
+        "cache": {
+          "offset": 5.7,
+          "rd": 60.5,
+          "n": 9
+        },
+        "ancient": {
+          "offset": -55.6,
+          "rd": 59.1,
+          "n": 10
+        },
+        "nuke": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0012--1win--artfr0st-ax1le-belchonokk-fame-nafany.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0012--1win--artfr0st-ax1le-belchonokk-fame-nafany.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/10621/1win?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "navi": {
+      "rating": 1611.7,
+      "rd": 51.1,
+      "maps": {
+        "ancient": {
+          "offset": 62.1,
+          "rd": 52.4,
+          "n": 16
+        },
+        "mirage": {
+          "offset": -40.4,
+          "rd": 53.3,
+          "n": 15
+        },
+        "inferno": {
+          "offset": -26.9,
+          "rd": 56.6,
+          "n": 12
+        },
+        "cache": {
+          "offset": 13.3,
+          "rd": 60.5,
+          "n": 9
+        },
+        "dust2": {
+          "offset": -23.5,
+          "rd": 61.7,
+          "n": 8
+        },
+        "nuke": {
+          "offset": -10.6,
+          "rd": 62,
+          "n": 8
+        },
+        "anubis": {
+          "offset": 40.5,
+          "rd": 70.9,
+          "n": 3
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0013--natus_vincere--aleksib-b1t-im-makazze-w0nderful.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0013--natus_vincere--aleksib-b1t-im-makazze-w0nderful.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/4608/natus-vincere?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "astralis": {
+      "rating": 1535.2,
+      "rd": 53,
+      "maps": {
+        "cache": {
+          "offset": -27.9,
+          "rd": 51.5,
+          "n": 17
+        },
+        "ancient": {
+          "offset": -6.6,
+          "rd": 50.6,
+          "n": 18
+        },
+        "dust2": {
+          "offset": 54.7,
+          "rd": 59.1,
+          "n": 10
+        },
+        "mirage": {
+          "offset": -12.8,
+          "rd": 62,
+          "n": 8
+        },
+        "inferno": {
+          "offset": -2,
+          "rd": 65.3,
+          "n": 6
+        },
+        "nuke": {
+          "offset": 17.8,
+          "rd": 63.7,
+          "n": 7
+        },
+        "anubis": {
+          "offset": -22.4,
+          "rd": 76.7,
+          "n": 1
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0014--astralis--jabbi-phzy-ryu-siuhy-staehr.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0014--astralis--jabbi-phzy-ryu-siuhy-staehr.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/6665/astralis?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "the-mongolz": {
+      "rating": 1554.5,
+      "rd": 53.7,
+      "maps": {
+        "inferno": {
+          "offset": -8.8,
+          "rd": 52.4,
+          "n": 16
+        },
+        "dust2": {
+          "offset": 41,
+          "rd": 62.2,
+          "n": 8
+        },
+        "mirage": {
+          "offset": -43,
+          "rd": 59.1,
+          "n": 10
+        },
+        "cache": {
+          "offset": -54.6,
+          "rd": 60.5,
+          "n": 9
+        },
+        "nuke": {
+          "offset": 20.2,
+          "rd": 67.2,
+          "n": 5
+        },
+        "ancient": {
+          "offset": 57,
+          "rd": 67.2,
+          "n": 5
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0017--the_mongolz--910-blitz-cobrazera-nin9-techno.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0017--the_mongolz--910-blitz-cobrazera-nin9-techno.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/6248/the-mongolz?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "mibr": {
+      "rating": 1519.7,
+      "rd": 54.9,
+      "maps": {
+        "inferno": {
+          "offset": 21.5,
+          "rd": 59.4,
+          "n": 10
+        },
+        "ancient": {
+          "offset": -56.7,
+          "rd": 52.4,
+          "n": 16
+        },
+        "mirage": {
+          "offset": 8,
+          "rd": 54.3,
+          "n": 14
+        },
+        "nuke": {
+          "offset": -3.8,
+          "rd": 60.5,
+          "n": 9
+        },
+        "anubis": {
+          "offset": 37.5,
+          "rd": 65.3,
+          "n": 6
+        },
+        "cache": {
+          "offset": 15.1,
+          "rd": 60.5,
+          "n": 9
+        },
+        "dust2": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0019--mibr--insani-lnz-nqz-tomaszin-venomzera.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0019--mibr--insani-lnz-nqz-tomaszin-venomzera.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/9215/mibr?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "mouz": {
+      "rating": 1743.3,
+      "rd": 54.9,
+      "maps": {
+        "ancient": {
+          "offset": -29.5,
+          "rd": 56.6,
+          "n": 12
+        },
+        "mirage": {
+          "offset": 57.6,
+          "rd": 46.2,
+          "n": 24
+        },
+        "cache": {
+          "offset": -49,
+          "rd": 58.4,
+          "n": 10
+        },
+        "nuke": {
+          "offset": 12.1,
+          "rd": 54.3,
+          "n": 14
+        },
+        "inferno": {
+          "offset": -23.6,
+          "rd": 57.8,
+          "n": 11
+        },
+        "dust2": {
+          "offset": -11.5,
+          "rd": 56.6,
+          "n": 12
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0001--mouz--pr-spinx-torzsi-xelex-xertion.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0001--mouz--pr-spinx-torzsi-xelex-xertion.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/4494/mouz?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "vitality": {
+      "rating": 1731.3,
+      "rd": 56.6,
+      "maps": {
+        "cache": {
+          "offset": -7,
+          "rd": 54.3,
+          "n": 14
+        },
+        "mirage": {
+          "offset": 3.7,
+          "rd": 53.3,
+          "n": 15
+        },
+        "dust2": {
+          "offset": 28.8,
+          "rd": 49.8,
+          "n": 19
+        },
+        "inferno": {
+          "offset": 53.1,
+          "rd": 59.1,
+          "n": 10
+        },
+        "anubis": {
+          "offset": -36.8,
+          "rd": 59.3,
+          "n": 10
+        },
+        "nuke": {
+          "offset": -66.9,
+          "rd": 66.6,
+          "n": 5
+        },
+        "ancient": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0002--vitality--flamez-jl-mezii-ropz-zywoo.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0002--vitality--flamez-jl-mezii-ropz-zywoo.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/9565/vitality?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "furia": {
+      "rating": 1778.1,
+      "rd": 56.8,
+      "maps": {
+        "mirage": {
+          "offset": 19,
+          "rd": 48.2,
+          "n": 21
+        },
+        "dust2": {
+          "offset": 59.4,
+          "rd": 48.3,
+          "n": 21
+        },
+        "ancient": {
+          "offset": -97.6,
+          "rd": 48.2,
+          "n": 21
+        },
+        "inferno": {
+          "offset": 30.2,
+          "rd": 52.4,
+          "n": 16
+        },
+        "nuke": {
+          "offset": -16.3,
+          "rd": 54.5,
+          "n": 14
+        },
+        "cache": {
+          "offset": 11.7,
+          "rd": 51.9,
+          "n": 16
+        },
+        "anubis": {
+          "offset": -16.9,
+          "rd": 77.8,
+          "n": 1
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0003--furia--fallen-kscerato-molodoy-yekindar-yuurih.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0003--furia--fallen-kscerato-molodoy-yekindar-yuurih.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/8297/furia?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "aurora": {
+      "rating": 1643.4,
+      "rd": 57,
+      "maps": {
+        "cache": {
+          "offset": -3.7,
+          "rd": 56.6,
+          "n": 12
+        },
+        "mirage": {
+          "offset": 3.9,
+          "rd": 54.3,
+          "n": 14
+        },
+        "dust2": {
+          "offset": 15.8,
+          "rd": 58.6,
+          "n": 10
+        },
+        "inferno": {
+          "offset": -68,
+          "rd": 55.3,
+          "n": 13
+        },
+        "nuke": {
+          "offset": -1.9,
+          "rd": 60.5,
+          "n": 9
+        },
+        "anubis": {
+          "offset": 44.9,
+          "rd": 55.4,
+          "n": 13
+        },
+        "ancient": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0004--aurora--jimpphat-kyxsan-wicadia-woxic-xantares.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0004--aurora--jimpphat-kyxsan-wicadia-woxic-xantares.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/11861/aurora?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "spirit": {
+      "rating": 1727.6,
+      "rd": 57.4,
+      "maps": {
+        "mirage": {
+          "offset": -6.8,
+          "rd": 51.5,
+          "n": 17
+        },
+        "dust2": {
+          "offset": -35.6,
+          "rd": 58.4,
+          "n": 11
+        },
+        "ancient": {
+          "offset": 30.5,
+          "rd": 54.3,
+          "n": 14
+        },
+        "nuke": {
+          "offset": 45.8,
+          "rd": 57.8,
+          "n": 11
+        },
+        "cache": {
+          "offset": -19.6,
+          "rd": 62,
+          "n": 8
+        },
+        "anubis": {
+          "offset": -12.5,
+          "rd": 61.1,
+          "n": 9
+        },
+        "inferno": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0005--spirit--donk-magixx-sh1ro-tn1r-zont1x.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0005--spirit--donk-magixx-sh1ro-tn1r-zont1x.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/7020/spirit?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "betboom": {
+      "rating": 1628.7,
+      "rd": 55.7,
+      "maps": {
+        "ancient": {
+          "offset": -9.6,
+          "rd": 55.4,
+          "n": 13
+        },
+        "mirage": {
+          "offset": 8.3,
+          "rd": 50.3,
+          "n": 18
+        },
+        "nuke": {
+          "offset": 63,
+          "rd": 60.5,
+          "n": 9
+        },
+        "dust2": {
+          "offset": -79.8,
+          "rd": 59.1,
+          "n": 10
+        },
+        "anubis": {
+          "offset": 8.6,
+          "rd": 60.9,
+          "n": 9
+        },
+        "cache": {
+          "offset": -1.1,
+          "rd": 63.6,
+          "n": 7
+        },
+        "inferno": {
+          "offset": -34.2,
+          "rd": 76.9,
+          "n": 1
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0006--betboom--boombl4-d1ledez-magnojez-s1ren-zorte.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0006--betboom--boombl4-d1ledez-magnojez-s1ren-zorte.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/12394/betboom?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "falcons": {
+      "rating": 1612.4,
+      "rd": 54.9,
+      "maps": {
+        "dust2": {
+          "offset": -1.9,
+          "rd": 52.4,
+          "n": 16
+        },
+        "ancient": {
+          "offset": -11.9,
+          "rd": 57.8,
+          "n": 11
+        },
+        "anubis": {
+          "offset": 19,
+          "rd": 57.8,
+          "n": 11
+        },
+        "mirage": {
+          "offset": -9.7,
+          "rd": 51.5,
+          "n": 17
+        },
+        "inferno": {
+          "offset": -16.6,
+          "rd": 69.8,
+          "n": 4
+        },
+        "nuke": {
+          "offset": 8.8,
+          "rd": 69.3,
+          "n": 4
+        },
+        "cache": {
+          "offset": -34.3,
+          "rd": 76.9,
+          "n": 1
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0007--falcons--karrigan-kyousuke-m0nesy-niko-teses.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0007--falcons--karrigan-kyousuke-m0nesy-niko-teses.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/11283/falcons?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    },
+    "legacy": {
+      "rating": 1556.5,
+      "rd": 54.4,
+      "maps": {
+        "mirage": {
+          "offset": 32.4,
+          "rd": 48.2,
+          "n": 21
+        },
+        "dust2": {
+          "offset": -18.1,
+          "rd": 50.6,
+          "n": 18
+        },
+        "inferno": {
+          "offset": -63,
+          "rd": 60.5,
+          "n": 9
+        },
+        "cache": {
+          "offset": 66.1,
+          "rd": 65.3,
+          "n": 6
+        },
+        "ancient": {
+          "offset": -32.9,
+          "rd": 55.4,
+          "n": 13
+        },
+        "nuke": {
+          "offset": 23.4,
+          "rd": 67.2,
+          "n": 5
+        },
+        "anubis": {
+          "offset": -40,
+          "rd": 80,
+          "n": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "Valve VRS 2026-11-02: details/2026_11_02/0009--legacy--art-dumau-latto-n1ssim-try.md",
+          "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_11_02/0009--legacy--art-dumau-latto-n1ssim-try.md",
+          "retrievedAt": "2026-11-21"
+        },
+        {
+          "name": "HLTV team matches (2026-08-21 to 2026-11-21; LAN filter)",
+          "url": "https://www.hltv.org/stats/teams/matches/12468/legacy?startDate=2026-08-21&endDate=2026-11-21",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  "applied": [
+    "stage-1-r1-heroic-imperial",
+    "stage-1-r1-9z-lynn-vision",
+    "stage-1-r1-m80-nip",
+    "stage-1-r1-100-thieves-chinggis-warriors",
+    "stage-1-r1-bc-game-liquid",
+    "stage-1-r1-dendele-parivision",
+    "stage-1-r1-faze-wildcard",
+    "stage-1-r1-eternal-fire-flyquest",
+    "stage-1-r2-lynn-vision-nip",
+    "stage-1-r2-chinggis-warriors-heroic",
+    "stage-1-r2-9z-m80",
+    "stage-1-r2-100-thieves-imperial",
+    "stage-1-r2-dendele-eternal-fire",
+    "stage-1-r2-flyquest-parivision",
+    "stage-1-r2-liquid-wildcard",
+    "stage-1-r2-bc-game-faze",
+    "stage-1-r3-100-thieves-eternal-fire",
+    "stage-1-r3-heroic-m80",
+    "stage-1-r3-lynn-vision-wildcard",
+    "stage-1-r3-faze-parivision",
+    "stage-1-r3-9z-dendele",
+    "stage-1-r3-flyquest-imperial",
+    "stage-1-r3-liquid-nip",
+    "stage-1-r3-bc-game-chinggis-warriors",
+    "stage-1-r4-eternal-fire-m80",
+    "stage-1-r4-faze-heroic",
+    "stage-1-r4-lynn-vision-parivision",
+    "stage-1-r4-100-thieves-9z",
+    "stage-1-r4-imperial-liquid",
+    "stage-1-r4-chinggis-warriors-wildcard",
+    "stage-1-r5-heroic-lynn-vision",
+    "stage-1-r5-imperial-wildcard",
+    "stage-1-r5-100-thieves-m80",
+    "stage-2-r1-flyquest-fut",
+    "stage-2-r1-lynn-vision-the-mongolz",
+    "stage-2-r1-nemiga-nip",
+    "stage-2-r1-astralis-imperial",
+    "stage-2-r1-g2-liquid",
+    "stage-2-r1-1win-eternal-fire",
+    "stage-2-r1-navi-parivision",
+    "stage-2-r1-100-thieves-mibr",
+    "stage-2-r2-lynn-vision-nemiga",
+    "stage-2-r2-g2-nip",
+    "stage-2-r2-1win-the-mongolz",
+    "stage-2-r2-eternal-fire-liquid",
+    "stage-2-r2-100-thieves-fut",
+    "stage-2-r2-imperial-mibr",
+    "stage-2-r2-astralis-navi",
+    "stage-2-r2-flyquest-parivision",
+    "stage-2-r3-mibr-nip",
+    "stage-2-r3-100-thieves-nemiga",
+    "stage-2-r3-liquid-navi",
+    "stage-2-r3-flyquest-the-mongolz",
+    "stage-2-r3-eternal-fire-lynn-vision",
+    "stage-2-r3-1win-g2",
+    "stage-2-r3-astralis-fut",
+    "stage-2-r3-imperial-parivision",
+    "stage-2-r4-liquid-mibr",
+    "stage-2-r4-1win-nemiga",
+    "stage-2-r4-eternal-fire-flyquest",
+    "stage-2-r4-astralis-the-mongolz",
+    "stage-2-r4-100-thieves-parivision",
+    "stage-2-r4-navi-nip",
+    "stage-2-r5-mibr-nemiga",
+    "stage-2-r5-100-thieves-flyquest",
+    "stage-2-r5-navi-the-mongolz",
+    "stage-3-r1-betboom-nemiga",
+    "stage-3-r1-100-thieves-falcons",
+    "stage-3-r1-fut-mouz",
+    "stage-3-r1-astralis-spirit",
+    "stage-3-r1-legacy-navi",
+    "stage-3-r1-g2-vitality",
+    "stage-3-r1-1win-aurora",
+    "stage-3-r1-furia-nip",
+    "stage-3-r2-nemiga-spirit",
+    "stage-3-r2-100-thieves-mouz",
+    "stage-3-r2-fut-g2",
+    "stage-3-r2-betboom-legacy",
+    "stage-3-r2-1win-falcons",
+    "stage-3-r2-astralis-vitality",
+    "stage-3-r2-furia-navi",
+    "stage-3-r2-aurora-nip",
+    "stage-3-r3-g2-legacy",
+    "stage-3-r3-mouz-nemiga",
+    "stage-3-r3-falcons-nip"
+  ]
+}

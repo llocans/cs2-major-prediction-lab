@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T07:47:04.378Z",
-  "reason": "log-result 2 results (catch-up)",
+  "asOf": "2026-12-04T09:47:04.283Z",
+  "reason": "log-result stage-3-r3-falcons-nip",
   "teams": {
     "nip": {
-      "rating": 1594.7,
-      "rd": 51.3,
+      "rating": 1612.5,
+      "rd": 50.3,
       "maps": {
         "cache": {
           "offset": -39.2,
@@ -13,9 +13,9 @@
           "n": 22
         },
         "ancient": {
-          "offset": 40.1,
-          "rd": 50.6,
-          "n": 18
+          "offset": 41.9,
+          "rd": 49.8,
+          "n": 19
         },
         "inferno": {
           "offset": -36.2,
@@ -28,9 +28,9 @@
           "n": 17
         },
         "dust2": {
-          "offset": 6.6,
-          "rd": 60.4,
-          "n": 9
+          "offset": 9.1,
+          "rd": 59.1,
+          "n": 10
         },
         "nuke": {
           "offset": 46.9,
@@ -1594,18 +1594,18 @@
       ]
     },
     "falcons": {
-      "rating": 1642,
-      "rd": 56.3,
+      "rating": 1620.6,
+      "rd": 54.9,
       "maps": {
         "dust2": {
-          "offset": -0.6,
-          "rd": 52.9,
-          "n": 15
+          "offset": -2.9,
+          "rd": 52.4,
+          "n": 16
         },
         "ancient": {
-          "offset": -7.6,
-          "rd": 59,
-          "n": 10
+          "offset": -10.5,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
           "offset": 16.3,
@@ -1784,6 +1784,7 @@
     "stage-3-r2-furia-navi",
     "stage-3-r2-aurora-nip",
     "stage-3-r3-g2-legacy",
-    "stage-3-r3-mouz-nemiga"
+    "stage-3-r3-mouz-nemiga",
+    "stage-3-r3-falcons-nip"
   ]
 }
