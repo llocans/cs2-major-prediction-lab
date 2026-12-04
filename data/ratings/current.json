@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T09:47:04.275Z",
-  "reason": "log-result stage-3-r3-falcons-nip",
+  "asOf": "2026-12-04T10:47:04.457Z",
+  "reason": "log-result stage-3-r3-navi-vitality",
   "teams": {
     "nip": {
       "rating": 1612.6,
@@ -1039,8 +1039,8 @@
       ]
     },
     "navi": {
-      "rating": 1586,
-      "rd": 51.2,
+      "rating": 1585.6,
+      "rd": 49.9,
       "maps": {
         "mirage": {
           "offset": -60.9,
@@ -1048,14 +1048,14 @@
           "n": 16
         },
         "inferno": {
-          "offset": -31.8,
-          "rd": 55.4,
-          "n": 13
+          "offset": -32.7,
+          "rd": 54.3,
+          "n": 14
         },
         "cache": {
-          "offset": 25.9,
-          "rd": 60.5,
-          "n": 9
+          "offset": 24.5,
+          "rd": 59.1,
+          "n": 10
         },
         "ancient": {
           "offset": 66.6,
@@ -1073,9 +1073,9 @@
           "n": 8
         },
         "anubis": {
-          "offset": 40.7,
-          "rd": 69.28203230275508,
-          "n": 4
+          "offset": 43.8,
+          "rd": 67.2,
+          "n": 5
         }
       },
       "sources": [
@@ -1304,8 +1304,8 @@
       ]
     },
     "vitality": {
-      "rating": 1740.4,
-      "rd": 56.9,
+      "rating": 1740.8,
+      "rd": 55.1,
       "maps": {
         "dust2": {
           "offset": 56.3,
@@ -1318,19 +1318,19 @@
           "n": 15
         },
         "cache": {
-          "offset": 12.3,
-          "rd": 55.4,
-          "n": 13
+          "offset": 13.8,
+          "rd": 54.3,
+          "n": 14
         },
         "anubis": {
-          "offset": -63.3,
-          "rd": 57.78520948116921,
-          "n": 11
+          "offset": -65.9,
+          "rd": 56.6,
+          "n": 12
         },
         "inferno": {
-          "offset": 31,
-          "rd": 60.5,
-          "n": 9
+          "offset": 32.3,
+          "rd": 59.1,
+          "n": 10
         },
         "nuke": {
           "offset": -55.9,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T09:47:04.283Z",
-  "reason": "log-result stage-3-r3-falcons-nip",
+  "asOf": "2026-12-04T10:47:04.468Z",
+  "reason": "log-result stage-3-r3-navi-vitality",
   "teams": {
     "nip": {
       "rating": 1612.5,
@@ -1064,8 +1064,8 @@
       ]
     },
     "navi": {
-      "rating": 1583.1,
-      "rd": 51.1,
+      "rating": 1583.6,
+      "rd": 49.8,
       "maps": {
         "ancient": {
           "offset": 74.3,
@@ -1078,14 +1078,14 @@
           "n": 15
         },
         "inferno": {
-          "offset": -28.9,
-          "rd": 56.6,
-          "n": 12
+          "offset": -29.7,
+          "rd": 55.4,
+          "n": 13
         },
         "cache": {
-          "offset": 4.3,
-          "rd": 60.5,
-          "n": 9
+          "offset": 2.9,
+          "rd": 59.1,
+          "n": 10
         },
         "dust2": {
           "offset": -21.2,
@@ -1098,9 +1098,9 @@
           "n": 8
         },
         "anubis": {
-          "offset": 38.7,
-          "rd": 70.9,
-          "n": 3
+          "offset": 42.1,
+          "rd": 69.3,
+          "n": 4
         }
       },
       "sources": [
@@ -1329,13 +1329,13 @@
       ]
     },
     "vitality": {
-      "rating": 1741.5,
-      "rd": 56.7,
+      "rating": 1740.9,
+      "rd": 54.9,
       "maps": {
         "cache": {
-          "offset": -8.3,
-          "rd": 54.3,
-          "n": 14
+          "offset": -6.9,
+          "rd": 53.3,
+          "n": 15
         },
         "mirage": {
           "offset": 13.8,
@@ -1348,14 +1348,14 @@
           "n": 19
         },
         "inferno": {
-          "offset": 50,
-          "rd": 59.1,
-          "n": 10
+          "offset": 51.1,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
-          "offset": -41,
-          "rd": 59.3,
-          "n": 10
+          "offset": -43.9,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": -62.4,
@@ -1785,6 +1785,7 @@
     "stage-3-r2-aurora-nip",
     "stage-3-r3-g2-legacy",
     "stage-3-r3-mouz-nemiga",
-    "stage-3-r3-falcons-nip"
+    "stage-3-r3-falcons-nip",
+    "stage-3-r3-navi-vitality"
   ]
 }
