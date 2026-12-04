@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T12:47:04.329Z",
-  "reason": "log-result stage-3-r3-astralis-betboom",
+  "asOf": "2026-12-04T14:02:04.177Z",
+  "reason": "log-result stage-3-r3-fut-spirit",
   "teams": {
     "nip": {
       "rating": 1612.5,
@@ -852,8 +852,8 @@
       ]
     },
     "fut": {
-      "rating": 1707.5,
-      "rd": 54.6,
+      "rating": 1712.2,
+      "rd": 52.8,
       "maps": {
         "nuke": {
           "offset": -16.5,
@@ -866,9 +866,9 @@
           "n": 7
         },
         "cache": {
-          "offset": 48.1,
-          "rd": 62,
-          "n": 8
+          "offset": 44.4,
+          "rd": 60.5,
+          "n": 9
         },
         "ancient": {
           "offset": -17.8,
@@ -876,14 +876,14 @@
           "n": 6
         },
         "dust2": {
-          "offset": 16.6,
-          "rd": 60.5,
-          "n": 9
+          "offset": 19.1,
+          "rd": 59.1,
+          "n": 10
         },
         "anubis": {
-          "offset": 39.2,
-          "rd": 72.5,
-          "n": 3
+          "offset": 42.6,
+          "rd": 69.3,
+          "n": 4
         },
         "inferno": {
           "offset": -40,
@@ -1488,8 +1488,8 @@
       ]
     },
     "spirit": {
-      "rating": 1730.1,
-      "rd": 57.4,
+      "rating": 1725,
+      "rd": 55.3,
       "maps": {
         "mirage": {
           "offset": -17.7,
@@ -1497,9 +1497,9 @@
           "n": 17
         },
         "dust2": {
-          "offset": -37.4,
-          "rd": 58.4,
-          "n": 11
+          "offset": -39.9,
+          "rd": 56.6,
+          "n": 12
         },
         "ancient": {
           "offset": 30.6,
@@ -1512,14 +1512,14 @@
           "n": 11
         },
         "cache": {
-          "offset": -10.6,
-          "rd": 62,
-          "n": 8
+          "offset": -6.6,
+          "rd": 60.5,
+          "n": 9
         },
         "anubis": {
-          "offset": -4.6,
-          "rd": 61.1,
-          "n": 9
+          "offset": -7.3,
+          "rd": 59.1,
+          "n": 10
         },
         "inferno": {
           "offset": -40,
@@ -1787,6 +1787,7 @@
     "stage-3-r3-mouz-nemiga",
     "stage-3-r3-falcons-nip",
     "stage-3-r3-navi-vitality",
-    "stage-3-r3-astralis-betboom"
+    "stage-3-r3-astralis-betboom",
+    "stage-3-r3-fut-spirit"
   ]
 }

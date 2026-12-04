@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T12:47:04.317Z",
-  "reason": "log-result stage-3-r3-astralis-betboom",
+  "asOf": "2026-12-04T14:02:04.168Z",
+  "reason": "log-result stage-3-r3-fut-spirit",
   "teams": {
     "nip": {
       "rating": 1612.6,
@@ -827,13 +827,13 @@
       ]
     },
     "fut": {
-      "rating": 1704.3,
-      "rd": 54.6,
+      "rating": 1712.3,
+      "rd": 52.8,
       "maps": {
         "dust2": {
-          "offset": 0.8,
-          "rd": 59.1,
-          "n": 10
+          "offset": 3.5,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": -22.2,
@@ -846,14 +846,14 @@
           "n": 8
         },
         "cache": {
-          "offset": 44.7,
-          "rd": 65.3,
-          "n": 6
+          "offset": 40.8,
+          "rd": 63.6,
+          "n": 7
         },
         "anubis": {
-          "offset": -2.6,
-          "rd": 69.28203230275508,
-          "n": 4
+          "offset": 1,
+          "rd": 67.2,
+          "n": 5
         },
         "mirage": {
           "offset": -13.8,
@@ -1463,8 +1463,8 @@
       ]
     },
     "spirit": {
-      "rating": 1730.2,
-      "rd": 57.3,
+      "rating": 1721.4,
+      "rd": 55.2,
       "maps": {
         "mirage": {
           "offset": -54.6,
@@ -1477,9 +1477,9 @@
           "n": 14
         },
         "dust2": {
-          "offset": -4.3,
-          "rd": 59.08391567007971,
-          "n": 10
+          "offset": -7.3,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": 18.6,
@@ -1487,14 +1487,14 @@
           "n": 10
         },
         "anubis": {
-          "offset": 17.1,
-          "rd": 60.474315681476355,
-          "n": 9
+          "offset": 14.1,
+          "rd": 59.1,
+          "n": 10
         },
         "cache": {
-          "offset": 5.7,
-          "rd": 60.5,
-          "n": 9
+          "offset": 9.3,
+          "rd": 59.1,
+          "n": 10
         },
         "inferno": {
           "offset": -40,
