@@ -1067,6 +1067,19 @@
         "retrievedAt": "2026-12-04"
       },
       "observedAt": "2026-12-04T07:42:05.073Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "teamA": "navi",
+      "teamB": "vitality",
+      "pA": 0.3685,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476360",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-04"
+      },
+      "observedAt": "2026-12-04T07:09:38.058Z"
     }
   ]
 }
