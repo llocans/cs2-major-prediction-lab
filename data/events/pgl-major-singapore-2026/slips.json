@@ -349,6 +349,43 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "builtAt": "2026-12-04T18:11:41Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "aurora",
+              "teamB": "falcons",
+              "pick": "aurora",
+              "chance": 0.6082
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "navi",
+              "teamB": "betboom",
+              "pick": "betboom",
+              "chance": 0.4431
+            },
+            {
+              "teamA": "g2",
+              "teamB": "spirit",
+              "pick": "g2",
+              "chance": 0.3293
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
