@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T14:02:04.177Z",
-  "reason": "log-result stage-3-r3-fut-spirit",
+  "asOf": "2026-12-04T15:17:03.998Z",
+  "reason": "log-result stage-3-r3-100-thieves-aurora",
   "teams": {
     "nip": {
       "rating": 1612.5,
@@ -322,8 +322,8 @@
       ]
     },
     "100-thieves": {
-      "rating": 1536.3,
-      "rd": 47.7,
+      "rating": 1526.8,
+      "rd": 47,
       "maps": {
         "inferno": {
           "offset": -30.6,
@@ -331,9 +331,9 @@
           "n": 13
         },
         "dust2": {
-          "offset": 112.6,
-          "rd": 45,
-          "n": 26
+          "offset": 111.6,
+          "rd": 44.4,
+          "n": 27
         },
         "ancient": {
           "offset": -74.8,
@@ -351,9 +351,9 @@
           "n": 14
         },
         "nuke": {
-          "offset": -57.3,
-          "rd": 57.8,
-          "n": 11
+          "offset": -58.1,
+          "rd": 56.6,
+          "n": 12
         },
         "anubis": {
           "offset": -3.5,
@@ -1435,8 +1435,8 @@
       ]
     },
     "aurora": {
-      "rating": 1662,
-      "rd": 57.1,
+      "rating": 1675.5,
+      "rd": 55.8,
       "maps": {
         "cache": {
           "offset": 1,
@@ -1449,9 +1449,9 @@
           "n": 14
         },
         "dust2": {
-          "offset": 8.6,
-          "rd": 58.6,
-          "n": 10
+          "offset": 11,
+          "rd": 57.8,
+          "n": 11
         },
         "inferno": {
           "offset": -81.2,
@@ -1459,9 +1459,9 @@
           "n": 13
         },
         "nuke": {
-          "offset": 11.2,
-          "rd": 60.5,
-          "n": 9
+          "offset": 12.5,
+          "rd": 59.1,
+          "n": 10
         },
         "anubis": {
           "offset": 43.7,
@@ -1788,6 +1788,7 @@
     "stage-3-r3-falcons-nip",
     "stage-3-r3-navi-vitality",
     "stage-3-r3-astralis-betboom",
-    "stage-3-r3-fut-spirit"
+    "stage-3-r3-fut-spirit",
+    "stage-3-r3-100-thieves-aurora"
   ]
 }

@@ -3161,6 +3161,48 @@
         "retrievedAt": "2026-12-04",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r3-100-thieves-aurora",
+      "stageId": "stage-3",
+      "round": 3,
+      "teamA": "aurora",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 5,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 5,
+            "aT": 8,
+            "bCt": 2,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "inferno",
+      "winner": "aurora",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478423)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-04",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
