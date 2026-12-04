@@ -3203,6 +3203,48 @@
         "retrievedAt": "2026-12-04",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r3-1win-furia",
+      "stageId": "stage-3",
+      "round": 3,
+      "teamA": "furia",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 1,
+          "sides": {
+            "aCt": 11,
+            "aT": 2,
+            "bCt": 0,
+            "bT": 1,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 6,
+          "sides": {
+            "aCt": 4,
+            "aT": 9,
+            "bCt": 3,
+            "bT": 3,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "mirage",
+      "winner": "furia",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478434)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-04",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

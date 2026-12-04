@@ -267,6 +267,43 @@
         "retrievedAt": "2026-12-03",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "pairings": [
+        {
+          "teamA": "g2",
+          "teamB": "spirit"
+        },
+        {
+          "teamA": "nip",
+          "teamB": "vitality"
+        },
+        {
+          "teamA": "1win",
+          "teamB": "mouz"
+        },
+        {
+          "teamA": "navi",
+          "teamB": "betboom"
+        },
+        {
+          "teamA": "nemiga",
+          "teamB": "legacy"
+        },
+        {
+          "teamA": "aurora",
+          "teamB": "falcons"
+        }
+      ],
+      "seenAt": "2026-12-04T16:02:22.247Z",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478434)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-04",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

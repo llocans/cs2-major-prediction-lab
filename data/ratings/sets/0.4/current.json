@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-04T15:17:03.994Z",
-  "reason": "log-result stage-3-r3-100-thieves-aurora",
+  "asOf": "2026-12-04T16:02:03.839Z",
+  "reason": "log-result stage-3-r3-1win-furia",
   "teams": {
     "nip": {
       "rating": 1595,
@@ -1011,13 +1011,13 @@
       ]
     },
     "1win": {
-      "rating": 1610.2,
-      "rd": 52.6,
+      "rating": 1600.1,
+      "rd": 51.8,
       "maps": {
         "dust2": {
-          "offset": -1.5,
-          "rd": 46.2,
-          "n": 24
+          "offset": -2.1,
+          "rd": 45.6,
+          "n": 25
         },
         "anubis": {
           "offset": 27.6,
@@ -1035,9 +1035,9 @@
           "n": 6
         },
         "cache": {
-          "offset": 5.7,
-          "rd": 60.5,
-          "n": 9
+          "offset": 3.9,
+          "rd": 59.1,
+          "n": 10
         },
         "ancient": {
           "offset": -55.6,
@@ -1382,8 +1382,8 @@
       ]
     },
     "furia": {
-      "rating": 1778.1,
-      "rd": 56.8,
+      "rating": 1789.9,
+      "rd": 55.7,
       "maps": {
         "mirage": {
           "offset": 19,
@@ -1391,9 +1391,9 @@
           "n": 21
         },
         "dust2": {
-          "offset": 59.4,
-          "rd": 48.3,
-          "n": 21
+          "offset": 60.2,
+          "rd": 47.5,
+          "n": 22
         },
         "ancient": {
           "offset": -97.6,
@@ -1411,9 +1411,9 @@
           "n": 14
         },
         "cache": {
-          "offset": 11.7,
-          "rd": 51.9,
-          "n": 16
+          "offset": 13.2,
+          "rd": 51.5,
+          "n": 17
         },
         "anubis": {
           "offset": -16.9,
@@ -1789,6 +1789,7 @@
     "stage-3-r3-navi-vitality",
     "stage-3-r3-astralis-betboom",
     "stage-3-r3-fut-spirit",
-    "stage-3-r3-100-thieves-aurora"
+    "stage-3-r3-100-thieves-aurora",
+    "stage-3-r3-1win-furia"
   ]
 }

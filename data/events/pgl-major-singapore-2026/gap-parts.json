@@ -841,6 +841,90 @@
         "news": 0.2698875908916469
       },
       "computedAt": "2026-12-03T18:17:08.009Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "modelVersion": "0.4.0",
+      "teamA": "g2",
+      "teamB": "spirit",
+      "chances": {
+        "rating": 0.2721074284009214,
+        "results": 0.2963198500579201,
+        "maps": 0.32933396990562513,
+        "news": 0.32933396990562513
+      },
+      "computedAt": "2026-12-04T16:02:08.468Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "modelVersion": "0.4.0",
+      "teamA": "nip",
+      "teamB": "vitality",
+      "chances": {
+        "rating": 0.12790086114987986,
+        "results": 0.24226565683699192,
+        "maps": 0.24510830233550568,
+        "news": 0.24510830233550568
+      },
+      "computedAt": "2026-12-04T16:02:08.468Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "modelVersion": "0.4.0",
+      "teamA": "1win",
+      "teamB": "mouz",
+      "chances": {
+        "rating": 0.13053012583091678,
+        "results": 0.23476299449275995,
+        "maps": 0.24232306921636684,
+        "news": 0.24232306921636684
+      },
+      "computedAt": "2026-12-04T16:02:08.468Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "modelVersion": "0.4.0",
+      "teamA": "navi",
+      "teamB": "betboom",
+      "chances": {
+        "rating": 0.36650254562470713,
+        "results": 0.45995907182911877,
+        "maps": 0.47117275273893866,
+        "news": 0.47117275273893866
+      },
+      "computedAt": "2026-12-04T16:02:08.468Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "modelVersion": "0.4.0",
+      "teamA": "nemiga",
+      "teamB": "legacy",
+      "chances": {
+        "rating": 0.5518073561112742,
+        "results": 0.5772021552201287,
+        "maps": 0.5781881815657527,
+        "news": 0.5976423504547078
+      },
+      "computedAt": "2026-12-04T16:02:08.468Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "modelVersion": "0.4.0",
+      "teamA": "aurora",
+      "teamB": "falcons",
+      "chances": {
+        "rating": 0.5938036993920895,
+        "results": 0.5922297683853164,
+        "maps": 0.6081676516280277,
+        "news": 0.6081676516280277
+      },
+      "computedAt": "2026-12-04T16:02:08.468Z"
     }
   ]
 }
