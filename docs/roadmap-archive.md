@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-04: Playoffs Probabilities show the change since the playoffs began (user): a small +/−
+  next to Semis, Final, Title and 3rd, against the playoffs' round 1 snapshot (saved when the seeds
+  are set, never edited), like the Stage tables. Nothing shows until that snapshot exists.
 - 2026-12-04: Market odds scoreboard shows the slips' return (user): the Slips cell reads slips won
   of played, then the return over the stakes (1 unit a slip, green or red), then how many are still
   to play. Before, slip units showed only on each slip inside a round.
