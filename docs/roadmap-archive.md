@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-04: Market odds scoreboard shows the slips' return (user): the Slips cell reads slips won
+  of played, then the return over the stakes (1 unit a slip, green or red), then how many are still
+  to play. Before, slip units showed only on each slip inside a round.
 - 2026-12-03: README rewritten for public readers (user): short pitch, dark-mode screenshots
   (`scripts/readme-screenshots.ts` refreshes them into `docs/images/`), a Mermaid data-flow diagram,
   engineering highlights and tech stack; long rule text moved out to the docs it links.
