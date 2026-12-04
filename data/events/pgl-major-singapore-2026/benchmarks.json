@@ -1080,6 +1080,32 @@
         "retrievedAt": "2026-12-04"
       },
       "observedAt": "2026-12-04T07:09:38.058Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "teamA": "astralis",
+      "teamB": "betboom",
+      "pA": 0.3999,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476361",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-04"
+      },
+      "observedAt": "2026-12-04T10:00:50.464Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 3,
+      "teamA": "fut",
+      "teamB": "spirit",
+      "pA": 0.4093,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476364",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-04"
+      },
+      "observedAt": "2026-12-04T11:05:25.571Z"
     }
   ]
 }
