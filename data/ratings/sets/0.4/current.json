@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-03T18:17:02.938Z",
+  "asOf": "2026-12-04T07:47:04.374Z",
   "reason": "log-result 2 results (catch-up)",
   "teams": {
     "nip": {
@@ -905,13 +905,13 @@
       ]
     },
     "nemiga": {
-      "rating": 1591.8,
-      "rd": 51.8,
+      "rating": 1594.5,
+      "rd": 50.4,
       "maps": {
         "nuke": {
-          "offset": -20.5,
-          "rd": 48.2,
-          "n": 21
+          "offset": -17.9,
+          "rd": 47.5,
+          "n": 22
         },
         "mirage": {
           "offset": -19.7,
@@ -924,14 +924,14 @@
           "n": 23
         },
         "dust2": {
-          "offset": 35.9,
-          "rd": 45,
-          "n": 26
-        },
-        "ancient": {
-          "offset": 57.1,
+          "offset": 35,
           "rd": 44.4,
           "n": 27
+        },
+        "ancient": {
+          "offset": 56.2,
+          "rd": 43.8,
+          "n": 28
         },
         "anubis": {
           "offset": -66,
@@ -958,8 +958,8 @@
       ]
     },
     "g2": {
-      "rating": 1614.1,
-      "rd": 53.8,
+      "rating": 1617.2,
+      "rd": 52.1,
       "maps": {
         "anubis": {
           "offset": -9.3,
@@ -967,14 +967,14 @@
           "n": 6
         },
         "mirage": {
-          "offset": 17.2,
-          "rd": 57.8,
-          "n": 11
+          "offset": 14.8,
+          "rd": 56.6,
+          "n": 12
         },
         "dust2": {
-          "offset": 10.8,
-          "rd": 54.3,
-          "n": 14
+          "offset": 12.4,
+          "rd": 53.3,
+          "n": 15
         },
         "ancient": {
           "offset": 53.4,
@@ -987,9 +987,9 @@
           "n": 8
         },
         "inferno": {
-          "offset": 39.9,
-          "rd": 54.3,
-          "n": 14
+          "offset": 41.1,
+          "rd": 53.3,
+          "n": 15
         },
         "cache": {
           "offset": -55.4,
@@ -1276,13 +1276,13 @@
       ]
     },
     "mouz": {
-      "rating": 1746.5,
-      "rd": 56.8,
+      "rating": 1743.3,
+      "rd": 54.9,
       "maps": {
         "ancient": {
-          "offset": -31.4,
-          "rd": 57.8,
-          "n": 11
+          "offset": -29.5,
+          "rd": 56.6,
+          "n": 12
         },
         "mirage": {
           "offset": 57.6,
@@ -1295,9 +1295,9 @@
           "n": 10
         },
         "nuke": {
-          "offset": 16.3,
-          "rd": 55.4,
-          "n": 13
+          "offset": 12.1,
+          "rd": 54.3,
+          "n": 14
         },
         "inferno": {
           "offset": -23.6,
@@ -1305,9 +1305,9 @@
           "n": 11
         },
         "dust2": {
-          "offset": -13.3,
-          "rd": 57.8,
-          "n": 11
+          "offset": -11.5,
+          "rd": 56.6,
+          "n": 12
         },
         "anubis": {
           "offset": -40,
@@ -1647,23 +1647,23 @@
       ]
     },
     "legacy": {
-      "rating": 1559.8,
-      "rd": 56.3,
+      "rating": 1556.5,
+      "rd": 54.4,
       "maps": {
         "mirage": {
-          "offset": 30.5,
-          "rd": 49,
-          "n": 20
+          "offset": 32.4,
+          "rd": 48.2,
+          "n": 21
         },
         "dust2": {
-          "offset": -16.5,
-          "rd": 51.6,
-          "n": 17
+          "offset": -18.1,
+          "rd": 50.6,
+          "n": 18
         },
         "inferno": {
-          "offset": -61.3,
-          "rd": 61.8,
-          "n": 8
+          "offset": -63,
+          "rd": 60.5,
+          "n": 9
         },
         "cache": {
           "offset": 66.1,
@@ -1782,6 +1782,8 @@
     "stage-3-r2-1win-falcons",
     "stage-3-r2-astralis-vitality",
     "stage-3-r2-furia-navi",
-    "stage-3-r2-aurora-nip"
+    "stage-3-r2-aurora-nip",
+    "stage-3-r3-g2-legacy",
+    "stage-3-r3-mouz-nemiga"
   ]
 }
