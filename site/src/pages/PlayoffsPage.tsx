@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import type { PlayoffStage, SwissStage } from '../../../data/schemas/event-config.ts'
+import type { PlayoffTeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { buildEventChain } from '../../../engine/event-chain.ts'
 import { type BracketMatch, resolveBracket, roundCount } from '../../../engine/playoffs/bracket.ts'
 import type { EventChain } from '../../../engine/simulate-event.ts'
@@ -13,6 +14,7 @@ import { SimStatus } from '../components/SimStatus.tsx'
 import { type EventData, stageRatings, syncStatus, teamName, teamShortName } from '../lib/data.ts'
 import { shortDate } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
+import { playoffStart } from '../lib/playoff-start.ts'
 import { setQuery } from '../lib/router.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { usePlayoffSimulation, useStageSimulation } from '../sim/useSimulation.ts'
@@ -125,6 +127,15 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
       : `${decided.length} of ${matches.length} played`
   const forced = [...kinds.values()].filter((kind) => kind === 'override').length
   const finalUnverified = prediction?.unverifiedVeto.includes(stage.format.final) ?? false
+  // Each team's odds frozen before the first playoff match, to show how far they have moved since.
+  const start = playoffStart(event.snapshots, stage.id)
+  // The table's columns in order: semis, final, title, then third place when there is one.
+  const chances = (o: PlayoffTeamOutlook | undefined) => [
+    o?.pSemifinal,
+    o?.pFinal,
+    o?.pTitle,
+    ...(stage.thirdPlaceDecider ? [o?.pThird] : []),
+  ]
 
   return (
     <Page rough={sim.running}>
@@ -174,15 +185,12 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
               .map((t) => ({
                 teamId: t.teamId,
                 tag: String(seeds.indexOf(t.teamId) + 1),
-                values: [
-                  t.pSemifinal,
-                  t.pFinal,
-                  t.pTitle,
-                  ...(stage.thirdPlaceDecider ? [t.pThird] : []),
-                ],
+                values: chances(t),
+                ...(start?.has(t.teamId) ? { starts: chances(start.get(t.teamId)) } : {}),
                 reason: t.reason,
               }))}
             name={name}
+            {...(start ? { startLabel: 'Before the playoffs' } : {})}
             {...(note ? { note } : {})}
           />
         ) : (
