@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-05: The status bar's "No update for …" Problem also says when the next check comes
+  (user): "Next check within 10 min", this Mac's sync interval, since the page is only open while
+  the Mac is awake. Before, only a failed check said when it would be retried.
 - 2026-12-04: Playoffs Probabilities show the change since the playoffs began (user): a small +/−
   next to Semis, Final, Title and 3rd, against the playoffs' round 1 snapshot (saved when the seeds
   are set, never edited), like the Stage tables. Nothing shows until that snapshot exists.
