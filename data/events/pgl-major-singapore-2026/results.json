@@ -3371,6 +3371,60 @@
         "retrievedAt": "2026-12-05",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r4-1win-mouz",
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "1win",
+      "teamB": "mouz",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 3,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 3,
+            "aT": 0,
+            "bCt": 4,
+            "bT": 9,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 5,
+          "sides": {
+            "aCt": 3,
+            "aT": 10,
+            "bCt": 2,
+            "bT": 3,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 9,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 3,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "1win",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478724)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

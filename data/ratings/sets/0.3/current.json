@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05T10:32:03.654Z",
-  "reason": "log-result stage-3-r4-betboom-navi",
+  "asOf": "2026-12-05T11:02:03.832Z",
+  "reason": "log-result stage-3-r4-1win-mouz",
   "teams": {
     "nip": {
       "rating": 1599,
@@ -1011,13 +1011,13 @@
       ]
     },
     "1win": {
-      "rating": 1600.4,
-      "rd": 51.7,
+      "rating": 1613.8,
+      "rd": 50.2,
       "maps": {
         "dust2": {
-          "offset": 1.1,
-          "rd": 45.6,
-          "n": 25
+          "offset": 2.6,
+          "rd": 45,
+          "n": 26
         },
         "anubis": {
           "offset": 28.1,
@@ -1030,14 +1030,14 @@
           "n": 13
         },
         "inferno": {
-          "offset": 5.5,
-          "rd": 65.3,
-          "n": 6
+          "offset": 3,
+          "rd": 63.6,
+          "n": 7
         },
         "cache": {
-          "offset": -4.2,
-          "rd": 59.1,
-          "n": 10
+          "offset": -1,
+          "rd": 57.8,
+          "n": 11
         },
         "ancient": {
           "offset": -52.1,
@@ -1276,8 +1276,8 @@
       ]
     },
     "mouz": {
-      "rating": 1735.4,
-      "rd": 55,
+      "rating": 1720.4,
+      "rd": 53.2,
       "maps": {
         "ancient": {
           "offset": -38,
@@ -1290,9 +1290,9 @@
           "n": 24
         },
         "cache": {
-          "offset": -60.3,
-          "rd": 58.4,
-          "n": 10
+          "offset": -63.8,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": 21.3,
@@ -1300,14 +1300,14 @@
           "n": 14
         },
         "inferno": {
-          "offset": -26.8,
-          "rd": 57.8,
-          "n": 11
-        },
-        "dust2": {
-          "offset": -14,
+          "offset": -24.6,
           "rd": 56.6,
           "n": 12
+        },
+        "dust2": {
+          "offset": -16.6,
+          "rd": 55.4,
+          "n": 13
         },
         "anubis": {
           "offset": -40,
@@ -1793,6 +1793,7 @@
     "stage-3-r3-1win-furia",
     "stage-3-r4-nip-vitality",
     "stage-3-r4-legacy-nemiga",
-    "stage-3-r4-betboom-navi"
+    "stage-3-r4-betboom-navi",
+    "stage-3-r4-1win-mouz"
   ]
 }
