@@ -7,8 +7,6 @@ export const POLL_MINUTES = 15
  * run hands over to the next, and this Mac syncing every 10 minutes.
  */
 export const STALE_MINUTES = 45
-/** This Mac copies the poller's work every 10 minutes (automation/launchd/pull.plist.template). */
-export const PULL_MINUTES = 10
 
 /**
  * Days after its end that the poller still checks a stage whose results are not all in
@@ -120,8 +118,8 @@ export function freshness(
       state: 'problem',
       label: 'Problem',
       detail: `No update for ${formatAgo(ago).replace(' ago', '')}.`,
-      // The page is open, so this Mac is awake: its next copy is at most PULL_MINUTES away.
-      followUp: `Next check within ${PULL_MINUTES} min. Odds may be out of date.`,
+      // Assumes the poller keeps its 15-minute beat from the last check it made.
+      followUp: `Next check ${nextCheck(ago % POLL_MINUTES)}. Odds may be out of date.`,
     }
   }
   const checked = `Checked ${formatAgo(ago)}, next ${nextCheck(ago)}`

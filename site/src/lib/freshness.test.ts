@@ -26,10 +26,10 @@ describe('freshness', () => {
   })
 
   it('is a Problem when no update arrived for too long during the stage', () => {
-    const f = freshness(at('2026-11-24T09:00:00Z'), sync('2026-11-24T06:00:00Z'), stage)
+    const f = freshness(at('2026-11-24T09:04:00Z'), sync('2026-11-24T06:00:00Z'), stage)
     expect(f.label).toBe('Problem')
-    expect(f.detail).toBe('No update for 3 h 0 min.')
-    expect(f.followUp).toBe('Next check within 10 min. Odds may be out of date.')
+    expect(f.detail).toBe('No update for 3 h 4 min.')
+    expect(f.followUp).toBe('Next check in about 11 min. Odds may be out of date.')
   })
 
   it('is Waiting before the stage', () => {
