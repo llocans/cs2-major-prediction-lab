@@ -1132,6 +1132,32 @@
         "retrievedAt": "2026-12-04"
       },
       "observedAt": "2026-12-04T14:17:20.154Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "nip",
+      "teamB": "vitality",
+      "pA": 0.2115,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476375",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-05"
+      },
+      "observedAt": "2026-12-05T06:00:34.068Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "nemiga",
+      "teamB": "legacy",
+      "pA": 0.5918,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476372",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-05"
+      },
+      "observedAt": "2026-12-05T06:02:20.415Z"
     }
   ]
 }
