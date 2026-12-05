@@ -1158,6 +1158,32 @@
         "retrievedAt": "2026-12-05"
       },
       "observedAt": "2026-12-05T06:02:20.415Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "navi",
+      "teamB": "betboom",
+      "pA": 0.6573,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476374",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-05"
+      },
+      "observedAt": "2026-12-05T08:15:31.921Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "1win",
+      "teamB": "mouz",
+      "pA": 0.2,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476371",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-05"
+      },
+      "observedAt": "2026-12-05T08:01:40.371Z"
     }
   ]
 }
