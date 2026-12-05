@@ -1197,6 +1197,19 @@
         "retrievedAt": "2026-12-05"
       },
       "observedAt": "2026-12-05T11:25:04.154Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "aurora",
+      "teamB": "falcons",
+      "pA": 0.4188,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476373",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-05"
+      },
+      "observedAt": "2026-12-05T10:53:06.314Z"
     }
   ]
 }
