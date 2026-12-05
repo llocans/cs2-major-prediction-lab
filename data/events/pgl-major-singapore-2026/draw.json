@@ -304,6 +304,31 @@
         "retrievedAt": "2026-12-04",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "pairings": [
+        {
+          "teamA": "nip",
+          "teamB": "legacy"
+        },
+        {
+          "teamA": "navi",
+          "teamB": "aurora"
+        },
+        {
+          "teamA": "mouz",
+          "teamB": "spirit"
+        }
+      ],
+      "seenAt": "2026-12-05T15:02:04.633Z",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478773)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

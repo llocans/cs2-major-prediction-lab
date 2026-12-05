@@ -925,6 +925,48 @@
         "news": 0.6081676516280277
       },
       "computedAt": "2026-12-04T16:02:08.468Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "modelVersion": "0.4.0",
+      "teamA": "nip",
+      "teamB": "legacy",
+      "chances": {
+        "rating": 0.394876311495985,
+        "results": 0.5116538669913062,
+        "maps": 0.520529133393421,
+        "news": 0.5405740485599301
+      },
+      "computedAt": "2026-12-05T15:02:06.910Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "modelVersion": "0.4.0",
+      "teamA": "navi",
+      "teamB": "aurora",
+      "chances": {
+        "rating": 0.30177675270050014,
+        "results": 0.4199471018270882,
+        "maps": 0.4209824297538839,
+        "news": 0.4209824297538839
+      },
+      "computedAt": "2026-12-05T15:02:06.910Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "modelVersion": "0.4.0",
+      "teamA": "mouz",
+      "teamB": "spirit",
+      "chances": {
+        "rating": 0.6629360921381887,
+        "results": 0.5558600990447343,
+        "maps": 0.5553566244998163,
+        "news": 0.5553566244998163
+      },
+      "computedAt": "2026-12-05T15:02:06.910Z"
     }
   ]
 }

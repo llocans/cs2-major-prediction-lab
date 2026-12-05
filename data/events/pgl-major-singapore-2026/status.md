@@ -1,6 +1,6 @@
 # PGL Major Singapore 2026: status
 
-Generated 2026-12-05T14:48:05.877Z by scripts. Do not edit by hand.
+Generated 2026-12-05T15:02:06.898Z by scripts. Do not edit by hand.
 
 - Stage: Stage 3, round 5 next
 - Results logged in this stage: 30
