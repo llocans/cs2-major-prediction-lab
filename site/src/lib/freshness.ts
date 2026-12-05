@@ -117,7 +117,9 @@ export function freshness(
     return {
       state: 'problem',
       label: 'Problem',
-      detail: `No update for ${formatAgo(ago).replace(' ago', '')}. Odds may be out of date.`,
+      detail: `No update for ${formatAgo(ago).replace(' ago', '')}.`,
+      // Assumes the poller keeps its 15-minute beat from the last check it made.
+      followUp: `Next check ${nextCheck(ago % POLL_MINUTES)}. Odds may be out of date.`,
     }
   }
   const checked = `Checked ${formatAgo(ago)}, next ${nextCheck(ago)}`
