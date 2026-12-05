@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05T08:47:04.304Z",
-  "reason": "log-result 2 results (catch-up)",
+  "asOf": "2026-12-05T10:32:03.654Z",
+  "reason": "log-result stage-3-r4-betboom-navi",
   "teams": {
     "nip": {
       "rating": 1599,
@@ -1064,18 +1064,18 @@
       ]
     },
     "navi": {
-      "rating": 1583.6,
-      "rd": 49.8,
+      "rating": 1598.7,
+      "rd": 48.9,
       "maps": {
         "ancient": {
-          "offset": 74.3,
-          "rd": 52.4,
-          "n": 16
+          "offset": 75.7,
+          "rd": 51.5,
+          "n": 17
         },
         "mirage": {
-          "offset": -42.5,
-          "rd": 53.3,
-          "n": 15
+          "offset": -40.5,
+          "rd": 52.4,
+          "n": 16
         },
         "inferno": {
           "offset": -29.7,
@@ -1541,18 +1541,18 @@
       ]
     },
     "betboom": {
-      "rating": 1640.5,
-      "rd": 53.9,
+      "rating": 1622.8,
+      "rd": 52.7,
       "maps": {
         "ancient": {
-          "offset": -14.8,
-          "rd": 55.4,
-          "n": 13
+          "offset": -16.6,
+          "rd": 54.3,
+          "n": 14
         },
         "mirage": {
-          "offset": 10.3,
-          "rd": 49.8,
-          "n": 19
+          "offset": 8.3,
+          "rd": 49,
+          "n": 20
         },
         "nuke": {
           "offset": 69.7,
@@ -1792,6 +1792,7 @@
     "stage-3-r3-100-thieves-aurora",
     "stage-3-r3-1win-furia",
     "stage-3-r4-nip-vitality",
-    "stage-3-r4-legacy-nemiga"
+    "stage-3-r4-legacy-nemiga",
+    "stage-3-r4-betboom-navi"
   ]
 }

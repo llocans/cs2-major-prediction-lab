@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05T08:47:04.295Z",
-  "reason": "log-result stage-3-r4-legacy-nemiga",
+  "asOf": "2026-12-05T10:32:03.648Z",
+  "reason": "log-result stage-3-r4-betboom-navi",
   "teams": {
     "nip": {
       "rating": 1600,
@@ -1039,13 +1039,13 @@
       ]
     },
     "navi": {
-      "rating": 1585.6,
-      "rd": 49.9,
+      "rating": 1600.8,
+      "rd": 49,
       "maps": {
         "mirage": {
-          "offset": -60.9,
-          "rd": 52.4,
-          "n": 16
+          "offset": -59,
+          "rd": 51.5,
+          "n": 17
         },
         "inferno": {
           "offset": -32.7,
@@ -1058,9 +1058,9 @@
           "n": 10
         },
         "ancient": {
-          "offset": 66.6,
-          "rd": 55.4,
-          "n": 13
+          "offset": 68.1,
+          "rd": 54.3,
+          "n": 14
         },
         "dust2": {
           "offset": -22.9,
@@ -1516,18 +1516,18 @@
       ]
     },
     "betboom": {
-      "rating": 1640.1,
-      "rd": 53.9,
+      "rating": 1622.4,
+      "rd": 52.8,
       "maps": {
         "mirage": {
-          "offset": 5.8,
-          "rd": 49.8,
-          "n": 19
+          "offset": 3.8,
+          "rd": 49,
+          "n": 20
         },
         "ancient": {
-          "offset": -29.2,
-          "rd": 56.6,
-          "n": 12
+          "offset": -31,
+          "rd": 55.4,
+          "n": 13
         },
         "anubis": {
           "offset": 21.3,

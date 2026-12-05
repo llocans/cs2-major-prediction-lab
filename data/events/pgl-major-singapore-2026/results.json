@@ -3329,6 +3329,48 @@
         "retrievedAt": "2026-12-05",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r4-betboom-navi",
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "navi",
+      "teamB": "betboom",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 6,
+            "aT": 7,
+            "bCt": 5,
+            "bT": 6,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 16,
+          "scoreB": 12,
+          "sides": {
+            "aCt": 3,
+            "aT": 9,
+            "bCt": 3,
+            "bT": 9,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "anubis",
+      "winner": "navi",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478717)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
