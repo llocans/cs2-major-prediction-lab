@@ -386,6 +386,32 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "builtAt": "2026-12-05T16:25:18Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "navi",
+              "teamB": "aurora",
+              "pick": "aurora",
+              "chance": 0.579
+            },
+            {
+              "teamA": "mouz",
+              "teamB": "spirit",
+              "pick": "mouz",
+              "chance": 0.5554
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
