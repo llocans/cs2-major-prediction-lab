@@ -3245,6 +3245,90 @@
         "retrievedAt": "2026-12-04",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r4-nip-vitality",
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "nip",
+      "teamB": "vitality",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 6,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 2,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 5,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "nuke",
+          "scoreA": 5,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 3,
+            "aT": 2,
+            "bCt": 10,
+            "bT": 3,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "cache",
+      "winner": "vitality",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478688)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "id": "stage-3-r4-legacy-nemiga",
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "nemiga",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 7,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 3,
+            "aT": 4,
+            "bCt": 4,
+            "bT": 9,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 11,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 6,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 6,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "legacy",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478688)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
