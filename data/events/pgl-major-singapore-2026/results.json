@@ -3467,6 +3467,60 @@
         "retrievedAt": "2026-12-05",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r4-aurora-falcons",
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "aurora",
+      "teamB": "falcons",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 4,
+            "aT": 9,
+            "bCt": 3,
+            "bT": 8,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "inferno",
+          "scoreA": 14,
+          "scoreB": 16,
+          "sides": {
+            "aCt": 6,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 6,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 10,
+          "sides": {
+            "aCt": 6,
+            "aT": 7,
+            "bCt": 5,
+            "bT": 5,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "cache",
+      "winner": "aurora",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478770)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
