@@ -3425,6 +3425,48 @@
         "retrievedAt": "2026-12-05",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r4-g2-spirit",
+      "stageId": "stage-3",
+      "round": 4,
+      "teamA": "g2",
+      "teamB": "spirit",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 16,
+          "scoreB": 14,
+          "sides": {
+            "aCt": 8,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 4,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 5,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "g2",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478758)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-05",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05T11:02:03.832Z",
-  "reason": "log-result stage-3-r4-1win-mouz",
+  "asOf": "2026-12-05T14:02:04.015Z",
+  "reason": "log-result stage-3-r4-g2-spirit",
   "teams": {
     "nip": {
       "rating": 1599,
@@ -958,8 +958,8 @@
       ]
     },
     "g2": {
-      "rating": 1610.6,
-      "rd": 52.1,
+      "rating": 1631.2,
+      "rd": 51.2,
       "maps": {
         "anubis": {
           "offset": -7.3,
@@ -977,14 +977,14 @@
           "n": 15
         },
         "ancient": {
-          "offset": 57.9,
-          "rd": 53.3,
-          "n": 15
+          "offset": 59.8,
+          "rd": 52.4,
+          "n": 16
         },
         "nuke": {
-          "offset": -93.7,
-          "rd": 62.6,
-          "n": 8
+          "offset": -90,
+          "rd": 60.5,
+          "n": 9
         },
         "inferno": {
           "offset": 45.5,
@@ -1488,8 +1488,8 @@
       ]
     },
     "spirit": {
-      "rating": 1725,
-      "rd": 55.3,
+      "rating": 1701.9,
+      "rd": 54.2,
       "maps": {
         "mirage": {
           "offset": -17.7,
@@ -1502,14 +1502,14 @@
           "n": 12
         },
         "ancient": {
-          "offset": 30.6,
-          "rd": 54.3,
-          "n": 14
+          "offset": 28.4,
+          "rd": 53.3,
+          "n": 15
         },
         "nuke": {
-          "offset": 46.2,
-          "rd": 57.8,
-          "n": 11
+          "offset": 42.7,
+          "rd": 56.6,
+          "n": 12
         },
         "cache": {
           "offset": -6.6,
@@ -1794,6 +1794,7 @@
     "stage-3-r4-nip-vitality",
     "stage-3-r4-legacy-nemiga",
     "stage-3-r4-betboom-navi",
-    "stage-3-r4-1win-mouz"
+    "stage-3-r4-1win-mouz",
+    "stage-3-r4-g2-spirit"
   ]
 }
