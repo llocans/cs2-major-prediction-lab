@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06T12:02:04.000Z",
-  "reason": "log-result stage-3-r5-aurora-navi",
+  "asOf": "2026-12-06T15:17:04.117Z",
+  "reason": "log-result stage-3-r5-mouz-spirit",
   "teams": {
     "nip": {
       "rating": 1585.5,
@@ -1276,18 +1276,18 @@
       ]
     },
     "mouz": {
-      "rating": 1727.4,
-      "rd": 53.2,
+      "rating": 1713.5,
+      "rd": 51.5,
       "maps": {
         "ancient": {
-          "offset": -29.5,
-          "rd": 56.6,
-          "n": 12
+          "offset": -27.2,
+          "rd": 55.4,
+          "n": 13
         },
         "mirage": {
-          "offset": 57.6,
-          "rd": 46.2,
-          "n": 24
+          "offset": 55.3,
+          "rd": 45.6,
+          "n": 25
         },
         "cache": {
           "offset": -52.5,
@@ -1305,9 +1305,9 @@
           "n": 12
         },
         "dust2": {
-          "offset": -14.1,
-          "rd": 55.4,
-          "n": 13
+          "offset": -16.3,
+          "rd": 54.3,
+          "n": 14
         },
         "anubis": {
           "offset": -40,
@@ -1488,23 +1488,23 @@
       ]
     },
     "spirit": {
-      "rating": 1699.9,
-      "rd": 54.2,
+      "rating": 1714.3,
+      "rd": 52.4,
       "maps": {
         "mirage": {
-          "offset": -6.8,
-          "rd": 51.5,
-          "n": 17
+          "offset": -3.8,
+          "rd": 50.6,
+          "n": 18
         },
         "dust2": {
-          "offset": -38.1,
-          "rd": 56.6,
-          "n": 12
+          "offset": -35.7,
+          "rd": 55.4,
+          "n": 13
         },
         "ancient": {
-          "offset": 28.3,
-          "rd": 53.3,
-          "n": 15
+          "offset": 26.2,
+          "rd": 52.4,
+          "n": 16
         },
         "nuke": {
           "offset": 42.3,
@@ -1798,6 +1798,7 @@
     "stage-3-r4-g2-spirit",
     "stage-3-r4-aurora-falcons",
     "stage-3-r5-legacy-nip",
-    "stage-3-r5-aurora-navi"
+    "stage-3-r5-aurora-navi",
+    "stage-3-r5-mouz-spirit"
   ]
 }
