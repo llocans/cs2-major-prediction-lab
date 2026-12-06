@@ -18,11 +18,6 @@ poller saves every version's round 1 snapshot when Stage 3 advances).
 Open from v0.4:
 - **Map-pick advantage.** Whether the team that picked a map wins it more often. Liquipedia gives
   the decider but not who picked; that needs each match's HLTV veto (interactive only).
-- **Calibration again after Stage 3.** The Stage 2 re-fit (archive, Done) made no change: Stage 2
-  alone wanted a sharper model, Stage 1, Stages 1+2 and the series backtest did not. Re-fit at the
-  Stage 3 review on all 99 Swiss matches, same rule (95% range excludes 1, series backtest agrees).
-- **Veto re-test after Stage 3.** The veto candidates of 2026-12-01 (archive, Done) did not beat
-  v0.4.0 on 23 Bo3s; replay them again with Stage 3's deciders (`replay-stage.ts`, "Bo3 maps").
 - **Player form.** HLTV team or player ratings as a capped rating adjustment; new data, so last.
 
 Ideas from a review of cs2pickems.com (user, 2026-12-02; a friend's Pick'Em simulator that fits
@@ -71,15 +66,6 @@ A full review of the repo, git flow, CI, hooks, skills and docs. The four urgent
 2026-12-01 (#108-#111), and on the same day, at the user's request, the rest: git settings and
 merging (#113-#115), future events (#117-#119), docs and token cost (#120, #121, #125, this
 archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. Left open:
-
-**Still to check live**
-- **First automatic stage tag.** `stage3-start` was verified on 2026-12-01 (archive, Done). Left:
-  when Stage 3 advances (after Dec 6), check that `playoffs-start` is on the poller commit that
-  seeds the playoffs and that every model version's first playoff snapshot (including `alongside/`)
-  was saved. The guard (`guard.yml`) ran green on its first
-  push to main; the poller's own guard has not refused anything live yet. The poller code that sets
-  the tag changed on 2026-12-01 (#118, event prefix; Singapore keeps plain names, tested end to end),
-  as did how it picks the event (#117).
 
 **Git and merging**
 - **Required checks on pull requests (after the event, user 2026-12-01).** "Merges only with the

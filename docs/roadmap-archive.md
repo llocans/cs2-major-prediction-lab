@@ -5,6 +5,16 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-06: Calibration re-fit and veto re-test after Stage 3: no change, no new version. Re-fit
+  on all 99 Swiss matches (one factor k on the log-odds, maximum likelihood, profile-likelihood 95%
+  range, v0.4.0 replays): Stage 3 0.57 (0.00-1.39), all 99 0.92 (0.29-1.61), Bo3s 0.65
+  (0.00-1.39), Bo1s 2.07 (0.55-3.95); every range includes 1. The four veto candidates of
+  2026-12-01 replayed with Stage 3's 33 Bo3 deciders: Bo3 maps v0.4.0 53.3%, candidates 53.1-53.3%
+  (Stages 1-3 pooled 54.2% vs 54.1-54.2%), Brier tied or worse. Details in the event's
+  `accuracy.md` (Stage 3 lessons).
+- 2026-12-06: First automatic `playoffs-start` tag verified: it sits on poller commit 4202bd5
+  ("Stage 3 finished, 8 teams moved to Playoffs"), which saved `playoffs-r1.json` (v0.4.0) and the
+  `alongside/` round 1 snapshots for 0.1.0, 0.2.0 and 0.3.0. Both stage tags have now worked live.
 - 2026-12-05: The status bar's "No update for …" Problem also says when the next check comes
   (user): "Next check in about X min", on the poller's 15-minute beat from its last check, like a
   failed check's retry line.
