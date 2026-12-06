@@ -1236,6 +1236,19 @@
         "retrievedAt": "2026-12-06"
       },
       "observedAt": "2026-12-06T10:01:20.757Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "teamA": "mouz",
+      "teamB": "spirit",
+      "pA": 0.4879,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476380",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-06"
+      },
+      "observedAt": "2026-12-06T12:19:57.752Z"
     }
   ]
 }
