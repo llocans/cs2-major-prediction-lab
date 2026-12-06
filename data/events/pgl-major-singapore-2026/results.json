@@ -3575,6 +3575,48 @@
         "retrievedAt": "2026-12-06",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r5-aurora-navi",
+      "stageId": "stage-3",
+      "round": 5,
+      "teamA": "navi",
+      "teamB": "aurora",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 5,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 0,
+            "bT": 5,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 9,
+            "aT": 4,
+            "bCt": 8,
+            "bT": 1,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "anubis",
+      "winner": "navi",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478959)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-06",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

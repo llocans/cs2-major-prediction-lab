@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06T09:32:04.067Z",
-  "reason": "log-result stage-3-r5-legacy-nip",
+  "asOf": "2026-12-06T12:02:04.002Z",
+  "reason": "log-result stage-3-r5-aurora-navi",
   "teams": {
     "nip": {
       "rating": 1602.7,
@@ -1064,8 +1064,8 @@
       ]
     },
     "navi": {
-      "rating": 1598.7,
-      "rd": 48.9,
+      "rating": 1618.8,
+      "rd": 48.1,
       "maps": {
         "ancient": {
           "offset": 75.7,
@@ -1073,9 +1073,9 @@
           "n": 17
         },
         "mirage": {
-          "offset": -40.5,
-          "rd": 52.4,
-          "n": 16
+          "offset": -38.5,
+          "rd": 51.5,
+          "n": 17
         },
         "inferno": {
           "offset": -29.7,
@@ -1088,9 +1088,9 @@
           "n": 10
         },
         "dust2": {
-          "offset": -21.2,
-          "rd": 61.7,
-          "n": 8
+          "offset": -17.9,
+          "rd": 60.5,
+          "n": 9
         },
         "nuke": {
           "offset": -8.8,
@@ -1435,8 +1435,8 @@
       ]
     },
     "aurora": {
-      "rating": 1680.7,
-      "rd": 53.9,
+      "rating": 1656.3,
+      "rd": 52.8,
       "maps": {
         "cache": {
           "offset": 2.6,
@@ -1444,14 +1444,14 @@
           "n": 13
         },
         "mirage": {
-          "offset": 9.5,
-          "rd": 54.3,
-          "n": 14
+          "offset": 7,
+          "rd": 53.3,
+          "n": 15
         },
         "dust2": {
-          "offset": 12.8,
-          "rd": 56.6,
-          "n": 12
+          "offset": 9.5,
+          "rd": 55.4,
+          "n": 13
         },
         "inferno": {
           "offset": -83.2,
@@ -1797,6 +1797,7 @@
     "stage-3-r4-1win-mouz",
     "stage-3-r4-g2-spirit",
     "stage-3-r4-aurora-falcons",
-    "stage-3-r5-legacy-nip"
+    "stage-3-r5-legacy-nip",
+    "stage-3-r5-aurora-navi"
   ]
 }

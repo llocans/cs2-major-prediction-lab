@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06T09:32:04.060Z",
-  "reason": "log-result stage-3-r5-legacy-nip",
+  "asOf": "2026-12-06T12:02:03.996Z",
+  "reason": "log-result stage-3-r5-aurora-navi",
   "teams": {
     "nip": {
       "rating": 1604.2,
@@ -1039,13 +1039,13 @@
       ]
     },
     "navi": {
-      "rating": 1600.8,
-      "rd": 49,
+      "rating": 1621.2,
+      "rd": 48.2,
       "maps": {
         "mirage": {
-          "offset": -59,
-          "rd": 51.5,
-          "n": 17
+          "offset": -57.1,
+          "rd": 50.6,
+          "n": 18
         },
         "inferno": {
           "offset": -32.7,
@@ -1063,9 +1063,9 @@
           "n": 14
         },
         "dust2": {
-          "offset": -22.9,
-          "rd": 63.5775531391221,
-          "n": 7
+          "offset": -19.4,
+          "rd": 62,
+          "n": 8
         },
         "nuke": {
           "offset": 16.4,
@@ -1410,13 +1410,13 @@
       ]
     },
     "aurora": {
-      "rating": 1682.4,
-      "rd": 53.9,
+      "rating": 1657.8,
+      "rd": 52.8,
       "maps": {
         "mirage": {
-          "offset": -1.5,
-          "rd": 53.3,
-          "n": 15
+          "offset": -4,
+          "rd": 52.4,
+          "n": 16
         },
         "inferno": {
           "offset": -68.2,
@@ -1434,9 +1434,9 @@
           "n": 12
         },
         "dust2": {
-          "offset": 14.8,
-          "rd": 56.6,
-          "n": 12
+          "offset": 11.4,
+          "rd": 55.4,
+          "n": 13
         },
         "nuke": {
           "offset": 14.5,
