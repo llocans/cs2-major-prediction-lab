@@ -967,6 +967,62 @@
         "news": 0.5553566244998163
       },
       "computedAt": "2026-12-05T15:02:06.910Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "modelVersion": "0.4.0",
+      "teamA": "furia",
+      "teamB": "spirit",
+      "chances": {
+        "rating": 0.6253379288760582,
+        "results": 0.6500641185041051,
+        "maps": 0.6464244680369472,
+        "news": 0.6464244680369472
+      },
+      "computedAt": "2026-12-06T18:50:51.544Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "modelVersion": "0.4.0",
+      "teamA": "vitality",
+      "teamB": "1win",
+      "chances": {
+        "rating": 0.8204771095928685,
+        "results": 0.7516711708252937,
+        "maps": 0.7414686347884953,
+        "news": 0.7414686347884953
+      },
+      "computedAt": "2026-12-06T18:50:51.544Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "modelVersion": "0.4.0",
+      "teamA": "fut",
+      "teamB": "navi",
+      "chances": {
+        "rating": 0.5795178657425838,
+        "results": 0.639961429640923,
+        "maps": 0.6225924957435026,
+        "news": 0.6225924957435026
+      },
+      "computedAt": "2026-12-06T18:50:51.544Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "modelVersion": "0.4.0",
+      "teamA": "g2",
+      "teamB": "nip",
+      "chances": {
+        "rating": 0.6399360260943195,
+        "results": 0.6050697086519037,
+        "maps": 0.6077005619524961,
+        "news": 0.6077005619524961
+      },
+      "computedAt": "2026-12-06T18:50:51.544Z"
     }
   ]
 }

@@ -412,6 +412,32 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "builtAt": "2026-12-06T18:50:52Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "spirit",
+              "pick": "furia",
+              "chance": 0.6464
+            },
+            {
+              "teamA": "fut",
+              "teamB": "navi",
+              "pick": "fut",
+              "chance": 0.6226
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
