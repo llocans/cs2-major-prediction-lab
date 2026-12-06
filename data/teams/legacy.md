@@ -73,7 +73,7 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 - Series form: 14-12 in 90 days, 20-17 vs VRS top 30 [VRS]
 
 ## Modifiers
-- `legacy-ksloks-2026-11`: −10 until 2026-12-13 (stand-in with 10 maps; map stats mostly with n1ssim)
+- `legacy-ksloks-2026-11`: −10 until 2026-12-13 (stand-in with 10 maps; map stats mostly with n1ssim) [HLTV-E] [PLEY]
 
 ## Sources
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/12468/legacy?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)

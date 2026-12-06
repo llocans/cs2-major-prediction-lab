@@ -67,7 +67,7 @@ VRS #14, 1572 points (2026-11-02) · Stage 2, seed 6 · Last updated 2026-11-27
 - Storylines: 2026-11-27: Opinion: Strafe lists them only as an underdog [SF]
 
 ## Modifiers
-- `astralis-loan-anlelele-2026-11`: −15 until 2026-12-13 (loan player with no maps for the team)
+- `astralis-loan-anlelele-2026-11`: −15 until 2026-12-13 (loan player with no maps for the team) [HLTV-E] [PLEY]
 
 ## Sources
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/6665/astralis?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)

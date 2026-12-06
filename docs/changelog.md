@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-06 18:46 UTC · weekly cleanup · added missing source tags to 4 team-file lines (9z, astralis, legacy); 0 stale marks, 0 modifiers expired; checkup written
 - 2026-12-06 16:10 UTC · stage 3 review · accuracy.md lessons written (Brier 0.244, market 0.237, no parameter change)
 - 2026-12-06 16:02 UTC · poll-liquipedia · market odds for 1 match (OddsPapi closing line)
 - 2026-12-06 15:17 UTC · poll-liquipedia · logged 1 result(s) in stage-3; ratings updated; snapshot done
