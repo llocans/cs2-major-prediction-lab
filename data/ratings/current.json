@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05T14:48:03.641Z",
-  "reason": "log-result stage-3-r4-aurora-falcons",
+  "asOf": "2026-12-06T09:32:04.060Z",
+  "reason": "log-result stage-3-r5-legacy-nip",
   "teams": {
     "nip": {
-      "rating": 1600,
-      "rd": 49.3,
+      "rating": 1604.2,
+      "rd": 47.9,
       "maps": {
         "cache": {
           "offset": -13.9,
@@ -13,14 +13,14 @@
           "n": 13
         },
         "mirage": {
-          "offset": 7.8,
-          "rd": 52.4,
-          "n": 16
-        },
-        "ancient": {
-          "offset": 19.6,
+          "offset": 9.4,
           "rd": 51.5,
           "n": 17
+        },
+        "ancient": {
+          "offset": 20.9,
+          "rd": 50.6,
+          "n": 18
         },
         "dust2": {
           "offset": -68.2,
@@ -28,9 +28,9 @@
           "n": 10
         },
         "inferno": {
-          "offset": -18.4,
-          "rd": 59.1,
-          "n": 10
+          "offset": -21,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": 95,
@@ -1622,8 +1622,8 @@
       ]
     },
     "legacy": {
-      "rating": 1599.6,
-      "rd": 53.1,
+      "rating": 1594.8,
+      "rd": 51.4,
       "maps": {
         "dust2": {
           "offset": -11.8,
@@ -1631,19 +1631,19 @@
           "n": 19
         },
         "mirage": {
-          "offset": 37.8,
-          "rd": 49.8,
-          "n": 19
+          "offset": 36.1,
+          "rd": 49,
+          "n": 20
         },
         "ancient": {
-          "offset": -27.5,
-          "rd": 52.4,
-          "n": 16
+          "offset": -29,
+          "rd": 51.5,
+          "n": 17
         },
         "inferno": {
-          "offset": -49.6,
-          "rd": 62,
-          "n": 8
+          "offset": -46.3,
+          "rd": 60.5,
+          "n": 9
         },
         "cache": {
           "offset": 53,

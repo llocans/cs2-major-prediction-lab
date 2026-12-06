@@ -3521,6 +3521,60 @@
         "retrievedAt": "2026-12-05",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "stage-3-r5-legacy-nip",
+      "stageId": "stage-3",
+      "round": 5,
+      "teamA": "nip",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 5,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 5,
+            "aT": 0,
+            "bCt": 6,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 10,
+          "sides": {
+            "aCt": 6,
+            "aT": 7,
+            "bCt": 5,
+            "bT": 5,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "mirage",
+          "scoreA": 22,
+          "scoreB": 18,
+          "sides": {
+            "aCt": 9,
+            "aT": 3,
+            "bCt": 9,
+            "bT": 3,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "mirage",
+      "winner": "nip",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (rev 3478915)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+        "retrievedAt": "2026-12-06",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

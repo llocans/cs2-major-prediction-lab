@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05T14:48:03.644Z",
-  "reason": "log-result stage-3-r4-aurora-falcons",
+  "asOf": "2026-12-06T09:32:04.065Z",
+  "reason": "log-result stage-3-r5-legacy-nip",
   "teams": {
     "nip": {
-      "rating": 1582.2,
-      "rd": 49.3,
+      "rating": 1585.5,
+      "rd": 47.9,
       "maps": {
         "cache": {
           "offset": -36.7,
@@ -13,19 +13,19 @@
           "n": 22
         },
         "ancient": {
-          "offset": 42.6,
-          "rd": 49.8,
-          "n": 19
+          "offset": 43.7,
+          "rd": 49,
+          "n": 20
         },
         "inferno": {
-          "offset": -28.3,
-          "rd": 55.4,
-          "n": 13
+          "offset": -30.6,
+          "rd": 54.3,
+          "n": 14
         },
         "mirage": {
-          "offset": 10.7,
-          "rd": 51.5,
-          "n": 17
+          "offset": 12.2,
+          "rd": 50.6,
+          "n": 18
         },
         "dust2": {
           "offset": 6.2,
@@ -1647,13 +1647,13 @@
       ]
     },
     "legacy": {
-      "rating": 1576.5,
-      "rd": 53.2,
+      "rating": 1572.8,
+      "rd": 51.5,
       "maps": {
         "mirage": {
-          "offset": 34.1,
-          "rd": 47.5,
-          "n": 22
+          "offset": 32.6,
+          "rd": 46.8,
+          "n": 23
         },
         "dust2": {
           "offset": -18.1,
@@ -1661,9 +1661,9 @@
           "n": 18
         },
         "inferno": {
-          "offset": -63,
-          "rd": 60.5,
-          "n": 9
+          "offset": -59.8,
+          "rd": 59.1,
+          "n": 10
         },
         "cache": {
           "offset": 66.1,
@@ -1671,9 +1671,9 @@
           "n": 6
         },
         "ancient": {
-          "offset": -30.4,
-          "rd": 54.3,
-          "n": 14
+          "offset": -31.9,
+          "rd": 53.3,
+          "n": 15
         },
         "nuke": {
           "offset": 23.4,
@@ -1796,6 +1796,7 @@
     "stage-3-r4-betboom-navi",
     "stage-3-r4-1win-mouz",
     "stage-3-r4-g2-spirit",
-    "stage-3-r4-aurora-falcons"
+    "stage-3-r4-aurora-falcons",
+    "stage-3-r5-legacy-nip"
   ]
 }
