@@ -1210,6 +1210,19 @@
         "retrievedAt": "2026-12-05"
       },
       "observedAt": "2026-12-05T10:53:06.314Z"
+    },
+    {
+      "stageId": "stage-3",
+      "round": 5,
+      "teamA": "nip",
+      "teamB": "legacy",
+      "pA": 0.5419,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143476381",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-06"
+      },
+      "observedAt": "2026-12-06T06:01:44.407Z"
     }
   ]
 }
