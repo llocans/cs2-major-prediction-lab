@@ -4,6 +4,43 @@ What is open, and ideas for later. Keep it current: move finished items to **Don
 `docs/roadmap-archive.md` (newest first) in the same PR, and add new problems or ideas here rather
 than only in chat. Live odds and stage status belong in `data/events/<id>/status.md`, not here.
 
+## Next up: visual upgrade (from the chat of 2026-12-09)
+
+Start here when the user asks what to do next. In this order: 1 and 2 can run during the event
+(they touch only the private design canvas, never the site); 3 and 4 after the final (Dec 13).
+Background and the plan: "Multi-event site" and "Season timeline" under "After the event".
+
+1. **Art test with local image generation (mflux).** Ask the user before the download and state
+   its exact size first.
+   - Why: art drawn in code is only shapes, lines and gradients; banners with real atmosphere need
+     an image model. Free and offline: mflux (MIT licence) runs FLUX.1 schnell (Apache 2.0) on
+     this Mac (M5 Pro, 24 GB; 16 GB is the minimum). Not FLUX.1 dev or FLUX.2 (non-commercial
+     licences). Gemini's API showed no free image quota on 2026-12-09; the Gemini app is free
+     but by hand only.
+   - Setup, outside the repo: `brew install uv`, then `uv tool install mflux`; the first run
+     downloads the model (about 10 GB for a pre-shrunk copy, up to about 35 GB for the original;
+     check which before starting). Then one command per image, about 10-20 s.
+   - Test: 4 low-key banners (PGL Major Singapore, BLAST Bounty in Malta, PGL Bucharest, IEM
+     Kraków): dark, smoke, concrete and steel, the host city at night, grain. No logos, no text
+     in the image, no CS2 agents or maps (it cannot draw them accurately, and they are not ours).
+     One prompt template and a fixed seed per event; keep prompt, seed and model with each image,
+     like any other source. Place them in mockup "A2" on the canvas, with a dark layer for
+     readability and maybe a very slow zoom or drift.
+2. **Mock up the other pages in the A2 style** on the canvas: event overview, a stage page, Teams,
+   Track record, Methodology, and the phone view. The user comments there; adjust. This answers
+   "how would Teams and Track record look" before any code is written.
+3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
+   a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
+   the art lives and how it is made, build phases (one PR each) and what "done" means per phase.
+4. **After Dec 13: build it** in a fresh chat from the handoff: the `docs/core/design.md` change
+   on a `core/*` branch first, then routing and data, shell and nav, the home page, then each
+   page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+
+Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
+season timeline from mockup "B" is kept for later, and nothing changes on the live site during the
+Major. The `frontend-design` plugin (Anthropic) is optional: written design guidance only, it
+cannot make images; not installed as of 2026-12-09.
+
 ## During PGL Major Singapore 2026 (Nov 24 - Dec 13)
 
 ### Model upgrades during the event
