@@ -4,6 +4,43 @@ What is open, and ideas for later. Keep it current: move finished items to **Don
 `docs/roadmap-archive.md` (newest first) in the same PR, and add new problems or ideas here rather
 than only in chat. Live odds and stage status belong in `data/events/<id>/status.md`, not here.
 
+## Next up: visual upgrade (from the chat of 2026-12-09)
+
+Start here when the user asks what to do next. In this order: 1 and 2 can run during the event
+(they touch only the private design canvas, never the site); 3 and 4 after the final (Dec 13).
+Background and the plan: "Multi-event site" and "Season timeline" under "After the event".
+
+1. **Art test with local image generation (mflux).** Ask the user before the download and state
+   its exact size first.
+   - Why: art drawn in code is only shapes, lines and gradients; banners with real atmosphere need
+     an image model. Free and offline: mflux (MIT licence) runs FLUX.1 schnell (Apache 2.0) on
+     this Mac (M5 Pro, 24 GB; 16 GB is the minimum). Not FLUX.1 dev or FLUX.2 (non-commercial
+     licences). Gemini's API showed no free image quota on 2026-12-09; the Gemini app is free
+     but by hand only.
+   - Setup, outside the repo: `brew install uv`, then `uv tool install mflux`; the first run
+     downloads the model (about 10 GB for a pre-shrunk copy, up to about 35 GB for the original;
+     check which before starting). Then one command per image, about 10-20 s.
+   - Test: 4 low-key banners (PGL Major Singapore, BLAST Bounty in Malta, PGL Bucharest, IEM
+     Kraków): dark, smoke, concrete and steel, the host city at night, grain. No logos, no text
+     in the image, no CS2 agents or maps (it cannot draw them accurately, and they are not ours).
+     One prompt template and a fixed seed per event; keep prompt, seed and model with each image,
+     like any other source. Place them in mockup "A2" on the canvas, with a dark layer for
+     readability and maybe a very slow zoom or drift.
+2. **Mock up the other pages in the A2 style** on the canvas: event overview, a stage page, Teams,
+   Track record, Methodology, and the phone view. The user comments there; adjust. This answers
+   "how would Teams and Track record look" before any code is written.
+3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
+   a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
+   the art lives and how it is made, build phases (one PR each) and what "done" means per phase.
+4. **After Dec 13: build it** in a fresh chat from the handoff: the `docs/core/design.md` change
+   on a `core/*` branch first, then routing and data, shell and nav, the home page, then each
+   page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+
+Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
+season timeline from mockup "B" is kept for later, and nothing changes on the live site during the
+Major. The `frontend-design` plugin (Anthropic) is optional: written design guidance only, it
+cannot make images; not installed as of 2026-12-09.
+
 ## During PGL Major Singapore 2026 (Nov 24 - Dec 13)
 
 ### Model upgrades during the event
@@ -203,6 +240,24 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Hosting.** The site is a static build and runs locally only. The repo is public, so GitHub Pages
   is an option.
 - **Next event.** The `new-event` skill sets it up (`.claude/skills/new-event/SKILL.md`).
+- **Multi-event site (user, 2026-12-09).** From a Major prediction site to a CS2 event prediction
+  site that holds 5-10 events. Mockups are in a private design canvas (the user has the link).
+  Direction: mockup "A", toned down ("A2", to confirm). Dark; the live event as a banner with
+  title odds and next matches; upcoming events as tiles with their own colour, mark and
+  countdown; finished events with winner and our score. The first "A" tried too hard. Plan:
+  - Routes: `#/` becomes the events home; each event at `#/e/<event-id>/…` with today's pages
+    (stages, playoffs, Pick'Em, market odds, accuracy); old routes redirect to the current event.
+    Teams, track record and methodology become site-wide.
+  - Nav: site links plus an event switcher (live, upcoming, finished); stage tabs move under the
+    event's header.
+  - Data: `site/src/lib/data.ts` already loads every event's config; add tier, location, prize pool
+    and a look (colour, short mark, pattern) to the config, and a light "announced" config for
+    events whose teams are not known yet. Load each event's snapshots only when it is opened.
+  - No organiser logos (trademarks): each event gets its own mark, colour and pattern.
+  - Needs a change to `docs/core/design.md` first (on a `core/*` branch): A2 uses one colour per
+    event and faint line patterns, which today's rules (one accent, no gradients) do not allow.
+- **Season timeline (idea, user 2026-12-09).** A calendar strip across the season (months, each
+  event as a bar, a "today" line), from mockup "B". Fits the events home or an "All events" page.
 - **Round markets (idea, 2026-11-24).** Price round handicaps and total rounds: turn a map chance
   into a per-round win rate and simulate MR12 with overtime. Rough (ignores pistol rounds, economy and
   CT/T sides), so it needs real round scores to check before it is shown.
