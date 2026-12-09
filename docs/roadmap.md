@@ -203,6 +203,24 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Hosting.** The site is a static build and runs locally only. The repo is public, so GitHub Pages
   is an option.
 - **Next event.** The `new-event` skill sets it up (`.claude/skills/new-event/SKILL.md`).
+- **Multi-event site (user, 2026-12-09).** From a Major prediction site to a CS2 event prediction
+  site that holds 5-10 events. Mockups are in a private design canvas (the user has the link).
+  Direction: mockup "A", toned down ("A2", to confirm). Dark; the live event as a banner with
+  title odds and next matches; upcoming events as tiles with their own colour, mark and
+  countdown; finished events with winner and our score. The first "A" tried too hard. Plan:
+  - Routes: `#/` becomes the events home; each event at `#/e/<event-id>/…` with today's pages
+    (stages, playoffs, Pick'Em, market odds, accuracy); old routes redirect to the current event.
+    Teams, track record and methodology become site-wide.
+  - Nav: site links plus an event switcher (live, upcoming, finished); stage tabs move under the
+    event's header.
+  - Data: `site/src/lib/data.ts` already loads every event's config; add tier, location, prize pool
+    and a look (colour, short mark, pattern) to the config, and a light "announced" config for
+    events whose teams are not known yet. Load each event's snapshots only when it is opened.
+  - No organiser logos (trademarks): each event gets its own mark, colour and pattern.
+  - Needs a change to `docs/core/design.md` first (on a `core/*` branch): A2 uses one colour per
+    event and faint line patterns, which today's rules (one accent, no gradients) do not allow.
+- **Season timeline (idea, user 2026-12-09).** A calendar strip across the season (months, each
+  event as a bar, a "today" line), from mockup "B". Fits the events home or an "All events" page.
 - **Round markets (idea, 2026-11-24).** Price round handicaps and total rounds: turn a map chance
   into a per-round win rate and simulate MR12 with overtime. Rough (ignores pistol rounds, economy and
   CT/T sides), so it needs real round scores to check before it is shown.
