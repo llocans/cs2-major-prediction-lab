@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06T15:17:04.120Z",
-  "reason": "log-result stage-3-r5-mouz-spirit",
+  "asOf": "2026-12-10T11:02:04.165Z",
+  "reason": "log-result playoffs-r1-g2-nip",
   "teams": {
     "nip": {
-      "rating": 1602.7,
-      "rd": 48,
+      "rating": 1588.8,
+      "rd": 47.2,
       "maps": {
         "cache": {
           "offset": -39.2,
@@ -33,14 +33,14 @@
           "n": 11
         },
         "nuke": {
-          "offset": 44.9,
-          "rd": 55.4,
-          "n": 13
+          "offset": 42.9,
+          "rd": 54.3,
+          "n": 14
         },
         "anubis": {
-          "offset": -40,
-          "rd": 80,
-          "n": 0
+          "offset": -42.7,
+          "rd": 76.9,
+          "n": 1
         }
       },
       "sources": [
@@ -958,13 +958,13 @@
       ]
     },
     "g2": {
-      "rating": 1631.2,
-      "rd": 51.2,
+      "rating": 1647,
+      "rd": 50.2,
       "maps": {
         "anubis": {
-          "offset": -7.3,
-          "rd": 65.4,
-          "n": 6
+          "offset": -5.3,
+          "rd": 63.6,
+          "n": 7
         },
         "mirage": {
           "offset": 18.6,
@@ -982,9 +982,9 @@
           "n": 16
         },
         "nuke": {
-          "offset": -90,
-          "rd": 60.5,
-          "n": 9
+          "offset": -87.2,
+          "rd": 59.1,
+          "n": 10
         },
         "inferno": {
           "offset": 45.5,
@@ -1799,6 +1799,7 @@
     "stage-3-r4-aurora-falcons",
     "stage-3-r5-legacy-nip",
     "stage-3-r5-aurora-navi",
-    "stage-3-r5-mouz-spirit"
+    "stage-3-r5-mouz-spirit",
+    "playoffs-r1-g2-nip"
   ]
 }

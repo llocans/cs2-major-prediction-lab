@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06T15:17:04.113Z",
-  "reason": "log-result stage-3-r5-mouz-spirit",
+  "asOf": "2026-12-10T11:02:04.155Z",
+  "reason": "log-result playoffs-r1-g2-nip",
   "teams": {
     "nip": {
-      "rating": 1604.2,
-      "rd": 47.9,
+      "rating": 1590.1,
+      "rd": 47.1,
       "maps": {
         "cache": {
           "offset": -13.9,
@@ -33,14 +33,14 @@
           "n": 11
         },
         "nuke": {
-          "offset": 95,
-          "rd": 59.1,
-          "n": 10
+          "offset": 92.5,
+          "rd": 57.8,
+          "n": 11
         },
         "anubis": {
-          "offset": -40,
-          "rd": 80,
-          "n": 0
+          "offset": -42.4,
+          "rd": 76.9,
+          "n": 1
         }
       },
       "sources": [
@@ -933,8 +933,8 @@
       ]
     },
     "g2": {
-      "rating": 1634.8,
-      "rd": 51.2,
+      "rating": 1650.9,
+      "rd": 50.3,
       "maps": {
         "ancient": {
           "offset": 77,
@@ -957,14 +957,14 @@
           "n": 12
         },
         "anubis": {
-          "offset": 20.4,
-          "rd": 65.31972647421809,
-          "n": 6
+          "offset": 22.2,
+          "rd": 63.6,
+          "n": 7
         },
         "nuke": {
-          "offset": -89.3,
-          "rd": 65.3,
-          "n": 6
+          "offset": -85.8,
+          "rd": 63.6,
+          "n": 7
         },
         "cache": {
           "offset": -78.2,
