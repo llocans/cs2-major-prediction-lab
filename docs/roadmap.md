@@ -27,9 +27,33 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
      no text, no Valve agents or maps; one prompt template and a fixed seed per event; prompt,
      seed and model kept with each image. Ask for blank or dark screens and signs in any scene
      that has them, or leave them out.
-2. **Mock up the other pages in the A2 style** on the canvas: event overview, a stage page, Teams,
-   Track record, Methodology, and the phone view. The user comments there; adjust. This answers
-   "how would Teams and Track record look" before any code is written.
+2. **Mock up the other pages in the A2 style** on the canvas, in batches. The user comments on each
+   batch (strictly, small details too); all fixes go in one pass, then the next batch. Paused
+   2026-12-10 after batch 1; continue here.
+   - Rules (user, 2026-12-10): a mockup keeps every section and feature of today's page (arrows,
+     connectors, bracket shape, tables, panels) and changes only the look. Anything new carries a
+     yellow "New" tag and is listed as a proposal, never slipped in. Real data only; an example
+     state (like a finished event) says so on the artboard and leaves unknowns as [placeholders].
+   - **Batch 1, inside an event: done, three rounds of comments; ask the user to confirm it.**
+     Canvas row "Batch 1": event overview live (`EvOverview`), the same event finished
+     (`EvOverviewDone`), stage page (`EvStage`), playoffs (`EvPlayoffs`). Decided:
+     - Event banner with the operator image; tabs Overview, Stage 1-3, Playoffs, Pick'Em, Market
+       odds, Accuracy. Live is red; Finished is green (banner badge and stage labels).
+     - Overview: four stage boxes with the logos of the teams that advanced (no team counts, no
+       map pool); next matches with kickoff times, no likely maps; title odds (kept for now, the
+       user is unsure); "Model's predictions" (59 of 99 won by the favourite, one square per
+       match). Dropped: title race chart, Brier numbers, a "road so far" timeline, a calmer
+       "Up next" variant.
+     - Finished overview: champion block with the title odds we gave them; final standings as a
+       podium (2nd, 1st, 3rd, 4th) with 5th-8th as four tiles; stage boxes; model's predictions.
+     - Stage page: today's sections in the new look (bracket with win/loss arrows, the locked odds
+       table with changes, the team panel). Approved as is.
+     - Playoffs: only the dates under the title; a real bracket with connectors; probabilities table.
+     - Times: in the visitor's own time zone, with one "(UTC+2)"-style label.
+   - Batch 2, event tools: Pick'Em, Market odds, Accuracy.
+   - Batch 3, site-wide: Teams (list and one team page), Track record, Methodology.
+   - Batch 4: an upcoming event whose teams are not known yet, and phone views.
+   - Still open from step 1: an event or city banner for each "Upcoming" card.
 3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
    a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
    the art lives and how it is made, build phases (one PR each) and what "done" means per phase.
