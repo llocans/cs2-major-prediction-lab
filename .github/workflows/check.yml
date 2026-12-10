@@ -17,7 +17,10 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04 on 2026-12-10, where `playwright install --with-deps`
+    # cannot find its font packages. Back to ubuntu-latest once Playwright supports 26.04
+    # (docs/roadmap.md, "CI runner pinned").
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
