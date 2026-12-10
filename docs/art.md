@@ -72,3 +72,10 @@ mflux-generate-flux2 \
     screens and chairs).
   - Lessons: scenes without people or text work best; anything with screens, signs or faces
     brings garbled letters. Seeds change the framing, not the quality.
+- 2026-12-10, in the A2 mockup on the design canvas (arena, desert alley, operator behind the
+  hero, untouched, with a dark layer and grain; Tweaks for image, darkness, grain and height).
+  Post-processing filters were tried first (duotone, halftone, dither, scanlines, blur): the user
+  found them bad, so images stay untouched apart from the dark layer and grain. Verdict: the
+  **operator** looks really good; the **arena** is good, but its garbled screen text gives away
+  that it is generated. Rule from this: no readable surfaces (screens, signs, banners) in a
+  scene, or ask for them blank or dark.

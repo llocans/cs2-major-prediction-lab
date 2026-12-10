@@ -18,12 +18,15 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
      but by hand only.
    - Done: a first Singapore banner (mood right, skyline generic) and a CS-themed batch (results
      in `docs/art.md`, "Tests").
-   - Open: 4 low-key banners (PGL Major Singapore, BLAST Bounty in Malta, PGL Bucharest, IEM
-     Kraków): dark, smoke, concrete and steel, the host city at night, grain. No logos, no text
-     in the image, no CS2 agents or maps (it cannot draw them accurately, and they are not ours).
-     One prompt template and a fixed seed per event; keep prompt, seed and model with each image,
-     like any other source. Place them in mockup "A2" on the canvas, with a dark layer for
-     readability and maybe a very slow zoom or drift.
+   - Tried in mockup "A2" (canvas, 2026-12-10, user's verdict): untouched images behind the hero
+     with only a dark layer and grain work; filters (duotone, halftone, dither, scanlines) look
+     bad and are dropped. The operator silhouette looks really good; the arena is good but the
+     garbled letters on its stage screens give it away. Paused there ("fine for now").
+   - Open: an event banner on each "Upcoming" card, specific to the event or its city with a bit
+     of CS theme (e.g. BLAST Bounty in Malta, PGL Bucharest, IEM Kraków). Same rules: no logos,
+     no text, no Valve agents or maps; one prompt template and a fixed seed per event; prompt,
+     seed and model kept with each image. Ask for blank or dark screens and signs in any scene
+     that has them, or leave them out.
 2. **Mock up the other pages in the A2 style** on the canvas: event overview, a stage page, Teams,
    Track record, Methodology, and the phone view. The user comments there; adjust. This answers
    "how would Teams and Track record look" before any code is written.
