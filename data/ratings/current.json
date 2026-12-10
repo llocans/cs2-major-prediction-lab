@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-10T11:02:04.155Z",
-  "reason": "log-result playoffs-r1-g2-nip",
+  "asOf": "2026-12-10T14:47:04.909Z",
+  "reason": "log-result playoffs-r1-fut-navi",
   "teams": {
     "nip": {
       "rating": 1590.1,
@@ -827,13 +827,13 @@
       ]
     },
     "fut": {
-      "rating": 1712.3,
-      "rd": 52.8,
+      "rating": 1693.9,
+      "rd": 51.7,
       "maps": {
         "dust2": {
-          "offset": 3.5,
-          "rd": 57.8,
-          "n": 11
+          "offset": 1,
+          "rd": 56.6,
+          "n": 12
         },
         "nuke": {
           "offset": -22.2,
@@ -841,9 +841,9 @@
           "n": 7
         },
         "ancient": {
-          "offset": 18.8,
-          "rd": 62,
-          "n": 8
+          "offset": 16.1,
+          "rd": 60.5,
+          "n": 9
         },
         "cache": {
           "offset": 40.8,
@@ -1039,8 +1039,8 @@
       ]
     },
     "navi": {
-      "rating": 1621.2,
-      "rd": 48.2,
+      "rating": 1636.6,
+      "rd": 47.4,
       "maps": {
         "mirage": {
           "offset": -57.1,
@@ -1058,14 +1058,14 @@
           "n": 10
         },
         "ancient": {
-          "offset": 68.1,
-          "rd": 54.3,
-          "n": 14
+          "offset": 69.8,
+          "rd": 53.3,
+          "n": 15
         },
         "dust2": {
-          "offset": -19.4,
-          "rd": 62,
-          "n": 8
+          "offset": -17,
+          "rd": 60.5,
+          "n": 9
         },
         "nuke": {
           "offset": 16.4,

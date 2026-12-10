@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-10 14:47 UTC · poll-liquipedia · logged 1 result(s) in playoffs; ratings updated; snapshot not-due
 - 2026-12-10 12:02 UTC · poll-liquipedia · market odds for 1 match (OddsPapi closing line)
 - 2026-12-10 11:02 UTC · poll-liquipedia · logged 1 result(s) in playoffs; ratings updated; snapshot not-due
 - 2026-12-06 18:46 UTC · weekly cleanup · added missing source tags to 4 team-file lines (9z, astralis, legacy); 0 stale marks, 0 modifiers expired; checkup written

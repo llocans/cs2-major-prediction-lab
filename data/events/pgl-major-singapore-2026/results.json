@@ -3713,6 +3713,48 @@
         "retrievedAt": "2026-12-10",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "playoffs-r1-fut-navi",
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "navi",
+      "teamB": "fut",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 10,
+          "sides": {
+            "aCt": 5,
+            "aT": 8,
+            "bCt": 4,
+            "bT": 6,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 4,
+            "aFirstSide": "ct"
+          }
+        }
+      ],
+      "decider": "nuke",
+      "winner": "navi",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Playoffs (rev 3480053)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs",
+        "retrievedAt": "2026-12-10",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
