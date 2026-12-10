@@ -10,17 +10,15 @@ Start here when the user asks what to do next. In this order: 1 and 2 can run du
 (they touch only the private design canvas, never the site); 3 and 4 after the final (Dec 13).
 Background and the plan: "Multi-event site" and "Season timeline" under "After the event".
 
-1. **Art test with local image generation (mflux).** Ask the user before the download and state
-   its exact size first.
+1. **Art test with local image generation (mflux).** Setup done 2026-12-10: mflux 0.24.0 with
+   FLUX.2 klein 4B (8-bit, 8.6 GB, Apache 2.0), about 10 s per banner. Tool, model, setup, the
+   working command and the rules: `docs/art.md`.
    - Why: art drawn in code is only shapes, lines and gradients; banners with real atmosphere need
-     an image model. Free and offline: mflux (MIT licence) runs FLUX.1 schnell (Apache 2.0) on
-     this Mac (M5 Pro, 24 GB; 16 GB is the minimum). Not FLUX.1 dev or FLUX.2 (non-commercial
-     licences). Gemini's API showed no free image quota on 2026-12-09; the Gemini app is free
+     an image model. Gemini's API showed no free image quota on 2026-12-09; the Gemini app is free
      but by hand only.
-   - Setup, outside the repo: `brew install uv`, then `uv tool install mflux`; the first run
-     downloads the model (about 10 GB for a pre-shrunk copy, up to about 35 GB for the original;
-     check which before starting). Then one command per image, about 10-20 s.
-   - Test: 4 low-key banners (PGL Major Singapore, BLAST Bounty in Malta, PGL Bucharest, IEM
+   - Done: a first Singapore banner (mood right, skyline generic) and a CS-themed batch (results
+     in `docs/art.md`, "Tests").
+   - Open: 4 low-key banners (PGL Major Singapore, BLAST Bounty in Malta, PGL Bucharest, IEM
      Kraków): dark, smoke, concrete and steel, the host city at night, grain. No logos, no text
      in the image, no CS2 agents or maps (it cannot draw them accurately, and they are not ours).
      One prompt template and a fixed seed per event; keep prompt, seed and model with each image,

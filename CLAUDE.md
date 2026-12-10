@@ -16,6 +16,7 @@ future events too: formats live in config, never in code.
 | `docs/scripts.md`    | Every script: arguments, what it reads and writes                                                 |
 | `docs/changelog.md`  | One line per automatic change                                                                     |
 | `docs/roadmap.md`    | What is open, and ideas for later; finished work in `docs/roadmap-archive.md`                     |
+| `docs/art.md`        | Event art: local image generation (mflux on the Mac), model, licences, command, rules             |
 | `data/schemas/`      | Zod schemas; `index.ts` maps file paths to schemas                                                |
 | `data/teams/`        | `registry.json` (IDs, aliases, dated rosters) + `<team-id>.md` research notes                     |
 | `data/model/`        | `params.json` (latest weights), `archive/` (older versions in use), `modifiers.json` (judgment)   |
