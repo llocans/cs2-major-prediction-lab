@@ -287,6 +287,10 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   into a per-round win rate and simulate MR12 with overtime. Rough (ignores pistol rounds, economy and
   CT/T sides), so it needs real round scores to check before it is shown.
 - **Small chores.** Bo1 vs Bo3 splits in the team notes are "not collected yet".
+- **CI runner pinned (2026-12-10).** `ubuntu-latest` moved to Ubuntu 26.04, where
+  `npx playwright install --with-deps chromium` fails (font packages missing), so the check job
+  in `.github/workflows/check.yml` runs on `ubuntu-24.04`. Move it back once a Playwright release
+  supports 26.04 (and before GitHub retires 24.04).
 - **GitHub Actions versions.** The poll and check workflows use `actions/checkout@v4`,
   `setup-node@v4` and `upload-artifact@v4`, which GitHub already forces from Node 20 onto Node 24
   (warning in every run). v7 is out; upgrade after the event, not mid-event (the poller pushes with
