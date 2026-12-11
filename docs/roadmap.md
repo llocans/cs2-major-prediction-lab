@@ -86,16 +86,29 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        (version, when the ratings last updated, simulation runs, map data window, versions
        scored alongside) and an "In use" tag on the versions timeline.
      - Accuracy (`EvAccuracyB`, batch 2) got the same empty playoff boxes.
-   - **Open in the mockups** (decide or draw before the handoff plan, step 3):
-     - The detail view behind a stage row (Accuracy) and an event row (Track record) is described
-       on the artboards but not drawn.
-     - Track record, "Do new model versions help?": dots overlap when two versions score almost
-       the same (Stage 2: v0.2 and v0.1; Playoffs: v0.3 and v0.2), and the ring that marks the
-       official version is hard to see.
-     - The home page hero image: the operator image is the favourite (art test), not picked
-       for the home page yet.
-     - The Market odds "What a pick is" box is a proposal ("Market odds page: wording", under
-       "After the event"). (Overview title odds: settled 2026-12-11, see the plan.)
+   - **Open in the mockups** (user answers 2026-12-11; canvas row "Open points", drawn Dec 11):
+     - Home hero: the operator image (decided). Its dark layer and grain stay on the home hero;
+       the upcoming-event page gets its own banner. Two options to pick from: A, a plain block
+       in the event colour with no photo (`UpBannerA`); B, the photo beside the text in its own
+       colours (`UpBannerB`).
+     - Track record graphs ("Do new model versions help?" had overlapping dots and a ring that
+       was hard to see; "Were the percentages honest?" too): redrawn both ways, to pick from.
+       A, plain tables with the best score per stage marked (`TrackRecordA`); B, one bar per
+       version on a common scale with a coin-flip line, and two dots per row for said vs won
+       (`TrackRecordB`). Accuracy's "Were the percentages honest?" follows the same pick.
+     - Detail views drawn, waiting for comments: an Accuracy stage row opened (`AccStageOpen`,
+       Stage 3: score and market, every version on the same matches, who we expected to reach
+       the playoffs, then each round's matches as small cards with the chance, maps won and the
+       older versions' chance) and a Track record event row opened (`TrackEventOpen`: one line
+       per stage with favourites won, our error, the market's, who-goes-through error, the
+       official version, and a link to the event's Accuracy page).
+     - Event names: the organiser's own name. BLAST's page calls the January event "BLAST
+       Premier Bounty S1 2027" (blast.tv, read Dec 11); "Winter 2027" is Liquipedia's label and
+       stays only as the page we read the data from. BLAST's page also says Jan 11-24 where
+       Liquipedia says Jan 14-24; the build takes the dates with their source.
+     - The Market odds "What a pick is" box: fine for now (user); maybe a small upgrade with
+       "Market odds page: wording", under "After the event". (Overview title odds: settled
+       2026-12-11, see the plan.)
      - Teams has no "next event" per team: who plays an upcoming event is not in our data.
      - Canvas data is a snapshot of 2026-12-11; artboards differ by a result or two.
      - Phone views are hard to judge on the canvas (user, 2026-12-11): the feel of the phone
@@ -103,10 +116,9 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        side by side with the desktop page. Later: during the build (step 4), not in the mockups.
    - **Batch 4, an upcoming event and phone views: done and confirmed by the user (2026-12-11,
      "looks good as is").** Canvas row "Batch 4" (8 artboards):
-     - Upcoming event (`EvUpcoming`, phone `PhUpcoming`): BLAST Bounty Winter 2027, from
-       Liquipedia (`BLAST/Bounty/2027/Winter`, rev 3476144, read Dec 11). Liquipedia's name is
-       "Winter 2027", not "2027 Season 1" as the home card says: the build uses Liquipedia's
-       names. Not all unknown: 12 of 16 teams are already invited by VRS ranking; 4 come from
+     - Upcoming event (`EvUpcoming`, phone `PhUpcoming`): BLAST Premier Bounty S1 2027, from
+       Liquipedia (`BLAST/Bounty/2027/Winter`, rev 3476144, read Dec 11); the name is BLAST's
+       own (see "Open in the mockups"). Not all unknown: 12 of 16 teams are already invited by VRS ranking; 4 come from
        qualifiers (Europe and South America on Jan 1-3; North America and Asia without dates).
        Banner with the Malta image and an "Upcoming" badge, a countdown in days, a to-scale
        "Before it starts" timeline with the unannounced steps as [TBA] chips, 16 team slots (our

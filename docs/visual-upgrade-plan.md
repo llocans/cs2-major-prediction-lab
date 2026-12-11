@@ -12,10 +12,9 @@ detail). This file is the short version to build from; when the two disagree, as
 
 - In: a dark A2 look on every page; a site that holds several events (home, event switcher, one
   URL space per event); an upcoming-event page; site-wide Teams (with a team panel), Track record
-  and Methodology; an Accuracy tab per event; phone layouts.
+  and Methodology; an Accuracy tab per event with its stage-row detail view; phone layouts.
 - Out (each has its own roadmap item): hosting (later, on the user's own domain), the Pick'Em
-  rework ("Fix the Pick'Em page"), the season timeline, Market odds wording, the detail views
-  behind an Accuracy stage row and a Track record event row (not drawn yet).
+  rework ("Fix the Pick'Em page"), the season timeline, Market odds wording.
 
 ## Decided, and still open
 
@@ -30,6 +29,8 @@ detail). This file is the short version to build from; when the two disagree, as
   too bland. Chosen over three other options (a heat grid, the bracket with rings, a split
   "trophy" bar): "Who wins the Major?" across the full width under Next matches (details under
   Pages, event overview).
+- **Still to pick (drawn 2026-12-11):** the upcoming-event banner (A or B) and the Track record
+  graphs (A or B); the two detail views wait for comments.
 
 ## The look (A2)
 
@@ -75,8 +76,9 @@ brackets are on the canvas.
 - **Home** (`ArenaImgOperator`, phone `PhHome`). Live event hero with the operator image: badge,
   name, dates, "Open playoffs" (or the live stage), Pick'Em and Market odds links, title odds.
   Next matches. Upcoming events as cards with a city banner, full event name, place, dates, team
-  count and a countdown. Finished events with winner. "Our record". The hero image for the home
-  page is still open (the operator image is the favourite).
+  count and a countdown. Finished events with winner. "Our record". The hero image is the operator
+  image with the dark layer and grain (user, 2026-12-11); that look belongs to the home hero and
+  is not put on every banner.
 - **Event banner and tabs (every event page).** Event image, status badge, name, organiser,
   place, dates, team count; tabs Overview, one per stage (from the config), Playoffs, Pick'Em,
   Market odds, Accuracy. Phone: tabs scroll sideways, the active one in view.
@@ -99,6 +101,9 @@ brackets are on the canvas.
   unrated teams marked, dashed slots for qualifiers); the format drawn from the config (groups,
   where each place goes, the playoff bracket, map pool); an empty Predictions box until the field
   and draw are known. Tabs that cannot work yet are greyed. Also works with no teams known.
+  Its banner does not reuse the home hero's dark layer and grain: option A, a plain block in the
+  event colour (`UpBannerA`), or B, the photo beside the text in its own colours (`UpBannerB`);
+  the pick is open.
 - **Stage page** (`EvStage`, `PhStage`). Approved as is: Swiss bracket with win/loss arrows,
   the locked odds table with changes, the team panel. Phone: one round at a time (round buttons),
   "winners to / losers to" under each group, the table scrolls inside its box with the team
@@ -112,9 +117,11 @@ brackets are on the canvas.
   big "favourite won N / M"; model vs bookmakers vs coin flip (Brier) on one scale; every match as
   a square in one row per stage (won, lost close, upset, to play), with gaps between rounds and
   empty boxes for playoff matches not played yet (bracket size from the config); "Were the
-  percentages honest?" by the favourite's chance; biggest surprises. A stage row opens its matches
-  round by round (to design in the build): today's per-match tables, older versions and advance
-  odds live there.
+  percentages honest?" by the favourite's chance; biggest surprises. A stage row opens below
+  itself (`AccStageOpen`): the stage's score with our error and the market's, every model version
+  on the same matches, who we expected to reach the next stage (ticks and crosses, plus who made
+  it from lower), then one column per round with each match as a small card (both teams, our
+  chance, maps won, edge colour as on the squares, the older versions' chance).
 - **Teams** (`Teams`, `PhTeams`). Not tied to one event: top 3 as large cards, then every team as
   a card (faint logo behind, rank and move since a date, last 5 as W/L squares, best map green,
   worst map red, latest event and how far it got, red dot when playing now). Search, "Top 10",
@@ -125,8 +132,10 @@ brackets are on the canvas.
   before the event.
 - **Track record** (`TrackRecord`). Headline numbers, one card per event (numbers left, one line
   of squares per stage right, one scale), model versions on the same matches, calibration.
-  Backtests not run show TBA. Open: dots overlap when two versions score almost the same, and the
-  ring on the official version is hard to see.
+  Backtests not run show TBA. An event row opens below itself (`TrackEventOpen`): one line per
+  stage (matches, favourites won, our error, the market's, who-goes-through error, official
+  version) and a link to that event's Accuracy tab. The two graphs are redrawn, pick open: tables
+  (`TrackRecordA`) or bars and said-vs-won dots (`TrackRecordB`).
 - **Methodology** (`Methodology`). Today's content plus "In use now" (version, ratings updated,
   runs, map data window, versions scored alongside) and an "In use" tag on the versions timeline.
 
@@ -149,7 +158,8 @@ Hash routes stay (any static host, no rewrites).
   `tier`, `prizePool` (USD), and `look` (colour, short mark such as "BLAST Malta", banner file,
   image position). Each sourced like the rest of the config.
 - **Announced events.** A light config for an event whose teams or stages are not all known:
-  name, organiser, dates, location, tier, prize pool, team count, format summary (groups and
+  name (the organiser's own, e.g. "BLAST Premier Bounty S1 2027"; Liquipedia's page title only as
+  the source to read), organiser, dates, location, tier, prize pool, team count, format summary (groups and
   playoff shape), map pool, known teams with how they qualified, qualifier slots with dates or
   TBA, and its sources. The `new-event` skill writes it first and grows it into a full config.
   A team that is not in `data/teams/registry.json` shows as "not rated yet".
@@ -180,7 +190,7 @@ to the user on the branch preview (port 5174) before it merges.
 6. **Event overview** (live and finished) **and the upcoming-event page.**
 7. **Stage and Playoffs pages,** phone bracket included.
 8. **Market odds and the Pick'Em banner.**
-9. **Accuracy tab,** including the stage-row detail view (draw it on the canvas first).
+9. **Accuracy tab,** including the stage-row detail view (`AccStageOpen`).
 10. **Teams and the team panel.**
 11. **Track record and Methodology.**
 12. **Phone pass:** every page in the iOS Simulator at phone size, beside the desktop page (the
