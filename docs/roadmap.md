@@ -61,7 +61,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        60 / 101", the model's score against the bookmakers and a coin flip, every match as a
        coloured square in one row per stage (won, lost close, upset, to play), "Were the
        percentages honest?" by the favourite's chance, and the biggest surprises. A stage row
-       opens its matches round by round (not drawn yet); today's per-match tables, the old
+       opens its matches round by round (drawn and approved, `AccStageOpen`); today's per-match tables, the old
        versions and the advance odds live there.
    - **Batch 3, site-wide: done and confirmed by the user (2026-12-11).** Canvas row "Batch 3".
      Decided over two rounds of comments:
@@ -119,7 +119,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
      "looks good as is").** Canvas row "Batch 4" (8 artboards):
      - Upcoming event (`EvUpcoming`, phone `PhUpcoming`): BLAST Premier Bounty S1 2027, from
        Liquipedia (`BLAST/Bounty/2027/Winter`, rev 3476144, read Dec 11); the name is BLAST's
-       own (see "Open in the mockups"). Not all unknown: 12 of 16 teams are already invited by VRS ranking; 4 come from
+       own (see "Open points, all decided"). Not all unknown: 12 of 16 teams are already invited by VRS ranking; 4 come from
        qualifiers (Europe and South America on Jan 1-3; North America and Asia without dates).
        Banner with the Malta image and an "Upcoming" badge, a countdown in days, a to-scale
        "Before it starts" timeline with the unannounced steps as [TBA] chips, 16 team slots (our
