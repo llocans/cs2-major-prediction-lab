@@ -19,13 +19,13 @@ detail). This file is the short version to build from; when the two disagree, as
 
 ## Decided, and still open
 
-- **Light theme: kept (user, 2026-12-11).** Both themes stay, with today's switch (system setting
-  until the visitor picks one). Every mockup is dark, so the light theme is not drawn yet: before
-  phase 0, mock up light versions of the home page, an event overview and a stage page on the
-  canvas, with options, and get them confirmed. Points to settle there: the light ground and ink,
-  whether the orange, red and green need darker shades to keep 4.5:1 on a light ground, and how
-  the hero banners and event cards look (the images are made for a dark layer; one option is to
-  keep those bands dark in both themes). Dark is the reference look; light follows it.
+- **Light theme: kept, soft tone, dark banners (user, 2026-12-11).** Both themes stay, with
+  today's switch (system setting until the visitor picks one). Canvas row "Light theme": today's
+  light colours (`#f5f4ef` ground) were too bright ("a flashbang"), so the light theme gets a
+  softer, warmer ground; the "soft" tone was chosen over a darker "dim" one. Hero banners and the
+  image band of event cards stay dark in both themes (option A, chosen over washing the image
+  light): the art is made for a dark layer. Dark is the reference look; light follows it. Team
+  logos use their light versions on light pages, as today. The light tokens are under "The look".
 - **Title odds on the event overview** were "kept for now" (batch 1). Build them; ask again when
   the overview phase is shown.
 
@@ -40,6 +40,11 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
   Finished green `#5fbf8a`: finished stages and events, wins, favourite won. Loss / upset
   `#e87a6a` and `#e5484d`; "lost a close one" `#8a4a44`. Calibration blue `#5f8fbf` (Accuracy only).
   Upcoming: an outlined neutral badge, no colour of its own.
+- **Light theme ("soft", chosen 2026-12-11).** Ground `#e7e4dc`; cards `#f0eee8` (a touch lighter
+  than the ground); raised `#dcd8ce`; lines `#cdc9be` / `#c3bfb3`; ink `#15171b`, secondary
+  `#2c3036` / `#3f434b` / `#4b4f56`, muted `#53575e`. Darker status colours: accent `#a63808`, live
+  `#b3262b`, finished / win `#2a6248`, loss `#8f3328`. Every text colour keeps 4.5:1 on the ground,
+  the cards and the raised boxes (measured). Banners and card image bands keep the dark look.
 - **Event colour.** Each event has one colour (e.g. BLAST Malta `#9b7bff`) for its card's top
   line, its mark and its banner's bottom line when it is not live. Never for data.
 - **Type.** Headings and big numbers: Barlow Condensed 600-800, upper case for headings. Text:
