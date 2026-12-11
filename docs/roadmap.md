@@ -86,7 +86,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        (version, when the ratings last updated, simulation runs, map data window, versions
        scored alongside) and an "In use" tag on the versions timeline.
      - Accuracy (`EvAccuracyB`, batch 2) got the same empty playoff boxes.
-   - **Open in the mockups** (user answers 2026-12-11; canvas row "Open points", drawn Dec 11):
+   - **Open points, all decided** (user answers 2026-12-11; canvas row "Open points", drawn Dec 11):
      - Home hero: the operator image (decided). Its dark layer and grain stay on the home hero;
        the upcoming-event page gets its own banner. Picked (Dec 11): B, the event's photo across
        the whole banner in its own colours, no grain, a short fade only behind the text, tabs on
@@ -97,7 +97,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        version on a common scale with a coin-flip line, and two dots per row for said vs won
        (`TrackRecordB`); Accuracy's "Were the percentages honest?" uses the same dots. Not
        chosen: A, plain tables (`TrackRecordA`).
-     - Detail views drawn, waiting for comments: an Accuracy stage row opened (`AccStageOpen`,
+     - Detail views approved as drawn (Dec 11): an Accuracy stage row opened (`AccStageOpen`,
        Stage 3: score and market, every version on the same matches, who we expected to reach
        the playoffs, then each round's matches as small cards with the chance, maps won and the
        older versions' chance) and a Track record event row opened (`TrackEventOpen`: one line
