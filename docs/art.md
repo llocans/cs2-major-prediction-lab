@@ -79,3 +79,9 @@ mflux-generate-flux2 \
   **operator** looks really good; the **arena** is good, but its garbled screen text gives away
   that it is generated. Rule from this: no readable surfaces (screens, signs, banners) in a
   scene, or ask for them blank or dark.
+- 2026-12-11, event banners for the "Upcoming" cards (`runs/2026-12-11-event-banners/`): one city
+  scene per event, 1536x512, seeds 7 and 21, a shared style line asking for no people, signs or
+  text. Used on the canvas: Malta (Valletta's walls over the harbour, seed 7), Bucharest (Palace of
+  the Parliament in fog, seed 21), Kraków (gothic brick towers over a wet square, seed 7) and
+  Singapore (Marina Bay, seed 21). The first three read as their city; Singapore's skyline is
+  still generic, as in the first test.

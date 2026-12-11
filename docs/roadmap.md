@@ -22,11 +22,11 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
      with only a dark layer and grain work; filters (duotone, halftone, dither, scanlines) look
      bad and are dropped. The operator silhouette looks really good; the arena is good but the
      garbled letters on its stage screens give it away. Paused there ("fine for now").
-   - Open: an event banner on each "Upcoming" card, specific to the event or its city with a bit
-     of CS theme (e.g. BLAST Bounty in Malta, PGL Bucharest, IEM Kraków). Same rules: no logos,
-     no text, no Valve agents or maps; one prompt template and a fixed seed per event; prompt,
-     seed and model kept with each image. Ask for blank or dark screens and signs in any scene
-     that has them, or leave them out.
+   - Done 2026-12-11 (user's comment on the canvas): a city banner on each "Upcoming" card
+     (Malta, Bucharest, Kraków, Singapore; `docs/art.md`, "Tests"), and the cards name the event
+     in full ("PGL Bucharest", "IEM Kraków") instead of short marks ("BUC", "KRK"). Same rules
+     for later events: no logos, no text, no Valve agents or maps; one prompt template and a
+     fixed seed per event; prompt, seed and model kept with each image.
 2. **Mock up the other pages in the A2 style** on the canvas, in batches. The user comments on each
    batch (strictly, small details too); all fixes go in one pass, then the next batch. Paused
    2026-12-10 after batch 1; continue here.
@@ -34,7 +34,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
      connectors, bracket shape, tables, panels) and changes only the look. Anything new carries a
      yellow "New" tag and is listed as a proposal, never slipped in. Real data only; an example
      state (like a finished event) says so on the artboard and leaves unknowns as [placeholders].
-   - **Batch 1, inside an event: done, three rounds of comments; ask the user to confirm it.**
+   - **Batch 1, inside an event: done and confirmed by the user (2026-12-11).**
      Canvas row "Batch 1": event overview live (`EvOverview`), the same event finished
      (`EvOverviewDone`), stage page (`EvStage`), playoffs (`EvPlayoffs`). Decided:
      - Event banner with the operator image; tabs Overview, Stage 1-3, Playoffs, Pick'Em, Market
@@ -50,10 +50,12 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        table with changes, the team panel). Approved as is.
      - Playoffs: only the dates under the title; a real bracket with connectors; probabilities table.
      - Times: in the visitor's own time zone, with one "(UTC+2)"-style label.
-   - Batch 2, event tools: Pick'Em, Market odds, Accuracy.
+   - **Batch 2, event tools: in progress (2026-12-11).** Market odds, and Accuracy (today's Track
+     record page for one event). Pick'Em is skipped (user, 2026-12-11): today's page is bad and
+     needs its own rework ("Fix the Pick'Em page", below), so its tab shows a styled "work in
+     progress" banner for now instead of a mockup of today's page.
    - Batch 3, site-wide: Teams (list and one team page), Track record, Methodology.
    - Batch 4: an upcoming event whose teams are not known yet, and phone views.
-   - Still open from step 1: an event or city banner for each "Upcoming" card.
 3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
    a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
    the art lives and how it is made, build phases (one PR each) and what "done" means per phase.
@@ -234,7 +236,8 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Fix the Pick'Em page (user, 2026-11-24).** It works oddly: picks don't lock, and the flow doesn't
   make sense. Go through it with the user first to list what should lock when (e.g. after a stage
   starts) and what feels wrong, then fix. Postponed by the user on 2026-11-27 (a bigger job; no date
-  set).
+  set). In the site redesign its tab shows a "work in progress" banner until this
+  rework is done (user, 2026-12-11).
 - **Pick'Em history of experts (user, 2026-11-23; start Nov 24).** A tab with past Major Pick'Em
   picks by content creators, casters and players, scored against the real results and against random
   picks, to test the hunch that "by the book" picks do no better than chance. Needs dated, sourced
