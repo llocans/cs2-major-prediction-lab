@@ -1362,20 +1362,6 @@
     {
       "stageId": "playoffs",
       "round": 1,
-      "teamA": "1win",
-      "teamB": "vitality",
-      "pA": 0.2185,
-      "source": {
-        "name": "CSGOEmpire match-winner odds, margin removed",
-        "url": "https://csgoempire.com/match-betting",
-        "retrievedAt": "2026-12-06"
-      },
-      "observedAt": "2026-12-06T18:50:49Z",
-      "startsAt": "2026-12-11T09:00:00Z"
-    },
-    {
-      "stageId": "playoffs",
-      "round": 1,
       "teamA": "furia",
       "teamB": "spirit",
       "pA": 0.5787,
@@ -1386,6 +1372,20 @@
       },
       "observedAt": "2026-12-06T18:50:49Z",
       "startsAt": "2026-12-11T12:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "vitality",
+      "teamB": "1win",
+      "pA": 0.8447,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-11"
+      },
+      "observedAt": "2026-12-11T07:48:48Z",
+      "startsAt": "2026-12-11T09:00:00Z"
     }
   ]
 }
