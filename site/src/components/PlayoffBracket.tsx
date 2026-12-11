@@ -1,5 +1,7 @@
 import type { BracketMatch } from '../../../engine/playoffs/bracket.ts'
 import { pct } from '../lib/format.ts'
+import type { Pick } from '../lib/verdict.ts'
+import { PickMark } from './PickMark.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 /** How a decided match was decided. */
@@ -14,6 +16,8 @@ interface Props {
   scores: Map<string, string>
   /** Probability that teamA wins an open match, keyed by pair. */
   pending: Map<string, number>
+  /** The model's saved pick for finished matches, keyed "round|a|b" (absent before the seeds). */
+  picks?: Map<string, Pick>
   name: (teamId: string) => string
   /** Short name for the bracket slots (design.md: short names in tight spots). */
   short: (teamId: string) => string
@@ -173,9 +177,11 @@ function shownTeams(match: BracketMatch, all: readonly BracketMatch[]): Array<st
 
 /** One match card, styled like the Swiss bracket's: 20 px logos, short names, score or chance. */
 function MatchBox(props: Props & { match: BracketMatch }) {
-  const { match, matches, kinds, scores, pending, name, short, seedOf, onPick, slotsOnly } = props
+  const { match, matches, kinds, scores, pending, picks, name, short, seedOf, onPick, slotsOnly } =
+    props
   const key = match.teamA && match.teamB ? pairKey(match.teamA, match.teamB) : ''
   const kind = kinds.get(key)
+  const pick = kind === 'real' ? picks?.get(`${match.round}|${key}`) : undefined
   const pA = pending.get(key)
   const [scoreA, scoreB] = (scores.get(key) ?? '').split('-')
   const [first, second] = shownTeams(match, matches)
@@ -229,6 +235,7 @@ function MatchBox(props: Props & { match: BracketMatch }) {
             >
               {team === undefined ? 'TBD' : short(team)}
             </span>
+            {pick && pick.team === team && <PickMark pick={pick} />}
             {kind === 'real' ? (
               <span
                 className={`num min-w-4 text-right text-sm ${won ? 'font-semibold text-ink' : 'text-ink-3'}`}
