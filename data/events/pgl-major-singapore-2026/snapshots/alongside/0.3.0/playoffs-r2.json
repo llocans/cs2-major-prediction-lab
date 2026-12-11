@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "eventId": "pgl-major-singapore-2026",
+  "stageId": "playoffs",
+  "beforeRound": 2,
+  "createdAt": "2026-12-11T16:17:06.618Z",
+  "modelVersion": "0.3.0",
+  "seed": 20261124,
+  "runs": 12000,
+  "maxStandardError": 0.004548351095197598,
+  "unverifiedVeto": [
+    "bo5"
+  ],
+  "resultsCount": 4,
+  "ratingsAsOf": "2026-12-11T16:17:03.840Z",
+  "matches": [
+    {
+      "teamA": "furia",
+      "teamB": "1win",
+      "format": "bo3",
+      "pA": 0.7834167093531943,
+      "confidence": "high",
+      "reason": "FURIA +146 rating on average; likely maps: Dust II 76%, Inferno 72%, Mirage 67% for FURIA",
+      "maps": [
+        {
+          "dust2": 0.6026,
+          "anubis": 0.1295,
+          "mirage": 0.0978,
+          "cache": 0.0869,
+          "ancient": 0.0624,
+          "inferno": 0.0112,
+          "nuke": 0.0097
+        },
+        {
+          "cache": 0.2631,
+          "inferno": 0.2418,
+          "mirage": 0.2307,
+          "nuke": 0.1501,
+          "dust2": 0.0969,
+          "ancient": 0.0108,
+          "anubis": 0.0067
+        },
+        {
+          "mirage": 0.3233,
+          "ancient": 0.2167,
+          "cache": 0.2069,
+          "dust2": 0.0822,
+          "anubis": 0.0811,
+          "inferno": 0.0584,
+          "nuke": 0.0314
+        }
+      ]
+    },
+    {
+      "teamA": "g2",
+      "teamB": "navi",
+      "format": "bo3",
+      "pA": 0.545100660042351,
+      "confidence": "low",
+      "reason": "G2 +6 rating on average; likely maps: Inferno 62%, Ancient 49%, Mirage 60% for G2",
+      "maps": [
+        {
+          "inferno": 0.3282,
+          "ancient": 0.2788,
+          "mirage": 0.2132,
+          "anubis": 0.0775,
+          "cache": 0.0495,
+          "dust2": 0.0487,
+          "nuke": 0.0041
+        },
+        {
+          "cache": 0.2881,
+          "ancient": 0.2433,
+          "mirage": 0.1588,
+          "nuke": 0.0844,
+          "anubis": 0.0809,
+          "inferno": 0.0785,
+          "dust2": 0.066
+        },
+        {
+          "mirage": 0.2579,
+          "inferno": 0.2274,
+          "ancient": 0.164,
+          "anubis": 0.1361,
+          "dust2": 0.1027,
+          "cache": 0.0679,
+          "nuke": 0.0439
+        }
+      ]
+    }
+  ],
+  "teams": [],
+  "playoffTeams": [
+    {
+      "teamId": "furia",
+      "pSemifinal": 1,
+      "pFinal": 0.7848333333333334,
+      "pTitle": 0.6313333333333333,
+      "pThird": 0.16083333333333333,
+      "reason": "seed 1; 78% vs THE ONE next (BO3)"
+    },
+    {
+      "teamId": "fut",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 2; eliminated"
+    },
+    {
+      "teamId": "g2",
+      "pSemifinal": 1,
+      "pFinal": 0.5418333333333333,
+      "pTitle": 0.15283333333333332,
+      "pThird": 0.229,
+      "reason": "seed 3; 55% vs NAVI next (BO3)"
+    },
+    {
+      "teamId": "vitality",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 4; eliminated"
+    },
+    {
+      "teamId": "1win",
+      "pSemifinal": 1,
+      "pFinal": 0.21516666666666667,
+      "pTitle": 0.09775,
+      "pThird": 0.3740833333333333,
+      "reason": "seed 5; 22% vs FURIA next (BO3)"
+    },
+    {
+      "teamId": "nip",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 6; eliminated"
+    },
+    {
+      "teamId": "navi",
+      "pSemifinal": 1,
+      "pFinal": 0.45816666666666667,
+      "pTitle": 0.11808333333333333,
+      "pThird": 0.23608333333333334,
+      "reason": "seed 7; 45% vs G2 next (BO3)"
+    },
+    {
+      "teamId": "spirit",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 8; eliminated"
+    }
+  ]
+}
