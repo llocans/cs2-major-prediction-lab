@@ -3755,6 +3755,48 @@
         "retrievedAt": "2026-12-10",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "playoffs-r1-1win-vitality",
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "1win",
+      "teamB": "vitality",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 11,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 7,
+          "sides": {
+            "aCt": 8,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 0,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "mirage",
+      "winner": "1win",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Playoffs (rev 3480216)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs",
+        "retrievedAt": "2026-12-11",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }

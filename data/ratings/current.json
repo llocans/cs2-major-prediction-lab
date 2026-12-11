@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-10T14:47:04.909Z",
-  "reason": "log-result playoffs-r1-fut-navi",
+  "asOf": "2026-12-11T11:32:04.200Z",
+  "reason": "log-result playoffs-r1-1win-vitality",
   "teams": {
     "nip": {
       "rating": 1590.1,
@@ -986,8 +986,8 @@
       ]
     },
     "1win": {
-      "rating": 1610.1,
-      "rd": 50.4,
+      "rating": 1630.7,
+      "rd": 49.5,
       "maps": {
         "dust2": {
           "offset": 0.6,
@@ -1010,14 +1010,14 @@
           "n": 8
         },
         "cache": {
-          "offset": -10.2,
-          "rd": 62,
-          "n": 8
+          "offset": -7.2,
+          "rd": 60.5,
+          "n": 9
         },
         "inferno": {
-          "offset": 42.9,
-          "rd": 69.3,
-          "n": 4
+          "offset": 46.9,
+          "rd": 67.2,
+          "n": 5
         },
         "nuke": {
           "offset": -40,
@@ -1304,8 +1304,8 @@
       ]
     },
     "vitality": {
-      "rating": 1756,
-      "rd": 54,
+      "rating": 1732.4,
+      "rd": 52.9,
       "maps": {
         "dust2": {
           "offset": 57.1,
@@ -1318,9 +1318,9 @@
           "n": 15
         },
         "cache": {
-          "offset": 13.8,
-          "rd": 54.3,
-          "n": 14
+          "offset": 11.2,
+          "rd": 53.3,
+          "n": 15
         },
         "anubis": {
           "offset": -65.9,
@@ -1328,9 +1328,9 @@
           "n": 12
         },
         "inferno": {
-          "offset": 32.3,
-          "rd": 59.1,
-          "n": 10
+          "offset": 29,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": -52.4,
