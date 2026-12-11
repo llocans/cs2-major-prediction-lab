@@ -63,20 +63,41 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        percentages honest?" by the favourite's chance, and the biggest surprises. A stage row
        opens its matches round by round (not drawn yet); today's per-match tables, the old
        versions and the advance odds live there.
-   - **Batch 3, site-wide: second round posted (2026-12-11), waiting for comments.** Canvas row
-     "Batch 3". From the user's first comments:
-     - Teams (`Teams`): a general page, not tied to one event. The first version was too much
-       about Singapore, looked like a spreadsheet and its rating bar said little. Now: the top 3
-       as large cards, then every team as a card with a faint oversized logo behind it, rank and
-       move since a date, the last 5 matches as W/L squares, best map and the latest event.
-       Search, "Top 10" and "Playing now" filters. Ratings, form and latest event are meant to
-       come from every event we follow once there are more.
-     - One team (`TeamFuria`): opens as a panel over the team list, with "All teams",
-       previous / next team and close, instead of a separate page with no way back.
-     - Track record (`TrackRecord`): fine for now (headline numbers, one row per event with
-       [placeholders] for backtests not run, model versions on the same matches, calibration).
-     - Methodology (`Methodology`): fine; now also shows the model in use (v0.4.0, when the
-       ratings last updated, simulation runs, map data window, versions scored alongside).
+   - **Batch 3, site-wide: done and confirmed by the user (2026-12-11).** Canvas row "Batch 3".
+     Decided over two rounds of comments:
+     - Teams (`Teams`): a general page, not tied to one event (the first version was too much
+       about Singapore, looked like a spreadsheet, and its rating bar said little). The top 3 as
+       large cards, then every team as a card with a faint oversized logo behind it: rank and
+       move since a date, the last 5 matches as W/L squares, best map (green) and worst map
+       (red), the latest event and how far the team got (red dot: playing now). Search, "Top 10"
+       and "Playing now" filters. Rating, form and latest event come from every event we follow.
+     - One team (`TeamFuria`): opens as a panel over the dimmed team list, with "All teams",
+       "Team 1 of 32", previous / next team and close. Inside: rating, form, title odds, one
+       block per event (this event's road as match cards), map strength, rating over the event,
+       lineup, form before the event.
+     - Track record (`TrackRecord`): headline numbers (favourite won, Brier, against the
+       bookmakers), one card per event, then model versions on the same matches and
+       calibration. The event card has the numbers on the left and one line of squares per
+       stage on the right, all on one scale, with gaps between rounds (chosen over the stages
+       side by side). Playoff rounds not played yet show as empty boxes, so the whole bracket
+       is visible; the bracket size comes from the event config. Backtests not run show
+       [placeholders].
+     - Methodology (`Methodology`): today's content in the new look, plus an "In use now" block
+       (version, when the ratings last updated, simulation runs, map data window, versions
+       scored alongside) and an "In use" tag on the versions timeline.
+     - Accuracy (`EvAccuracyB`, batch 2) got the same empty playoff boxes.
+   - **Open in the mockups** (decide or draw before the handoff plan, step 3):
+     - The detail view behind a stage row (Accuracy) and an event row (Track record) is described
+       on the artboards but not drawn.
+     - Track record, "Do new model versions help?": dots overlap when two versions score almost
+       the same (Stage 2: v0.2 and v0.1; Playoffs: v0.3 and v0.2), and the ring that marks the
+       official version is hard to see.
+     - The home page hero image: the operator image is the favourite (art test), not picked
+       for the home page yet.
+     - Overview title odds are "kept for now" (user unsure, batch 1); the Market odds "What a
+       pick is" box is a proposal ("Market odds page: wording", under "After the event").
+     - Teams has no "next event" per team: who plays an upcoming event is not in our data.
+     - Canvas data is a snapshot of 2026-12-11; artboards differ by a result or two.
    - Batch 4: an upcoming event whose teams are not known yet, and phone views.
 3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
    a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
