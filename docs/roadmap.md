@@ -344,6 +344,12 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Backtests on past Majors.** Parameter changes are capped at 10% per stage until backtests exist.
   Bracket fixtures for Austin 2025 and Cologne 2026 are in `engine/playoffs/fixtures/`; full backtests
   need historical match data, ideally through Liquipedia's LPDB API (access has to be requested).
+- **Calibration by format (idea, 2026-12-11).** The Stage 3 re-fit (archive, 2026-12-06) split by
+  format: Bo1s want a sharper model (40 matches, k 2.07, range 0.55-3.95), Bo3s a flatter one (59,
+  k 0.65, 0.00-1.39). Neither excludes 1, so no change now. If it holds, the cause may be how a
+  map chance becomes a series chance (Bo3s compound the map edge; day form was tested and rejected
+  on 2026-12-02). Test with the LPDB backtests: fit k per format on past Majors and the history
+  series; ship a per-format factor only if both agree, as a new version, within the cap.
 - **Placeholder pages.** Team, matchup and odds over time (`docs/core/design.md`).
 - **Hosting.** The site is a static build and runs locally only. Left for later, after the visual
   upgrade (user, 2026-12-11), and kept out of its plan. It will run on the user's own domain,
