@@ -1386,6 +1386,34 @@
       },
       "observedAt": "2026-12-11T07:48:48Z",
       "startsAt": "2026-12-11T09:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "g2",
+      "teamB": "navi",
+      "pA": 0.3689,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-11"
+      },
+      "observedAt": "2026-12-11T19:29:18Z",
+      "startsAt": "2026-12-12T09:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "1win",
+      "teamB": "furia",
+      "pA": 0.2238,
+      "source": {
+        "name": "CSGOEmpire match-winner odds, margin removed",
+        "url": "https://csgoempire.com/match-betting",
+        "retrievedAt": "2026-12-11"
+      },
+      "observedAt": "2026-12-11T19:29:18Z",
+      "startsAt": "2026-12-12T12:00:00Z"
     }
   ]
 }

@@ -458,6 +458,26 @@
         }
       ],
       "left": []
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "builtAt": "2026-12-11T19:29:19Z",
+      "odds": "real",
+      "slips": [
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "g2",
+              "teamB": "navi",
+              "pick": "g2",
+              "chance": 0.4387
+            }
+          ]
+        }
+      ],
+      "left": []
     }
   ]
 }
