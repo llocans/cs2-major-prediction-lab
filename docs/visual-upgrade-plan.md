@@ -17,11 +17,15 @@ detail). This file is the short version to build from; when the two disagree, as
   rework ("Fix the Pick'Em page"), the season timeline, Market odds wording, the detail views
   behind an Accuracy stage row and a Track record event row (not drawn yet).
 
-## Decide before phase 0
+## Decided, and still open
 
-- **Light theme.** Today's rules have a light and a dark theme with a switch. Every mockup is dark,
-  and the banner images are made for a dark layer. Either the site goes dark only (the switch is
-  removed), or a light theme is designed later as its own step. Ask the user.
+- **Light theme: kept (user, 2026-12-11).** Both themes stay, with today's switch (system setting
+  until the visitor picks one). Every mockup is dark, so the light theme is not drawn yet: before
+  phase 0, mock up light versions of the home page, an event overview and a stage page on the
+  canvas, with options, and get them confirmed. Points to settle there: the light ground and ink,
+  whether the orange, red and green need darker shades to keep 4.5:1 on a light ground, and how
+  the hero banners and event cards look (the images are made for a dark layer; one option is to
+  keep those bands dark in both themes). Dark is the reference look; light follows it.
 - **Title odds on the event overview** were "kept for now" (batch 1). Build them; ask again when
   the overview phase is shown.
 
@@ -56,9 +60,11 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
 Every page keeps today's sections and features unless listed as dropped. Artboard names in
 brackets are on the canvas.
 
-- **Header (all pages).** Logo, Events · Teams · Track record · Methodology, and an event switcher
-  (live, upcoming, finished; a red dot for live). Phone: logo and a menu button; the switcher
-  lives in the menu.
+- **Header (all pages).** Logo, Events · Teams · Track record · Methodology, an event switcher
+  (live, upcoming, finished; a red dot for live) and today's sun/moon theme button at the right
+  end (user, 2026-12-11). Phone: logo, the theme button and a menu button; the switcher lives in
+  the menu. The batch 1-3 artboards were drawn without the theme button; it is in the header all
+  the same.
 - **Home** (`ArenaImgOperator`, phone `PhHome`). Live event hero with the operator image: badge,
   name, dates, "Open playoffs" (or the live stage), Pick'Em and Market odds links, title odds.
   Next matches. Upcoming events as cards with a city banner, full event name, place, dates, team
@@ -148,9 +154,10 @@ One PR per phase, in this order. Each starts from `main`, keeps every page worki
 to the user on the branch preview (port 5174) before it merges.
 
 0. **Design rules** (`core/*` branch): rewrite `docs/core/design.md` for A2 (the look above,
-   status colours, event colours, images, phone rules) and the light-theme decision.
-1. **Tokens and fonts:** new colours in `site/src/theme.css`, self-hosted fonts, the grain
-   texture. Pages look darker but keep their layout.
+   status colours, event colours, images, phone rules), dark and light tokens as confirmed on the
+   canvas.
+1. **Tokens and fonts:** new colours for both themes in `site/src/theme.css`, self-hosted fonts,
+   the grain texture; the theme switch stays. Pages look darker but keep their layout.
 2. **Data:** config fields, the announced-event config and its schema, status from dates, lazy
    snapshot loading, art files; `npm run validate` covers the new files.
 3. **Routes:** event URLs, site-wide pages, redirects from today's routes; router tests.
