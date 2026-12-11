@@ -88,14 +88,15 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
      - Accuracy (`EvAccuracyB`, batch 2) got the same empty playoff boxes.
    - **Open in the mockups** (user answers 2026-12-11; canvas row "Open points", drawn Dec 11):
      - Home hero: the operator image (decided). Its dark layer and grain stay on the home hero;
-       the upcoming-event page gets its own banner. Two options to pick from: A, a plain block
-       in the event colour with no photo (`UpBannerA`); B, the photo beside the text in its own
-       colours (`UpBannerB`).
+       the upcoming-event page gets its own banner. Picked (Dec 11): B, the event's photo across
+       the whole banner in its own colours, no grain, a short fade only behind the text, tabs on
+       a plain strip below (`UpBannerB`). Not chosen: A, a plain block in the event colour
+       (`UpBannerA`).
      - Track record graphs ("Do new model versions help?" had overlapping dots and a ring that
-       was hard to see; "Were the percentages honest?" too): redrawn both ways, to pick from.
-       A, plain tables with the best score per stage marked (`TrackRecordA`); B, one bar per
+       was hard to see; "Were the percentages honest?" too). Picked (Dec 11): B, one bar per
        version on a common scale with a coin-flip line, and two dots per row for said vs won
-       (`TrackRecordB`). Accuracy's "Were the percentages honest?" follows the same pick.
+       (`TrackRecordB`); Accuracy's "Were the percentages honest?" uses the same dots. Not
+       chosen: A, plain tables (`TrackRecordA`).
      - Detail views drawn, waiting for comments: an Accuracy stage row opened (`AccStageOpen`,
        Stage 3: score and market, every version on the same matches, who we expected to reach
        the playoffs, then each round's matches as small cards with the chance, maps won and the

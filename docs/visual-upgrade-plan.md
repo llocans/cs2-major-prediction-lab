@@ -29,8 +29,9 @@ detail). This file is the short version to build from; when the two disagree, as
   too bland. Chosen over three other options (a heat grid, the bracket with rings, a split
   "trophy" bar): "Who wins the Major?" across the full width under Next matches (details under
   Pages, event overview).
-- **Still to pick (drawn 2026-12-11):** the upcoming-event banner (A or B) and the Track record
-  graphs (A or B); the two detail views wait for comments.
+- **Upcoming banner and Track record graphs: picked (user, 2026-12-11).** Banner B (the event's
+  photo across the whole banner) and graphs B (bars, and said-vs-won dots); details under Pages.
+  The two detail views wait for comments.
 
 ## The look (A2)
 
@@ -41,7 +42,7 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
 - **Colours with one meaning each.** Accent orange `#ff7a3d`: the model (predicted %, bars, the
   selected tab). Live red `#e5484d`: an event or stage that is on now (badge, banner line, dot).
   Finished green `#5fbf8a`: finished stages and events, wins, favourite won. Loss / upset
-  `#e87a6a` and `#e5484d`; "lost a close one" `#8a4a44`. Calibration blue `#5f8fbf` (Accuracy only).
+  `#e87a6a` and `#e5484d`; "lost a close one" `#8a4a44`. Calibration blue `#5f8fbf` (the calibration dots on Accuracy and Track record only).
   Upcoming: an outlined neutral badge, no colour of its own.
 - **Light theme ("soft", chosen 2026-12-11).** Ground `#e7e4dc`; cards `#f0eee8` (a touch lighter
   than the ground); raised `#dcd8ce`; lines `#cdc9be` / `#c3bfb3`; ink `#15171b`, secondary
@@ -101,9 +102,9 @@ brackets are on the canvas.
   unrated teams marked, dashed slots for qualifiers); the format drawn from the config (groups,
   where each place goes, the playoff bracket, map pool); an empty Predictions box until the field
   and draw are known. Tabs that cannot work yet are greyed. Also works with no teams known.
-  Its banner does not reuse the home hero's dark layer and grain: option A, a plain block in the
-  event colour (`UpBannerA`), or B, the photo beside the text in its own colours (`UpBannerB`);
-  the pick is open.
+  Its banner does not reuse the home hero's dark layer and grain: the event's photo spans the
+  whole banner in its own colours, with a short fade in the page colour only behind the text and
+  the tabs on a plain strip below (`UpBannerB`, chosen over a plain colour block, `UpBannerA`).
 - **Stage page** (`EvStage`, `PhStage`). Approved as is: Swiss bracket with win/loss arrows,
   the locked odds table with changes, the team panel. Phone: one round at a time (round buttons),
   "winners to / losers to" under each group, the table scrolls inside its box with the team
@@ -134,8 +135,10 @@ brackets are on the canvas.
   of squares per stage right, one scale), model versions on the same matches, calibration.
   Backtests not run show TBA. An event row opens below itself (`TrackEventOpen`): one line per
   stage (matches, favourites won, our error, the market's, who-goes-through error, official
-  version) and a link to that event's Accuracy tab. The two graphs are redrawn, pick open: tables
-  (`TrackRecordA`) or bars and said-vs-won dots (`TrackRecordB`).
+  version) and a link to that event's Accuracy tab. The two graphs as in `TrackRecordB`: one bar
+  per version on a common scale with a coin-flip line, and per calibration bin a dot for what we
+  said and a ring for what happened (chosen over tables, `TrackRecordA`). Accuracy's "Were the
+  percentages honest?" uses the same dots.
 - **Methodology** (`Methodology`). Today's content plus "In use now" (version, ratings updated,
   runs, map data window, versions scored alongside) and an "In use" tag on the versions timeline.
 
