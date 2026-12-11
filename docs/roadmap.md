@@ -98,7 +98,26 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        pick is" box is a proposal ("Market odds page: wording", under "After the event").
      - Teams has no "next event" per team: who plays an upcoming event is not in our data.
      - Canvas data is a snapshot of 2026-12-11; artboards differ by a result or two.
-   - Batch 4: an upcoming event whose teams are not known yet, and phone views.
+   - **Batch 4, an upcoming event and phone views: drawn 2026-12-11, waiting for the user's
+     comments.** Canvas row "Batch 4" (8 artboards):
+     - Upcoming event (`EvUpcoming`, phone `PhUpcoming`): BLAST Bounty Winter 2027, from
+       Liquipedia (`BLAST/Bounty/2027/Winter`, rev 3476144, read Dec 11). Liquipedia's name is
+       "Winter 2027", not "2027 Season 1" as the home card says: the build uses Liquipedia's
+       names. Not all unknown: 12 of 16 teams are already invited by VRS ranking; 4 come from
+       qualifiers (Europe and South America on Jan 1-3; North America and Asia without dates).
+       Banner with the Malta image and an "Upcoming" badge, a countdown in days, a to-scale
+       "Before it starts" timeline with the unannounced steps as [TBA] chips, 16 team slots (our
+       rank and latest event for the 10 we rate; 1w Team and HOTU "not rated yet"; dashed
+       qualifier slots), the format drawn (4 GSL groups, where each place goes, a 12-team
+       playoff bracket, map pool) and an empty Predictions box. Event tabs that cannot work yet
+       are greyed. A Tweak shows the same page with no teams known. All of it is new (tagged).
+     - Phones (390 px): home (`PhHome`), event overview (`PhOverview`), stage page (`PhStage`),
+       Accuracy (`PhAccuracy`), Teams (`PhTeams`), one team (`PhTeamPanel`). Same sections as
+       the approved desktop pages, stacked; a menu button for the main nav; event tabs scroll
+       sideways; the stage bracket shows one round at a time (round buttons 1-5) with "winners
+       to / losers to" under each group; wide tables scroll inside their box; the stage team
+       panel is a bottom sheet; a team from Teams opens full screen; Teams shows 12 teams and
+       "Show all 32".
 3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
    a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
    the art lives and how it is made, build phases (one PR each) and what "done" means per phase.
