@@ -121,9 +121,10 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        to / losers to" under each group; wide tables scroll inside their box; the stage team
        panel is a bottom sheet; a team from Teams opens full screen; Teams shows 12 teams and
        "Show all 32".
-3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
-   a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
-   the art lives and how it is made, build phases (one PR each) and what "done" means per phase.
+3. **Handoff plan: written 2026-12-11,** `docs/visual-upgrade-plan.md`. The look, every page,
+   routes, config and data, where the art lives, 14 build phases (one PR each) and what "done"
+   means. Two questions for the user before phase 0: dark only or keep a light theme, and (again,
+   at the overview phase) whether title odds stay on the overview.
 4. **After Dec 13: build it** in a fresh chat from the handoff: the `docs/core/design.md` change
    on a `core/*` branch first, then routing and data, shell and nav, the home page, then each
    page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
@@ -330,8 +331,12 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   Bracket fixtures for Austin 2025 and Cologne 2026 are in `engine/playoffs/fixtures/`; full backtests
   need historical match data, ideally through Liquipedia's LPDB API (access has to be requested).
 - **Placeholder pages.** Team, matchup and odds over time (`docs/core/design.md`).
-- **Hosting.** The site is a static build and runs locally only. The repo is public, so GitHub Pages
-  is an option.
+- **Hosting.** The site is a static build and runs locally only. Left for later, after the visual
+  upgrade (user, 2026-12-11), and kept out of its plan. It will run on the user's own domain,
+  never a default host URL such as `<user>.github.io`. To settle then: the host (the repo is
+  public, so GitHub Pages is free), a publish step on every push to main, Liquipedia's credit on
+  the site, a "not betting advice" line, and whether the odds providers' terms allow showing their
+  odds on a public site.
 - **Next event.** The `new-event` skill sets it up (`.claude/skills/new-event/SKILL.md`).
 - **Multi-event site (user, 2026-12-09).** From a Major prediction site to a CS2 event prediction
   site that holds 5-10 events. Mockups are in a private design canvas (the user has the link).

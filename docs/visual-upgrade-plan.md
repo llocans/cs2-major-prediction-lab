@@ -1,0 +1,177 @@
+# Visual upgrade: handoff plan
+
+The build plan for the multi-event site in the "A2" look. Written 2026-12-11 from four batches of
+mockups the user confirmed on a private design canvas (the user has the link; it is not in this
+public repo). A fresh chat builds from this file, one phase and one PR at a time, starting after
+the PGL Major final (Dec 13). Nothing here changes the live site before then.
+
+Where the decisions came from: `docs/roadmap.md`, "Next up: visual upgrade" (batches 1-4, in
+detail). This file is the short version to build from; when the two disagree, ask the user.
+
+## Scope
+
+- In: a dark A2 look on every page; a site that holds several events (home, event switcher, one
+  URL space per event); an upcoming-event page; site-wide Teams (with a team panel), Track record
+  and Methodology; an Accuracy tab per event; phone layouts.
+- Out (each has its own roadmap item): hosting (later, on the user's own domain), the Pick'Em
+  rework ("Fix the Pick'Em page"), the season timeline, Market odds wording, the detail views
+  behind an Accuracy stage row and a Track record event row (not drawn yet).
+
+## Decide before phase 0
+
+- **Light theme.** Today's rules have a light and a dark theme with a switch. Every mockup is dark,
+  and the banner images are made for a dark layer. Either the site goes dark only (the switch is
+  removed), or a light theme is designed later as its own step. Ask the user.
+- **Title odds on the event overview** were "kept for now" (batch 1). Build them; ask again when
+  the overview phase is shown.
+
+## The look (A2)
+
+Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.md`.
+
+- **Ground and ink.** Page `#0e0f12`; panels `#16171b` (raised `#1a1b20`); lines `#22252a` /
+  `#2b2e34`; ink `#ecebe6`, secondary `#c9cbd0` / `#9a9da4`, muted `#80848c`. Text keeps 4.5:1.
+- **Colours with one meaning each.** Accent orange `#ff7a3d`: the model (predicted %, bars, the
+  selected tab). Live red `#e5484d`: an event or stage that is on now (badge, banner line, dot).
+  Finished green `#5fbf8a`: finished stages and events, wins, favourite won. Loss / upset
+  `#e87a6a` and `#e5484d`; "lost a close one" `#8a4a44`. Calibration blue `#5f8fbf` (Accuracy only).
+  Upcoming: an outlined neutral badge, no colour of its own.
+- **Event colour.** Each event has one colour (e.g. BLAST Malta `#9b7bff`) for its card's top
+  line, its mark and its banner's bottom line when it is not live. Never for data.
+- **Type.** Headings and big numbers: Barlow Condensed 600-800, upper case for headings. Text:
+  IBM Plex Sans 400-600. Both SIL OFL, self-hosted (no Google Fonts call from the site). Numbers
+  tabular.
+- **Images.** Untouched generated images behind heroes and event cards, under a dark gradient
+  layer and a grain texture. No filters (duotone, halftone, dither, scanlines were tried and
+  dropped). No logos, text, Valve agents or maps in the art (`docs/art.md`).
+- **Shapes.** Radius 2-6 px. No glow, no decorative shadows. Gradients only for the image layers
+  and the thin fades that hint at sideways scrolling.
+- **Team logos** keep today's rules. A faint, grey, oversized logo may sit behind a team card
+  (Teams page only).
+- The yellow "New" tags and "[placeholder]" brackets are mockup markers, not part of the site.
+  A real unknown on the site reads "TBA".
+
+## Pages
+
+Every page keeps today's sections and features unless listed as dropped. Artboard names in
+brackets are on the canvas.
+
+- **Header (all pages).** Logo, Events · Teams · Track record · Methodology, and an event switcher
+  (live, upcoming, finished; a red dot for live). Phone: logo and a menu button; the switcher
+  lives in the menu.
+- **Home** (`ArenaImgOperator`, phone `PhHome`). Live event hero with the operator image: badge,
+  name, dates, "Open playoffs" (or the live stage), Pick'Em and Market odds links, title odds.
+  Next matches. Upcoming events as cards with a city banner, full event name, place, dates, team
+  count and a countdown. Finished events with winner. "Our record". The hero image for the home
+  page is still open (the operator image is the favourite).
+- **Event banner and tabs (every event page).** Event image, status badge, name, organiser,
+  place, dates, team count; tabs Overview, one per stage (from the config), Playoffs, Pick'Em,
+  Market odds, Accuracy. Phone: tabs scroll sideways, the active one in view.
+- **Event overview, live** (`EvOverview`). Stage boxes with the logos of the teams that advanced
+  (live stage red, finished green); next matches with kickoff times in the visitor's time zone
+  and one "(UTC+2)"-style label; Model's predictions (favourite won N of M, one square per match);
+  title odds. Dropped: title race chart, Brier numbers, map pool.
+- **Event overview, finished** (`EvOverviewDone`). Champion block with the title odds we gave
+  them; podium (2nd, 1st, 3rd, 4th) and 5th-8th as tiles; stage boxes; model's predictions.
+- **Upcoming event** (`EvUpcoming`, `PhUpcoming`). Banner with an "Upcoming" badge and a
+  countdown in days; "Before it starts" timeline to scale (today, qualifiers, start, last day)
+  with unannounced steps as TBA chips; team slots (known teams with our rank and latest event,
+  unrated teams marked, dashed slots for qualifiers); the format drawn from the config (groups,
+  where each place goes, the playoff bracket, map pool); an empty Predictions box until the field
+  and draw are known. Tabs that cannot work yet are greyed. Also works with no teams known.
+- **Stage page** (`EvStage`, `PhStage`). Approved as is: Swiss bracket with win/loss arrows,
+  the locked odds table with changes, the team panel. Phone: one round at a time (round buttons),
+  "winners to / losers to" under each group, the table scrolls inside its box with the team
+  column fixed, the team panel as a bottom sheet.
+- **Playoffs** (`EvPlayoffs`). Dates under the title; a real bracket with connectors;
+  probabilities table.
+- **Pick'Em** (`EvPickem`). Only a "Work in progress" tag and "Pick'Em is being rebuilt" between
+  warning-tape stripes until the Pick'Em rework.
+- **Market odds** (`EvMarket`). Today's sections in the new look.
+- **Accuracy** (`EvAccuracyB`, `PhAccuracy`). A remake of today's Track record page per event:
+  big "favourite won N / M"; model vs bookmakers vs coin flip (Brier) on one scale; every match as
+  a square in one row per stage (won, lost close, upset, to play), with gaps between rounds and
+  empty boxes for playoff matches not played yet (bracket size from the config); "Were the
+  percentages honest?" by the favourite's chance; biggest surprises. A stage row opens its matches
+  round by round (to design in the build): today's per-match tables, older versions and advance
+  odds live there.
+- **Teams** (`Teams`, `PhTeams`). Not tied to one event: top 3 as large cards, then every team as
+  a card (faint logo behind, rank and move since a date, last 5 as W/L squares, best map green,
+  worst map red, latest event and how far it got, red dot when playing now). Search, "Top 10",
+  "Playing now". Phone: two columns, the first 12 and "Show all".
+- **One team** (`TeamFuria`, `PhTeamPanel`). A panel over the dimmed list ("All teams", "Team 1
+  of 32", previous / next, close); full screen on a phone. Rating, form, title odds, one block per
+  event (that event's road as match cards), map strength, rating over the event, lineup, form
+  before the event.
+- **Track record** (`TrackRecord`). Headline numbers, one card per event (numbers left, one line
+  of squares per stage right, one scale), model versions on the same matches, calibration.
+  Backtests not run show TBA. Open: dots overlap when two versions score almost the same, and the
+  ring on the official version is hard to see.
+- **Methodology** (`Methodology`). Today's content plus "In use now" (version, ratings updated,
+  runs, map data window, versions scored alongside) and an "In use" tag on the versions timeline.
+
+## Routes
+
+Hash routes stay (any static host, no rewrites).
+
+- `#/` home · `#/events` all events.
+- `#/e/<event-id>/` overview · `…/stage/<stage-id>` · `…/playoffs` · `…/pickem` · `…/market` ·
+  `…/accuracy`.
+- `#/teams` · `#/teams/<team-id>` (the panel open over the list) · `#/track-record` ·
+  `#/methodology`.
+- Today's event routes (`#/stage/:id`, `#/playoffs`, `#/pickem`, `#/market`) redirect to the
+  matching page of the current event, and `#/team/:id` to `#/teams/<team-id>`, so old links keep
+  working. `#/track-record` and `#/methodology` keep their URLs.
+
+## Data and config
+
+- **Event config** (`data/schemas/event-config.ts`) gains: `location` (city, country, venue),
+  `tier`, `prizePool` (USD), and `look` (colour, short mark such as "BLAST Malta", banner file,
+  image position). Each sourced like the rest of the config.
+- **Announced events.** A light config for an event whose teams or stages are not all known:
+  name, organiser, dates, location, tier, prize pool, team count, format summary (groups and
+  playoff shape), map pool, known teams with how they qualified, qualifier slots with dates or
+  TBA, and its sources. The `new-event` skill writes it first and grows it into a full config.
+  A team that is not in `data/teams/registry.json` shows as "not rated yet".
+- **Status** (upcoming, live, finished) comes from dates and results, never typed by hand.
+- **Loading.** `site/src/lib/data.ts` already reads every event's config; load each event's
+  snapshots only when that event is opened, so the home page stays light.
+- **Site-wide team data.** Rank and move since a date, last 5 matches, best and worst map, latest
+  event and how far it got: from every event we follow, plus the team histories in `data/teams/`.
+- **Art in the repo.** Finished banners go to `site/public/art/<event-id>.webp` (about 1920x640,
+  compressed), with the prompt, seed and model kept in `docs/art.md`. The generator itself stays
+  on the Mac.
+
+## Build phases
+
+One PR per phase, in this order. Each starts from `main`, keeps every page working, and is shown
+to the user on the branch preview (port 5174) before it merges.
+
+0. **Design rules** (`core/*` branch): rewrite `docs/core/design.md` for A2 (the look above,
+   status colours, event colours, images, phone rules) and the light-theme decision.
+1. **Tokens and fonts:** new colours in `site/src/theme.css`, self-hosted fonts, the grain
+   texture. Pages look darker but keep their layout.
+2. **Data:** config fields, the announced-event config and its schema, status from dates, lazy
+   snapshot loading, art files; `npm run validate` covers the new files.
+3. **Routes:** event URLs, site-wide pages, redirects from today's routes; router tests.
+4. **Shell:** header, event switcher, phone menu, event banner with tabs.
+5. **Home page.**
+6. **Event overview** (live and finished) **and the upcoming-event page.**
+7. **Stage and Playoffs pages,** phone bracket included.
+8. **Market odds and the Pick'Em banner.**
+9. **Accuracy tab,** including the stage-row detail view (draw it on the canvas first).
+10. **Teams and the team panel.**
+11. **Track record and Methodology.**
+12. **Phone pass:** every page in the iOS Simulator at phone size, beside the desktop page (the
+    user's wish: the canvas cannot give the feel of a phone); fix what it shows.
+13. **Wrap-up:** README text and screenshots (`scripts/readme-screenshots.ts`), `CLAUDE.md`,
+    skills and routine prompts that name pages or routes, roadmap to the archive.
+
+## Done, per phase
+
+- `npm run check` and `npm run ui-audit` pass (1440, 1024 and 375 px; no page scroll sideways,
+  nothing cut off, contrast).
+- Layout phases (4-11) also get the `ui-reviewer` agent once, scoped to the changed pages.
+- Every number on screen comes from data with a source; nothing invented, unknowns read TBA.
+- Docs that describe the changed behaviour are updated in the same PR (golden rule 12).
+- The user has seen the branch preview and said yes.
