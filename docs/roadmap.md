@@ -123,9 +123,9 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        "Show all 32".
 3. **Handoff plan: written 2026-12-11,** `docs/visual-upgrade-plan.md`. The look, every page,
    routes, config and data, where the art lives, 14 build phases (one PR each) and what "done"
-   means. Light theme: kept (user, 2026-12-11); its mockups (home, event overview, stage page in
-   light, with options) come before phase 0. Still open: whether title odds stay on the overview
-   (ask at that phase).
+   means. Light theme: kept, drawn and confirmed (2026-12-11): a softer "soft" tone (today's light
+   theme is too bright) with the banners kept dark; canvas row "Light theme". Still open: whether
+   title odds stay on the overview (ask at that phase).
 4. **After Dec 13: build it** in a fresh chat from the handoff: the `docs/core/design.md` change
    on a `core/*` branch first, then routing and data, shell and nav, the home page, then each
    page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
