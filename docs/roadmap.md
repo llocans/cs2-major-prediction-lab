@@ -98,8 +98,11 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        pick is" box is a proposal ("Market odds page: wording", under "After the event").
      - Teams has no "next event" per team: who plays an upcoming event is not in our data.
      - Canvas data is a snapshot of 2026-12-11; artboards differ by a result or two.
-   - **Batch 4, an upcoming event and phone views: drawn 2026-12-11, waiting for the user's
-     comments.** Canvas row "Batch 4" (8 artboards):
+     - Phone views are hard to judge on the canvas (user, 2026-12-11): the feel of the phone
+       experience needs a real phone size, e.g. the built pages in the iOS Simulator, perhaps
+       side by side with the desktop page. Later: during the build (step 4), not in the mockups.
+   - **Batch 4, an upcoming event and phone views: done and confirmed by the user (2026-12-11,
+     "looks good as is").** Canvas row "Batch 4" (8 artboards):
      - Upcoming event (`EvUpcoming`, phone `PhUpcoming`): BLAST Bounty Winter 2027, from
        Liquipedia (`BLAST/Bounty/2027/Winter`, rev 3476144, read Dec 11). Liquipedia's name is
        "Winter 2027", not "2027 Season 1" as the home card says: the build uses Liquipedia's
