@@ -1275,6 +1275,19 @@
         "retrievedAt": "2026-12-10"
       },
       "observedAt": "2026-12-10T12:14:00.353Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "1win",
+      "teamB": "vitality",
+      "pA": 0.1454,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143514082",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-11"
+      },
+      "observedAt": "2026-12-11T09:03:36.454Z"
     }
   ]
 }
