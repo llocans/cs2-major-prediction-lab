@@ -60,9 +60,11 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
 Every page keeps today's sections and features unless listed as dropped. Artboard names in
 brackets are on the canvas.
 
-- **Header (all pages).** Logo, Events · Teams · Track record · Methodology, and an event switcher
-  (live, upcoming, finished; a red dot for live). Phone: logo and a menu button; the switcher
-  lives in the menu.
+- **Header (all pages).** Logo, Events · Teams · Track record · Methodology, an event switcher
+  (live, upcoming, finished; a red dot for live) and today's sun/moon theme button at the right
+  end (user, 2026-12-11). Phone: logo, the theme button and a menu button; the switcher lives in
+  the menu. The batch 1-3 artboards were drawn without the theme button; it is in the header all
+  the same.
 - **Home** (`ArenaImgOperator`, phone `PhHome`). Live event hero with the operator image: badge,
   name, dates, "Open playoffs" (or the live stage), Pick'Em and Market odds links, title odds.
   Next matches. Upcoming events as cards with a city banner, full event name, place, dates, team
