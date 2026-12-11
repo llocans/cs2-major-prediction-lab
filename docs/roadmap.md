@@ -50,10 +50,19 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        table with changes, the team panel). Approved as is.
      - Playoffs: only the dates under the title; a real bracket with connectors; probabilities table.
      - Times: in the visitor's own time zone, with one "(UTC+2)"-style label.
-   - **Batch 2, event tools: in progress (2026-12-11).** Market odds, and Accuracy (today's Track
-     record page for one event). Pick'Em is skipped (user, 2026-12-11): today's page is bad and
-     needs its own rework ("Fix the Pick'Em page", below), so its tab shows a styled "work in
-     progress" banner for now instead of a mockup of today's page.
+   - **Batch 2, event tools: done (2026-12-11).** Canvas row "Batch 2". Decided:
+     - Pick'Em (`EvPickem`): skipped (today's page is bad and gets its own rework, "Fix the
+       Pick'Em page" below). Its tab shows only a "Work in progress" tag and the heading
+       "Pick'Em is being rebuilt" between warning-tape stripes; no text, no buttons.
+     - Market odds (`EvMarket`): today's sections in the new look, approved as is. Proposal on it:
+       a "What a pick is" box (value pick, often the underdog, not a tip on who wins).
+     - Accuracy (`EvAccuracyB`): today's Track record page was too much to read, so it is a
+       remake (option B, chosen over a simpler version of today's page). A big "favourite won
+       60 / 101", the model's score against the bookmakers and a coin flip, every match as a
+       coloured square in one row per stage (won, lost close, upset, to play), "Were the
+       percentages honest?" by the favourite's chance, and the biggest surprises. A stage row
+       opens its matches round by round (not drawn yet); today's per-match tables, the old
+       versions and the advance odds live there.
    - Batch 3, site-wide: Teams (list and one team page), Track record, Methodology.
    - Batch 4: an upcoming event whose teams are not known yet, and phone views.
 3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
