@@ -29,3 +29,15 @@ export function recordStatus(
   if (losses >= lossesToEliminate) return 'eliminated'
   return 'playing'
 }
+
+/**
+ * A round's name in a single-elimination stage: Final, Semifinals, Quarterfinals, counted from the
+ * end; earlier rounds keep their number. With a third-place decider the last round holds it too.
+ */
+export function playoffRoundName(round: number, rounds: number, thirdPlace = false): string {
+  const fromEnd = rounds - round
+  if (fromEnd === 0) return thirdPlace ? 'Final and third place' : 'Final'
+  if (fromEnd === 1) return 'Semifinals'
+  if (fromEnd === 2) return 'Quarterfinals'
+  return `Round ${round}`
+}

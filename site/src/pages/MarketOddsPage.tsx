@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from 'react'
-import type { MarketRule } from '../../../data/schemas/event-config.ts'
+import type { MarketRule, Stage } from '../../../data/schemas/event-config.ts'
 import { type GapLayer, type GapTerm, gapTerms, reasonTags } from '../../../engine/gap-parts.ts'
 import {
   type MarketMatch,
@@ -8,12 +8,19 @@ import {
   stageMarketPicks,
   type Tally,
 } from '../../../engine/market-picks.ts'
+import { roundCount } from '../../../engine/playoffs/bracket.ts'
 import { Page, PageHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
-import { pct, shortDate } from '../lib/format.ts'
+import { pct, playoffRoundName, shortDate } from '../lib/format.ts'
 import { displayOdds, sourceLabel } from '../lib/market.ts'
 import { type RoundSlips, roundSlips, type SlipView, stageSlipRecord } from '../lib/slips.ts'
+
+/** "Round 2" in a Swiss stage; Quarterfinals, Semifinals, Final in a playoff stage. */
+function roundTitle(stage: Stage | undefined, round: number): string {
+  if (stage?.type !== 'single-elimination') return `Round ${round}`
+  return playoffRoundName(round, roundCount(stage), stage.thirdPlaceDecider)
+}
 
 const SKIP_LABEL: Record<SkipReason, string> = {
   'no-odds': 'no odds',
@@ -128,6 +135,10 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
               <RoundSection
                 key={round.round}
                 round={round}
+                title={roundTitle(
+                  stages.find((s) => s.id === record.stageId),
+                  round.round,
+                )}
                 rule={record.rule}
                 slips={roundSlips(event, record.stageId, round.round)}
                 open={i === 0}
@@ -263,17 +274,18 @@ function tallyText(t: Tally): string {
 
 function RoundSection(props: {
   round: MarketRound
+  title: string
   rule: MarketRule
   slips: RoundSlips | undefined
   open: boolean
   name: (id: string) => ReactNode
   plainName: (id: string) => string
 }) {
-  const { round, rule, slips, open, name, plainName } = props
+  const { round, title, rule, slips, open, name, plainName } = props
   return (
     <details open={open} className="border-b border-rule pb-2">
       <summary className="cursor-pointer py-1">
-        <span className="font-display text-lg font-bold">Round {round.round}</span>
+        <span className="font-display text-lg font-bold">{title}</span>
         <span className="num ml-3 text-xs text-ink-3">
           {tallyText(round)}
           {round.sources.length > 0 && ` · ${round.sources.map(sourceLabel).join(' + ')}`}
