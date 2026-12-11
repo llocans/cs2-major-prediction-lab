@@ -94,8 +94,8 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        official version is hard to see.
      - The home page hero image: the operator image is the favourite (art test), not picked
        for the home page yet.
-     - Overview title odds are "kept for now" (user unsure, batch 1); the Market odds "What a
-       pick is" box is a proposal ("Market odds page: wording", under "After the event").
+     - The Market odds "What a pick is" box is a proposal ("Market odds page: wording", under
+       "After the event"). (Overview title odds: settled 2026-12-11, see the plan.)
      - Teams has no "next event" per team: who plays an upcoming event is not in our data.
      - Canvas data is a snapshot of 2026-12-11; artboards differ by a result or two.
      - Phone views are hard to judge on the canvas (user, 2026-12-11): the feel of the phone
@@ -124,8 +124,8 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
 3. **Handoff plan: written 2026-12-11,** `docs/visual-upgrade-plan.md`. The look, every page,
    routes, config and data, where the art lives, 14 build phases (one PR each) and what "done"
    means. Light theme: kept, drawn and confirmed (2026-12-11): a softer "soft" tone (today's light
-   theme is too bright) with the banners kept dark; canvas row "Light theme". Still open: whether
-   title odds stay on the overview (ask at that phase).
+   theme is too bright) with the banners kept dark; canvas row "Light theme". Title odds on the
+   overview: redesigned as "Who wins the Major?" (three cards and a 2x2 box), chosen 2026-12-11.
 4. **After Dec 13: build it** in a fresh chat from the handoff: the `docs/core/design.md` change
    on a `core/*` branch first, then routing and data, shell and nav, the home page, then each
    page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
