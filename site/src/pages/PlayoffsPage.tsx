@@ -16,6 +16,7 @@ import { shortDate } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { playoffStart } from '../lib/playoff-start.ts'
 import { setQuery } from '../lib/router.ts'
+import { stagePicks } from '../lib/verdict.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { usePlayoffSimulation, useStageSimulation } from '../sim/useSimulation.ts'
 
@@ -114,6 +115,8 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
     (prediction?.sim.upcoming ?? []).map((m) => [pairKey(m.teamA, m.teamB), m.pA]),
   )
   const note = unverifiedNote(prediction?.unverifiedVeto ?? [])
+  // The model's pick before each finished match, from the snapshot saved before its round.
+  const picks = stagePicks(event.snapshots, event.results.matches, stage.id)
   const onPick = (match: BracketMatch, winner: string) => {
     const loser = winner === match.teamA ? match.teamB : match.teamA
     if (!loser) return
@@ -158,6 +161,7 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
         kinds={kinds}
         scores={scores}
         pending={pending}
+        picks={picks}
         name={name}
         seedOf={(team) => seeds.indexOf(team) + 1 || undefined}
         onPick={onPick}
