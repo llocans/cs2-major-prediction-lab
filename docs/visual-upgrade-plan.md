@@ -31,7 +31,7 @@ detail). This file is the short version to build from; when the two disagree, as
   Pages, event overview).
 - **Upcoming banner and Track record graphs: picked (user, 2026-12-11).** Banner B (the event's
   photo across the whole banner) and graphs B (bars, and said-vs-won dots); details under Pages.
-  The two detail views wait for comments.
+  The two detail views (`AccStageOpen`, `TrackEventOpen`) approved as drawn, same day.
 
 ## The look (A2)
 
