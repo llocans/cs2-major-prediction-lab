@@ -26,8 +26,10 @@ detail). This file is the short version to build from; when the two disagree, as
   image band of event cards stay dark in both themes (option A, chosen over washing the image
   light): the art is made for a dark layer. Dark is the reference look; light follows it. Team
   logos use their light versions on light pages, as today. The light tokens are under "The look".
-- **Title odds on the event overview** were "kept for now" (batch 1). Build them; ask again when
-  the overview phase is shown.
+- **Title odds on the event overview: redesigned and kept (user, 2026-12-11).** The plain list was
+  too bland. Chosen over three other options (a heat grid, the bracket with rings, a split
+  "trophy" bar): "Who wins the Major?" across the full width under Next matches (details under
+  Pages, event overview).
 
 ## The look (A2)
 
@@ -80,8 +82,15 @@ brackets are on the canvas.
   Market odds, Accuracy. Phone: tabs scroll sideways, the active one in view.
 - **Event overview, live** (`EvOverview`). Stage boxes with the logos of the teams that advanced
   (live stage red, finished green); next matches with kickoff times in the visitor's time zone
-  and one "(UTC+2)"-style label; Model's predictions (favourite won N of M, one square per match);
-  title odds. Dropped: title race chart, Brier numbers, map pool.
+  and one "(UTC+2)"-style label; "Who wins the Major?"; Model's predictions (favourite won N of
+  M, one square per match). Dropped: title race chart, Brier numbers, map pool, the narrow title
+  odds list.
+  "Who wins the Major?" (canvas `OvTitleC2`, now also in `EvOverview`): the three favourites as
+  big cards (logo, seed, title chance in large type, a small path of semifinal, final and title
+  chances, the next match with its chance), and a fourth box of the same height with the other
+  teams as a 2x2 grid of small tiles (teams on the same chance share a tile, "2% each"). The
+  section shrinks as teams drop out (at the semifinals the box holds one team; at the final, two
+  cards). The Playoffs page keeps the full table.
 - **Event overview, finished** (`EvOverviewDone`). Champion block with the title odds we gave
   them; podium (2nd, 1st, 3rd, 4th) and 5th-8th as tiles; stage boxes; model's predictions.
 - **Upcoming event** (`EvUpcoming`, `PhUpcoming`). Banner with an "Upcoming" badge and a
