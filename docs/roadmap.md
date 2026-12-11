@@ -283,6 +283,11 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
     event and faint line patterns, which today's rules (one accent, no gradients) do not allow.
 - **Season timeline (idea, user 2026-12-09).** A calendar strip across the season (months, each
   event as a bar, a "today" line), from mockup "B". Fits the events home or an "All events" page.
+- **Market odds page: wording and framing of picks (user, 2026-12-11).** Look at how the page
+  describes and shows its picks. Late in an event there are fewer matches and the remaining teams
+  are closer, so picks are harder to get right and there is less to bet on. Make clearer that a pick
+  is a value pick (the model's chance above the market's, often an underdog), not a recommendation
+  or a tip on who wins. Show the user options before changing the wording.
 - **Round markets (idea, 2026-11-24).** Price round handicaps and total rounds: turn a map chance
   into a per-round win rate and simulate MR12 with overtime. Rough (ignores pistol rounds, economy and
   CT/T sides), so it needs real round scores to check before it is shown.
