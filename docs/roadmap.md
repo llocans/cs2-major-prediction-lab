@@ -63,7 +63,20 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        percentages honest?" by the favourite's chance, and the biggest surprises. A stage row
        opens its matches round by round (not drawn yet); today's per-match tables, the old
        versions and the advance odds live there.
-   - Batch 3, site-wide: Teams (list and one team page), Track record, Methodology.
+   - **Batch 3, site-wide: second round posted (2026-12-11), waiting for comments.** Canvas row
+     "Batch 3". From the user's first comments:
+     - Teams (`Teams`): a general page, not tied to one event. The first version was too much
+       about Singapore, looked like a spreadsheet and its rating bar said little. Now: the top 3
+       as large cards, then every team as a card with a faint oversized logo behind it, rank and
+       move since a date, the last 5 matches as W/L squares, best map and the latest event.
+       Search, "Top 10" and "Playing now" filters. Ratings, form and latest event are meant to
+       come from every event we follow once there are more.
+     - One team (`TeamFuria`): opens as a panel over the team list, with "All teams",
+       previous / next team and close, instead of a separate page with no way back.
+     - Track record (`TrackRecord`): fine for now (headline numbers, one row per event with
+       [placeholders] for backtests not run, model versions on the same matches, calibration).
+     - Methodology (`Methodology`): fine; now also shows the model in use (v0.4.0, when the
+       ratings last updated, simulation runs, map data window, versions scored alongside).
    - Batch 4: an upcoming event whose teams are not known yet, and phone views.
 3. **Write the handoff plan** once 1 and 2 are settled: one file in the repo, linked from here, so
    a fresh chat can build from it. Final look, the new design rules, routes, config fields, where
