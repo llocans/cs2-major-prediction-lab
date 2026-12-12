@@ -134,6 +134,11 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
        to / losers to" under each group; wide tables scroll inside their box; the stage team
        panel is a bottom sheet; a team from Teams opens full screen; Teams shows 12 teams and
        "Show all 32".
+   - **Canvas cleanup and missing boards (2026-12-12).** The canvas is now one row per page in
+     click order with a Map board on top; 25 old boards moved to an Archive row. New boards for
+     what was missing: the switcher and the phone menu opened, the footer, Not found, All events,
+     a backtest event, a live stage page and live playoffs with a what-if; the stage team panel
+     links to the full team page. In the plan (`docs/visual-upgrade-plan.md`).
 3. **Handoff plan: written 2026-12-11,** `docs/visual-upgrade-plan.md`. The look, every page,
    routes, config and data, where the art lives, 14 build phases (one PR each) and what "done"
    means. Light theme: kept, drawn and confirmed (2026-12-11): a softer "soft" tone (today's light
@@ -350,7 +355,10 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   map chance becomes a series chance (Bo3s compound the map edge; day form was tested and rejected
   on 2026-12-02). Test with the LPDB backtests: fit k per format on past Majors and the history
   series; ship a per-format factor only if both agree, as a new version, within the cap.
-- **Placeholder pages.** Team, matchup and odds over time (`docs/core/design.md`).
+- **Matchup and odds over time (idea).** Today's two placeholder pages (head-to-head with veto
+  and map chances; how each team's chances moved round by round) are dropped from the A2 site
+  (user, 2026-12-12). Bring them back as real pages later if wanted. The team page is covered by
+  Teams in the visual upgrade.
 - **Hosting.** The site is a static build and runs locally only. Left for later, after the visual
   upgrade (user, 2026-12-11), and kept out of its plan. It will run on the user's own domain,
   never a default host URL such as `<user>.github.io`. To settle then: the host (the repo is
