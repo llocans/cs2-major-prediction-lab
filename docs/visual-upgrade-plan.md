@@ -67,19 +67,34 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
 ## Pages
 
 Every page keeps today's sections and features unless listed as dropped. Artboard names in
-brackets are on the canvas.
+brackets are on the canvas. Since 2026-12-12 the canvas has one row per page in the order a visitor
+clicks through (desktop, then phone, then other states, and a note with what was decided); a "Map"
+board at the top links to every board. Boards that are no longer used (early tests, options not
+chosen, replaced versions) sit in an Archive row at the bottom and are not part of this plan.
 
 - **Header (all pages).** Logo, Events · Teams · Track record · Methodology, an event switcher
   (live, upcoming, finished; a red dot for live) and today's sun/moon theme button at the right
   end (user, 2026-12-11). Phone: logo, the theme button and a menu button; the switcher lives in
   the menu. The batch 1-3 artboards were drawn without the theme button; it is in the header all
-  the same.
+  the same. The switcher opened (`NavSwitcher`): live first with a red dot and a tick on the open
+  event, then upcoming by start date (colour line, place, dates, countdown), then finished, and
+  "All events →" at the bottom; Esc or a click outside closes it. The phone menu opened (`PhMenu`):
+  the four main pages as large rows, then the same event list and "All events →".
+- **Footer (all pages)** (`NavFooter`). Today's line (data sources, logo trademarks, "Predictions
+  are model output, not advice") plus a new column of links: All events, Teams, Track record,
+  Methodology.
+- **Not found** (`NotFound`). "Page not found" with links to Home, All events and Teams.
 - **Home** (`ArenaImgOperator`, phone `PhHome`). Live event hero with the operator image: badge,
   name, dates, "Open playoffs" (or the live stage), Pick'Em and Market odds links, title odds.
   Next matches. Upcoming events as cards with a city banner, full event name, place, dates, team
   count and a countdown. Finished events with winner. "Our record". The hero image is the operator
   image with the dark layer and grain (user, 2026-12-11); that look belongs to the home hero and
   is not put on every banner.
+- **All events** (`AllEvents`, new, `#/events`). Reached from "All events →" on the home page,
+  in the switcher and in the footer. Filter buttons (All, Live, Upcoming, Finished, with counts);
+  the live event as a wide card with its favourite to win; upcoming events as the home page's
+  cards; finished events as rows (winner, favourite won N of M, "Open →"). Backtests not run show
+  TBA.
 - **Event banner and tabs (every event page).** Event image, status badge, name, organiser,
   place, dates, team count; tabs Overview, one per stage (from the config), Playoffs, Pick'Em,
   Market odds, Accuracy. Phone: tabs scroll sideways, the active one in view.
@@ -87,7 +102,7 @@ brackets are on the canvas.
   (live stage red, finished green); next matches with kickoff times in the visitor's time zone
   and one "(UTC+2)"-style label; "Who wins the Major?"; Model's predictions (favourite won N of
   M, one square per match). Dropped: title race chart, Brier numbers, map pool, the narrow title
-  odds list.
+  odds list. A next-match row opens that match on its Stage or Playoffs tab.
   "Who wins the Major?" (canvas `OvTitleC2`, now also in `EvOverview`): the three favourites as
   big cards (logo, seed, title chance in large type, a small path of semifinal, final and title
   chances, the next match with its chance), and a fourth box of the same height with the other
@@ -96,7 +111,11 @@ brackets are on the canvas.
   cards). The Playoffs page keeps the full table.
 - **Event overview, finished** (`EvOverviewDone`). Champion block with the title odds we gave
   them; podium (2nd, 1st, 3rd, 4th) and 5th-8th as tiles; stage boxes; model's predictions.
-- **Upcoming event** (`EvUpcoming`, `PhUpcoming`). Banner with an "Upcoming" badge and a
+- **Backtest event** (`EvBacktest`, e.g. Cologne Major 2026). A finished event we only replay:
+  "Finished" and "Backtest" badges; a plain banner in the event colour until it has art; tabs
+  without data (Pick'Em, Market odds) are left out. Until the backtest runs, a "Backtest not run
+  yet" box and TBA in the champion block, the predictions and the stage boxes.
+- **Upcoming event** (`UpBannerB`, `PhUpcoming`). Banner with an "Upcoming" badge and a
   countdown in days; "Before it starts" timeline to scale (today, qualifiers, start, last day)
   with unannounced steps as TBA chips; team slots (known teams with our rank and latest event,
   unrated teams marked, dashed slots for qualifiers); the format drawn from the config (groups,
@@ -109,8 +128,16 @@ brackets are on the canvas.
   the locked odds table with changes, the team panel. Phone: one round at a time (round buttons),
   "winners to / losers to" under each group, the table scrolls inside its box with the team
   column fixed, the team panel as a bottom sheet.
-- **Playoffs** (`EvPlayoffs`). Dates under the title; a real bracket with connectors;
-  probabilities table.
+  While the stage is live (`EvStageLive`, Stage 3 before round 4): today's status line (Live,
+  Waiting or Problem, with when results were last checked), the current round's matches with
+  only the model's chance, the next round's groups as dashed boxes, "Odds now" with changes since
+  round 1, and today's what-if: a click on a team in a match still to play. The team panel (stage
+  page, desktop and phone) gets a "Full team page →" link to `#/teams/<team-id>` (new).
+- **Playoffs** (`EvPlayoffs`, live `EvPlayoffsLive`). Dates under the title; a real bracket
+  with connectors; probabilities table. Played matches show the score and the model's pick with a
+  tick or a cross. A click on a team still to play sets a what-if win (W*, orange outline): an
+  orange "What-if" bar names it and has "Reset", the bracket fills in, and the table shows the
+  what-if odds with changes from the real ones. Nothing is saved (as today).
 - **Pick'Em** (`EvPickem`). Only a "Work in progress" tag and "Pick'Em is being rebuilt" between
   warning-tape stripes until the Pick'Em rework.
 - **Market odds** (`EvMarket`). Today's sections in the new look.
@@ -131,7 +158,7 @@ brackets are on the canvas.
   of 32", previous / next, close); full screen on a phone. Rating, form, title odds, one block per
   event (that event's road as match cards), map strength, rating over the event, lineup, form
   before the event.
-- **Track record** (`TrackRecord`). Headline numbers, one card per event (numbers left, one line
+- **Track record** (`TrackRecordB`). Headline numbers, one card per event (numbers left, one line
   of squares per stage right, one scale), model versions on the same matches, calibration.
   Backtests not run show TBA. An event row opens below itself (`TrackEventOpen`): one line per
   stage (matches, favourites won, our error, the market's, who-goes-through error, official
@@ -154,6 +181,8 @@ Hash routes stay (any static host, no rewrites).
 - Today's event routes (`#/stage/:id`, `#/playoffs`, `#/pickem`, `#/market`) redirect to the
   matching page of the current event, and `#/team/:id` to `#/teams/<team-id>`, so old links keep
   working. `#/track-record` and `#/methodology` keep their URLs.
+- Today's placeholder routes `#/match/:a/:b` (matchup) and `#/odds` (odds over time) are dropped
+  (user, 2026-12-12); they show Not found. A later version may bring them back (roadmap).
 
 ## Data and config
 
@@ -187,11 +216,12 @@ to the user on the branch preview (port 5174) before it merges.
    the grain texture; the theme switch stays. Pages look darker but keep their layout.
 2. **Data:** config fields, the announced-event config and its schema, status from dates, lazy
    snapshot loading, art files; `npm run validate` covers the new files.
-3. **Routes:** event URLs, site-wide pages, redirects from today's routes; router tests.
-4. **Shell:** header, event switcher, phone menu, event banner with tabs.
-5. **Home page.**
-6. **Event overview** (live and finished) **and the upcoming-event page.**
-7. **Stage and Playoffs pages,** phone bracket included.
+3. **Routes:** event URLs, site-wide pages, redirects from today's routes, the placeholder
+   routes dropped; router tests.
+4. **Shell:** header, event switcher, phone menu, footer, Not found, event banner with tabs.
+5. **Home page and All events.**
+6. **Event overview** (live, finished and backtest) **and the upcoming-event page.**
+7. **Stage and Playoffs pages,** live states and what-ifs, phone bracket included.
 8. **Market odds and the Pick'Em banner.**
 9. **Accuracy tab,** including the stage-row detail view (`AccStageOpen`).
 10. **Teams and the team panel.**
