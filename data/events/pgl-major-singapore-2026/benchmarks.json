@@ -1314,6 +1314,19 @@
         "retrievedAt": "2026-12-12"
       },
       "observedAt": "2026-12-12T09:04:56.749Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "1win",
+      "pA": 0.7949,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143514089",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-12"
+      },
+      "observedAt": "2026-12-12T12:08:04.851Z"
     }
   ]
 }
