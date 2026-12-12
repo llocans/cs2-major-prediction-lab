@@ -1051,6 +1051,34 @@
         "news": 0.5085545619243238
       },
       "computedAt": "2026-12-11T19:29:18.961Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "furia",
+      "teamB": "navi",
+      "chances": {
+        "rating": 0.8603203210218464,
+        "results": 0.7993886546273591,
+        "maps": 0.7933073815359137,
+        "news": 0.7933073815359137
+      },
+      "computedAt": "2026-12-12T17:57:03.877Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 3,
+      "modelVersion": "0.4.0",
+      "teamA": "g2",
+      "teamB": "1win",
+      "chances": {
+        "rating": 0.5484153617183298,
+        "results": 0.5163831741059,
+        "maps": 0.5447575569524256,
+        "news": 0.5447575569524256
+      },
+      "computedAt": "2026-12-12T17:57:03.877Z"
     }
   ]
 }
