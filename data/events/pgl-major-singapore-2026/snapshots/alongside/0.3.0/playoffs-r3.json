@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "eventId": "pgl-major-singapore-2026",
+  "stageId": "playoffs",
+  "beforeRound": 3,
+  "createdAt": "2026-12-12T14:17:05.481Z",
+  "modelVersion": "0.3.0",
+  "seed": 20261124,
+  "runs": 12000,
+  "maxStandardError": 0.004552727102965219,
+  "unverifiedVeto": [
+    "bo5"
+  ],
+  "resultsCount": 6,
+  "ratingsAsOf": "2026-12-12T14:17:03.935Z",
+  "matches": [
+    {
+      "teamA": "furia",
+      "teamB": "navi",
+      "format": "bo5",
+      "pA": 0.8043935259639317,
+      "confidence": "high",
+      "reason": "FURIA +134 rating on average; likely maps: Inferno 76%, Ancient 45%, Cache 70%, Mirage 74%, Nuke 67% for FURIA",
+      "maps": [
+        {
+          "inferno": 0.2196,
+          "cache": 0.202,
+          "dust2": 0.1986,
+          "mirage": 0.1853,
+          "nuke": 0.1823,
+          "ancient": 0.0067,
+          "anubis": 0.0055
+        },
+        {
+          "ancient": 0.3439,
+          "cache": 0.2508,
+          "mirage": 0.1499,
+          "inferno": 0.0782,
+          "nuke": 0.0688,
+          "anubis": 0.0656,
+          "dust2": 0.0428
+        },
+        {
+          "inferno": 0.2277,
+          "nuke": 0.2176,
+          "mirage": 0.2016,
+          "dust2": 0.1804,
+          "cache": 0.1553,
+          "anubis": 0.0101,
+          "ancient": 0.0073
+        },
+        {
+          "ancient": 0.2491,
+          "mirage": 0.1696,
+          "cache": 0.156,
+          "anubis": 0.1493,
+          "nuke": 0.1135,
+          "inferno": 0.106,
+          "dust2": 0.0565
+        },
+        {
+          "anubis": 0.2961,
+          "nuke": 0.184,
+          "inferno": 0.1533,
+          "mirage": 0.139,
+          "dust2": 0.1023,
+          "ancient": 0.0626,
+          "cache": 0.0626
+        }
+      ]
+    },
+    {
+      "teamA": "g2",
+      "teamB": "1win",
+      "format": "bo3",
+      "pA": 0.5344837941246899,
+      "confidence": "low",
+      "reason": "G2 +3 rating on average; likely maps: Ancient 65%, Dust II 51%, Mirage 49% for G2",
+      "maps": [
+        {
+          "ancient": 0.3452,
+          "inferno": 0.2315,
+          "mirage": 0.2127,
+          "anubis": 0.0872,
+          "dust2": 0.0675,
+          "cache": 0.0529,
+          "nuke": 0.003
+        },
+        {
+          "dust2": 0.613,
+          "anubis": 0.1586,
+          "cache": 0.1152,
+          "mirage": 0.0793,
+          "nuke": 0.0199,
+          "inferno": 0.0074,
+          "ancient": 0.0066
+        },
+        {
+          "mirage": 0.3619,
+          "ancient": 0.2375,
+          "anubis": 0.1267,
+          "inferno": 0.0875,
+          "dust2": 0.0872,
+          "cache": 0.0832,
+          "nuke": 0.016
+        }
+      ]
+    }
+  ],
+  "teams": [],
+  "playoffTeams": [
+    {
+      "teamId": "furia",
+      "pSemifinal": 1,
+      "pFinal": 1,
+      "pTitle": 0.8033333333333333,
+      "pThird": 0,
+      "reason": "seed 1; 80% vs NAVI next (BO5)"
+    },
+    {
+      "teamId": "fut",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 2; eliminated"
+    },
+    {
+      "teamId": "g2",
+      "pSemifinal": 1,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0.5356666666666666,
+      "reason": "seed 3; 53% vs THE ONE next (BO3)"
+    },
+    {
+      "teamId": "vitality",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 4; eliminated"
+    },
+    {
+      "teamId": "1win",
+      "pSemifinal": 1,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0.4643333333333333,
+      "reason": "seed 5; 47% vs G2 next (BO3)"
+    },
+    {
+      "teamId": "nip",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 6; eliminated"
+    },
+    {
+      "teamId": "navi",
+      "pSemifinal": 1,
+      "pFinal": 1,
+      "pTitle": 0.19666666666666666,
+      "pThird": 0,
+      "reason": "seed 7; 20% vs FURIA next (BO5)"
+    },
+    {
+      "teamId": "spirit",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 8; eliminated"
+    }
+  ]
+}

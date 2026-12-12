@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T11:02:04.603Z",
-  "reason": "log-result playoffs-r2-g2-navi",
+  "asOf": "2026-12-12T14:17:03.922Z",
+  "reason": "log-result playoffs-r2-1win-furia",
   "teams": {
     "nip": {
       "rating": 1590.1,
@@ -986,13 +986,13 @@
       ]
     },
     "1win": {
-      "rating": 1630.7,
-      "rd": 49.5,
+      "rating": 1621.3,
+      "rd": 48.7,
       "maps": {
         "dust2": {
-          "offset": 0.6,
-          "rd": 50.6,
-          "n": 18
+          "offset": -0.2,
+          "rd": 49.8,
+          "n": 19
         },
         "mirage": {
           "offset": 59.4,
@@ -1010,9 +1010,9 @@
           "n": 8
         },
         "cache": {
-          "offset": -7.2,
-          "rd": 60.5,
-          "n": 9
+          "offset": -8.8,
+          "rd": 59.1,
+          "n": 10
         },
         "inferno": {
           "offset": 46.9,
@@ -1357,13 +1357,13 @@
       ]
     },
     "furia": {
-      "rating": 1777.3,
-      "rd": 53.9,
+      "rating": 1788.4,
+      "rd": 52.9,
       "maps": {
         "dust2": {
-          "offset": 29.4,
-          "rd": 47.5,
-          "n": 22
+          "offset": 30.2,
+          "rd": 46.8,
+          "n": 23
         },
         "mirage": {
           "offset": 6.6,
@@ -1371,9 +1371,9 @@
           "n": 22
         },
         "cache": {
-          "offset": 10.4,
-          "rd": 49.8,
-          "n": 19
+          "offset": 11.7,
+          "rd": 49,
+          "n": 20
         },
         "ancient": {
           "offset": -86.5,

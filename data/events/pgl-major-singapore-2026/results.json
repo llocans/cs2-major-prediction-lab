@@ -3893,6 +3893,48 @@
         "retrievedAt": "2026-12-12",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "playoffs-r2-1win-furia",
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 2,
+          "sides": {
+            "aCt": 10,
+            "aT": 3,
+            "bCt": 0,
+            "bT": 2,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 6,
+            "aT": 7,
+            "bCt": 5,
+            "bT": 4,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "mirage",
+      "winner": "furia",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Playoffs (rev 3480499)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs",
+        "retrievedAt": "2026-12-12",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
