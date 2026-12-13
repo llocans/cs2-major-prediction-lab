@@ -8,7 +8,7 @@ name: guard
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/a2-site]
   push:
     branches: [main]
 
