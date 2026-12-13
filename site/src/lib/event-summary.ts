@@ -25,6 +25,8 @@ export interface EventSummary extends EventDetails {
   kind: 'full' | 'announced'
   /** The winner of the final, once it is played (full events only). */
   champion?: string
+  /** The final, once played: who beat whom, maps won, and when. */
+  final?: { winner: string; loser: string; mapsWon: number; mapsLost: number; playedAt?: string }
 }
 
 const details = (event: EventDetails): EventDetails => ({
@@ -67,6 +69,15 @@ export function fullSummary(
     status: eventStatus({ start: first.start, end: last.end, lastMatchPlayed }, today),
     kind: 'full',
     champion: final?.winner,
+    final: final && {
+      winner: final.winner,
+      loser: final.winner === final.teamA ? final.teamB : final.teamA,
+      mapsWon: final.maps.filter((m) => m.scoreA > m.scoreB === (final.winner === final.teamA))
+        .length,
+      mapsLost: final.maps.filter((m) => m.scoreA > m.scoreB !== (final.winner === final.teamA))
+        .length,
+      playedAt: final.playedAt,
+    },
     ...details(config),
   }
 }

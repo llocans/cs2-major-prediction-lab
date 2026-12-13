@@ -1,0 +1,96 @@
+/**
+ * What the home page and All events show about each event without loading its snapshots: how the
+ * model did (favourites won per stage) and, from the latest saved snapshot, its title odds and the
+ * matches still to play. Pure: `vite.config.ts` (`virtual:event-highlights`) runs it at build time on
+ * the event's files, so the home page stays light. Every number comes from a saved snapshot scored
+ * against real results, as on the Track record page.
+ */
+import type {
+  Benchmarks,
+  EventConfig,
+  EventResults,
+  MatchFormat,
+  Snapshot,
+} from '../../../data/schemas/index.ts'
+import { stageTrackRecord } from '../../../engine/track-record.ts'
+
+export interface StageRecordSummary {
+  stageId: string
+  name: string
+  /** Predicted matches with a result. */
+  scored: number
+  /** Of those, how many the side we favoured won (an exact 50% counts as a miss). */
+  favouriteWon: number
+}
+
+export interface EventHighlights {
+  eventId: string
+  stages: StageRecordSummary[]
+  scored: number
+  favouriteWon: number
+  /** The latest saved snapshot: what the model said before the round still to come. */
+  latest?: {
+    stageId: string
+    beforeRound: number
+    savedAt: string
+    /** Title chances, highest first; empty when the snapshot has none. */
+    titleOdds: Array<{ teamId: string; p: number }>
+    /** Its matches without a result yet, with our chance for teamA. */
+    nextMatches: Array<{ teamA: string; teamB: string; format: MatchFormat; pA: number }>
+  }
+}
+
+export function eventHighlights(event: {
+  config: EventConfig
+  results: EventResults
+  snapshots: readonly Snapshot[]
+  benchmarks?: Benchmarks['entries']
+}): EventHighlights {
+  const { config, results, snapshots, benchmarks = [] } = event
+  const stages = config.stages.flatMap((stage): StageRecordSummary[] => {
+    if (!snapshots.some((s) => s.stageId === stage.id)) return []
+    const record = stageTrackRecord(stage.id, snapshots, results.matches, benchmarks)
+    const matches = record.rounds.flatMap((round) => round.matches)
+    if (matches.length === 0) return []
+    return [
+      {
+        stageId: stage.id,
+        name: stage.name,
+        scored: matches.length,
+        favouriteWon: matches.filter((m) => m.hit).length,
+      },
+    ]
+  })
+  const order = new Map(config.stages.map((stage, i) => [stage.id, i]))
+  const last = [...snapshots].sort(
+    (a, b) =>
+      (order.get(a.stageId) ?? -1) - (order.get(b.stageId) ?? -1) || a.beforeRound - b.beforeRound,
+  )[snapshots.length - 1]
+  const played = new Set(
+    results.matches.map((m) => `${m.stageId}|${m.round}|${[m.teamA, m.teamB].sort().join('|')}`),
+  )
+  const latest = last && {
+    stageId: last.stageId,
+    beforeRound: last.beforeRound,
+    savedAt: last.createdAt,
+    titleOdds: (last.playoffTeams?.length
+      ? last.playoffTeams.map((t) => ({ teamId: t.teamId, p: t.pTitle }))
+      : last.teams.flatMap((t) =>
+          t.pTitle === undefined ? [] : [{ teamId: t.teamId, p: t.pTitle }],
+        )
+    ).sort((a, b) => b.p - a.p),
+    nextMatches: last.matches
+      .filter(
+        (m) =>
+          !played.has(`${last.stageId}|${last.beforeRound}|${[m.teamA, m.teamB].sort().join('|')}`),
+      )
+      .map((m) => ({ teamA: m.teamA, teamB: m.teamB, format: m.format, pA: m.pA })),
+  }
+  return {
+    eventId: config.id,
+    stages,
+    scored: stages.reduce((sum, s) => sum + s.scored, 0),
+    favouriteWon: stages.reduce((sum, s) => sum + s.favouriteWon, 0),
+    latest,
+  }
+}

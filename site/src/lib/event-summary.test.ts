@@ -25,6 +25,8 @@ describe('fullSummary', () => {
       // The final is logged (FURIA beat NAVI), so it is finished on its last day already.
       status: 'finished',
       champion: 'furia',
+      // Liquipedia: FURIA beat NAVI in the Bo5 final.
+      final: { winner: 'furia', loser: 'navi' },
       prizePoolUsd: 1250000,
       look: { banner: 'pgl-major-singapore-2026.webp' },
     })

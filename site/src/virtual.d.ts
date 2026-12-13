@@ -12,3 +12,9 @@ declare module 'virtual:local-market-odds' {
   const odds: Record<string, unknown>
   export default odds
 }
+
+/** Per full event: the model's record and its latest snapshot's outlook (vite.config.ts). */
+declare module 'virtual:event-highlights' {
+  const highlights: import('./lib/event-highlights.ts').EventHighlights[]
+  export default highlights
+}
