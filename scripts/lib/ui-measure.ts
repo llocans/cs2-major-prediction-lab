@@ -53,6 +53,11 @@ export function measure(mobile: boolean): Measured {
     return false
   }
 
+  // An open modal dialog (a team's panel) covers the page and makes it inert: the text, boxes and
+  // targets behind it are not on screen, so only the dialog's own are measured.
+  const modal = document.querySelector('dialog:modal')
+  const scope = modal ?? document.body
+
   // Horizontal page scroll.
   const doc = document.documentElement
   if (doc.scrollWidth > doc.clientWidth + 1)
@@ -62,7 +67,7 @@ export function measure(mobile: boolean): Measured {
     })
 
   // Cut-off text.
-  for (const el of document.querySelectorAll('body *')) {
+  for (const el of scope.querySelectorAll('*')) {
     if (getComputedStyle(el).textOverflow !== 'ellipsis' || !visible(el)) continue
     if (el.scrollWidth > el.clientWidth + 1)
       failures.push({
@@ -73,7 +78,7 @@ export function measure(mobile: boolean): Measured {
 
   // Content hidden in a sideways scroll box. Only boxes marked `data-scrolls` (the brackets) may
   // scroll; a table that needs one should be made to fit instead.
-  for (const el of document.querySelectorAll('body *')) {
+  for (const el of [...(modal ? [modal] : []), ...scope.querySelectorAll('*')]) {
     const overflow = getComputedStyle(el).overflowX
     if (overflow !== 'auto' && overflow !== 'scroll') continue
     if (!visible(el) || el.hasAttribute('data-scrolls')) continue
@@ -85,7 +90,8 @@ export function measure(mobile: boolean): Measured {
   }
 
   // Content sticking out of the page column (only the outermost element of each overflow).
-  const main = document.querySelector('main')
+  // In a dialog, the dialog is the column.
+  const main = modal ?? document.querySelector('main')
   if (main) {
     const column = main.getBoundingClientRect()
     for (const el of main.querySelectorAll('*')) {
@@ -104,7 +110,7 @@ export function measure(mobile: boolean): Measured {
 
   // A table wider than the box it sits in: it runs under its neighbour (e.g. the Stage page's
   // Probabilities table under the team panel at 1024 px), even when it stays inside the page column.
-  for (const table of document.querySelectorAll('main table')) {
+  for (const table of scope.querySelectorAll(modal ? 'table' : 'main table')) {
     const box = table.parentElement
     if (!box || !visible(table) || table.closest('[data-scrolls]')) continue
     // A table in a scroll or clip box is the scroll-box check's job.
@@ -124,7 +130,7 @@ export function measure(mobile: boolean): Measured {
     rect: DOMRect
   }
   const boxes: TextBox[] = []
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement
     if (!el || !(node.textContent ?? '').trim() || el.closest('svg, script, style, .sr-only'))
@@ -216,7 +222,7 @@ export function measure(mobile: boolean): Measured {
   // Mobile tap targets (warning): under 24 px and closer than 24 px to another target.
   if (mobile) {
     const targets = [
-      ...document.querySelectorAll('a[href], button, summary, input, select, [role="button"]'),
+      ...scope.querySelectorAll('a[href], button, summary, input, select, [role="button"]'),
     ].filter((el) => visible(el) && !(el.tagName === 'A' && el.closest('p')))
     const rects = targets.map((el) => el.getBoundingClientRect())
     let crowded = 0

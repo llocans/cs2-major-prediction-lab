@@ -7,6 +7,7 @@
 
 import highlightsList from 'virtual:event-highlights'
 import localOddsByEvent from 'virtual:local-market-odds'
+import teamData from 'virtual:team-data'
 import modifiersJson from '../../../data/model/modifiers.json'
 import paramsJson from '../../../data/model/params.json'
 import ratingsJson from '../../../data/ratings/current.json'
@@ -28,6 +29,7 @@ import {
   Snapshot,
   type Stage,
   TeamForm,
+  TeamMapStats,
   TeamRegistry,
   TeamVetoStats,
   teamLogoPaths,
@@ -99,6 +101,10 @@ const formFiles = import.meta.glob('../../../data/teams/form/*.json', {
   eager: true,
   import: 'default',
 })
+const mapFiles = import.meta.glob('../../../data/teams/maps/*.json', {
+  eager: true,
+  import: 'default',
+})
 const vetoFiles = import.meta.glob('../../../data/teams/vetoes/*.json', {
   eager: true,
   import: 'default',
@@ -150,6 +156,27 @@ export const vetoStats: Record<string, TeamVetoStats> = Object.fromEntries(
     return [stats.teamId, stats]
   }),
 )
+
+/** Teams' map records in their research window (data/teams/maps/), by team ID. */
+export const mapStats: ReadonlyMap<string, TeamMapStats> = new Map(
+  Object.values(mapFiles).map((raw) => {
+    const stats = TeamMapStats.parse(raw)
+    return [stats.teamId, stats]
+  }),
+)
+/** The ratings of the latest model version, the ones the Teams page ranks by. */
+export const officialRatings = ratingsFor(params)
+/** Those ratings after every result, oldest first, and the facts from the team notes. */
+export const { history: ratingHistory, notes: teamNotesById } = teamData
+
+/** Short name for a team as Valve's VRS tables write it, falling back to that name. */
+export function shortFromVrs(event: { teams: EventTeams } | undefined, vrsName: string): string {
+  const team = registry.teams.find(
+    (t) => t.vrsName === vrsName || t.name === vrsName || t.aliases.some((a) => a.name === vrsName),
+  )
+  if (!team) return vrsName
+  return event ? teamShortName(event, team.id) : (team.shortName?.name ?? team.name)
+}
 
 /** Status of the automatic result fetching on this machine, if the poller has run here. */
 export const syncStatus = (() => {

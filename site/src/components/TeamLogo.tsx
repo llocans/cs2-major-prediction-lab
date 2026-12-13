@@ -10,6 +10,13 @@ const BOX = {
   lg: 'h-8 w-10',
   /** The champion on the home page and a finished event's overview. */
   xl: 'h-20 w-24',
+  /** A team card on the Teams page. */
+  card: 'h-8 w-8 md:h-10 md:w-10',
+  /** The top three cards and a team panel's heading. */
+  hero: 'h-13 w-13 md:h-16 md:w-16',
+  /** The faint logo behind a team card (with `watermark`). */
+  'card-mark': 'h-28 w-28 md:h-36 md:w-36',
+  mark: 'h-52 w-52 md:h-64 md:w-64',
 }
 
 /**
