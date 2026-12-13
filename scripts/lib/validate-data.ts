@@ -1,6 +1,7 @@
 import { existsSync, globSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import {
+  AnnouncedEvent,
   Benchmarks,
   BookmakerOdds,
   EventConfig,
@@ -62,7 +63,66 @@ export function validateAllData(): { checked: number; problems: string[] } {
     }
   }
 
+  try {
+    problems.push(...checkEventFolders())
+  } catch (error) {
+    if (!(error instanceof DataError)) throw error
+    problems.push(error.message)
+  }
+
   return { checked, problems }
+}
+
+/**
+ * Each event folder holds a full config or an announced event, never both, named by its id; a
+ * banner named in `look.banner` exists in site/public/art/; an announced team's id is in the
+ * registry.
+ */
+export function checkEventFolders(root: string = repoRoot): string[] {
+  const problems: string[] = []
+  const configs = globSync('data/events/*/config.json', { cwd: root })
+  const announcedFiles = globSync('data/events/*/announced.json', { cwd: root })
+  const known = new Set(
+    readJson(join(root, 'data/teams/registry.json'), TeamRegistry).teams.map((team) => team.id),
+  )
+  const checkLook = (file: string, id: string, banner: string | undefined) => {
+    if (id !== basename(dirname(file))) {
+      problems.push(`${file}: id "${id}" does not match its folder`)
+    }
+    if (banner && !existsSync(join(root, 'site/public/art', banner))) {
+      problems.push(`${file}: banner site/public/art/${banner} is missing`)
+    }
+  }
+  for (const folder of globSync('data/events/*/', { cwd: root })) {
+    const dir = folder.replace(/\/$/, '')
+    if (
+      !existsSync(join(root, dir, 'config.json')) &&
+      !existsSync(join(root, dir, 'announced.json'))
+    ) {
+      problems.push(`${dir}: neither config.json nor announced.json`)
+    }
+  }
+  for (const file of configs) {
+    const config = readJson(join(root, file), EventConfig)
+    checkLook(file, config.id, config.look.banner)
+  }
+  for (const file of announcedFiles) {
+    const event = readJson(join(root, file), AnnouncedEvent)
+    checkLook(file, event.id, event.look.banner)
+    if (existsSync(join(root, dirname(file), 'config.json'))) {
+      problems.push(
+        `${file}: the folder also has config.json; delete announced.json once the full config exists`,
+      )
+    }
+    for (const team of event.teams) {
+      if (team.teamId && !known.has(team.teamId)) {
+        problems.push(
+          `${file}: unknown teamId "${team.teamId}" (leave it out for a team not rated yet)`,
+        )
+      }
+    }
+  }
+  return problems
 }
 
 /**

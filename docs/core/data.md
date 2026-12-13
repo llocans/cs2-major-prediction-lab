@@ -13,7 +13,8 @@ Protected file. Change it only on a `core/*` branch with a PR.
 | `data/model/archive/<version>.json` | `ModelParams`  | Older model versions a stage still runs on or scores alongside |
 | `data/model/modifiers.json`         | `Modifiers`    | Logged, capped, expiring judgment calls                       |
 | `data/ratings/current.json`         | `Ratings`      | Current ratings; previous versions in `data/ratings/history/` |
-| `data/events/<id>/config.json`      | `EventConfig`  | Stages, formats, map pool, veto procedures                    |
+| `data/events/<id>/config.json`      | `EventConfig`  | Stages, formats, map pool, veto procedures; location, tier, prize pool and look for the site |
+| `data/events/<id>/announced.json`   | `AnnouncedEvent` | An event whose teams or stages are not all known (instead of config.json; scripts skip it) |
 | `data/events/<id>/teams.json`       | `EventTeams`   | Participants, seeds, event display names, VRS points          |
 | `data/events/<id>/results.json`     | `EventResults` | Real results only. Single source of truth                     |
 | `data/events/<id>/draw.json`        | `EventDraw`    | Swiss draws as announced on the stage page (round 2 on)       |

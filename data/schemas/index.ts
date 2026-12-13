@@ -2,6 +2,7 @@ import type { ZodType } from 'zod'
 import { BookmakerOdds, LocalMarketOdds } from './bookmaker-odds.ts'
 import { EventDraw } from './draw.ts'
 import { EventConfig } from './event-config.ts'
+import { AnnouncedEvent } from './event-details.ts'
 import { EventTeams } from './event-teams.ts'
 import { EventGapParts } from './gap-parts.ts'
 import { TeamMatchHistory } from './match-history.ts'
@@ -16,6 +17,7 @@ export * from './bookmaker-odds.ts'
 export * from './common.ts'
 export * from './draw.ts'
 export * from './event-config.ts'
+export * from './event-details.ts'
 export * from './event-teams.ts'
 export * from './gap-parts.ts'
 export * from './match-history.ts'
@@ -29,6 +31,7 @@ export * from './teams-registry.ts'
 /** Maps repo-relative data paths to their schema. One place, used by the hook and validate script. */
 const routes: Array<[RegExp, ZodType]> = [
   [/^data\/events\/[^/]+\/config\.json$/, EventConfig],
+  [/^data\/events\/[^/]+\/announced\.json$/, AnnouncedEvent],
   [/^data\/events\/[^/]+\/teams\.json$/, EventTeams],
   [/^data\/events\/[^/]+\/results\.json$/, EventResults],
   [/^data\/events\/[^/]+\/draw\.json$/, EventDraw],

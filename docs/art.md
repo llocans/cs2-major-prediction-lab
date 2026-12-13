@@ -52,9 +52,16 @@ mflux-generate-flux2 \
   Generic scenes only (an arena, smoke, concrete, a silhouette); the model cannot draw the real
   ones accurately anyway.
 - One prompt template and a fixed seed per event, so an event's art can be made again.
-- Where finished images live in the repo and how the site uses them is decided in the handoff
-  plan (roadmap "Next up", item 3). Until then they stay in the local `runs/` folders and on the
-  private design canvas.
+- A finished banner goes into the repo as `site/public/art/<event-id>.webp` (1920x640, about
+  30-60 KB): `node scripts/art-webp.ts <image.png> <event-id>`, then name it in the event's
+  `look.banner` (with `look.bannerPosition` if the subject is off-centre) and add it under
+  "Banners in the site" below. The full-size PNGs stay in the local `runs/` folders.
+
+## Banners in the site
+
+| Event | File | Image | Prompt, seed, model |
+| --- | --- | --- | --- |
+| PGL Major Singapore 2026 | `pgl-major-singapore-2026.webp` | operator (chosen for the home hero and the event banner on the canvas, 2026-12-10) | `runs/2026-12-10-cs-themes/operator_seed_7.metadata.json`: the "operator" prompt below, seed 7, FLUX.2 klein 4B 8-bit, 4 steps |
 
 ## Tests
 

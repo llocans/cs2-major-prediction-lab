@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { IsoDate, MapId, MatchFormat, Source } from './common.ts'
+import { IsoDate, MapId, MatchFormat, Source, TimeZone } from './common.ts'
+import { EventDetails } from './event-details.ts'
 
 /** One step of a map veto. The remaining map after all steps is the decider. */
 export const VetoStep = z.object({
@@ -115,7 +116,9 @@ export const EventConfig = z.object({
   id: z.string(),
   name: z.string(),
   organizer: z.string(),
-  timezone: z.string(),
+  timezone: TimeZone,
+  /** Location, tier, prize pool and look for the site (`event-details.ts`), with their sources. */
+  ...EventDetails.shape,
   /**
    * Prefix of the poller's stage start tags (`<prefix>stage3-start`, `scripts/lib/stage-tags.ts`).
    * Absent: `<event id>/`, so two events' tags never collide. PGL Singapore 2026 sets "": its
