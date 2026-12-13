@@ -153,9 +153,9 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    phase 4 (header, event switcher, phone menu, footer, Not found, event banner), phase 5 (home
    page, All events) and phase 6 (event overview live, finished and backtest; upcoming-event
    page), phase 7 (Stage and Playoffs pages, what-ifs, phone brackets and team sheet; open
-   questions at the end of the plan) and phase 8 (Market odds, the Pick'Em banner). Next: the
-   Accuracy tab (phase 9), then each page; `npm run ui-audit` and the `ui-reviewer` agent per
-   phase.
+   questions at the end of the plan), phase 8 (Market odds, the Pick'Em banner) and phase 9
+   (the Accuracy tab). Next: Teams and the team panel (phase 10), then the other pages;
+   `npm run ui-audit` and the `ui-reviewer` agent per phase.
    - Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it
      lags the Playoffs page's live simulation by the matches played since (the page dates it and
      drops teams knocked out). Running the same simulation there would match the Playoffs page;

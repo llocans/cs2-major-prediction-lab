@@ -16,6 +16,15 @@ export async function siteRoutes(page: Page, base: string): Promise<string[]> {
     await page.goto(`${base}${overview}`)
     await page.waitForSelector('nav[aria-label="Event"] a')
     for (const tab of await hrefs(page, 'nav[aria-label="Event"] a')) routes.add(tab)
+    // The Accuracy tab's stage rows open in the page (`?stage=`): each opened one is a page too.
+    const accuracy = [...routes].find((r) => r === `${overview}accuracy`)
+    if (!accuracy) continue
+    await page.goto(`${base}${accuracy}`)
+    await page.waitForSelector('button[data-stage]')
+    const stages = await page.$$eval('button[data-stage]', (rows) =>
+      rows.map((row) => row.getAttribute('data-stage') ?? ''),
+    )
+    for (const stage of stages) routes.add(`${accuracy}?stage=${stage}`)
   }
   // The Not found page, through an address that matches nothing.
   routes.add('#/not-found')
