@@ -144,9 +144,12 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    means. Light theme: kept, drawn and confirmed (2026-12-11): a softer "soft" tone (today's light
    theme is too bright) with the banners kept dark; canvas row "Light theme". Title odds on the
    overview: redesigned as "Who wins the Major?" (three cards and a 2x2 box), chosen 2026-12-11.
-4. **After Dec 13: build it** in a fresh chat from the handoff: the `docs/core/design.md` change
-   on a `core/*` branch first, then routing and data, shell and nav, the home page, then each
-   page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+4. **After Dec 13: build it** from the handoff on one long-running branch, `feat/a2-site`
+   (started 2026-12-13): each phase is a PR into that branch, main is merged into it regularly,
+   the branch preview on port 5174 shows it, and main gets one merge at the switch, when the user
+   decides. The `docs/core/design.md` change on a `core/*` branch first, then tokens, data,
+   routes, shell and nav, the home page, then each page; `npm run ui-audit` and the `ui-reviewer`
+   agent per phase.
 
 Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
 season timeline from mockup "B" is kept for later, and nothing changes on the live site during the
