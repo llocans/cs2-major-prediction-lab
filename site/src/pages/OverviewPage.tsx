@@ -1,6 +1,7 @@
 import { Page, PageHeader } from '../components/Page.tsx'
 import type { EventData } from '../lib/data.ts'
 import { shortDate } from '../lib/format.ts'
+import { eventHref } from '../lib/router.ts'
 
 export function OverviewPage({ event }: { event: EventData }) {
   const { config } = event
@@ -9,7 +10,10 @@ export function OverviewPage({ event }: { event: EventData }) {
       <PageHeader kicker={config.organizer} title={config.name} />
       <ol className="divide-y divide-rule border-y border-rule">
         {config.stages.map((stage) => {
-          const href = stage.type === 'swiss' ? `#/stage/${stage.id}` : '#/playoffs'
+          const href = eventHref(
+            config.id,
+            stage.type === 'swiss' ? { tab: 'stage', stageId: stage.id } : { tab: 'playoffs' },
+          )
           const results = event.results.matches.filter((m) => m.stageId === stage.id).length
           return (
             <li key={stage.id}>

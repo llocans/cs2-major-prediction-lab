@@ -1,4 +1,5 @@
 import { teamLogo } from '../lib/data.ts'
+import { useOpenEvent } from '../lib/event-context.ts'
 
 const BOX = {
   /** Table rows, bracket slots and lists: next to 13-14 px text. */
@@ -15,7 +16,7 @@ const BOX = {
  */
 export function TeamLogo(props: { teamId: string; size?: keyof typeof BOX; className?: string }) {
   const { teamId, size = 'sm', className = '' } = props
-  const logo = teamLogo(teamId)
+  const logo = teamLogo(teamId, useOpenEvent()?.teams)
   const img = (src: string, themeClass = '') => (
     <img
       src={src}

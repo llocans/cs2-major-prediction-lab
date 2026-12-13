@@ -14,6 +14,7 @@ import { TeamLogo } from '../components/TeamLogo.tsx'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
 import { pct, playoffRoundName, shortDate } from '../lib/format.ts'
 import { displayOdds, sourceLabel } from '../lib/market.ts'
+import { eventHref } from '../lib/router.ts'
 import { type RoundSlips, roundSlips, type SlipView, stageSlipRecord } from '../lib/slips.ts'
 
 /** "Round 2" in a Swiss stage; Quarterfinals, Semifinals, Final in a playoff stage. */
@@ -104,7 +105,7 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
         {stages.map((s) => (
           <a
             key={s.id}
-            href={`#/market/${s.id}`}
+            href={eventHref(event.config.id, { tab: 'market', stageId: s.id })}
             className={`font-display text-lg font-semibold ${s.id === record?.stageId ? 'text-ink underline decoration-accent decoration-2 underline-offset-4' : 'text-ink-3 hover:text-ink'}`}
           >
             {s.name}

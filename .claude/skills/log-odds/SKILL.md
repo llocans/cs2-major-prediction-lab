@@ -9,7 +9,7 @@ allowed-tools: Bash(node --env-file-if-exists=.env scripts/log-odds.ts:*), Bash(
 # log-odds
 
 Logs margin-free match-winner probabilities to `data/events/<id>/bookmaker-odds.json`, shown on the
-site's Market odds page (`#/market/<stage>`), and the decimal odds to the git-ignored
+site's Market odds page (`#/e/<event>/market/<stage>`), and the decimal odds to the git-ignored
 `data/events/<id>/local/market-odds.json` (real payouts for bet slips, never committed). A benchmark
 only: the model never reads them.
 
@@ -40,7 +40,7 @@ only: the model never reads them.
    `data/events/<id>/gap-parts.json` if they changed (the script splits any new prediction into its
    parts before building slips), and
    `git commit -m "data: <stage> round <n> bookmaker odds"`.
-6. Reply in two or three lines (the round's value picks and slips) and point to `#/market/<stage>`.
+6. Reply in two or three lines (the round's value picks and slips) and point to `#/e/<event>/market/<stage>`.
 
 ## Two rounds on one day
 

@@ -30,6 +30,7 @@ import { TeamLogo } from '../components/TeamLogo.tsx'
 import { type EventData, teamName } from '../lib/data.ts'
 import { pct, shortDate } from '../lib/format.ts'
 import { type StoredPicks, useStoredPicks } from '../lib/pickem-store.ts'
+import { eventHref } from '../lib/router.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { usePlayoffSimulation, useSwissOutcomeSimulation } from '../sim/useSimulation.ts'
 
@@ -59,7 +60,7 @@ export function PickemPage({ event, stageId }: { event: EventData; stageId?: str
         {stages.map((s) => (
           <a
             key={s.id}
-            href={`#/pickem/${s.id}`}
+            href={eventHref(event.config.id, { tab: 'pickem', stageId: s.id })}
             className={`font-display text-lg font-semibold ${s.id === stage?.id ? 'text-ink underline decoration-accent decoration-2 underline-offset-4' : 'text-ink-3 hover:text-ink'}`}
           >
             {s.name}

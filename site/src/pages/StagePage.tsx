@@ -23,7 +23,7 @@ import { shortDate } from '../lib/format.ts'
 import { finalOutlook, lockedEventSnapshot, withLockedEventOdds } from '../lib/locked.ts'
 import { marketQuote, teamStageMatches } from '../lib/market.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
-import { setQuery } from '../lib/router.ts'
+import { eventHref, setQuery } from '../lib/router.ts'
 import { stagePicks } from '../lib/verdict.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { useStageSimulation } from '../sim/useSimulation.ts'
@@ -241,7 +241,12 @@ export function StagePage({ event, stage, query }: Props) {
               Live odds are on the{' '}
               <a
                 className="underline decoration-rule underline-offset-2 hover:text-ink"
-                href={lockedNext.type === 'swiss' ? `#/stage/${lockedNext.id}` : '#/playoffs'}
+                href={eventHref(
+                  event.config.id,
+                  lockedNext.type === 'swiss'
+                    ? { tab: 'stage', stageId: lockedNext.id }
+                    : { tab: 'playoffs' },
+                )}
               >
                 {lockedNext.name}
               </a>{' '}

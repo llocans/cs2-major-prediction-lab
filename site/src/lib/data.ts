@@ -257,15 +257,20 @@ async function buildEvent(id: string): Promise<EventData> {
 }
 
 /**
- * The event today's pages show: the live one, else the latest full event by start. Loaded before
- * the site renders (top-level await) until the event routes (phase 3) load each event on its own.
+ * The event old links (`#/stage/x`, `#/playoffs`) and the nav's event tabs point to until the
+ * header's event switcher exists: the live one, else the latest full event by start.
  */
-export const currentEvent: EventData = await (() => {
+export const currentEventId: string = (() => {
   const full = eventSummaries.filter((event) => event.kind === 'full')
   const pick = full.find((event) => event.status === 'live') ?? full[0]
   if (!pick) throw new Error('No events in data/events')
-  return loadEvent(pick.id)
+  return pick.id
 })()
+
+/** A full event's config, without loading its heavy files (e.g. for its stage tabs). */
+export function eventConfig(id: string): EventConfig | undefined {
+  return fullEvents.find((event) => event.config.id === id)?.config
+}
 
 export function teamName(event: EventData, teamId: string): string {
   return (
@@ -287,13 +292,14 @@ export function teamShortName(event: EventData, teamId: string): string {
 
 /**
  * The team's logo files (served from site/public/): the event's own logo for a team renamed for it
- * (e.g. GOSH for BC.Game), else the team's own logo from the registry.
+ * (e.g. GOSH for BC.Game) when that event's teams are given, else the team's own logo from the
+ * registry.
  */
 export function teamLogo(
   teamId: string,
-  event: EventData = currentEvent,
+  teams?: EventTeams,
 ): { light: string; dark?: string } | undefined {
-  const atEvent = event.teams.participants.find((p) => p.teamId === teamId)?.logo
-  if (atEvent) return teamLogoPaths(teamId, atEvent, event.teams.eventId)
+  const atEvent = teams?.participants.find((p) => p.teamId === teamId)?.logo
+  if (atEvent && teams) return teamLogoPaths(teamId, atEvent, teams.eventId)
   return teamLogoPaths(teamId, registry.teams.find((t) => t.id === teamId)?.logo)
 }

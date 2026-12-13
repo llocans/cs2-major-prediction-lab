@@ -149,8 +149,8 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    the branch preview on port 5174 shows it, and main gets one merge at the switch, when the user
    decides. Done there (all 2026-12-13): phase 0 (`docs/core/design.md` for A2), phase 1
    (tokens, self-hosted fonts, grain) and phase 2 (event details, announced events, status from
-   dates, per-event loading, banner art). Next: routes, shell and nav, the home page, then each
-   page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+   dates, per-event loading, banner art) and phase 3 (event URLs, redirects from old links). Next:
+   shell and nav, the home page, then each page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
 
 Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
 season timeline from mockup "B" is kept for later, and nothing changes on the live site during the

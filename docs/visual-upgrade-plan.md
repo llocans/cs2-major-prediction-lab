@@ -175,8 +175,8 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
 Hash routes stay (any static host, no rewrites).
 
 - `#/` home · `#/events` all events.
-- `#/e/<event-id>/` overview · `…/stage/<stage-id>` · `…/playoffs` · `…/pickem` · `…/market` ·
-  `…/accuracy`.
+- `#/e/<event-id>/` overview · `…/stage/<stage-id>` · `…/playoffs` · `…/pickem[/<stage-id>]` ·
+  `…/market[/<stage-id>]` · `…/accuracy`.
 - `#/teams` · `#/teams/<team-id>` (the panel open over the list) · `#/track-record` ·
   `#/methodology`.
 - Today's event routes (`#/stage/:id`, `#/playoffs`, `#/pickem`, `#/market`) redirect to the
@@ -184,6 +184,12 @@ Hash routes stay (any static host, no rewrites).
   working. `#/track-record` and `#/methodology` keep their URLs.
 - Today's placeholder routes `#/match/:a/:b` (matchup) and `#/odds` (odds over time) are dropped
   (user, 2026-12-12); they show Not found. A later version may bring them back (roadmap).
+- **Built in phase 3 (2026-12-13):** `site/src/lib/router.ts` (`parseHash`, `eventHref`, redirects;
+  tests in `router.test.ts`); each event loads when its page opens (`WithEvent` in `App.tsx`),
+  so the top-level await is gone. Until their phases: home and All events show a plain event list
+  (`EventsPage`), Teams a placeholder, Accuracy and `#/track-record` today's track record page,
+  and the nav keeps the open event's tabs (phase 4 replaces it with the header and banner tabs;
+  `scripts/ui-audit.ts` finds pages through the nav, so it needs a look then).
 
 ## Data and config
 
@@ -206,9 +212,8 @@ Hash routes stay (any static host, no rewrites).
   on the Mac.
 - **Built in phase 2 (2026-12-13).** `data/schemas/event-details.ts` (details, look,
   `AnnouncedEvent`), `engine/event-status.ts`, `site/src/lib/event-summary.ts` (`eventSummaries`),
-  `loadEvent` in `site/src/lib/data.ts`, `scripts/art-webp.ts`. Until phase 3 routes each event,
-  `currentEvent` is loaded before the site renders (a top-level await). A config written on main
-  before the switch (the `new-event` skill) needs the new fields when main is merged into
+  `loadEvent` in `site/src/lib/data.ts`, `scripts/art-webp.ts`. A config written on main before
+  the switch (the `new-event` skill) needs the new fields when main is merged into
   `feat/a2-site`; `npm run validate` says which.
 
 ## Build phases
