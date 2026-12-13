@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-13T09:47:03.835Z",
-  "reason": "log-result playoffs-r3-1win-g2-third",
+  "asOf": "2026-12-13T15:02:04.183Z",
+  "reason": "log-result playoffs-r3-furia-navi",
   "teams": {
     "nip": {
       "rating": 1572.6,
@@ -1064,13 +1064,13 @@
       ]
     },
     "navi": {
-      "rating": 1672.3,
-      "rd": 46.3,
+      "rating": 1666.5,
+      "rd": 45,
       "maps": {
         "ancient": {
-          "offset": 64.7,
-          "rd": 50.6,
-          "n": 18
+          "offset": 63.2,
+          "rd": 49.8,
+          "n": 19
         },
         "mirage": {
           "offset": -35.2,
@@ -1078,19 +1078,19 @@
           "n": 18
         },
         "inferno": {
-          "offset": -27.9,
-          "rd": 55.4,
-          "n": 13
+          "offset": -25.5,
+          "rd": 54.3,
+          "n": 14
         },
         "cache": {
-          "offset": 11.6,
-          "rd": 59.1,
-          "n": 10
-        },
-        "dust2": {
-          "offset": -16,
+          "offset": 10.3,
           "rd": 57.8,
           "n": 11
+        },
+        "dust2": {
+          "offset": -16.9,
+          "rd": 56.6,
+          "n": 12
         },
         "nuke": {
           "offset": -10.6,
@@ -1382,8 +1382,8 @@
       ]
     },
     "furia": {
-      "rating": 1804.5,
-      "rd": 53,
+      "rating": 1812.1,
+      "rd": 51.1,
       "maps": {
         "mirage": {
           "offset": 20.3,
@@ -1391,19 +1391,19 @@
           "n": 22
         },
         "dust2": {
-          "offset": 61.7,
-          "rd": 46.2,
-          "n": 24
+          "offset": 62.5,
+          "rd": 45.6,
+          "n": 25
         },
         "ancient": {
-          "offset": -99,
-          "rd": 47.5,
-          "n": 22
+          "offset": -97.3,
+          "rd": 46.8,
+          "n": 23
         },
         "inferno": {
-          "offset": 30.2,
-          "rd": 52.4,
-          "n": 16
+          "offset": 27.4,
+          "rd": 51.5,
+          "n": 17
         },
         "nuke": {
           "offset": -16.3,
@@ -1411,9 +1411,9 @@
           "n": 14
         },
         "cache": {
-          "offset": 14.6,
-          "rd": 50.6,
-          "n": 18
+          "offset": 15.8,
+          "rd": 49.8,
+          "n": 19
         },
         "anubis": {
           "offset": -16.9,
@@ -1806,6 +1806,7 @@
     "playoffs-r1-furia-spirit",
     "playoffs-r2-g2-navi",
     "playoffs-r2-1win-furia",
-    "playoffs-r3-1win-g2-third"
+    "playoffs-r3-1win-g2-third",
+    "playoffs-r3-furia-navi"
   ]
 }

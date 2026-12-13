@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-13T09:47:03.830Z",
-  "reason": "log-result playoffs-r3-1win-g2-third",
+  "asOf": "2026-12-13T15:02:04.178Z",
+  "reason": "log-result playoffs-r3-furia-navi",
   "teams": {
     "nip": {
       "rating": 1590.1,
@@ -1039,8 +1039,8 @@
       ]
     },
     "navi": {
-      "rating": 1652.7,
-      "rd": 46.6,
+      "rating": 1646.9,
+      "rd": 45.3,
       "maps": {
         "mirage": {
           "offset": -55.4,
@@ -1048,24 +1048,24 @@
           "n": 19
         },
         "inferno": {
-          "offset": -32.7,
-          "rd": 54.3,
-          "n": 14
-        },
-        "cache": {
-          "offset": 24.5,
-          "rd": 59.1,
-          "n": 10
-        },
-        "ancient": {
-          "offset": 69.8,
+          "offset": -30.2,
           "rd": 53.3,
           "n": 15
         },
+        "cache": {
+          "offset": 23.1,
+          "rd": 57.8,
+          "n": 11
+        },
+        "ancient": {
+          "offset": 68.2,
+          "rd": 52.4,
+          "n": 16
+        },
         "dust2": {
-          "offset": -14.8,
-          "rd": 59.1,
-          "n": 10
+          "offset": -15.9,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": 16.4,
@@ -1357,13 +1357,13 @@
       ]
     },
     "furia": {
-      "rating": 1788.4,
-      "rd": 52.9,
+      "rating": 1795.8,
+      "rd": 51,
       "maps": {
         "dust2": {
-          "offset": 30.2,
-          "rd": 46.8,
-          "n": 23
+          "offset": 31.1,
+          "rd": 46.2,
+          "n": 24
         },
         "mirage": {
           "offset": 6.6,
@@ -1371,14 +1371,14 @@
           "n": 22
         },
         "cache": {
-          "offset": 11.7,
-          "rd": 49,
-          "n": 20
-        },
-        "ancient": {
-          "offset": -86.5,
+          "offset": 12.9,
           "rd": 48.2,
           "n": 21
+        },
+        "ancient": {
+          "offset": -84.8,
+          "rd": 47.5,
+          "n": 22
         },
         "nuke": {
           "offset": 3.8,
@@ -1386,9 +1386,9 @@
           "n": 15
         },
         "inferno": {
-          "offset": 71.9,
-          "rd": 53.3,
-          "n": 15
+          "offset": 68.9,
+          "rd": 52.4,
+          "n": 16
         },
         "anubis": {
           "offset": -32.2,
