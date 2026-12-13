@@ -203,8 +203,9 @@ const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 /** Every event we follow, full and announced, newest start first. */
 export const eventSummaries: EventSummary[] = [
   ...fullEvents.map((event) => fullSummary(event, dateInZone(new Date(), event.config.timezone))),
-  // Without a time zone in the file, the visitor's own date (a day off at most).
-  ...announcedEvents.map((event) => announcedSummary(event, dateInZone(new Date(), visitorZone))),
+  ...announcedEvents.map((event) =>
+    announcedSummary(event, dateInZone(new Date(), event.timezone ?? visitorZone)),
+  ),
 ].sort((a, b) => b.start.localeCompare(a.start))
 
 /** Announced events by id: their teams, stages and qualifiers for the upcoming-event page. */

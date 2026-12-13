@@ -9,6 +9,16 @@ export const MapId = z.string().regex(/^[a-z0-9]+$/, 'lowercase map id')
 export type MapId = z.infer<typeof MapId>
 
 export const IsoDate = z.iso.date()
+
+/** An IANA time zone the runtime knows, e.g. "Asia/Singapore" (a typo would break date maths). */
+export const TimeZone = z.string().refine((zone) => {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: zone })
+    return true
+  } catch {
+    return false
+  }
+}, 'unknown IANA time zone')
 export const IsoDateTime = z.iso.datetime({ offset: true })
 
 /** Where a fact or number came from. Required on every derived value. */

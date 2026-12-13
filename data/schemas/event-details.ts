@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { IsoDate, MapId, Source, TeamId } from './common.ts'
+import { IsoDate, MapId, Source, TeamId, TimeZone } from './common.ts'
 
 /**
  * Facts about an event that the multi-event site shows (cards, banners, the event switcher), shared
@@ -97,6 +97,8 @@ export const AnnouncedEvent = EventDetails.extend({
   organizer: z.string().min(1),
   start: IsoDate,
   end: IsoDate,
+  /** Where it is played; absent: the visitor's own date decides its status (a day off at most). */
+  timezone: TimeZone.optional(),
   teamCount: z.number().int().min(2),
   stages: z.array(AnnouncedStage),
   /** Absent until announced (TBA). */

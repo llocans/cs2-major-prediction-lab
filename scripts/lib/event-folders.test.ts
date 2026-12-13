@@ -55,6 +55,21 @@ describe('checkEventFolders', () => {
     expect(checkEventFolders(root)).toEqual([])
   })
 
+  it('flags an event folder with neither file', () => {
+    makeRoot()
+    mkdirSync(join(root, 'data/events/empty-2027'), { recursive: true })
+    writeFileSync(join(root, 'data/events/empty-2027/results.json'), '{}')
+    expect(checkEventFolders(root)).toEqual([
+      'data/events/empty-2027: neither config.json nor announced.json',
+    ])
+  })
+
+  it('refuses an unknown time zone', () => {
+    const event = { ...announced('example-cup-2027'), timezone: 'Europe/Atlantis' }
+    expect(AnnouncedEvent.safeParse(event).success).toBe(false)
+    expect(AnnouncedEvent.safeParse({ ...event, timezone: 'Europe/Malta' }).success).toBe(true)
+  })
+
   it('flags a missing banner', () => {
     makeRoot()
     rmSync(join(root, 'site/public/art/pgl-major-singapore-2026.webp'))

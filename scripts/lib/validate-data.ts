@@ -93,6 +93,15 @@ export function checkEventFolders(root: string = repoRoot): string[] {
       problems.push(`${file}: banner site/public/art/${banner} is missing`)
     }
   }
+  for (const folder of globSync('data/events/*/', { cwd: root })) {
+    const dir = folder.replace(/\/$/, '')
+    if (
+      !existsSync(join(root, dir, 'config.json')) &&
+      !existsSync(join(root, dir, 'announced.json'))
+    ) {
+      problems.push(`${dir}: neither config.json nor announced.json`)
+    }
+  }
   for (const file of configs) {
     const config = readJson(join(root, file), EventConfig)
     checkLook(file, config.id, config.look.banner)
