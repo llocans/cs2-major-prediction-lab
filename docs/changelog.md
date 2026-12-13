@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-13 18:47 UTC · weekly cleanup · marked 1 stale lineup claim (m80), refreshed data/checkup.md
 - 2026-12-13 16:02 UTC · poll-liquipedia · market odds for 1 match (OddsPapi closing line)
 - 2026-12-13 15:02 UTC · poll-liquipedia · logged 1 result(s) in playoffs; ratings updated; snapshot done
 - 2026-12-13 10:02 UTC · poll-liquipedia · market odds for 1 match (OddsPapi closing line)
