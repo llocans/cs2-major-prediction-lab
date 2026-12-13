@@ -147,7 +147,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
 4. **After Dec 13: build it** from the handoff on one long-running branch, `feat/a2-site`
    (started 2026-12-13): each phase is a PR into that branch, main is merged into it regularly,
    the branch preview on port 5174 shows it, and main gets one merge at the switch, when the user
-   decides. The `docs/core/design.md` change on a `core/*` branch first, then tokens, data,
+   decides. Phase 0 (`docs/core/design.md` for A2, 2026-12-13) first, then tokens, data,
    routes, shell and nav, the home page, then each page; `npm run ui-audit` and the `ui-reviewer`
    agent per phase.
 
@@ -383,8 +383,8 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
     and a look (colour, short mark, pattern) to the config, and a light "announced" config for
     events whose teams are not known yet. Load each event's snapshots only when it is opened.
   - No organiser logos (trademarks): each event gets its own mark, colour and pattern.
-  - Needs a change to `docs/core/design.md` first (on a `core/*` branch): A2 uses one colour per
-    event and faint line patterns, which today's rules (one accent, no gradients) do not allow.
+  - The `docs/core/design.md` change (status colours, event colours, image gradients) is phase 0
+    on `feat/a2-site` (2026-12-13); main keeps today's rules until the switch.
 - **Season timeline (idea, user 2026-12-09).** A calendar strip across the season (months, each
   event as a bar, a "today" line), from mockup "B". Fits the events home or an "All events" page.
 - **Market odds page: wording and framing of picks (user, 2026-12-11).** Look at how the page

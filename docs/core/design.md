@@ -2,74 +2,166 @@
 
 Protected file. Change it only on a `core/*` branch with a PR.
 
+The A2 look (2026-12-13), measured from the mockups the user confirmed on the private design
+canvas (2026-12-09 to 12-12). Pages, routes and the build order: `docs/visual-upgrade-plan.md`.
+
 ## Character
 
-Sports-graphics typography on paper. Clean and minimal, easy to read, never a generic template look.
-Hierarchy comes from type size, weight, spacing and alignment, not from boxes and color.
+A dark broadcast look for a site that follows several CS2 events: event art behind the banners,
+condensed upper-case headings, big numbers, calm panels. Readable at a glance, with colour and
+visuals instead of long tables; never a generic template look. Dark is the reference look; the
+light theme follows it.
 
 ## Hard rules
 
-- No gradients, no glow, no emoji (plain text marks like ✓ ✗ are fine), no decorative shadows. Radius is small (2-4 px).
-- Only our theme tokens exist: Tailwind's default color palette is removed (`--color-*: initial`).
-- One accent color. It marks predictions and the selected item. Real results use ink, never the accent.
+- Only our theme tokens exist: Tailwind's default colour palette is removed (`--color-*: initial`).
+- Each colour has one meaning (below). Data is never coloured by event or decoration.
+- Real results use ink, never the accent.
+- No glow, no emoji (plain text marks like ✓ ✗ are fine), no decorative shadows.
+- Gradients only in two places: the dark layer over event images, and the thin fades at the edge
+  of a box that scrolls sideways.
+- Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
+  round.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) and right-aligned in tables.
-- Light and dark themes follow the system setting until the viewer picks one with the switch in the
-  nav (saved in the browser). Both use the same tokens.
-- Bracket lines and connectors are SVG using the same tokens. In the Swiss bracket, each group is
-  followed by two short arrows in the gap: `win` pointing up-right (where its winners go) and
-  `loss` pointing down-right (where its losers go), same length and angle everywhere. Each starts
-  where its tip lands beside its target box; it points the way and does not reach the box. Solid once the group is played, dashed while it is
-  still predicted.
-- Bracket boxes are the one place where boxes and color carry structure: each Swiss record group is
-  one `paper-2` panel (a header strip with record, format and tag, then the match rows), and the
-  Advanced/Eliminated boxes are filled with `win-soft` / `loss-soft`.
+- Every text colour keeps 4.5:1 against the ground, the panels and the raised boxes, in both themes
+  (measured by `npm run ui-audit`).
+- Mockup markers are not part of the site: no yellow "New" tags, no "[placeholder]" brackets. A
+  real unknown reads "TBA".
 
-## Tokens (defined in `site/src/theme.css`)
+## Colours
 
-- Colors: `paper`, `paper-2` (subtle fill), `ink`, `ink-2` (secondary), `ink-3` (muted), `rule` (lines),
-  `accent`, `accent-ink` (text on accent), `win`, `loss` (muted, used sparingly for W/L marks, the model's pick marks, the Swiss bracket's winner/loser
-  connectors and its Advanced/Eliminated boxes, the up/down change of a chance since round 1, and
-  on the Market odds scoreboard the won/lost numbers of the picks record and the sign of the return),
-  `win-soft`, `loss-soft` (win/loss mixed into `paper`; only the fill of the Swiss bracket's
-  Advanced/Eliminated boxes).
-- Fonts: a condensed sans for headings and numbers, a neutral sans for text, both self-hosted or
-  system fallbacks.
-- Spacing on a 4 px grid. Radius: `sm` 2 px, `md` 4 px.
+Each status colour means one thing on every page.
+
+| Meaning | Dark | Light ("soft") | Where |
+| --- | --- | --- | --- |
+| Accent: the model | `#ff7a3d` | `#a63808` | predicted %, the model's bars, the selected tab or item |
+| Live | `#e5484d` | `#b3262b` | an event or stage on now: badge, banner line, dot |
+| Finished, win | `#5fbf8a` | `#2a6248` | finished stages and events, wins, the favourite won |
+| Loss | `#e87a6a` | `#8f3328` | losses, W/L marks, eliminated teams, a missed pick |
+| Upset | `#e5484d` | `#b3262b` | match squares only: the favourite lost |
+| Lost a close one | `#8a4a44` | measured in phase 1 | match squares only: the favourite lost a close one |
+| Calibration | `#5f8fbf` | measured in phase 1 | the calibration dots on Accuracy and Track record only |
+
+- Upcoming has no colour of its own: an outlined neutral badge.
+- Upset squares share the live red, as drawn on the confirmed boards; live red never sits on a
+  match square and upset red never on a badge, dot or banner line, so the place tells them apart.
+- Text on a filled live badge is the page ground (`#131012` on the dark boards).
+- A colour drawn only on the dark boards gets its light value in phase 1 the same way the others
+  did: darkened until it keeps 4.5:1 (3:1 for a mark that is not text) on the light ground and
+  panels, measured, and shown to the user on the branch preview.
+- The model's pick on a finished match keeps today's muted marks: the favourite's pre-match % on
+  its row, the win colour with ✓ if it won, the loss colour crossed out with ✗ if it lost, both
+  mixed 70% with the muted ink so a played bracket stays calm. The colour sits only on the pick,
+  never on the whole match, so a losing team is never green.
+
+### Ground and ink
+
+| Token | Dark | Light ("soft") | Use |
+| --- | --- | --- | --- |
+| `paper` | `#0e0f12` | `#e7e4dc` | page ground |
+| `paper-2` | `#16171b` | `#f0eee8` | panels and cards |
+| `paper-3` | `#1a1b20` | `#dcd8ce` | raised boxes inside a panel, bar tracks |
+| `rule` | `#22252a` | `#cdc9be` | lines inside panels |
+| `rule-2` | `#2b2e34` | `#c3bfb3` | panel borders, outlined buttons and badges |
+| `ink` | `#ecebe6` | `#15171b` | text, real results |
+| `ink-2` | `#c9cbd0` | `#2c3036` | secondary text |
+| `ink-3` | `#9a9da4` | `#4b4f56` | labels |
+| `ink-4` | `#80848c` | `#53575e` | muted text, "to play" outlines |
+
+The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang") and a darker
+"dim" one (user, 2026-12-11). Token names are the phase 1 proposal; `site/src/theme.css` is the
+source once it is built.
+
+### Event colour
+
+Each event has one colour in its config (`look.colour`, e.g. BLAST Malta `#9b7bff`): its card's
+top line, its mark, and its banner's bottom line when it is not live (live banners use the live
+colour). Never for data, never for text that must be read.
+
+## Themes
+
+- Both themes stay. They follow the system setting until the viewer picks one with the sun/moon
+  button at the right end of the header (saved in the browser). Both use the same tokens.
+- Hero banners and the image band of event cards stay dark in both themes: the art is made for a
+  dark layer.
+- Team logos use their light versions on light pages and dark versions on dark pages.
+
+## Type
+
+- Headings and big numbers: Barlow Condensed 600-800, headings in upper case.
+- Text: IBM Plex Sans 400-600, 12-15 px in panels.
+- Both SIL OFL, self-hosted (no Google Fonts call from the site), with system fallbacks
+  (`'Arial Narrow'`, `system-ui`).
+- Spacing on a 4 px grid.
+
+## Images
+
+- Untouched generated images behind heroes and event cards, under a dark gradient layer and a
+  grain texture. No filters (duotone, halftone, dither and scanlines were tried and dropped).
+- No logos, text, Valve agents or maps in the art; prompt, seed and model kept in `docs/art.md`.
+  Files: `site/public/art/<event-id>.webp`.
+- The home hero's operator image with layer and grain belongs to the home page only. An upcoming
+  event's banner shows its photo across the whole banner in its own colours, with a short fade
+  in the page colour behind the text only.
+- An event without art gets a plain banner in its event colour.
+- A faint, grey, oversized team logo may sit behind a team card (Teams page only).
 
 ## Real vs predicted
 
 - Real result: solid ink, bold winner, score shown.
-- Predicted: accent color, the probability shown as a percentage, a dashed connector in the bracket.
-- User override: marked "override" in small caps and reflected in the URL.
-- Model's pick on a finished match: the favourite's pre-match % stays on its row, `win-muted` with ✓
-  if it won, `loss-muted` crossed out with ✗ if it lost, close calls included (no grey coin flips).
-  The muted tones (win/loss mixed 70% with `ink-3`) keep a played bracket calm. The colour sits only
-  on the pick, never on the whole match, so a losing team is never green.
+- Predicted: accent colour, the probability as a percentage, a dashed connector in the bracket.
+- What-if (a click on a team still to play): the winner marked W* with an accent outline, an accent
+  "What-if" bar that names it and has "Reset", odds shown with changes from the real ones. Nothing
+  is saved and nothing is written to a file.
 - Selected team: none when a page opens; clicking it again or the panel's ✕ clears it.
 
-## Team names
+## Brackets and squares
 
-- The event's team names in headings, the playoff bracket and tables; short names (Liquipedia's `TeamShort`,
-  e.g. NIP, LVG) in running text and tight spots, the Swiss bracket included (full name on hover and
-  in the team panel). Never a third, longer variant.
+- Bracket lines and connectors are SVG using the same tokens. In the Swiss bracket, each group is
+  followed by two short arrows in the gap: `win` pointing up-right (where its winners go) and
+  `loss` pointing down-right (where its losers go), same length and angle everywhere. Each starts
+  where its tip lands beside its target box; it points the way and does not reach the box. Solid
+  once the group is played, dashed while it is still predicted.
+- Each Swiss record group is one `paper-2` panel (a header strip with record, format and tag, then
+  the match rows); the Advanced and Eliminated boxes are filled with the win and loss colours
+  mixed into the panel.
+- Match squares (Accuracy, Track record, a team's last 5): one square per match, filled win, close
+  loss or upset; a match still to play is an empty box with an `ink-4` outline. Gaps between rounds;
+  the bracket size comes from the config.
+
+## Team names and logos
+
+- The event's team names in headings, the playoff bracket and tables; short names (Liquipedia's
+  `TeamShort`, e.g. NIP, LVG) in running text and tight spots, the Swiss bracket included (full
+  name on hover and in the team panel). Never a third, longer variant.
 - Team logos (from Liquipedia, light and dark versions) sit before the name in tables, brackets,
-  Pick'Em and the team panel heading, in a fixed box so names line up. Never in running text, never
-  instead of the name, never recoloured or dimmed.
+  cards and the team panel heading, in a fixed box so names line up. Never in running text, never
+  instead of the name, never recoloured or dimmed (the faint logo behind a Teams card is the one
+  exception).
+- No organiser logos (trademarks): an event is shown by its name, colour and art.
+
+## Phone
+
+- Works from 375 px wide with no sideways page scroll; checked at 1440, 1024 and 375 px.
+- Header: logo, the theme button and a menu button; the event switcher lives in the menu.
+- Event tabs scroll sideways with the active one in view; wide tables scroll inside their box with
+  the team column fixed and a fade at the edge.
+- The team panel opens as a bottom sheet on the stage page and full screen from Teams.
+- Tap targets at least 24 px or well spaced; the phone menu rows and the main buttons 44 px high,
+  as drawn.
 
 ## Behaviour
 
-- The simulation never blocks the UI (Web Worker). While it runs, predicted orange numbers on screen
-  pulse (grey instead with reduced motion) and an orange "Simulating changes…" badge shows at the
-  end of the bracket legend (its space kept while idle, so the page never moves); steady orange
-  numbers always mean final.
-  Finished results are cached in the browser, so an unchanged page shows final odds at once.
-- Works on desktop and mobile (375 px wide, no horizontal page scroll).
+- The simulation never blocks the UI (Web Worker). While it runs, predicted accent numbers on
+  screen pulse (grey instead with reduced motion) and an accent "Simulating changes…" badge shows
+  at the end of the bracket legend (its space kept while idle, so the page never moves); steady
+  accent numbers always mean final. Finished results are cached in the browser, so an unchanged
+  page shows final odds at once.
+- Kickoff times show in the visitor's time zone with one "(UTC+2)"-style label per list.
+- Status (upcoming, live, finished) comes from dates and results, never typed by hand.
 - Data and results are shown in the UI; chat replies stay short.
 
 ## Routes
 
-`#/` event overview · `#/stage/:id` stage (v1 view) · `#/playoffs` · `#/team/:id` ·
-`#/match/:a/:b` · `#/pickem/:stage` · `#/market/:stage` (model vs a bookmaker) · `#/track-record` ·
-`#/odds` (odds over time) · `#/methodology`
-
-Built: overview, stage, playoffs, Pick'Em, market odds, track record, methodology. The others exist as placeholders (`docs/roadmap.md`).
+Hash routes (any static host). The route list lives in `docs/visual-upgrade-plan.md`, "Routes",
+until phase 3 builds it; then in `site/src/` with its tests.

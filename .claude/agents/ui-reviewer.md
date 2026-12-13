@@ -55,8 +55,9 @@ Check, and measure where you can:
 - **Hierarchy and text:** one clear title, the main number seen first, short labels, the same label
   style for the same role, one wording per idea, no sentence where a word does, nothing that only a
   tooltip explains when it matters.
-- **Colour:** accent only for predictions and the selected item; `win`/`loss` only where design.md
-  allows; missing values (–) and impossible outcomes not drawn in the accent.
+- **Colour:** each colour only for its one meaning in design.md (accent: the model and the
+  selected item; live, finished/win, loss, upset, close loss, calibration); event colours never on
+  data; missing values (–) and impossible outcomes not drawn in the accent.
 - **Type:** list the distinct font sizes and weights per page; flag ones off the scale.
 - **Mobile:** tap targets at least 24 px or well spaced, the result of a tap visible without
   hunting for it, the first screen not wasted.
