@@ -1,6 +1,8 @@
 /**
- * Loads the repo's data files at build time and validates them with the same Zod schemas the
- * scripts use. The site never writes data.
+ * Loads the repo's data files and validates them with the same Zod schemas the scripts use. The
+ * site never writes data. Light files (configs, announced events, teams, results) are bundled for
+ * every event; each event's heavy files (snapshots, odds, slips, gap parts) load only when that
+ * event is opened (`loadEvent`).
  */
 
 import localOddsByEvent from 'virtual:local-market-odds'
@@ -8,6 +10,7 @@ import modifiersJson from '../../../data/model/modifiers.json'
 import paramsJson from '../../../data/model/params.json'
 import ratingsJson from '../../../data/ratings/current.json'
 import {
+  AnnouncedEvent,
   Benchmarks,
   BookmakerOdds,
   type DrawRound,
@@ -30,9 +33,17 @@ import {
 } from '../../../data/schemas/index.ts'
 import { SyncStatus } from '../../../data/schemas/sync.ts'
 import registryJson from '../../../data/teams/registry.json'
+import { dateInZone } from '../../../engine/event-status.ts'
 import { DEFAULT_RATING_SET, ratingSetOf, stageVersions } from '../../../engine/model-version.ts'
+import { announcedSummary, type EventSummary, fullSummary } from './event-summary.ts'
+
+export type { EventSummary } from './event-summary.ts'
 
 const configs = import.meta.glob('../../../data/events/*/config.json', {
+  eager: true,
+  import: 'default',
+})
+const announcedFiles = import.meta.glob('../../../data/events/*/announced.json', {
   eager: true,
   import: 'default',
 })
@@ -45,27 +56,19 @@ const resultsFiles = import.meta.glob('../../../data/events/*/results.json', {
   import: 'default',
 })
 const snapshotFiles = import.meta.glob('../../../data/events/*/snapshots/*.json', {
-  eager: true,
   import: 'default',
 })
 const alongsideFiles = import.meta.glob('../../../data/events/*/snapshots/alongside/*/*.json', {
-  eager: true,
   import: 'default',
 })
 const benchmarkFiles = import.meta.glob('../../../data/events/*/benchmarks.json', {
-  eager: true,
   import: 'default',
 })
 const bookmakerFiles = import.meta.glob('../../../data/events/*/bookmaker-odds.json', {
-  eager: true,
   import: 'default',
 })
-const slipsFiles = import.meta.glob('../../../data/events/*/slips.json', {
-  eager: true,
-  import: 'default',
-})
+const slipsFiles = import.meta.glob('../../../data/events/*/slips.json', { import: 'default' })
 const gapPartsFiles = import.meta.glob('../../../data/events/*/gap-parts.json', {
-  eager: true,
   import: 'default',
 })
 const drawFiles = import.meta.glob('../../../data/events/*/draw.json', {
@@ -171,44 +174,96 @@ export interface EventData {
 }
 
 const eventDir = (path: string) => path.split('/').at(-2) ?? ''
+/** The event folder of a snapshot (`<event>/snapshots/x.json`) or alongside snapshot. */
+const snapshotEvent = (path: string) => path.split('/').at(path.includes('/alongside/') ? -5 : -3)
+const fileOf = <T>(files: Record<string, T>, id: string) =>
+  Object.entries(files).find(([p]) => eventDir(p) === id)?.[1]
 
-export const events: EventData[] = Object.entries(configs).map(([path, raw]) => {
+/** The light part of a full event: bundled for every event. */
+const fullEvents = Object.entries(configs).map(([path, raw]) => {
   const id = eventDir(path)
-  const find = (files: Record<string, unknown>) =>
-    Object.entries(files).find(([p]) => eventDir(p) === id)?.[1]
-  const benchmarks = find(benchmarkFiles)
-  const bookmakerOdds = find(bookmakerFiles)
-  const draw = find(drawFiles)
-  const slips = find(slipsFiles)
-  const gapParts = find(gapPartsFiles)
-  const realOdds = localOddsByEvent[id]
   return {
     config: EventConfig.parse(raw),
-    teams: EventTeams.parse(find(teamsFiles)),
-    results: EventResults.parse(find(resultsFiles)),
-    snapshots: Object.entries(snapshotFiles)
-      .filter(([p]) => p.split('/').at(-3) === id)
-      .map(([, value]) => Snapshot.parse(value)),
-    alongsideSnapshots: Object.entries(alongsideFiles)
-      .filter(([p]) => p.split('/').at(-5) === id)
-      .map(([, value]) => Snapshot.parse(value)),
-    benchmarks: benchmarks ? Benchmarks.parse(benchmarks).entries : [],
-    bookmakerOdds: bookmakerOdds ? BookmakerOdds.parse(bookmakerOdds).entries : [],
-    draw: draw ? EventDraw.parse(draw).rounds : [],
-    slips: slips ? EventSlips.parse(slips).batches : [],
-    gapParts: gapParts ? EventGapParts.parse(gapParts).entries : [],
-    realOdds: realOdds ? LocalMarketOdds.parse(realOdds).entries : [],
+    teams: EventTeams.parse(fileOf(teamsFiles, id)),
+    results: EventResults.parse(fileOf(resultsFiles, id)),
+    draw: (() => {
+      const draw = fileOf(drawFiles, id)
+      return draw ? EventDraw.parse(draw).rounds : []
+    })(),
+    realOdds: (() => {
+      const realOdds = localOddsByEvent[id]
+      return realOdds ? LocalMarketOdds.parse(realOdds).entries : []
+    })(),
   }
 })
+const announcedEvents = Object.values(announcedFiles).map((raw) => AnnouncedEvent.parse(raw))
 
-/** The event shown by default: the latest one by first stage date. */
-export const currentEvent: EventData = (() => {
-  const sorted = [...events].sort((a, b) =>
-    (b.config.stages[0]?.start ?? '').localeCompare(a.config.stages[0]?.start ?? ''),
-  )
-  const first = sorted[0]
-  if (!first) throw new Error('No events in data/events')
-  return first
+const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+
+/** Every event we follow, full and announced, newest start first. */
+export const eventSummaries: EventSummary[] = [
+  ...fullEvents.map((event) => fullSummary(event, dateInZone(new Date(), event.config.timezone))),
+  // Without a time zone in the file, the visitor's own date (a day off at most).
+  ...announcedEvents.map((event) => announcedSummary(event, dateInZone(new Date(), visitorZone))),
+].sort((a, b) => b.start.localeCompare(a.start))
+
+/** Announced events by id: their teams, stages and qualifiers for the upcoming-event page. */
+export const announced: ReadonlyMap<string, AnnouncedEvent> = new Map(
+  announcedEvents.map((event) => [event.id, event]),
+)
+
+const loaded = new Map<string, Promise<EventData>>()
+
+/** A full event with its heavy files, fetched once when the event is first opened. */
+export function loadEvent(id: string): Promise<EventData> {
+  const cached = loaded.get(id)
+  if (cached) return cached
+  const promise = buildEvent(id)
+  loaded.set(id, promise)
+  return promise
+}
+
+async function buildEvent(id: string): Promise<EventData> {
+  const light = fullEvents.find((event) => event.config.id === id)
+  if (!light) throw new Error(`No full event "${id}" in data/events`)
+  const load = async (files: Record<string, () => Promise<unknown>>) => {
+    const loader = fileOf(files, id)
+    return loader ? loader() : undefined
+  }
+  const loadAll = (files: Record<string, () => Promise<unknown>>) =>
+    Promise.all(
+      Object.entries(files)
+        .filter(([p]) => snapshotEvent(p) === id)
+        .map(([, loader]) => loader()),
+    )
+  const [snapshots, alongside, benchmarks, bookmakerOdds, slips, gapParts] = await Promise.all([
+    loadAll(snapshotFiles),
+    loadAll(alongsideFiles),
+    load(benchmarkFiles),
+    load(bookmakerFiles),
+    load(slipsFiles),
+    load(gapPartsFiles),
+  ])
+  return {
+    ...light,
+    snapshots: snapshots.map((raw) => Snapshot.parse(raw)),
+    alongsideSnapshots: alongside.map((raw) => Snapshot.parse(raw)),
+    benchmarks: benchmarks ? Benchmarks.parse(benchmarks).entries : [],
+    bookmakerOdds: bookmakerOdds ? BookmakerOdds.parse(bookmakerOdds).entries : [],
+    slips: slips ? EventSlips.parse(slips).batches : [],
+    gapParts: gapParts ? EventGapParts.parse(gapParts).entries : [],
+  }
+}
+
+/**
+ * The event today's pages show: the live one, else the latest full event by start. Loaded before
+ * the site renders (top-level await) until the event routes (phase 3) load each event on its own.
+ */
+export const currentEvent: EventData = await (() => {
+  const full = eventSummaries.filter((event) => event.kind === 'full')
+  const pick = full.find((event) => event.status === 'live') ?? full[0]
+  if (!pick) throw new Error('No events in data/events')
+  return loadEvent(pick.id)
 })()
 
 export function teamName(event: EventData, teamId: string): string {

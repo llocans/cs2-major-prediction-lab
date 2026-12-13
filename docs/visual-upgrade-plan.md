@@ -204,6 +204,12 @@ Hash routes stay (any static host, no rewrites).
 - **Art in the repo.** Finished banners go to `site/public/art/<event-id>.webp` (about 1920x640,
   compressed), with the prompt, seed and model kept in `docs/art.md`. The generator itself stays
   on the Mac.
+- **Built in phase 2 (2026-12-13).** `data/schemas/event-details.ts` (details, look,
+  `AnnouncedEvent`), `engine/event-status.ts`, `site/src/lib/event-summary.ts` (`eventSummaries`),
+  `loadEvent` in `site/src/lib/data.ts`, `scripts/art-webp.ts`. Until phase 3 routes each event,
+  `currentEvent` is loaded before the site renders (a top-level await). A config written on main
+  before the switch (the `new-event` skill) needs the new fields when main is merged into
+  `feat/a2-site`; `npm run validate` says which.
 
 ## Build phases
 

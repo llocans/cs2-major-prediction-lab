@@ -147,8 +147,9 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
 4. **After Dec 13: build it** from the handoff on one long-running branch, `feat/a2-site`
    (started 2026-12-13): each phase is a PR into that branch, main is merged into it regularly,
    the branch preview on port 5174 shows it, and main gets one merge at the switch, when the user
-   decides. Done there: phase 0 (`docs/core/design.md` for A2) and phase 1 (tokens, self-hosted
-   fonts, grain), both 2026-12-13. Next: data, routes, shell and nav, the home page, then each
+   decides. Done there (all 2026-12-13): phase 0 (`docs/core/design.md` for A2), phase 1
+   (tokens, self-hosted fonts, grain) and phase 2 (event details, announced events, status from
+   dates, per-event loading, banner art). Next: routes, shell and nav, the home page, then each
    page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
 
 Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the

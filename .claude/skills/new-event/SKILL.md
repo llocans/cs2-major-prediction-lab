@@ -29,6 +29,16 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only;
    take the id from its "next 7 days" list, OddsPapi can re-list an event under a new id),
    and `pickem` only with a source.
+   Also the site's details (`data/schemas/event-details.ts`): `location`, `tier` and
+   `prizePoolUsd` from the Liquipedia infobox (`city`, `country`, `venue`, `liquipediatier`,
+   `publishertier`, `prizepoolusd`) with `detailsSource`, and `look`: a colour not used by another
+   event and never the live red, a short `mark` ("BLAST Malta"), and a `banner` once its art is made
+   (`docs/art.md`, `node scripts/art-webp.ts`); without one the site draws a plain banner.
+   An event announced before its field and stages are known starts as `announced.json` instead
+   (schema `AnnouncedEvent`: dates, location, tier, prize pool if announced, team count, format
+   summary, map pool if known, known teams with how they qualified, qualifier slots, sources). It
+   shows on the site as upcoming; grow it into `config.json` here and delete `announced.json`
+   (`npm run validate` refuses a folder with both).
 3. Create `data/events/<id>/teams.json`: participants with `entryStage`, `stageSeed` and `vrsPoints`
    from the Liquipedia stage pages and Valve's VRS. New teams also go into `data/teams/registry.json`
    (id, names, `vrsName`, `liquipedia`).
