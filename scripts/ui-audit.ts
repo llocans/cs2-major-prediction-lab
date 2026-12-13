@@ -1,9 +1,9 @@
 /**
  * Measured UI checks on the built site, in a real browser (Playwright, Chromium).
  *
- * Opens every page (the home page's links and each event's tabs and opened Accuracy rows, `lib/site-routes.ts`) at desktop
- * (1440x900), laptop (1024x768) and mobile (375x812) widths, in the light and dark themes, waits
- * for the simulation to finish and measures:
+ * Opens every page (the home page's links, each event's tabs and each opened Accuracy row,
+ * `lib/site-routes.ts`) at desktop (1440x900), laptop (1024x768) and mobile (375x812) widths, in the
+ * light and dark themes, waits for the simulation to finish and measures:
  *
  * Failures (exit code 1):
  *  - console errors and uncaught page errors
