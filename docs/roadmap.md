@@ -152,8 +152,9 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    dates, per-event loading, banner art), phase 3 (event URLs, redirects from old links) and
    phase 4 (header, event switcher, phone menu, footer, Not found, event banner), phase 5 (home
    page, All events) and phase 6 (event overview live, finished and backtest; upcoming-event
-   page). Next: Stage and Playoffs pages (phase 7), then each page; `npm run ui-audit` and the
-   `ui-reviewer` agent per phase.
+   page), phase 7 (Stage and Playoffs pages, what-ifs, phone brackets and team sheet; open
+   questions at the end of the plan). Next: Market odds and the Pick'Em banner (phase 8), then each
+   page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
    - Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it
      lags the Playoffs page's live simulation by the matches played since (the page dates it and
      drops teams knocked out). Running the same simulation there would match the Playoffs page;
@@ -241,7 +242,7 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   placement); the rest runs only in the end-to-end flow checks, which start a subprocess in a copy
   of the repo that the coverage report does not count. Covering more needs its file access passed
   in (a repo root other than this checkout): after the event, not while it is live code.
-- **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 520) and
+- **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 480) and
   `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix (UI: options first, then
   the `ui-review` skill); the other two only when they are next changed.
 

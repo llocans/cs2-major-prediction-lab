@@ -16,6 +16,8 @@ interface Props {
   onSelect: (teamId: string) => void
   /** Formats whose veto is assumed, not verified, in the playoff and title odds (e.g. ["bo5"]). */
   unverifiedVeto?: readonly string[]
+  /** The odds are a finished stage's locked ones (words the footnote). */
+  locked?: boolean
   /** The stage's rules, to mark teams that are through (bold) or out (grey). */
   winsToAdvance: number
   lossesToEliminate: number
@@ -45,7 +47,7 @@ const shortNames = '@min-[620px]:hidden'
 
 export function OddsTable(props: Props) {
   const { teams, selected, name, short, start, onSelect, unverifiedVeto = [] } = props
-  const { winsToAdvance, lossesToEliminate } = props
+  const { winsToAdvance, lossesToEliminate, locked = false } = props
   const sorted = [...teams].sort((a, b) => b.pAdvance - a.pAdvance || b.p30 - a.p30)
   const assumed = unverifiedVeto.length > 0
   const titleNote = assumed
@@ -54,9 +56,9 @@ export function OddsTable(props: Props) {
   return (
     <div className="@container">
       <ScrollTable>
-        <table className="w-full min-w-[540px] border-collapse text-sm">
+        <table className="w-full min-w-[540px] border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="border-b border-ink bg-paper text-left font-display text-xs uppercase tracking-wider text-ink-2">
+            <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
               <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
               <th
                 className={`px-2 py-1.5 text-right font-semibold ${numberWidth}`}
@@ -100,17 +102,19 @@ export function OddsTable(props: Props) {
               return (
                 <tr
                   key={team.teamId}
-                  className={`cursor-pointer border-b border-rule leading-5 ${selected === team.teamId ? 'bg-paper-2' : 'bg-paper hover:bg-paper-2'}`}
+                  className={`cursor-pointer leading-5 [&>td]:border-b [&>td]:border-rule ${selected === team.teamId ? 'bg-paper-2' : 'bg-paper hover:bg-paper-2'}`}
                   onClick={() => onSelect(team.teamId)}
                 >
                   <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>
                     <TeamLogo teamId={team.teamId} className="mr-2 align-middle" />
-                    <span
+                    <button
+                      type="button"
+                      aria-pressed={selected === team.teamId}
                       className={`${selected === team.teamId || status === 'advanced' ? 'font-semibold' : ''} ${out ? 'text-ink-3' : ''}`}
                     >
                       <span className={shortNames}>{short(team.teamId)}</span>
                       <span className={`hidden ${fullNames}`}>{name(team.teamId)}</span>
-                    </span>
+                    </button>
                     {team.confidence === 'low' && (
                       <span
                         className="ml-1.5 whitespace-nowrap text-xs text-ink-3"
@@ -163,7 +167,7 @@ export function OddsTable(props: Props) {
       {assumed && (
         <p className="mt-2 text-xs text-ink-3">
           * The final is {unverifiedVeto.join('/').toUpperCase()}; its ban/pick order is not
-          published yet, so title odds assume one.
+          published{locked ? ' when these odds were locked' : ' yet'}, so title odds assume one.
         </p>
       )}
     </div>

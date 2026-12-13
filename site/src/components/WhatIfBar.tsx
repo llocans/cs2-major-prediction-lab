@@ -11,7 +11,9 @@ export function WhatIfBar(props: {
   return (
     <section
       role="status"
-      className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-md border border-accent px-4 py-3"
+      // Sticks to the top, so it and "Reset" stay in view from anywhere in the bracket (on a phone
+      // the bar appears above the screen otherwise).
+      className="sticky top-2 z-30 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-md border border-accent bg-paper px-4 py-3"
     >
       <span
         className="font-display text-base font-bold uppercase tracking-wider text-accent"

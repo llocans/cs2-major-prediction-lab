@@ -17,6 +17,7 @@ import { kickoffLabel, shortDate, zoneLabel } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { playoffStart } from '../lib/playoff-start.ts'
 import { setQuery } from '../lib/router.ts'
+import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 import { stagePicks } from '../lib/verdict.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { usePlayoffSimulation, useStageSimulation } from '../sim/useSimulation.ts'
@@ -70,6 +71,7 @@ function Header(props: { stage: PlayoffStage; status?: string; finished?: boolea
 function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchParams }) {
   const { event, stage, seeds, query } = props
   const whatIf = readWhatIf(query)
+  const phone = useMediaQuery(PHONE)
   const name = (id: string) => teamName(event, id)
   const rounds = roundCount(stage)
   const real = event.results.matches.filter((m) => m.stageId === stage.id)
@@ -150,7 +152,8 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
     if (kinds.get(pairKey(m.teamA, m.teamB)) !== 'override') return []
     return [{ winner: name(m.winner), loser: name(m.winner === m.teamA ? m.teamB : m.teamA) }]
   })
-  const finalUnverified = prediction?.unverifiedVeto.includes(stage.format.final) ?? false
+  const finalUnverified =
+    !finished && (prediction?.unverifiedVeto.includes(stage.format.final) ?? false)
   // Each team's odds frozen before the first playoff match, to show how far they have moved since.
   const start = playoffStart(event.snapshots, stage.id)
   const whatIfReal = whatIfOn
@@ -202,8 +205,8 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
           {!finished && <ChanceKey label="the model's chance to win" />}
           {picks.size > 0 && (
             <span>
-              <span className="text-win">✓</span> <span className="text-loss">✗</span> its favourite
-              won or lost
+              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
+              favourite won or lost
             </span>
           )}
           {!finished && <span>click a team still to play for a what-if win</span>}
@@ -239,9 +242,16 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
                 ? [{ label: '3rd', title: 'Wins the third-place match' }]
                 : []),
             ]}
+            settled={finished}
             rows={[...prediction.teams]
+              // Then by how far each went: once played, the order is the final standings.
               .sort(
-                (a, b) => b.pTitle - a.pTitle || seeds.indexOf(a.teamId) - seeds.indexOf(b.teamId),
+                (a, b) =>
+                  b.pTitle - a.pTitle ||
+                  b.pFinal - a.pFinal ||
+                  (b.pThird ?? 0) - (a.pThird ?? 0) ||
+                  b.pSemifinal - a.pSemifinal ||
+                  seeds.indexOf(a.teamId) - seeds.indexOf(b.teamId),
               )
               .map((t) => ({
                 teamId: t.teamId,
@@ -250,9 +260,9 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
                 ...(compare?.has(t.teamId) ? { starts: chances(compare.get(t.teamId)) } : {}),
                 reason: t.reason,
               }))}
-            name={name}
+            name={phone ? (id) => teamShortName(event, id) : name}
             {...(compare ? { startLabel: whatIfOn ? 'Real odds' : 'Before the playoffs' } : {})}
-            {...(note ? { note } : {})}
+            {...(note && !finished ? { note } : {})}
           />
         ) : (
           <p className="text-sm text-ink-3">Simulating…</p>

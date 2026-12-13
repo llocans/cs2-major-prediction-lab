@@ -218,6 +218,7 @@ export function StagePage({ event, stage, query }: Props) {
         shortFromVrs={(vrsName) => shortFromVrs(event, vrsName)}
         onClose={clearSelection}
         finished={final !== undefined}
+        hint={!phone}
         {...(final && start.get(selected) ? { before: start.get(selected) } : {})}
       />
     )
@@ -249,13 +250,13 @@ export function StagePage({ event, stage, query }: Props) {
 
       <section aria-label="Swiss bracket" className="min-w-0">
         <BracketHeading running={sim.running}>
-          <ChanceKey label="the model's chance" />
-          <span>
-            <span className="text-win">✓</span> its pick won
-          </span>
-          <span>
-            <span className="text-loss">✗</span> it lost
-          </span>
+          {!final && <ChanceKey label="the model's chance to win" />}
+          {picks.size > 0 && (
+            <span>
+              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
+              favourite won or lost
+            </span>
+          )}
           {/* A finished stage has no match left to play, so no what-ifs. */}
           {!final && <span>click a team's % in a match still to play for a what-if win</span>}
         </BracketHeading>
@@ -318,6 +319,7 @@ export function StagePage({ event, stage, query }: Props) {
               unverifiedVeto={locked ? locked.unverifiedVeto : prediction?.event?.unverifiedVeto}
               winsToAdvance={stage.winsToAdvance}
               lossesToEliminate={stage.lossesToEliminate}
+              locked={locked !== undefined}
             />
           ) : (
             <p className="text-sm text-ink-3">Simulating…</p>

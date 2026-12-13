@@ -30,6 +30,8 @@ interface Props {
   shortFromVrs: (vrsName: string) => string
   /** Closes the panel (clears the selected team). */
   onClose: () => void
+  /** Say how to show another team (not in a sheet, which covers the bracket and table). */
+  hint?: boolean
   /** A finished stage: the rest of the panel is final, the rating is today's (labelled live). */
   finished?: boolean
   /** On a finished stage: the team's odds before round 1 (frozen snapshot), shown with the outcome. */
@@ -50,6 +52,7 @@ export function TeamPanel(props: Props) {
     short,
     onClose,
     finished = false,
+    hint = true,
     before,
   } = props
   const played = matches.filter((m) => m.result !== undefined)
@@ -254,9 +257,11 @@ export function TeamPanel(props: Props) {
         >
           Full team page →
         </a>
-        <p className="text-xs text-ink-3">
-          Click any team in the bracket or the table to show it here.
-        </p>
+        {hint && (
+          <p className="text-xs text-ink-3">
+            Click any team in the bracket or the table to show it here.
+          </p>
+        )}
       </div>
     </aside>
   )

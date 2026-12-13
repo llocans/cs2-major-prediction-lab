@@ -36,10 +36,10 @@ interface Props {
 }
 
 /**
- * Column width and gap. Three columns and two gaps fill the page at 1024 px (960 px) without
- * scrolling; from 1280 px they are wider, as on the canvas.
+ * Column width and gap. Three columns and two gaps fit the page at 1024 px (945 px beside a classic
+ * scrollbar) without scrolling; from 1280 px they are wider, as on the canvas.
  */
-const NARROW = { column: 288, gap: 48 }
+const NARROW = { column: 280, gap: 44 }
 const WIDE = { column: 340, gap: 60 }
 /** A card: a header naming the match, then one row per team, with a line above each. */
 const HEADER = 30

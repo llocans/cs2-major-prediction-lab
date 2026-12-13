@@ -23,10 +23,13 @@ interface Props {
   note?: string
   /** Set when rows carry `starts`: what they are, for the tooltips ("Before the playoffs"). */
   startLabel?: string
+  /** Every match is played: the values are results, not predictions. */
+  settled?: boolean
 }
 
 /** A compact odds table: team, a tag column, then probability columns (rows pre-sorted). */
-export function PlayoffOddsTable({ columns, rows, tagLabel, name, note, startLabel }: Props) {
+export function PlayoffOddsTable(props: Props) {
+  const { columns, rows, tagLabel, name, note, startLabel, settled = false } = props
   const changes = startLabel !== undefined && rows.some((row) => row.starts !== undefined)
   // The strong column's chances also as bars, on the scale of the best one.
   const strong = columns.findIndex((c) => c.strong)
@@ -34,11 +37,11 @@ export function PlayoffOddsTable({ columns, rows, tagLabel, name, note, startLab
   return (
     <div className="flex flex-col gap-2">
       <ScrollTable>
-        <table className="w-full min-w-[480px] border-collapse text-sm">
+        <table className="w-full min-w-[440px] border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="border-b border-ink bg-paper text-left font-display text-xs uppercase tracking-wider text-ink-2">
+            <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
               <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
-              <th className="px-2 py-1.5 text-right font-semibold">{tagLabel}</th>
+              <th className="px-2 py-1.5 text-right font-semibold max-sm:hidden">{tagLabel}</th>
               {columns.map((column) => (
                 <th
                   key={column.label}
@@ -55,12 +58,16 @@ export function PlayoffOddsTable({ columns, rows, tagLabel, name, note, startLab
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.teamId} className="border-b border-rule bg-paper" title={row.reason}>
+              <tr
+                key={row.teamId}
+                className="bg-paper [&>td]:border-b [&>td]:border-rule"
+                title={row.reason}
+              >
                 <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>
                   <TeamLogo teamId={row.teamId} className="mr-2 align-middle" />
                   {name(row.teamId)}
                 </td>
-                <td className="num px-2 py-1.5 text-right text-ink-2">{row.tag}</td>
+                <td className="num px-2 py-1.5 text-right text-ink-2 max-sm:hidden">{row.tag}</td>
                 {row.values.map((value, index) => {
                   const column = columns[index]
                   const start = row.starts?.[index]
@@ -75,11 +82,11 @@ export function PlayoffOddsTable({ columns, rows, tagLabel, name, note, startLab
                   return (
                     <td
                       key={column?.label ?? index}
-                      className={`num px-2 py-2 text-right whitespace-nowrap last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? 'font-semibold text-accent' : 'text-ink-2'}`}
+                      className={`num px-2 py-2 text-right whitespace-nowrap last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? `font-semibold ${settled ? 'text-ink' : 'text-accent'}` : 'text-ink-2'}`}
                     >
                       {column?.strong ? (
                         <span className="flex items-center justify-end gap-2.5">
-                          <span className="min-w-12 text-right">{number}</span>
+                          <span className="flex w-[76px] shrink-0 justify-end">{number}</span>
                           <span className="hidden h-1 flex-1 bg-rule-2 sm:block" aria-hidden="true">
                             <span
                               className="block h-1 bg-accent"
