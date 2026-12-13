@@ -150,8 +150,8 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    decides. Done there (all 2026-12-13): phase 0 (`docs/core/design.md` for A2), phase 1
    (tokens, self-hosted fonts, grain) and phase 2 (event details, announced events, status from
    dates, per-event loading, banner art), phase 3 (event URLs, redirects from old links) and
-   phase 4 (header, event switcher, phone menu, footer, Not found, event banner). Next: the home
-   page, then each page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+   phase 4 (header, event switcher, phone menu, footer, Not found, event banner) and phase 5 (home
+   page, All events). Next: the event overview and upcoming-event page, then each page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
 
 Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
 season timeline from mockup "B" is kept for later, and nothing changes on the live site during the
@@ -339,6 +339,11 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   read at a glance. Simplify after core features are settled (user, 2026-11-23). Ideas parked until
   then: per-match market % on the Track record rows (the data is already in `benchmarks.json`).
   First and second passes done 2026-11-24 (`docs/roadmap-archive.md`); the `ui-review` skill checks the rest.
+- **UI audit misses React development warnings (2026-12-13).** `npm run ui-audit` measures the
+  production build, where React stays silent about effect loops ("Maximum update depth exceeded");
+  one in the A2 event tabs (phase 4) burned CPU unseen until the dev server showed it in phase 5.
+  Idea: also load each page once in the dev server (or a development build) and fail on console
+  errors there.
 - **Visual regression screenshots.** CI could compare each page's screenshots with the last approved
   set and flag any change for a look. Needs fixed test data first (live data changes every round),
   e.g. a frozen copy of one finished event.

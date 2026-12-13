@@ -45,3 +45,9 @@ export function countdown(start: string, today: string): string {
   if (days === 1) return 'tomorrow'
   return `in ${days} days`
 }
+
+/** The event the home page leads with: the live one, else the next to start, else the latest. */
+export function heroEvent(events: readonly EventSummary[]): EventSummary | undefined {
+  const [first] = groupEvents(events)
+  return first?.events[0]
+}

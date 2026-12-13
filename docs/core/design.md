@@ -75,9 +75,10 @@ The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang
 ### Event colour
 
 Each event has one colour in its config (`look.colour`, e.g. BLAST Malta `#9b7bff`): its card's
-top line, its mark in the event switcher, its plain banner (no art yet) and its banner's bottom
+top line and the large mark on its card (`look.mark`, a short name; the full name is printed
+under it), its line in the event switcher, its plain banner (no art yet) and its banner's bottom
 line before it starts. A live banner's line is the live red, a finished one's the finished green.
-Never for data, never for text that must be read, and never the live red itself.
+Never for data, never for text that must be read on its own, and never the live red itself.
 
 ## Themes
 

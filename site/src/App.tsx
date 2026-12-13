@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
+import { HomeHero } from './components/HomeHero.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
 import {
@@ -11,9 +12,11 @@ import {
   loadEvent,
 } from './lib/data.ts'
 import { OpenEvent } from './lib/event-context.ts'
+import { heroEvent } from './lib/event-list.ts'
 import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
-import { EventsPage } from './pages/EventsPage.tsx'
+import { AllEventsPage } from './pages/AllEventsPage.tsx'
+import { HomePage } from './pages/HomePage.tsx'
 import { MarketOddsPage } from './pages/MarketOddsPage.tsx'
 import { MethodologyPage } from './pages/MethodologyPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
@@ -28,6 +31,7 @@ export function App() {
   const { route, query } = useLocation(currentEventId)
   const openEvent =
     route.page === 'event' ? eventSummaries.find((e) => e.id === route.eventId) : undefined
+  const hero = heroEvent(eventSummaries)
   // A new page starts at the top and names itself in the tab; a what-if or a selected team (the
   // query) changes neither.
   const page = JSON.stringify(route)
@@ -42,6 +46,7 @@ export function App() {
         openEventId={openEvent?.id}
         switcherEventId={openEvent?.id ?? currentEventId}
       />
+      {route.page === 'home' && hero && <HomeHero event={hero} />}
       {route.page === 'event' && openEvent && (
         <EventBanner event={openEvent} config={eventConfig(openEvent.id)} view={route.view} />
       )}
@@ -87,9 +92,9 @@ export function pageTitle(route: Route): string {
 function Page({ route, query }: { route: Route; query: URLSearchParams }) {
   switch (route.page) {
     case 'home':
-      return <EventsPage title="Events" />
+      return <HomePage />
     case 'events':
-      return <EventsPage title="All events" />
+      return <AllEventsPage query={query} />
     case 'event': {
       const summary = eventSummaries.find((e) => e.id === route.eventId)
       if (!summary) return <NotFound />

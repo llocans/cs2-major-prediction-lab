@@ -186,8 +186,8 @@ Hash routes stay (any static host, no rewrites).
   (user, 2026-12-12); they show Not found. A later version may bring them back (roadmap).
 - **Built in phase 3 (2026-12-13):** `site/src/lib/router.ts` (`parseHash`, `eventHref`, redirects;
   tests in `router.test.ts`); each event loads when its page opens (`WithEvent` in `App.tsx`),
-  so the top-level await is gone. Until their phases: home and All events show a plain event list
-  (`EventsPage`), Teams a placeholder, Accuracy and `#/track-record` today's track record page,
+  so the top-level await is gone. Until their phases: home and All events showed a plain event
+  list (replaced in phase 5), Teams a placeholder, Accuracy and `#/track-record` today's track record page,
   and the nav keeps the open event's tabs (phase 4 replaces it with the header and banner tabs;
   `scripts/ui-audit.ts` finds pages through the nav, so it needs a look then).
 - **Built in phase 4 (2026-12-13):** `SiteHeader` (switcher and phone menu, from 1024 px down),
@@ -195,6 +195,12 @@ Hash routes stay (any static host, no rewrites).
   banner colours in `theme.css` (`banner-*`, the same in both themes). The UI audit and the README
   screenshots find pages through `scripts/lib/site-routes.ts` (home links, then each event's tabs,
   plus a Not found address).
+- **Built in phase 5 (2026-12-13):** `HomeHero` (the live event, else the next to start, else the
+  latest finished with its champion), `HomePage`, `AllEventsPage` (`?show=` filter), shared
+  `EventCards`. Their numbers come from `virtual:event-highlights` (`vite.config.ts` runs
+  `site/src/lib/event-highlights.ts` on each event's snapshots at build time: favourites won per
+  stage, and the latest snapshot's title odds and matches still to play), so neither page loads
+  snapshots.
 
 ## Data and config
 

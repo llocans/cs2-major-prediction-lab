@@ -177,6 +177,12 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
+/* One keyboard focus ring everywhere: the accent, a little off the element. */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Grain over event images (design.md, "Images"): grey pixel noise at low opacity, as on the canvas.
    An SVG filter instead of an image file, so it costs no download. */
 /* The dark layer over an event image: darkest behind the text on the left. */
@@ -193,6 +199,16 @@ html {
     background: linear-gradient(180deg, rgb(14 15 18 / 0.7) 0%, rgb(14 15 18 / 0.88) 100%);
   }
 }
+/* The dark layer over an event card's image band: darkest at the bottom, behind the mark. */
+.card-layer {
+  background: linear-gradient(
+    0deg,
+    rgb(14 15 18 / 0.9) 0%,
+    rgb(14 15 18 / 0.5) 55%,
+    rgb(14 15 18 / 0.3) 100%
+  );
+}
+
 /* The fade at the right end of a row that scrolls sideways (the event tabs on a phone). */
 .scroll-fade-right {
   background: linear-gradient(90deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));

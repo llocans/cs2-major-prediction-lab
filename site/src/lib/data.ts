@@ -5,6 +5,7 @@
  * event is opened (`loadEvent`).
  */
 
+import highlightsList from 'virtual:event-highlights'
 import localOddsByEvent from 'virtual:local-market-odds'
 import modifiersJson from '../../../data/model/modifiers.json'
 import paramsJson from '../../../data/model/params.json'
@@ -35,6 +36,7 @@ import { SyncStatus } from '../../../data/schemas/sync.ts'
 import registryJson from '../../../data/teams/registry.json'
 import { dateInZone } from '../../../engine/event-status.ts'
 import { DEFAULT_RATING_SET, ratingSetOf, stageVersions } from '../../../engine/model-version.ts'
+import type { EventHighlights } from './event-highlights.ts'
 import { announcedSummary, type EventSummary, fullSummary } from './event-summary.ts'
 
 export type { EventSummary } from './event-summary.ts'
@@ -272,7 +274,19 @@ export function eventConfig(id: string): EventConfig | undefined {
   return fullEvents.find((event) => event.config.id === id)?.config
 }
 
-export function teamName(event: EventData, teamId: string): string {
+/** Per full event: the model's record and its latest snapshot's outlook, worked out at build time. */
+export const highlights: ReadonlyMap<string, EventHighlights> = new Map(
+  highlightsList.map((h) => [h.eventId, h]),
+)
+
+/** A full event's light files (config, teams, results), without its snapshots. */
+export function lightEvent(
+  id: string,
+): { config: EventConfig; teams: EventTeams; results: EventResults } | undefined {
+  return fullEvents.find((event) => event.config.id === id)
+}
+
+export function teamName(event: { teams: EventTeams }, teamId: string): string {
   return (
     event.teams.participants.find((p) => p.teamId === teamId)?.displayName ??
     registry.teams.find((t) => t.id === teamId)?.name ??
@@ -281,7 +295,7 @@ export function teamName(event: EventData, teamId: string): string {
 }
 
 /** Short name for tight spots and running text (e.g. "NIP"): the event's own, else Liquipedia's. */
-export function teamShortName(event: EventData, teamId: string): string {
+export function teamShortName(event: { teams: EventTeams }, teamId: string): string {
   const participant = event.teams.participants.find((p) => p.teamId === teamId)
   return (
     participant?.shortName ??

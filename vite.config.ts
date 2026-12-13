@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { Benchmarks, EventConfig, EventResults, Snapshot } from './data/schemas/index.ts'
+import { eventHighlights } from './site/src/lib/event-highlights.ts'
 
 /**
  * `virtual:engine-version`: a hash of the engine's source. The site's simulation cache keys on it, so
@@ -92,11 +94,65 @@ function localMarketOdds(): Plugin {
   }
 }
 
+/**
+ * `virtual:event-highlights`: per full event, how the model did and what its latest snapshot said
+ * (`site/src/lib/event-highlights.ts`), worked out here from the snapshots so the home page and All
+ * events never load them. Rebuilt in the dev server when an event's files change.
+ */
+function eventHighlightsModule(): Plugin {
+  const id = 'virtual:event-highlights'
+  const resolved = `\0${id}`
+  const root = fileURLToPath(new URL('./data/events', import.meta.url))
+  return {
+    name: 'event-highlights',
+    resolveId: (source) => (source === id ? resolved : undefined),
+    load(moduleId) {
+      if (moduleId !== resolved) return undefined
+      const read = (file: string) => {
+        this.addWatchFile(file)
+        return JSON.parse(readFileSync(file, 'utf8')) as unknown
+      }
+      const all = readdirSync(root).flatMap((event) => {
+        const dir = join(root, event)
+        if (!existsSync(join(dir, 'config.json'))) return []
+        const snapshotDir = join(dir, 'snapshots')
+        const snapshots = existsSync(snapshotDir)
+          ? readdirSync(snapshotDir)
+              .filter((file) => file.endsWith('.json'))
+              .map((file) => Snapshot.parse(read(join(snapshotDir, file))))
+          : []
+        const benchmarks = join(dir, 'benchmarks.json')
+        return [
+          eventHighlights({
+            config: EventConfig.parse(read(join(dir, 'config.json'))),
+            results: EventResults.parse(read(join(dir, 'results.json'))),
+            snapshots,
+            benchmarks: existsSync(benchmarks) ? Benchmarks.parse(read(benchmarks)).entries : [],
+          }),
+        ]
+      })
+      return `export default ${JSON.stringify(all)}`
+    },
+    handleHotUpdate({ file, server }) {
+      if (!file.startsWith(root)) return
+      const mod = server.moduleGraph.getModuleById(resolved)
+      if (mod) server.moduleGraph.invalidateModule(mod)
+    },
+  }
+}
+
 export default defineConfig({
   root: 'site',
   // Relative asset paths so the static build works from any host path.
   base: './',
-  plugins: [genericBookmakerSource(), react(), tailwindcss(), engineVersion(), localMarketOdds()],
+  plugins: [
+    genericBookmakerSource(),
+    react(),
+    tailwindcss(),
+    engineVersion(),
+    localMarketOdds(),
+    eventHighlightsModule(),
+  ],
   build: { outDir: '../dist', emptyOutDir: true },
   server: { port: 5173, fs: { allow: ['..'] } },
   worker: { format: 'es' },

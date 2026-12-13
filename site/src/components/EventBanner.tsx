@@ -105,10 +105,10 @@ function EventTabs(props: { eventId: string; config: EventConfig; view: EventVie
   const measure = useCallback(() => {
     const box = row.current
     if (!box) return
-    setHidden({
-      left: box.scrollLeft > 1,
-      right: box.scrollLeft + box.clientWidth < box.scrollWidth - 1,
-    })
+    const left = box.scrollLeft > 1
+    const right = box.scrollLeft + box.clientWidth < box.scrollWidth - 1
+    // Only a real change re-renders; measure() runs after every render.
+    setHidden((now) => (now.left === left && now.right === right ? now : { left, right }))
   }, [])
   // On a phone the tabs scroll sideways: keep the open one in view.
   useEffect(() => {

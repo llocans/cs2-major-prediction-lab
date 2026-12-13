@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countdown, dateRange, groupEvents } from './event-list.ts'
+import { countdown, dateRange, groupEvents, heroEvent } from './event-list.ts'
 import type { EventSummary } from './event-summary.ts'
 
 const event = (id: string, status: EventSummary['status'], start: string): EventSummary => ({
@@ -29,6 +29,19 @@ describe('groupEvents', () => {
       ['Upcoming', ['soon', 'later']],
       ['Finished', ['newer', 'old']],
     ])
+  })
+})
+
+describe('heroEvent', () => {
+  it('leads with the live event, else the next to start, else the latest finished', () => {
+    const live = event('live', 'live', '2026-12-01')
+    const soon = event('soon', 'upcoming', '2027-01-14')
+    const later = event('later', 'upcoming', '2027-03-01')
+    const done = event('done', 'finished', '2026-11-24')
+    expect(heroEvent([done, later, live, soon])?.id).toBe('live')
+    expect(heroEvent([done, later, soon])?.id).toBe('soon')
+    expect(heroEvent([done])?.id).toBe('done')
+    expect(heroEvent([])).toBeUndefined()
   })
 })
 
