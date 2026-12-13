@@ -3,7 +3,8 @@
 The build plan for the multi-event site in the "A2" look. Written 2026-12-11 from four batches of
 mockups the user confirmed on a private design canvas (the user has the link; it is not in this
 public repo). A fresh chat builds from this file, one phase and one PR at a time, starting after
-the PGL Major final (Dec 13). Nothing here changes the live site before then.
+the PGL Major final (Dec 13), on the `feat/a2-site` branch (see "Build phases"). Nothing here
+changes the live site until the user switches it over.
 
 Where the decisions came from: `docs/roadmap.md`, "Next up: visual upgrade" (batches 1-4, in
 detail). This file is the short version to build from; when the two disagree, ask the user.
@@ -206,8 +207,20 @@ Hash routes stay (any static host, no rewrites).
 
 ## Build phases
 
-One PR per phase, in this order. Each starts from `main`, keeps every page working, and is shown
-to the user on the branch preview (port 5174) before it merges.
+A2 is built on one long-running branch, so the user can click through the real new site before it
+goes live (user, 2026-12-13):
+
+- **The branch.** `feat/a2-site`, cut from `origin/main` after the Major final.
+- **One PR per phase, into `feat/a2-site`,** never into main, in the order below. Each starts from
+  `feat/a2-site`, keeps every page working, and is shown to the user on the branch preview before
+  it merges there.
+- **Main flows in.** Merge `origin/main` into `feat/a2-site` regularly (at least before each phase
+  starts), so the poller's data commits and other fixes keep reaching the branch.
+- **Branch preview.** The worktree `../cs2-preview` stays checked out on `feat/a2-site`; the
+  `branch-preview` launch config serves it on port 5174 (CLAUDE.md, "Commands"). Pull it after
+  each phase merges.
+- **The switch.** Main gets one merge of `feat/a2-site`, when the user decides; until then the
+  live site keeps today's look.
 
 0. **Design rules** (`core/*` branch): rewrite `docs/core/design.md` for A2 (the look above,
    status colours, event colours, images, phone rules), dark and light tokens as confirmed on the
