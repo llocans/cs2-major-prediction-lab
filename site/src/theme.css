@@ -31,6 +31,16 @@
   --color-win-soft: var(--win-soft);
   --color-loss-soft: var(--loss-soft);
   --color-transparent: transparent;
+  /* Event banners stay dark in both themes (design.md, "Themes"): fixed values, not per theme. */
+  --color-banner: #131012;
+  --color-banner-ink: #ecebe6;
+  --color-banner-ink-2: #c9cbd0;
+  --color-banner-ink-3: #b4b7bd;
+  --color-banner-rule: #6b6f77;
+  --color-banner-accent: #ff7a3d;
+  --color-banner-live: #e5484d;
+  --color-banner-finished: #5fbf8a;
+  --color-banner-on-status: #131012;
 
   --font-*: initial;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -169,6 +179,36 @@ html {
 
 /* Grain over event images (design.md, "Images"): grey pixel noise at low opacity, as on the canvas.
    An SVG filter instead of an image file, so it costs no download. */
+/* The dark layer over an event image: darkest behind the text on the left. */
+.banner-layer {
+  background: linear-gradient(
+    90deg,
+    rgb(14 15 18 / 0.94) 0%,
+    rgb(14 15 18 / 0.74) 55%,
+    rgb(14 15 18 / 0.84) 100%
+  );
+}
+@media (max-width: 767px) {
+  .banner-layer {
+    background: linear-gradient(180deg, rgb(14 15 18 / 0.7) 0%, rgb(14 15 18 / 0.88) 100%);
+  }
+}
+/* The fade at the right end of a row that scrolls sideways (the event tabs on a phone). */
+.scroll-fade-right {
+  background: linear-gradient(90deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));
+  pointer-events: none;
+}
+.scroll-fade-left {
+  background: linear-gradient(270deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));
+  pointer-events: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
   background-size: 256px 256px;

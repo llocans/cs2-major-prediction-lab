@@ -55,13 +55,13 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="ml-auto self-center rounded-sm p-1 text-ink-2 hover:bg-paper-2 hover:text-ink"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink-2 hover:text-ink"
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
       <svg
-        width="16"
-        height="16"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

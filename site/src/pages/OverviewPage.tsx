@@ -1,4 +1,4 @@
-import { Page, PageHeader } from '../components/Page.tsx'
+import { Page } from '../components/Page.tsx'
 import type { EventData } from '../lib/data.ts'
 import { shortDate } from '../lib/format.ts'
 import { eventHref } from '../lib/router.ts'
@@ -7,7 +7,6 @@ export function OverviewPage({ event }: { event: EventData }) {
   const { config } = event
   return (
     <Page>
-      <PageHeader kicker={config.organizer} title={config.name} />
       <ol className="divide-y divide-rule border-y border-rule">
         {config.stages.map((stage) => {
           const href = eventHref(
