@@ -74,11 +74,11 @@ export function TeamPanel(props: Props) {
       className="flex flex-col gap-6 max-lg:mx-auto max-lg:w-full max-lg:max-w-[340px] md:max-lg:grid md:max-lg:max-w-[744px] md:max-lg:grid-cols-[minmax(0,340px)_minmax(0,340px)] md:max-lg:items-start md:max-lg:gap-x-16"
       aria-label={`${name} details`}
     >
-      <header className="relative border-b border-ink pb-3 pr-10 md:max-lg:col-span-2">
+      <header className="relative border-b border-ink pb-3 pr-13 md:max-lg:col-span-2">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-0 right-0 flex size-9 items-center justify-center rounded-sm text-lg leading-none text-ink-3 hover:bg-paper-2 hover:text-ink"
+          className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-md border border-rule-2 text-base leading-none text-ink-3 hover:text-ink"
           aria-label={`Close ${name} details`}
           title="Close"
         >
@@ -245,6 +245,19 @@ export function TeamPanel(props: Props) {
           </ol>
         </Section>
       )}
+
+      <div className="md:max-lg:col-span-2">
+        <a
+          href={`#/teams/${teamId}`}
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-2 hover:underline"
+          data-keep-accent
+        >
+          Full team page →
+        </a>
+        <p className="text-xs text-ink-3">
+          Click any team in the bracket or the table to show it here.
+        </p>
+      </div>
     </aside>
   )
 }

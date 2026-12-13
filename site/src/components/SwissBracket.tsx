@@ -1,7 +1,8 @@
-import { type ReactNode, useId } from 'react'
+import { type ReactNode, useId, useState } from 'react'
 import type { MatchFormat } from '../../../data/schemas/common.ts'
 import type { BracketMatch, BracketRound } from '../../../engine/swiss/bracket.ts'
 import { pct } from '../lib/format.ts'
+import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 import type { Pick } from '../lib/verdict.ts'
 import {
   bracketSize,
@@ -13,6 +14,7 @@ import {
   type Slot,
 } from './bracket-layout.ts'
 import { PickMark } from './PickMark.tsx'
+import { RoundButtons } from './RoundButtons.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 interface Props {
@@ -45,11 +47,55 @@ const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
 export function SwissBracket(props: Props) {
   const { rounds, pending, scores, picks, selected, name, short, market, onPick, onSelect } = props
   const slots = bracketSlots(16, rounds.length, props.winsToAdvance, props.lossesToEliminate)
-  const { width, height } = bracketSize(slots)
   const finals = finalRecords(rounds, props.winsToAdvance, props.lossesToEliminate)
+  const phone = useMediaQuery(PHONE)
 
+  const row = (match: BracketMatch) => (
+    <MatchRow
+      key={pairKey(match.teamA, match.teamB)}
+      match={match}
+      pA={pending.get(pairKey(match.teamA, match.teamB))}
+      score={scores.get(`${match.round}|${pairKey(match.teamA, match.teamB)}`)}
+      pick={picks.get(`${match.round}|${pairKey(match.teamA, match.teamB)}`)}
+      selected={selected}
+      name={name}
+      short={short}
+      market={market}
+      onPick={onPick}
+      onSelect={onSelect}
+    />
+  )
+  const box = (slot: Slot, placed: boolean, footer?: ReactNode) =>
+    slot.kind === 'result' ? (
+      <ResultBox
+        key={`${slot.round}-${slot.outcome}`}
+        slot={slot}
+        placed={placed}
+        finals={finals}
+        selected={selected}
+        name={name}
+        short={short}
+        onSelect={onSelect}
+      />
+    ) : (
+      <Group
+        key={`${slot.round}-${slot.wins}-${slot.losses}`}
+        slot={slot}
+        placed={placed}
+        rounds={rounds}
+        format={props.formatFor(slot.wins, slot.losses)}
+        lossesToEliminate={props.lossesToEliminate}
+        winsToAdvance={props.winsToAdvance}
+        render={row}
+        footer={footer}
+      />
+    )
+
+  if (phone) return <OneRound rounds={rounds} slots={slots} box={box} />
+
+  const { width, height } = bracketSize(slots)
   return (
-    <section className="overflow-x-auto pb-2" aria-label="Swiss bracket" data-scrolls>
+    <div className="overflow-x-auto pb-2" data-scrolls>
       <div className="relative" style={{ width, height }}>
         <Connectors slots={slots} rounds={rounds} />
         {rounds.map((round) => (
@@ -61,45 +107,69 @@ export function SwissBracket(props: Props) {
             Round {round.round}
           </div>
         ))}
-        {slots.map((slot) =>
-          slot.kind === 'result' ? (
-            <ResultBox
-              key={`${slot.round}-${slot.outcome}`}
-              slot={slot}
-              finals={finals}
-              selected={selected}
-              name={name}
-              short={short}
-              onSelect={onSelect}
-            />
-          ) : (
-            <Group
-              key={`${slot.round}-${slot.wins}-${slot.losses}`}
-              slot={slot}
-              rounds={rounds}
-              format={props.formatFor(slot.wins, slot.losses)}
-              lossesToEliminate={props.lossesToEliminate}
-              winsToAdvance={props.winsToAdvance}
-              render={(match) => (
-                <MatchRow
-                  key={pairKey(match.teamA, match.teamB)}
-                  match={match}
-                  pA={pending.get(pairKey(match.teamA, match.teamB))}
-                  score={scores.get(`${match.round}|${pairKey(match.teamA, match.teamB)}`)}
-                  pick={picks.get(`${match.round}|${pairKey(match.teamA, match.teamB)}`)}
-                  selected={selected}
-                  name={name}
-                  short={short}
-                  market={market}
-                  onPick={onPick}
-                  onSelect={onSelect}
-                />
-              )}
-            />
-          ),
-        )}
+        {slots.map((slot) => box(slot, true))}
       </div>
-    </section>
+    </div>
+  )
+}
+
+/**
+ * Phone (canvas `PhStage`): one round at a time, its groups under each other, each saying where its
+ * winners and losers go. Opens on the latest round with matches.
+ */
+function OneRound(props: {
+  rounds: BracketRound[]
+  slots: Slot[]
+  box: (slot: Slot, placed: boolean, footer?: ReactNode) => ReactNode
+}) {
+  const { rounds, slots, box } = props
+  const [picked, setPicked] = useState<number>()
+  const latest = rounds.filter((r) => r.groups.some((g) => g.matches.length > 0)).at(-1)?.round ?? 1
+  const round = picked ?? latest
+  const goesTo = (from: GroupSlot, win: boolean) => {
+    const to = target(slots, from, from.wins + (win ? 1 : 0), from.losses + (win ? 0 : 1))
+    if (!to) return ''
+    return to.kind === 'group' ? `${to.wins}-${to.losses}` : to.outcome
+  }
+  return (
+    <div>
+      <RoundButtons
+        rounds={rounds.map((r) => ({
+          round: r.round,
+          text: String(r.round),
+          label: `Round ${r.round}`,
+        }))}
+        selected={round}
+        onSelect={setPicked}
+      />
+      <div className="flex flex-col gap-3">
+        {slots
+          .filter((slot) => slot.round === round)
+          .sort((a, b) => a.y - b.y)
+          .map((slot) =>
+            box(
+              slot,
+              false,
+              slot.kind === 'group' ? (
+                <p className="flex flex-wrap gap-x-4 px-3 pb-2 text-xs text-ink-3">
+                  <span>
+                    <span className="text-win" aria-hidden="true">
+                      ↗{' '}
+                    </span>
+                    winners to {goesTo(slot, true)}
+                  </span>
+                  <span>
+                    <span className="text-loss" aria-hidden="true">
+                      ↘{' '}
+                    </span>
+                    losers to {goesTo(slot, false)}
+                  </span>
+                </p>
+              ) : undefined,
+            ),
+          )}
+      </div>
+    </div>
   )
 }
 
@@ -110,8 +180,11 @@ function Group(props: {
   winsToAdvance: number
   lossesToEliminate: number
   render: (match: BracketMatch) => ReactNode
+  /** At its place in the drawn bracket; else one of a phone's stacked boxes. */
+  placed: boolean
+  footer?: ReactNode
 }) {
-  const { slot, rounds, format, winsToAdvance, lossesToEliminate, render } = props
+  const { slot, rounds, format, winsToAdvance, lossesToEliminate, render, placed, footer } = props
   const record = `${slot.wins}-${slot.losses}`
   const group = rounds.find((r) => r.round === slot.round)?.groups.find((g) => g.record === record)
   const forPlayoffs = slot.wins === winsToAdvance - 1
@@ -126,8 +199,12 @@ function Group(props: {
           : ''
   return (
     <section
-      className="absolute flex flex-col rounded-md border border-rule bg-paper-2"
-      style={{ left: slot.x, top: slot.y, width: LAYOUT.columnWidth, height: slot.height }}
+      className={`flex flex-col rounded-md border border-rule bg-paper-2 ${group ? '' : 'border-dashed'} ${placed ? 'absolute' : ''}`}
+      style={
+        placed
+          ? { left: slot.x, top: slot.y, width: LAYOUT.columnWidth, height: slot.height }
+          : undefined
+      }
       aria-label={`${record} group`}
     >
       <header
@@ -141,27 +218,20 @@ function Group(props: {
         </span>
       </header>
       <div className="flex flex-col" style={{ gap: LAYOUT.matchGap, padding: LAYOUT.panelPadding }}>
-        {group
-          ? group.matches.map(render)
-          : Array.from({ length: slot.size / 2 }, (_, i) => (
-              <div
-                // biome-ignore lint/suspicious/noArrayIndexKey: placeholders have no identity.
-                key={i}
-                className="grid rounded-sm border border-rule bg-paper"
-                style={{ height: LAYOUT.matchHeight, gridTemplateRows: '1fr 1fr' }}
-                aria-hidden="true"
-              >
-                {[0, 1].map((row) => (
-                  <div
-                    key={row}
-                    className={`flex items-center px-2 ${row === 0 ? 'border-b border-rule' : ''}`}
-                  >
-                    <span className="h-5 w-5 rounded-full border border-rule" />
-                  </div>
-                ))}
-              </div>
-            ))}
+        {group ? (
+          group.matches.map(render)
+        ) : (
+          // Not drawn yet: how many matches, and when they will be known (canvas `EvStageLive`).
+          <p
+            className="text-xs text-ink-3"
+            style={placed ? { minHeight: slot.height - LAYOUT.headerHeight - 40 } : undefined}
+          >
+            {slot.size / 2} match{slot.size === 2 ? '' : 'es'},{' '}
+            {slot.round > 1 ? `drawn after round ${slot.round - 1}` : 'not drawn yet'}
+          </p>
+        )}
       </div>
+      {footer}
     </section>
   )
 }
@@ -308,8 +378,9 @@ function ResultBox(props: {
   name: (teamId: string) => string
   short: (teamId: string) => string
   onSelect: (teamId: string) => void
+  placed: boolean
 }) {
-  const { slot, finals, selected, name, short, onSelect } = props
+  const { slot, finals, selected, name, short, onSelect, placed } = props
   const advanced = slot.outcome === 'advanced'
   const columns = resultColumns(slot)
   const cells: Array<{ label: string; teams: Array<Final | undefined> }> =
@@ -335,10 +406,19 @@ function ResultBox(props: {
           }))
         })()
 
+  // Nobody there yet: a dashed box that says how many will land in it, and when.
+  const empty = cells.every((cell) => cell.teams.every((team) => !team))
+  const places = slot.records.reduce((sum, r) => sum + r.size, 0)
+  const after = Math.max(...slot.records.map((r) => r.wins + r.losses))
+
   return (
     <section
-      className={`absolute rounded-md border px-2 ${advanced ? 'border-win/40 bg-win-soft' : 'border-loss/40 bg-loss-soft'}`}
-      style={{ left: slot.x, top: slot.y, width: LAYOUT.columnWidth, height: slot.height }}
+      className={`rounded-md border px-2 ${advanced ? 'border-win/40 bg-win-soft' : 'border-loss/40 bg-loss-soft'} ${empty ? 'border-dashed' : ''} ${placed ? 'absolute' : 'pb-2'}`}
+      style={
+        placed
+          ? { left: slot.x, top: slot.y, width: LAYOUT.columnWidth, height: slot.height }
+          : undefined
+      }
       aria-label={advanced ? 'Advanced' : 'Eliminated'}
     >
       <div
@@ -346,8 +426,13 @@ function ResultBox(props: {
       >
         {advanced ? 'Advanced' : 'Eliminated'}
       </div>
+      {empty && (
+        <p className="py-1 text-xs text-ink-3">
+          {places} teams, after round {after}
+        </p>
+      )}
       <div
-        className="grid gap-x-1"
+        className={`grid gap-x-1 ${empty ? 'hidden' : ''}`}
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {cells.map((cell, i) => (
