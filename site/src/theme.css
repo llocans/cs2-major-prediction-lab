@@ -8,15 +8,23 @@
   --color-*: initial;
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
   --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-win: var(--win);
   --color-loss: var(--loss);
+  --color-live: var(--live);
+  --color-live-ink: var(--live-ink);
+  --color-upset: var(--live);
+  --color-loss-close: var(--loss-close);
+  --color-calib: var(--calib);
   /* Pick marks on finished matches: win/loss toned down towards ink-3, so a played bracket stays calm. */
   --color-win-muted: color-mix(in srgb, var(--win) 70%, var(--ink-3));
   --color-loss-muted: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
@@ -31,6 +39,7 @@
   --radius-*: initial;
   --radius-sm: 2px;
   --radius-md: 4px;
+  --radius-lg: 6px;
 
   --shadow-*: initial;
   --inset-shadow-*: initial;
@@ -38,56 +47,80 @@
 }
 
 :root {
-  --paper: #f5f4ef;
-  --paper-2: #ebe9e2;
+  --paper: #e7e4dc;
+  --paper-2: #f0eee8;
+  --paper-3: #dcd8ce;
   --ink: #15171b;
-  --ink-2: #474b54;
-  --ink-3: #666970;
-  --rule: #d6d3ca;
-  --accent: #b23c0b;
+  --ink-2: #2c3036;
+  --ink-3: #4b4f56;
+  --ink-4: #53575e;
+  --rule: #cdc9be;
+  --rule-2: #c3bfb3;
+  --accent: #a63808;
   --accent-ink: #ffffff;
-  --accent-soft: #f3dccf;
-  --win: #2f6b4f;
-  --loss: #9b3a2e;
-  --win-soft: #e1e9e0;
-  --loss-soft: #f0e0da;
+  --accent-soft: #dfcec0;
+  --win: #2a6248;
+  --loss: #8f3328;
+  --live: #b3262b;
+  --live-ink: #ffffff;
+  --loss-close: #b07068;
+  --calib: #2f5f8f;
+  --win-soft: #d8ddd5;
+  --loss-soft: #e4d8d1;
 }
+
+/* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md.
+   Upset squares share the live red (--color-upset). */
 
 /* Dark tokens: used when the viewer picks dark (ThemeToggle.tsx), or when the system is dark and the
    viewer has not picked a theme. Keep both blocks the same. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #121316;
-  --paper-2: #1a1c20;
-  --ink: #ebeae5;
-  --ink-2: #b2b4b9;
-  --ink-3: #80848c;
-  --rule: #2b2e34;
+  --paper: #0e0f12;
+  --paper-2: #16171b;
+  --paper-3: #1a1b20;
+  --ink: #ecebe6;
+  --ink-2: #c9cbd0;
+  --ink-3: #9a9da4;
+  --ink-4: #80848c;
+  --rule: #22252a;
+  --rule-2: #2b2e34;
   --accent: #ff7a3d;
-  --accent-ink: #121316;
-  --accent-soft: #3a2419;
-  --win: #6fbf94;
-  --loss: #e0806f;
-  --win-soft: #18271f;
-  --loss-soft: #2c1c19;
+  --accent-ink: #0e0f12;
+  --accent-soft: #372119;
+  --win: #5fbf8a;
+  --loss: #e87a6a;
+  --live: #e5484d;
+  --live-ink: #131012;
+  --loss-close: #8a4a44;
+  --calib: #5f8fbf;
+  --win-soft: #13241b;
+  --loss-soft: #2a1715;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #121316;
-    --paper-2: #1a1c20;
-    --ink: #ebeae5;
-    --ink-2: #b2b4b9;
-    --ink-3: #80848c;
-    --rule: #2b2e34;
+    --paper: #0e0f12;
+    --paper-2: #16171b;
+    --paper-3: #1a1b20;
+    --ink: #ecebe6;
+    --ink-2: #c9cbd0;
+    --ink-3: #9a9da4;
+    --ink-4: #80848c;
+    --rule: #22252a;
+    --rule-2: #2b2e34;
     --accent: #ff7a3d;
-    --accent-ink: #121316;
-    --accent-soft: #3a2419;
-    --win: #6fbf94;
-    --loss: #e0806f;
-    --win-soft: #18271f;
-    --loss-soft: #2c1c19;
+    --accent-ink: #0e0f12;
+    --accent-soft: #372119;
+    --win: #5fbf8a;
+    --loss: #e87a6a;
+    --live: #e5484d;
+    --live-ink: #131012;
+    --loss-close: #8a4a44;
+    --calib: #5f8fbf;
+    --win-soft: #13241b;
+    --loss-soft: #2a1715;
   }
 }
 
@@ -132,6 +165,14 @@ html {
 
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+/* Grain over event images (design.md, "Images"): grey pixel noise at low opacity, as on the canvas.
+   An SVG filter instead of an image file, so it costs no download. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
 }
 
 /* While a simulation runs, predicted numbers on screen are a rough estimate: they stay orange and

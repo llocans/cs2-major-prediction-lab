@@ -55,6 +55,7 @@ A test (`scripts/lib/doc-checks.test.ts`) fails when `package.json` and this tab
 | @biomejs/biome                              | Lint + format in one fast tool                      |
 | @types/node, @types/react, @types/react-dom | Type definitions                                    |
 | playwright                                  | Measured UI audit in Chromium (`npm run ui-audit`)  |
+| @fontsource/barlow-condensed, @fontsource/ibm-plex-sans | The site's two fonts, self-hosted (SIL OFL)  |
 
 Not used, on purpose: tsx (Node runs TypeScript natively), routers (a small hash router covers the
 static site), state libraries, component kits, chart libraries, databases, Docker.

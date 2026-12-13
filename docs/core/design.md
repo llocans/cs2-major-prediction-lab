@@ -39,16 +39,16 @@ Each status colour means one thing on every page.
 | Finished, win | `#5fbf8a` | `#2a6248` | finished stages and events, wins, the favourite won |
 | Loss | `#e87a6a` | `#8f3328` | losses, W/L marks, eliminated teams, a missed pick |
 | Upset | `#e5484d` | `#b3262b` | match squares only: the favourite lost |
-| Lost a close one | `#8a4a44` | measured in phase 1 | match squares only: the favourite lost a close one |
-| Calibration | `#5f8fbf` | measured in phase 1 | the calibration dots on Accuracy and Track record only |
+| Lost a close one | `#8a4a44` | `#b07068` | match squares only: the favourite lost a close one |
+| Calibration | `#5f8fbf` | `#2f5f8f` | the calibration dots on Accuracy and Track record only |
 
 - Upcoming has no colour of its own: an outlined neutral badge.
 - Upset squares share the live red, as drawn on the confirmed boards; live red never sits on a
   match square and upset red never on a badge, dot or banner line, so the place tells them apart.
 - Text on a filled live badge is the page ground (`#131012` on the dark boards).
-- A colour drawn only on the dark boards gets its light value in phase 1 the same way the others
-  did: darkened until it keeps 4.5:1 (3:1 for a mark that is not text) on the light ground and
-  panels, measured, and shown to the user on the branch preview.
+- The light close-loss red stays soft (3:1 on the ground), as quiet as the dark one and clearly
+  apart from the upset red; the light calibration blue is dark enough for text (5:1). Picked in
+  phase 1 (2026-12-13).
 - The model's pick on a finished match keeps today's muted marks: the favourite's pre-match % on
   its row, the win colour with ✓ if it won, the loss colour crossed out with ✗ if it lost, both
   mixed 70% with the muted ink so a played bracket stays calm. The colour sits only on the pick,
@@ -69,8 +69,8 @@ Each status colour means one thing on every page.
 | `ink-4` | `#80848c` | `#53575e` | muted text, "to play" outlines |
 
 The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang") and a darker
-"dim" one (user, 2026-12-11). Token names are the phase 1 proposal; `site/src/theme.css` is the
-source once it is built.
+"dim" one (user, 2026-12-11). Tokens live in `site/src/theme.css` (Tailwind classes such as
+`bg-paper-2`, `text-ink-4`, `bg-live`, `bg-upset`, `bg-loss-close`, `text-calib`).
 
 ### Event colour
 
