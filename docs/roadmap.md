@@ -150,8 +150,14 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    decides. Done there (all 2026-12-13): phase 0 (`docs/core/design.md` for A2), phase 1
    (tokens, self-hosted fonts, grain) and phase 2 (event details, announced events, status from
    dates, per-event loading, banner art), phase 3 (event URLs, redirects from old links) and
-   phase 4 (header, event switcher, phone menu, footer, Not found, event banner) and phase 5 (home
-   page, All events). Next: the event overview and upcoming-event page, then each page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+   phase 4 (header, event switcher, phone menu, footer, Not found, event banner), phase 5 (home
+   page, All events) and phase 6 (event overview live, finished and backtest; upcoming-event
+   page). Next: Stage and Playoffs pages (phase 7), then each page; `npm run ui-audit` and the
+   `ui-reviewer` agent per phase.
+   - Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it
+     lags the Playoffs page's live simulation by the matches played since (the page dates it and
+     drops teams knocked out). Running the same simulation there would match the Playoffs page;
+     worth it only if the lag bothers during the next live event.
 
 Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
 season timeline from mockup "B" is kept for later, and nothing changes on the live site during the

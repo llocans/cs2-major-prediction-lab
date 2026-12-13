@@ -13,3 +13,4 @@ dist/
 coverage/
 # The bookmaker's own decimal odds: kept on this Mac only (docs/sources.md)
 data/events/*/local/
+!site/.env.states

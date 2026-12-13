@@ -1,16 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { EventConfig } from '../../../data/schemas/index.ts'
-import { dateRange } from '../lib/event-list.ts'
+import type { AnnouncedEvent, EventConfig } from '../../../data/schemas/index.ts'
+import { dateRange, daysUntil, monthDay, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
+import { visitorToday } from './EventCards.tsx'
 
 const BADGE = {
-  live: { text: 'Live', className: 'bg-banner-live text-banner-on-status' },
-  finished: { text: 'Finished', className: 'bg-banner-finished text-banner-on-status' },
+  // Filled badges get a border of their own colour, the same height as the outlined ones.
+  live: {
+    text: 'Live',
+    className: 'border border-banner-live bg-banner-live text-banner-on-status',
+  },
+  finished: {
+    text: 'Finished',
+    className: 'border border-banner-finished bg-banner-finished text-banner-on-status',
+  },
   upcoming: { text: 'Upcoming', className: 'border border-banner-rule text-banner-ink' },
 } as const
 
-/** The event's tabs: Overview, one per Swiss stage, then the event-wide pages. */
+const badgeClass =
+  'rounded-sm px-[7px] py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em]'
+
+/**
+ * The event's tabs: Overview, one per Swiss stage, then the event-wide pages. A backtest has no
+ * Pick'Em or Market odds (no picks, no saved bookmaker odds).
+ */
 export function eventTabs(config: EventConfig): Array<{ label: string; view: EventView }> {
   return [
     { label: 'Overview', view: { tab: 'overview' } },
@@ -20,9 +34,27 @@ export function eventTabs(config: EventConfig): Array<{ label: string; view: Eve
     ...(config.stages.some((s) => s.type === 'single-elimination')
       ? [{ label: 'Playoffs', view: { tab: 'playoffs' } as EventView }]
       : []),
-    { label: "Pick'Em", view: { tab: 'pickem' } },
-    { label: 'Market odds', view: { tab: 'market' } },
+    ...(config.backtest
+      ? []
+      : [
+          { label: "Pick'Em", view: { tab: 'pickem' } as EventView },
+          { label: 'Market odds', view: { tab: 'market' } as EventView },
+        ]),
     { label: 'Accuracy', view: { tab: 'accuracy' } },
+  ]
+}
+
+/** An announced event's tabs: only Overview works; the rest open as the event fills in. */
+export function announcedTabs(event: AnnouncedEvent): string[] {
+  return [
+    'Overview',
+    ...event.stages.filter((s) => s.type === 'swiss' || s.type === 'groups').map((s) => s.name),
+    ...(event.stages.some((s) => s.type === 'single-elimination' || s.type === 'double-elimination')
+      ? ['Playoffs']
+      : []),
+    "Pick'Em",
+    'Market odds',
+    'Accuracy',
   ]
 }
 
@@ -30,21 +62,36 @@ export function eventTabs(config: EventConfig): Array<{ label: string; view: Eve
 export const sameTab = (a: EventView, b: EventView) =>
   a.tab === b.tab && (a.tab !== 'stage' || (b.tab === 'stage' && a.stageId === b.stageId))
 
+interface TabItem {
+  label: string
+  /** Absent: greyed, not open yet. */
+  href?: string
+  active: boolean
+}
+
+const tabItems = (eventId: string, config: EventConfig, view: EventView): TabItem[] =>
+  eventTabs(config).map((tab) => ({
+    label: tab.label,
+    href: eventHref(eventId, tab.view),
+    active: sameTab(tab.view, view),
+  }))
+
 /**
  * The banner on every event page (canvas `EvOverview`, `EvOverviewDone`, `EvBacktest`,
  * `PhOverview`): the event's image under a dark layer and grain (or a plain banner in the event
  * colour), its status, name and facts, and its tabs. Dark in both themes. The bottom line is red
- * while live, green once finished, the event colour before it starts.
+ * while live, green once finished. Before it starts: `UpcomingBanner`.
  */
-export function EventBanner(props: { event: EventSummary; config?: EventConfig; view: EventView }) {
-  const { event, config, view } = props
+export function EventBanner(props: {
+  event: EventSummary
+  config?: EventConfig
+  announced?: AnnouncedEvent
+  view: EventView
+}) {
+  const { event, config, announced, view } = props
+  if (event.status === 'upcoming') return <UpcomingBanner {...props} />
   const badge = BADGE[event.status]
-  const line =
-    event.status === 'live'
-      ? 'var(--color-banner-live)'
-      : event.status === 'finished'
-        ? 'var(--color-banner-finished)'
-        : event.look.colour
+  const line = event.status === 'live' ? 'var(--color-banner-live)' : 'var(--color-banner-finished)'
   const image = event.look.banner ? `art/${event.look.banner}` : undefined
   const facts = [
     event.organizer,
@@ -61,9 +108,7 @@ export function EventBanner(props: { event: EventSummary; config?: EventConfig; 
       className="relative overflow-hidden bg-banner text-banner-ink"
       style={{
         borderBottom: `2px solid ${line}`,
-        backgroundColor: image
-          ? undefined
-          : `color-mix(in srgb, ${event.look.colour} 14%, #0e0f12)`,
+        backgroundColor: image ? undefined : plainBanner(event.look.colour),
       }}
     >
       {image && (
@@ -80,25 +125,139 @@ export function EventBanner(props: { event: EventSummary; config?: EventConfig; 
       )}
       <div className="relative mx-auto max-w-[1400px] px-4 pt-5 sm:px-8 lg:pt-9">
         <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span
-            className={`rounded-sm px-[7px] py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em] ${badge.className}`}
-          >
-            {badge.text}
-          </span>
+          <span className={`${badgeClass} ${badge.className}`}>{badge.text}</span>
+          {event.backtest && (
+            <span className={`${badgeClass} border border-banner-rule text-banner-ink`}>
+              Backtest
+            </span>
+          )}
           <span className="num text-[13px] text-banner-ink-2 lg:text-sm">{facts}</span>
         </div>
         <Title className="font-display text-4xl font-bold uppercase leading-[0.95] lg:text-[56px]">
           {event.name}
         </Title>
-        {config && <EventTabs eventId={event.id} config={config} view={view} />}
-        {!config && <div className="h-5" />}
+        <Tabs config={config} announced={announced} eventId={event.id} view={view} />
       </div>
     </section>
   )
 }
 
-function EventTabs(props: { eventId: string; config: EventConfig; view: EventView }) {
-  const { eventId, config, view } = props
+function Tabs(props: {
+  eventId: string
+  config?: EventConfig
+  announced?: AnnouncedEvent
+  view: EventView
+}) {
+  const { eventId, config, announced, view } = props
+  if (config) return <TabRow items={tabItems(eventId, config, view)} />
+  if (announced) {
+    return (
+      <TabRow
+        items={announcedTabs(announced).map((label, i) => ({
+          label,
+          active: i === 0 && view.tab === 'overview',
+          ...(i === 0 && { href: eventHref(eventId, { tab: 'overview' }) }),
+        }))}
+      />
+    )
+  }
+  return <div className="h-5" />
+}
+
+/**
+ * An upcoming event's banner (canvas `UpBannerB`, `PhUpcoming`): its photo across the whole
+ * banner in its own colours (no grain), a short fade behind the text, an "Upcoming" badge and a
+ * countdown in days; the tabs on a plain strip below. The bottom line is the event colour.
+ */
+function UpcomingBanner(props: {
+  event: EventSummary
+  config?: EventConfig
+  announced?: AnnouncedEvent
+  view: EventView
+}) {
+  const { event, view } = props
+  const image = event.look.banner ? `art/${event.look.banner}` : undefined
+  const facts = [
+    event.organizer,
+    event.tier.publisher ?? event.tier.liquipedia,
+    `${event.location.city}, ${event.location.country}`,
+    dateRange(event.start, event.end),
+    event.teamCount > 0 ? `${event.teamCount} teams` : 'teams TBA',
+    ...(event.prizePoolUsd !== undefined ? [`$${event.prizePoolUsd.toLocaleString('en-US')}`] : []),
+  ].join(' · ')
+  const Title = view.tab === 'overview' ? 'h1' : 'p'
+  const days = daysUntil(event.start, visitorToday())
+  const weekday = new Date(`${event.start}T12:00:00Z`).toLocaleDateString('en-GB', {
+    weekday: 'short',
+    timeZone: 'UTC',
+  })
+  const startDay = `${weekday}, ${monthDay(event.start)}`
+  return (
+    <section
+      aria-label={event.name}
+      className="relative bg-banner text-banner-ink"
+      style={{ borderBottom: `2px solid ${event.look.colour}` }}
+    >
+      <div
+        className="relative overflow-hidden"
+        style={{
+          backgroundColor: image ? undefined : plainBanner(event.look.colour),
+        }}
+      >
+        {image && (
+          <>
+            <img
+              src={image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: event.look.bannerPosition ?? '50% 50%' }}
+            />
+            <div className="upcoming-layer absolute inset-0" />
+          </>
+        )}
+        <div
+          className={`relative mx-auto max-w-[1400px] px-4 pt-7 pb-7 sm:px-8 ${image ? 'lg:min-h-[340px] lg:pt-16' : 'lg:pt-10'}`}
+        >
+          <div className="max-w-[800px]">
+            <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className={`${badgeClass} ${BADGE.upcoming.className}`}>Upcoming</span>
+              <span className="num text-[13px] text-banner-ink-2 lg:text-sm">{facts}</span>
+            </div>
+            <Title className="font-display text-4xl font-bold uppercase leading-[0.95] lg:text-[56px]">
+              {event.name}
+            </Title>
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="text-[13px] text-banner-ink-3">Starts</span>
+              {days > 1 ? (
+                <>
+                  <span className="text-[13px] text-banner-ink-3">in</span>
+                  <span className="num font-display text-[44px] font-bold leading-none">
+                    {days}
+                  </span>
+                  <span className="font-display text-xl font-semibold uppercase text-banner-ink-3">
+                    days
+                  </span>
+                </>
+              ) : (
+                <span className="font-display text-[44px] font-bold uppercase leading-none">
+                  {days === 1 ? 'tomorrow' : 'today'}
+                </span>
+              )}
+              <span className="num text-[13px] text-banner-ink-3 sm:ml-1.5">
+                {startDay} · first match time TBA
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+        <Tabs {...props} eventId={event.id} />
+      </div>
+    </section>
+  )
+}
+
+function TabRow({ items }: { items: TabItem[] }) {
   const row = useRef<HTMLElement>(null)
   // Fades show only where tabs are hidden: on the left once scrolled, on the right until the end.
   const [hidden, setHidden] = useState({ left: false, right: false })
@@ -133,21 +292,30 @@ function EventTabs(props: { eventId: string; config: EventConfig; view: EventVie
         ref={row}
         data-scrolls
         onScroll={measure}
-        className="no-scrollbar flex gap-0.5 overflow-x-auto px-4 sm:px-0"
+        className="no-scrollbar relative flex gap-0.5 overflow-x-auto px-4 sm:px-0"
       >
-        {eventTabs(config).map((tab) => {
-          const active = sameTab(tab.view, view)
-          return (
+        {items.map((tab) =>
+          tab.href ? (
             <a
               key={tab.label}
-              href={eventHref(eventId, tab.view)}
-              aria-current={active ? 'page' : undefined}
-              className={`shrink-0 whitespace-nowrap border-b-[3px] px-3 py-3 text-sm lg:px-3.5 ${active ? 'border-banner-accent font-semibold text-banner-ink' : 'border-transparent text-banner-ink-3 hover:text-banner-ink'}`}
+              href={tab.href}
+              aria-current={tab.active ? 'page' : undefined}
+              className={`shrink-0 whitespace-nowrap border-b-[3px] px-3 py-3 text-sm lg:px-3.5 ${tab.active ? 'border-banner-accent font-semibold text-banner-ink' : 'border-transparent text-banner-ink-3 hover:text-banner-ink'}`}
             >
               {tab.label}
             </a>
-          )
-        })}
+          ) : (
+            <span
+              key={tab.label}
+              aria-disabled="true"
+              title="Opens as the event fills in"
+              className="shrink-0 cursor-default whitespace-nowrap border-b-[3px] border-transparent px-3 py-3 text-sm text-banner-ink-4 lg:px-3.5"
+            >
+              {tab.label}
+              <span className="sr-only"> (opens as the event fills in)</span>
+            </span>
+          ),
+        )}
       </nav>
       {hidden.left && (
         <div

@@ -1,5 +1,5 @@
 import { eventConfig, highlights, lightEvent, teamName } from '../lib/data.ts'
-import { countdown, dateRange } from '../lib/event-list.ts'
+import { countdown, dateRange, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { pct } from '../lib/format.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
@@ -57,9 +57,7 @@ export function HomeHero({ event }: { event: EventSummary }) {
       className="relative overflow-hidden bg-banner text-banner-ink"
       style={{
         borderBottom: `2px solid ${line}`,
-        backgroundColor: event.look.banner
-          ? undefined
-          : `color-mix(in srgb, ${event.look.colour} 14%, #0e0f12)`,
+        backgroundColor: event.look.banner ? undefined : plainBanner(event.look.colour),
       }}
     >
       {event.look.banner && (

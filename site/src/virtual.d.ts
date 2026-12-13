@@ -18,3 +18,9 @@ declare module 'virtual:event-highlights' {
   const highlights: import('./lib/event-highlights.ts').EventHighlights[]
   export default highlights
 }
+
+/** Preview states (site/src/lib/preview.ts); unset in a normal build. */
+interface ImportMetaEnv {
+  readonly VITE_PREVIEW_AS_OF?: string
+  readonly VITE_PREVIEW_FIXTURES?: string
+}

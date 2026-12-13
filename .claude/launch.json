@@ -8,6 +8,19 @@
       "port": 5173
     },
     {
+      "name": "site-states",
+      "runtimeExecutable": "/opt/homebrew/bin/node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--mode",
+        "states",
+        "--port",
+        "5175",
+        "--strictPort"
+      ],
+      "port": 5175
+    },
+    {
       "name": "branch-preview",
       "runtimeExecutable": "/opt/homebrew/bin/node",
       "runtimeArgs": [

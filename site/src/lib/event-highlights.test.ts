@@ -47,4 +47,14 @@ describe('eventHighlights (PGL Singapore 2026)', () => {
     expect(odds.length).toBeGreaterThan(0)
     expect(odds[0]?.p).toBeGreaterThanOrEqual(odds.at(-1)?.p ?? 0)
   })
+
+  it('has no title odds while the snapshot covers only its own stage (Stage 2)', () => {
+    const stage2 = eventHighlights({
+      config,
+      snapshots: snapshots.filter((s) => s.stageId === 'stage-1' || s.stageId === 'stage-2'),
+      results: { ...results, matches: results.matches.filter((m) => m.stageId === 'stage-1') },
+    })
+    expect(stage2.latest?.stageId).toBe('stage-2')
+    expect(stage2.latest?.titleOdds).toEqual([])
+  })
 })

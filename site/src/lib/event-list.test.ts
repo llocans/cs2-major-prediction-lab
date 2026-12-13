@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countdown, dateRange, groupEvents, heroEvent } from './event-list.ts'
+import { countdown, dateRange, groupEvents, heroEvent, plainBanner } from './event-list.ts'
 import type { EventSummary } from './event-summary.ts'
 
 const event = (id: string, status: EventSummary['status'], start: string): EventSummary => ({
@@ -62,5 +62,12 @@ describe('countdown', () => {
     ['2026-12-13', '2026-12-13', 'today'],
   ])('%s from %s', (start, today, expected) => {
     expect(countdown(start, today)).toBe(expected)
+  })
+})
+
+describe('plainBanner', () => {
+  it('mixes the event colour 14% into the dark ground', () => {
+    expect(plainBanner('#9b7bff')).toBe('#221e33')
+    expect(plainBanner('#0e0f12')).toBe('#0e0f12')
   })
 })

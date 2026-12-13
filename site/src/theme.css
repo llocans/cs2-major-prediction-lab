@@ -36,6 +36,7 @@
   --color-banner-ink: #ecebe6;
   --color-banner-ink-2: #c9cbd0;
   --color-banner-ink-3: #b4b7bd;
+  --color-banner-ink-4: #868a92;
   --color-banner-rule: #6b6f77;
   --color-banner-accent: #ff7a3d;
   --color-banner-live: #e5484d;
@@ -197,6 +198,18 @@ html {
 @media (max-width: 767px) {
   .banner-layer {
     background: linear-gradient(180deg, rgb(14 15 18 / 0.7) 0%, rgb(14 15 18 / 0.88) 100%);
+  }
+}
+/* An upcoming event's banner (canvas `UpBannerB`): the photo in its own colours, with a short fade in
+   the page colour only behind the text on the left and along the bottom. */
+.upcoming-layer {
+  background:
+    linear-gradient(0deg, rgb(14 15 18 / 0.85) 0, rgb(14 15 18 / 0) 90px),
+    linear-gradient(90deg, rgb(14 15 18 / 0.92) 0%, rgb(14 15 18 / 0.78) 34%, rgb(14 15 18 / 0) 62%);
+}
+@media (max-width: 767px) {
+  .upcoming-layer {
+    background: linear-gradient(180deg, rgb(14 15 18 / 0.55) 0%, rgb(14 15 18 / 0.85) 100%);
   }
 }
 /* The dark layer over an event card's image band: darkest at the bottom, behind the mark. */

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-cup-2027",
+  "name": "Fixture Cup 2027",
+  "organizer": "Fixture",
+  "start": "2027-01-14",
+  "end": "2027-01-24",
+  "timezone": "Europe/Malta",
+  "teamCount": 16,
+  "location": { "city": "Fixture City", "country": "Nowhere" },
+  "tier": { "liquipedia": "A-Tier" },
+  "look": { "colour": "#9b7bff", "mark": "Fixture Cup" },
+  "detailsSource": [
+    {
+      "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+      "retrievedAt": "2026-12-13"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Group stage",
+      "type": "groups",
+      "teams": 16,
+      "groups": 4,
+      "advance": 12,
+      "start": "2027-01-14",
+      "format": { "default": "bo3" },
+      "placements": [
+        { "places": [1], "to": "Quarterfinals" },
+        { "places": [2, 3], "to": "Round of 12" },
+        { "places": [4] }
+      ],
+      "note": "double elimination (GSL)"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 12,
+      "end": "2027-01-24",
+      "format": { "default": "bo3", "final": "bo5" }
+    }
+  ],
+  "mapPool": [
+    { "id": "ancient", "name": "Ancient" },
+    { "id": "anubis", "name": "Anubis" },
+    { "id": "cache", "name": "Cache" },
+    { "id": "dust2", "name": "Dust II" },
+    { "id": "inferno", "name": "Inferno" },
+    { "id": "mirage", "name": "Mirage" },
+    { "id": "nuke", "name": "Nuke" }
+  ],
+  "teams": [
+    { "name": "Natus Vincere", "teamId": "navi", "qualifiedVia": "Fixture invite" },
+    { "name": "FURIA", "teamId": "furia", "qualifiedVia": "Fixture invite" },
+    { "name": "Ninjas in Pyjamas", "teamId": "nip", "qualifiedVia": "Fixture invite" },
+    { "name": "HEROIC", "teamId": "heroic", "qualifiedVia": "Fixture invite" },
+    { "name": "Spirit", "teamId": "spirit", "qualifiedVia": "Fixture invite" },
+    { "name": "Fixture Team Alpha", "qualifiedVia": "Fixture invite" },
+    { "name": "Fixture Team Beta", "qualifiedVia": "Fixture invite" }
+  ],
+  "qualifiers": [
+    {
+      "name": "Fixture qualifier East",
+      "slots": 2,
+      "start": "2027-01-01",
+      "end": "2027-01-03"
+    },
+    { "name": "Fixture qualifier West", "slots": 2 }
+  ],
+  "source": [
+    {
+      "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+      "retrievedAt": "2026-12-13"
+    }
+  ]
+}
