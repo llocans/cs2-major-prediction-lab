@@ -1,56 +1,114 @@
 import { useEffect, useState } from 'react'
 
-/** Hash routes, so the static build works on any host without server rewrites. */
+/**
+ * Hash routes, so the static build works on any host without server rewrites. The route list is in
+ * docs/visual-upgrade-plan.md, "Routes": site-wide pages at the top, each event under `#/e/<id>/`.
+ */
+
+/** A page inside one event. Pick'Em and Market odds may name a stage. */
+export type EventView =
+  | { tab: 'overview' }
+  | { tab: 'stage'; stageId: string }
+  | { tab: 'playoffs' }
+  | { tab: 'pickem'; stageId?: string }
+  | { tab: 'market'; stageId?: string }
+  | { tab: 'accuracy' }
+
 export type Route =
-  | { page: 'overview' }
-  | { page: 'stage'; stageId: string }
-  | { page: 'playoffs' }
-  | { page: 'team'; teamId: string }
-  | { page: 'match'; teamA: string; teamB: string }
+  | { page: 'home' }
+  | { page: 'events' }
+  | { page: 'event'; eventId: string; view: EventView }
+  | { page: 'teams'; teamId?: string }
   | { page: 'track-record' }
-  | { page: 'odds' }
   | { page: 'methodology' }
-  | { page: 'pickem'; stageId?: string }
-  | { page: 'market'; stageId?: string }
   | { page: 'not-found' }
+  /** An old link: replaced by `to` (a hash) without a new history entry. */
+  | { page: 'redirect'; to: string }
 
 export interface Location {
   route: Route
   query: URLSearchParams
 }
 
-export function parseHash(hash: string): Location {
+/** The hash of a page inside an event, e.g. `#/e/pgl-major-singapore-2026/stage/stage-3`. */
+export function eventHref(eventId: string, view: EventView): string {
+  const base = `#/e/${eventId}`
+  switch (view.tab) {
+    case 'overview':
+      return `${base}/`
+    case 'stage':
+      return `${base}/stage/${view.stageId}`
+    case 'pickem':
+    case 'market':
+      return `${base}/${view.tab}${view.stageId ? `/${view.stageId}` : ''}`
+    case 'playoffs':
+    case 'accuracy':
+      return `${base}/${view.tab}`
+  }
+}
+
+/** The view a path inside an event names (`stage/x`, `playoffs`, …), or undefined if none. */
+function parseView(parts: string[]): EventView | undefined {
+  const [tab, id, extra] = parts
+  if (extra !== undefined) return undefined
+  if (tab === undefined) return { tab: 'overview' }
+  if (tab === 'stage') return id ? { tab: 'stage', stageId: id } : undefined
+  if (tab === 'pickem' || tab === 'market') return id ? { tab, stageId: id } : { tab }
+  if ((tab === 'playoffs' || tab === 'accuracy') && id === undefined) return { tab }
+  return undefined
+}
+
+/**
+ * Reads a hash. `currentEventId` is the event today's old event links (`#/stage/x`, `#/playoffs`,
+ * `#/pickem`, `#/market`) redirect to, so links shared before the multi-event site keep working.
+ */
+export function parseHash(hash: string, currentEventId: string): Location {
   const [path = '', search = ''] = hash.replace(/^#/, '').split('?')
   const parts = path.split('/').filter(Boolean)
   const query = new URLSearchParams(search)
-  const [head, a, b] = parts
+  const keep = search ? `?${search}` : ''
+  const [head, ...rest] = parts
   const route: Route = (() => {
-    if (!head) return { page: 'overview' }
-    if (head === 'stage' && a) return { page: 'stage', stageId: a }
-    if (head === 'team' && a) return { page: 'team', teamId: a }
-    if (head === 'match' && a && b) return { page: 'match', teamA: a, teamB: b }
-    if (head === 'pickem') return a ? { page: 'pickem', stageId: a } : { page: 'pickem' }
-    if (head === 'market') return a ? { page: 'market', stageId: a } : { page: 'market' }
-    if (
-      head === 'playoffs' ||
-      head === 'track-record' ||
-      head === 'odds' ||
-      head === 'methodology'
-    ) {
+    if (head === undefined) return { page: 'home' }
+    if (head === 'events' && rest.length === 0) return { page: 'events' }
+    if (head === 'e') {
+      const [eventId, ...inside] = rest
+      const view = eventId ? parseView(inside) : undefined
+      return eventId && view ? { page: 'event', eventId, view } : { page: 'not-found' }
+    }
+    if (head === 'teams' && rest.length <= 1) {
+      return rest[0] ? { page: 'teams', teamId: rest[0] } : { page: 'teams' }
+    }
+    if ((head === 'track-record' || head === 'methodology') && rest.length === 0) {
       return { page: head }
+    }
+    // Old routes, before the multi-event site.
+    if (head === 'team' && rest.length === 1)
+      return { page: 'redirect', to: `#/teams/${rest[0]}${keep}` }
+    if (head === 'stage' || head === 'playoffs' || head === 'pickem' || head === 'market') {
+      const view = parseView(parts)
+      if (view) return { page: 'redirect', to: `${eventHref(currentEventId, view)}${keep}` }
     }
     return { page: 'not-found' }
   })()
   return { route, query }
 }
 
-export function useLocation(): Location {
-  const [location, setLocation] = useState(() => parseHash(window.location.hash))
+/** Reads the address bar; an old link is replaced by its new address on the spot. */
+function readLocation(currentEventId: string): Location {
+  const location = parseHash(window.location.hash, currentEventId)
+  if (location.route.page !== 'redirect') return location
+  window.history.replaceState(null, '', location.route.to)
+  return parseHash(location.route.to, currentEventId)
+}
+
+export function useLocation(currentEventId: string): Location {
+  const [location, setLocation] = useState(() => readLocation(currentEventId))
   useEffect(() => {
-    const onChange = () => setLocation(parseHash(window.location.hash))
+    const onChange = () => setLocation(readLocation(currentEventId))
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
-  }, [])
+  }, [currentEventId])
   return location
 }
 

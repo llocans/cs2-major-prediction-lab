@@ -16,11 +16,11 @@ import { preview } from 'vite'
 const root = join(import.meta.dirname, '..')
 const outDir = join(root, 'docs', 'images')
 
-/** Route → file name. Stage routes come from the nav, so a new event needs no change here. */
+/** Route → file name. Event routes come from the nav, so a new event needs no change here. */
 const SHOTS: Array<{ route: string | ((nav: string[]) => string | undefined); file: string }> = [
   // The first Swiss stage: finished first, so its bracket is full of results.
-  { route: (nav) => nav.find((r) => r.startsWith('#/stage/')), file: 'stage.png' },
-  { route: '#/market', file: 'market-odds.png' },
+  { route: (nav) => nav.find((r) => /^#\/e\/[^/]+\/stage\//.test(r)), file: 'stage.png' },
+  { route: (nav) => nav.find((r) => /^#\/e\/[^/]+\/market$/.test(r)), file: 'market-odds.png' },
   { route: '#/track-record', file: 'track-record.png' },
 ]
 
