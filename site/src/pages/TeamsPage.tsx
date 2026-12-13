@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Page, SectionHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { FormSquares, RankMove } from '../components/TeamMarks.tsx'
@@ -40,6 +40,9 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
   const search = query.get('q') ?? ''
   const phone = useMediaQuery(PHONE)
   const [all, setAll] = useState(false)
+  // Whether the list was on screen before a panel opened over it (not a direct link to a team).
+  const fromList = useRef(false)
+  if (!teamId) fromList.current = true
   const plain = filter === 'all' && search.trim() === ''
   const shown = phone && plain && !all ? rows.slice(0, PHONE_CARDS) : rows
   const playing = teamRows.filter((r) => r.latest?.playingNow).length
@@ -74,7 +77,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
               onClick={() => set('show', f)}
               className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm ${filter === f ? 'border-ink bg-ink font-semibold text-paper' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
             >
-              {f === 'playing' && (
+              {f === 'playing' && playing > 0 && (
                 <span className="h-[7px] w-[7px] rounded-full bg-live" aria-hidden="true" />
               )}
               {FILTER_LABEL[f]}
@@ -88,14 +91,16 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
       </div>
 
       {plain && (
-        <section
-          aria-label="Top three"
-          className="no-scrollbar flex gap-3 overflow-x-auto md:grid md:grid-cols-3 md:gap-3.5"
-          data-scrolls
-        >
-          {rows.slice(0, 3).map((row) => (
-            <TopCard key={row.teamId} row={row} query={query} />
-          ))}
+        <section aria-label="Top three" className="relative">
+          <div
+            className="no-scrollbar flex gap-3 overflow-x-auto md:grid md:grid-cols-3 md:gap-3.5"
+            data-scrolls
+          >
+            {rows.slice(0, 3).map((row) => (
+              <TopCard key={row.teamId} row={row} query={query} />
+            ))}
+          </div>
+          <span className="scroll-fade-paper absolute inset-y-0 right-0 w-8 md:hidden" />
         </section>
       )}
 
@@ -135,11 +140,12 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
         <p className="mt-3.5 text-xs text-ink-3">
           Squares: the last 5 matches at events we follow. Green: the best map; red: the worst. The
           line at the bottom is the team's latest event; a red dot means it is playing now. Ratings:
-          model v{params.version}, updated {shortDate(officialRatings.asOf)}.
+          model v{params.version}, updated {shortDate(officialRatings.asOf)}
+          {movesSince && `; moves count from ${movesSince}, where its saved ratings start`}.
         </p>
       </section>
 
-      {teamId && <TeamProfile key={teamId} teamId={teamId} query={query} />}
+      {teamId && <TeamProfile teamId={teamId} query={query} fromList={fromList.current} />}
     </Page>
   )
 }
@@ -167,8 +173,8 @@ function TopCard({ row, query }: { row: TeamRow; query: URLSearchParams }) {
           {row.name}
         </span>
         <span className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
-          <span className="num font-semibold text-accent" title="Rating">
-            {Math.round(row.rating)}
+          <span className="num text-ink-3">
+            Rating <b className="font-semibold text-accent">{Math.round(row.rating)}</b>
           </span>
           <RankMove move={row.move} since={movesSince} />
           {row.vrsRank !== undefined && (

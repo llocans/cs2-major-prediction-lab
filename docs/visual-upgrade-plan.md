@@ -253,7 +253,8 @@ Hash routes stay (any static host, no rewrites).
   before the latest event started, else the first saved ones (at PGL Singapore 29 Nov). Numbers:
   `site/src/lib/teams.ts` (pure, tested) and `team-list.ts`. An event block shows each match with
   the official chance before it; a live event adds today's title odds and the next match, a finished
-  one the title odds before its last stage. A team the model does not rate is Not found. Filter and
+  one the title odds before its last stage. A team the model does not rate is Not found. Closing a panel opened from the list steps back in history. Backtest
+  events get no block in the panel. Filter and
   search are in the address (`?show=`, `?q=`). The UI audit opens one team's panel, and measures
   only the dialog while a modal one is open.
 
@@ -391,3 +392,10 @@ Chosen while the phases were built unattended; change any of them on request.
 - Phase 10, Teams: on a phone the panel's previous and next buttons are arrows only, and the best
   and worst map chips on the cards drop the words "Best" and "Worst" (colour and a footnote say
   which), as drawn. Decide: keep?
+- Phase 10, Teams: the saved ratings of the official model version start on 29 Nov, after Stage 1
+  and most of Stage 2, so the rating graph and the moves start there and the page says so (teams out
+  by then read "no match since 29 Nov").
+- Phase 10, Team panel: under the name it prints Liquipedia's full team name, as drawn ("FURIA
+  Esports"), though design.md says never a longer variant. Decide: keep or drop it.
+- Phase 10, Team panel: on played matches the % follows the bracket's pick marks (✓ ✗, muted) as
+  design.md says, not the board's orange; a caption says what the % is. Decide: keep?

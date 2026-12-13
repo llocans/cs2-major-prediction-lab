@@ -8,7 +8,7 @@ export function FormSquares(props: {
 }) {
   const { results, name, size = 'sm' } = props
   if (results.length === 0) return <span className="text-xs text-ink-3">No matches yet</span>
-  const box = size === 'lg' ? 'h-[22px] w-[22px] text-[11px]' : 'h-3.5 w-3.5 text-[9px]'
+  const box = size === 'lg' ? 'h-[22px] w-[22px] text-[11px]' : 'h-4 w-4 text-[11px]'
   return (
     <span className={`flex ${size === 'lg' ? 'gap-1' : 'gap-[3px]'}`}>
       {results.map((r) => (

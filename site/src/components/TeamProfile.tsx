@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   type EventData,
   forms,
@@ -12,7 +12,7 @@ import {
   shortFromVrs,
   teamNotesById,
 } from '../lib/data.ts'
-import { kickoffLabel, pct, shortDate } from '../lib/format.ts'
+import { kickoffLabel, pct, shortDate, zoneLabel } from '../lib/format.ts'
 import { oddsBeforeStages } from '../lib/overview.ts'
 import { eventHref } from '../lib/router.ts'
 import { latestEvent } from '../lib/team-history.ts'
@@ -35,6 +35,7 @@ import {
   teamResults,
   teamRoad,
 } from '../lib/teams.ts'
+import { chanceVerdict } from '../lib/verdict.ts'
 import { TeamLogo } from './TeamLogo.tsx'
 import { FormSquares, RankMove } from './TeamMarks.tsx'
 
@@ -44,17 +45,28 @@ type Followed = (typeof followedEvents)[number]
  * One team (canvas `TeamFuria`, `PhTeamPanel`): a panel over the dimmed list, full screen on a
  * phone. A modal `<dialog>`, so focus stays inside; Esc, ✕ or a click outside goes back to the list.
  */
-export function TeamProfile({ teamId, query }: { teamId: string; query: URLSearchParams }) {
+export function TeamProfile(props: {
+  teamId: string
+  query: URLSearchParams
+  /** Opened from the list on screen: closing steps back to it, so no entry is left behind. */
+  fromList: boolean
+}) {
+  const { teamId, query, fromList } = props
   const ref = useRef<HTMLDialogElement>(null)
   const listed = filterTeams(query).rows
   // Previous and next walk the list as filtered; a team outside it walks the whole list.
   const list = listed.some((r) => r.teamId === teamId) ? listed : teamRows
   const at = list.findIndex((r) => r.teamId === teamId)
   const row = list[at]
-  // Replaces the address, so Back leaves the Teams page instead of stepping through teams.
-  const go = (to: string | undefined) => window.location.replace(teamHref(to, query))
+  // Replaces the address, so Back leaves the panel instead of stepping through teams.
+  const go = (to: string) => window.location.replace(teamHref(to, query))
+  const close = () => {
+    if (fromList) window.history.back()
+    else window.location.replace(teamHref(undefined, query))
+  }
 
-  useEffect(() => {
+  // A layout effect, so the dialog closes while still on the page and focus returns to its card.
+  useLayoutEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
     const overflow = document.body.style.overflow
@@ -64,6 +76,11 @@ export function TeamProfile({ teamId, query }: { teamId: string; query: URLSearc
       dialog?.close()
     }
   }, [])
+
+  // Another team starts at its top.
+  useEffect(() => {
+    if (teamId) ref.current?.scrollTo(0, 0)
+  }, [teamId])
 
   if (!row) return null
   const before = list[at - 1]
@@ -77,17 +94,15 @@ export function TeamProfile({ teamId, query }: { teamId: string; query: URLSearc
       className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[920px] overflow-y-auto overscroll-contain bg-paper text-ink backdrop:bg-banner/75 md:border-l md:border-rule-2"
       onCancel={(e) => {
         e.preventDefault()
-        go(undefined)
+        close()
       }}
       // A click on the backdrop reaches the dialog itself, left of its box.
-      onClick={(e) =>
-        e.target === ref.current && e.clientX < e.currentTarget.offsetLeft && go(undefined)
-      }
+      onClick={(e) => e.target === ref.current && e.clientX < e.currentTarget.offsetLeft && close()}
     >
       <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-rule bg-paper-2 px-2 py-1.5 md:gap-3 md:px-6 md:py-3">
         <button
           type="button"
-          onClick={() => go(undefined)}
+          onClick={close}
           className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium md:min-h-10 md:border md:border-rule-2 md:px-3.5"
         >
           <span aria-hidden="true">←</span> All teams
@@ -100,7 +115,7 @@ export function TeamProfile({ teamId, query }: { teamId: string; query: URLSearc
         <StepButton label="Next team" team={after} go={go} side="right" />
         <button
           type="button"
-          onClick={() => go(undefined)}
+          onClick={close}
           className="flex h-11 w-11 items-center justify-center text-2xl text-ink-3 hover:text-ink md:h-10 md:w-10"
           aria-label="Close"
           title="Close"
@@ -108,7 +123,7 @@ export function TeamProfile({ teamId, query }: { teamId: string; query: URLSearc
           ×
         </button>
       </div>
-      <Body row={row} />
+      <Body key={teamId} row={row} />
     </dialog>
   )
 }
@@ -145,7 +160,10 @@ function Body({ row }: { row: TeamRow }) {
   const registered = registry.teams.find((t) => t.id === teamId)
   const notes = teamNotesById[teamId] ?? {}
   const form = forms.get(teamId)
-  const events = followedEvents.filter((e) => e.teams.participants.some((p) => p.teamId === teamId))
+  // A backtest only replays a past event: no block of its own.
+  const events = followedEvents.filter(
+    (e) => !e.config.backtest && e.teams.participants.some((p) => p.teamId === teamId),
+  )
   const last = teamResults(teamId, followedEvents).slice(-5)
 
   return (
@@ -157,8 +175,13 @@ function Body({ row }: { row: TeamRow }) {
             {row.name}
           </h2>
           <p className="num mt-2 text-xs text-ink-2 md:text-[13px]">
-            {registered?.name ?? row.name}
-            {form && ` · VRS #${form.vrs.rank}`} · coach {notes.coach ?? 'TBA'}
+            {[
+              registered?.name !== row.name && registered?.name,
+              form && `VRS #${form.vrs.rank}`,
+              `coach ${notes.coach ?? 'TBA'}`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
           <p className="num mt-1 text-xs text-ink-3">
             {[
@@ -196,9 +219,9 @@ function Body({ row }: { row: TeamRow }) {
         <EventBlock key={event.config.id} teamId={teamId} event={event} />
       ))}
 
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <MapCard teamId={teamId} />
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <RatingCard teamId={teamId} />
           <LineupCard teamId={teamId} />
         </div>
@@ -289,11 +312,18 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
         </p>
       </div>
       {road.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
-          {road.map((match) => (
-            <MatchCard key={match.key} match={match} />
-          ))}
-        </ul>
+        <>
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            {road.map((match) => (
+              <MatchCard key={match.key} match={match} />
+            ))}
+          </ul>
+          <p className="num text-[11px] text-ink-3">
+            % is our chance for this team before the match.
+            {road.some((m) => !m.result && m.startsAt) &&
+              ` Times in your time zone (${zoneLabel(new Date())}).`}
+          </p>
+        </>
       ) : (
         <p className="text-[13px] text-ink-3">
           {failed
@@ -318,12 +348,7 @@ function MatchCard({ match }: { match: RoadMatch }) {
     >
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-[11px] uppercase tracking-wide text-ink-3">{match.label}</span>
-        <span
-          className="num font-display text-base font-bold leading-none text-accent"
-          title="The model's chance for this team before the match"
-        >
-          {match.p === undefined ? '' : pct(match.p)}
-        </span>
+        {match.p !== undefined && <Chance p={match.p} won={result?.won} />}
       </span>
       <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold">
         <TeamLogo teamId={match.opponent} />
@@ -339,6 +364,31 @@ function MatchCard({ match }: { match: RoadMatch }) {
             : `${match.format === 'bo1' ? 'Bo1' : match.format === 'bo3' ? 'Bo3' : 'Bo5'} · to play`}
       </span>
     </li>
+  )
+}
+
+/**
+ * Our chance before the match. Once played, marked as in the brackets only when we picked this
+ * team: muted green ✓ if it won, muted red and crossed out if it lost.
+ */
+function Chance({ p, won }: { p: number; won: boolean | undefined }) {
+  const verdict = won === undefined ? undefined : chanceVerdict(p, won)
+  const colour =
+    won === undefined
+      ? 'text-accent'
+      : verdict === 'hit'
+        ? 'text-win-muted'
+        : verdict === 'miss'
+          ? 'text-loss-muted'
+          : 'text-ink-3'
+  return (
+    <span
+      className={`num font-display text-base font-bold leading-none ${colour}`}
+      title="The model's chance for this team before the match"
+    >
+      <span className={verdict === 'miss' ? 'line-through' : ''}>{pct(p)}</span>
+      {verdict && <span className="ml-0.5">{verdict === 'hit' ? '✓' : '✗'}</span>}
+    </span>
   )
 }
 
@@ -463,7 +513,7 @@ function RatingCard({ teamId }: { teamId: string }) {
       }
     >
       {series.length > 1 ? (
-        <ol className="flex h-32 items-end gap-1 md:gap-1.5">
+        <ol className="flex h-32 items-end gap-0.5 md:gap-1.5">
           {series.map((point) => (
             <li
               key={point.matchId ?? 'start'}
@@ -477,7 +527,7 @@ function RatingCard({ teamId }: { teamId: string }) {
                 style={{ height: `${8 + (span ? (point.rating - low) / span : 0) * 44}px` }}
                 aria-hidden="true"
               />
-              <span className="num flex h-7 flex-col items-center text-[10px] leading-[14px] text-ink-3">
+              <span className="num flex h-7 flex-col items-center text-[11px] leading-[14px] text-ink-3">
                 {label(point.matchId).map((part) => (
                   <span key={part} className="whitespace-nowrap">
                     {part}
@@ -489,7 +539,8 @@ function RatingCard({ teamId }: { teamId: string }) {
         </ol>
       ) : (
         <p className="num text-[13px] text-ink-3">
-          {Math.round(end.rating)}: no match since {movesSince}.
+          {Math.round(end.rating)}: no match since {movesSince}, where this model version's saved
+          ratings start.
         </p>
       )}
     </Card>
@@ -552,8 +603,9 @@ function BeforeForm({ teamId }: { teamId: string }) {
           {mark ? `Before ${mark}` : 'Recent form'}
         </h3>
         <p className="num text-xs text-ink-3">
-          last {series.length} series · {form.summary.last90Days.won}-{form.summary.last90Days.lost}{' '}
-          in 90 days · Valve ranking {shortDate(form.asOf)}
+          last {series.length} series, oldest first · {form.summary.last90Days.won} won,{' '}
+          {form.summary.last90Days.lost} lost in 90 days · # is the opponent's Valve rank,{' '}
+          {shortDate(form.asOf)}
         </p>
       </div>
       <ol className="grid grid-cols-5 gap-1.5 md:grid-cols-10">
@@ -572,9 +624,10 @@ function BeforeForm({ teamId }: { teamId: string }) {
             <p className="mt-1 text-[11px] leading-tight break-words">
               {shortFromVrs(latestStarted, s.opponent)}
             </p>
-            <p className="num text-[10px] text-ink-3">
+            <p className="num text-[11px] text-ink-3">
               {s.opponentRank ? `#${s.opponentRank}` : ''}
             </p>
+            <p className="num text-[11px] text-ink-3">{shortDate(s.date)}</p>
           </li>
         ))}
       </ol>

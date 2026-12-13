@@ -129,6 +129,14 @@ export const teamRows: TeamRow[] = [...ranks.entries()].map(([teamId, rank]) => 
   }
 })
 
+/** Every name a team may be searched by: as shown, Liquipedia's full name and its aliases. */
+function namesOf({ teamId, name, short }: TeamRow): string[] {
+  const team = registered(teamId)
+  return [name, short, teamId, team?.name, ...(team?.aliases.map((a) => a.name) ?? [])].filter(
+    (n): n is string => n !== undefined,
+  )
+}
+
 export const TEAM_FILTERS = ['all', 'top10', 'playing'] as const
 export type TeamFilter = (typeof TEAM_FILTERS)[number]
 
@@ -140,8 +148,7 @@ export function filterTeams(query: URLSearchParams): { filter: TeamFilter; rows:
     (row) =>
       (filter !== 'top10' || row.rank <= 10) &&
       (filter !== 'playing' || row.latest?.playingNow === true) &&
-      (search === '' ||
-        [row.name, row.short, row.teamId].some((n) => n.toLowerCase().includes(search))),
+      (search === '' || namesOf(row).some((n) => n.toLowerCase().includes(search))),
   )
   return { filter, rows }
 }
