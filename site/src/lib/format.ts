@@ -41,3 +41,40 @@ export function playoffRoundName(round: number, rounds: number, thirdPlace = fal
   if (fromEnd === 2) return 'Quarterfinals'
   return `Round ${round}`
 }
+
+/** "1st", "2nd", "3rd", "4th", "11th". */
+export function ordinal(n: number): string {
+  const tens = n % 100
+  if (tens >= 11 && tens <= 13) return `${n}th`
+  return `${n}${n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`
+}
+
+const zoneDay = (date: Date, timeZone?: string) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone }).format(date)
+
+/**
+ * A kickoff in the visitor's time zone (or `timeZone`): "Today 11:00", "Tomorrow 14:00",
+ * "Fri 14:00" within the week, else "Dec 18 14:00".
+ */
+export function kickoffLabel(iso: string, now: Date, timeZone?: string): string {
+  const at = new Date(iso)
+  const time = at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone })
+  const days = Math.round(
+    (Date.parse(zoneDay(at, timeZone)) - Date.parse(zoneDay(now, timeZone))) / 86_400_000,
+  )
+  if (days === 0) return `Today ${time}`
+  if (days === 1) return `Tomorrow ${time}`
+  if (days > 1 && days < 7) {
+    return `${at.toLocaleDateString('en-GB', { weekday: 'short', timeZone })} ${time}`
+  }
+  const day = at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone })
+  return `${day} ${time}`
+}
+
+/** The visitor's (or `timeZone`'s) offset from UTC on `now`, e.g. "UTC+2", "UTC-3:30", "UTC". */
+export function zoneLabel(now: Date, timeZone?: string): string {
+  const name = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' })
+    .formatToParts(now)
+    .find((p) => p.type === 'timeZoneName')?.value
+  return (name ?? 'GMT').replace('GMT', 'UTC').replace(/^UTC[+-]0$/, 'UTC')
+}

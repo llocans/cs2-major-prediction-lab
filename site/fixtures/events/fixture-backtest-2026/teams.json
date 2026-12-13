@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-backtest-2026",
+  "participants": [
+    {
+      "teamId": "nip",
+      "displayName": "Ninjas in Pyjamas",
+      "entryStage": "stage-1",
+      "stageSeed": 1,
+      "advancedSeeds": {
+        "stage-2": 10,
+        "stage-3": 11,
+        "playoffs": 6
+      },
+      "vrsPoints": 1564
+    },
+    {
+      "teamId": "parivision",
+      "displayName": "PVISION",
+      "entryStage": "stage-1",
+      "stageSeed": 2,
+      "advancedSeeds": {
+        "stage-2": 13
+      },
+      "vrsPoints": 1560
+    },
+    {
+      "teamId": "heroic",
+      "displayName": "HEROIC",
+      "entryStage": "stage-1",
+      "stageSeed": 3,
+      "vrsPoints": 1548
+    },
+    {
+      "teamId": "faze",
+      "displayName": "FaZe",
+      "entryStage": "stage-1",
+      "stageSeed": 4,
+      "vrsPoints": 1539
+    },
+    {
+      "teamId": "liquid",
+      "displayName": "Liquid",
+      "entryStage": "stage-1",
+      "stageSeed": 5,
+      "advancedSeeds": {
+        "stage-2": 11
+      },
+      "vrsPoints": 1528
+    },
+    {
+      "teamId": "eternal-fire",
+      "displayName": "Eternal Fire",
+      "entryStage": "stage-1",
+      "stageSeed": 6,
+      "advancedSeeds": {
+        "stage-2": 12
+      },
+      "vrsPoints": 1513
+    },
+    {
+      "teamId": "100-thieves",
+      "displayName": "100 Thieves",
+      "entryStage": "stage-1",
+      "stageSeed": 7,
+      "advancedSeeds": {
+        "stage-2": 16,
+        "stage-3": 15
+      },
+      "vrsPoints": 1511
+    },
+    {
+      "teamId": "9z",
+      "displayName": "9z",
+      "entryStage": "stage-1",
+      "stageSeed": 8,
+      "vrsPoints": 1490
+    },
+    {
+      "teamId": "m80",
+      "displayName": "M80",
+      "entryStage": "stage-1",
+      "stageSeed": 9,
+      "vrsPoints": 1489
+    },
+    {
+      "teamId": "dendele",
+      "displayName": "DENDELE",
+      "entryStage": "stage-1",
+      "stageSeed": 10,
+      "vrsPoints": 1466
+    },
+    {
+      "teamId": "imperial",
+      "displayName": "Imperial",
+      "entryStage": "stage-1",
+      "stageSeed": 11,
+      "advancedSeeds": {
+        "stage-2": 14
+      },
+      "vrsPoints": 1406
+    },
+    {
+      "teamId": "wildcard",
+      "displayName": "Wildcard",
+      "entryStage": "stage-1",
+      "stageSeed": 12,
+      "vrsPoints": 1391
+    },
+    {
+      "teamId": "bc-game",
+      "displayName": "GOSH",
+      "shortName": "GOSH",
+      "entryStage": "stage-1",
+      "stageSeed": 13,
+      "vrsPoints": 1337
+    },
+    {
+      "teamId": "flyquest",
+      "displayName": "FlyQuest",
+      "entryStage": "stage-1",
+      "stageSeed": 14,
+      "advancedSeeds": {
+        "stage-2": 9
+      },
+      "vrsPoints": 1318
+    },
+    {
+      "teamId": "chinggis-warriors",
+      "displayName": "Chinggis Warriors",
+      "entryStage": "stage-1",
+      "stageSeed": 15,
+      "vrsPoints": 1272
+    },
+    {
+      "teamId": "lynn-vision",
+      "displayName": "Lynn Vision",
+      "entryStage": "stage-1",
+      "stageSeed": 16,
+      "advancedSeeds": {
+        "stage-2": 15
+      },
+      "vrsPoints": 1267
+    },
+    {
+      "teamId": "fut",
+      "displayName": "FUT",
+      "entryStage": "stage-2",
+      "stageSeed": 1,
+      "advancedSeeds": {
+        "stage-3": 9,
+        "playoffs": 2
+      },
+      "vrsPoints": 1721
+    },
+    {
+      "teamId": "nemiga",
+      "displayName": "Nemiga",
+      "entryStage": "stage-2",
+      "stageSeed": 2,
+      "advancedSeeds": {
+        "stage-3": 14
+      },
+      "vrsPoints": 1650
+    },
+    {
+      "teamId": "g2",
+      "displayName": "G2",
+      "entryStage": "stage-2",
+      "stageSeed": 3,
+      "advancedSeeds": {
+        "stage-3": 10,
+        "playoffs": 3
+      },
+      "vrsPoints": 1616
+    },
+    {
+      "teamId": "1win",
+      "displayName": "THE ONE",
+      "shortName": "THE ONE",
+      "entryStage": "stage-2",
+      "stageSeed": 4,
+      "advancedSeeds": {
+        "stage-3": 12,
+        "playoffs": 5
+      },
+      "vrsPoints": 1598
+    },
+    {
+      "teamId": "navi",
+      "displayName": "NAVI",
+      "entryStage": "stage-2",
+      "stageSeed": 5,
+      "advancedSeeds": {
+        "stage-3": 16,
+        "playoffs": 7
+      },
+      "vrsPoints": 1589
+    },
+    {
+      "teamId": "astralis",
+      "displayName": "Astralis",
+      "entryStage": "stage-2",
+      "stageSeed": 6,
+      "advancedSeeds": {
+        "stage-3": 13
+      },
+      "vrsPoints": 1572
+    },
+    {
+      "teamId": "the-mongolz",
+      "displayName": "The MongolZ",
+      "entryStage": "stage-2",
+      "stageSeed": 7,
+      "vrsPoints": 1554
+    },
+    {
+      "teamId": "mibr",
+      "displayName": "MIBR",
+      "entryStage": "stage-2",
+      "stageSeed": 8,
+      "vrsPoints": 1546
+    },
+    {
+      "teamId": "mouz",
+      "displayName": "MOUZ",
+      "entryStage": "stage-3",
+      "stageSeed": 1,
+      "vrsPoints": 1960
+    },
+    {
+      "teamId": "vitality",
+      "displayName": "Vitality",
+      "entryStage": "stage-3",
+      "stageSeed": 2,
+      "advancedSeeds": {
+        "playoffs": 4
+      },
+      "vrsPoints": 1922
+    },
+    {
+      "teamId": "furia",
+      "displayName": "FURIA",
+      "entryStage": "stage-3",
+      "stageSeed": 3,
+      "advancedSeeds": {
+        "playoffs": 1
+      },
+      "vrsPoints": 1912
+    },
+    {
+      "teamId": "aurora",
+      "displayName": "Aurora",
+      "entryStage": "stage-3",
+      "stageSeed": 4,
+      "vrsPoints": 1860
+    },
+    {
+      "teamId": "spirit",
+      "displayName": "Spirit",
+      "entryStage": "stage-3",
+      "stageSeed": 5,
+      "advancedSeeds": {
+        "playoffs": 8
+      },
+      "vrsPoints": 1842
+    },
+    {
+      "teamId": "betboom",
+      "displayName": "BB Team",
+      "entryStage": "stage-3",
+      "stageSeed": 6,
+      "vrsPoints": 1786
+    },
+    {
+      "teamId": "falcons",
+      "displayName": "Falcons",
+      "entryStage": "stage-3",
+      "stageSeed": 7,
+      "vrsPoints": 1764
+    },
+    {
+      "teamId": "legacy",
+      "displayName": "Legacy",
+      "entryStage": "stage-3",
+      "stageSeed": 8,
+      "vrsPoints": 1662
+    }
+  ],
+  "source": [
+    {
+      "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+      "retrievedAt": "2026-12-13"
+    }
+  ]
+}

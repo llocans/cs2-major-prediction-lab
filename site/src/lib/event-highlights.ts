@@ -33,12 +33,20 @@ export interface EventHighlights {
     stageId: string
     beforeRound: number
     savedAt: string
-    /** Title chances, highest first; empty when the snapshot has none. */
+    /** Title chances, highest first; empty when the snapshot has none for the whole field. */
     titleOdds: Array<{ teamId: string; p: number }>
     /** Its matches without a result yet, with our chance for teamA. */
     nextMatches: Array<{ teamA: string; teamB: string; format: MatchFormat; pA: number }>
   }
 }
+
+/**
+ * Title odds only when they cover the whole field (they add up to 1): a Swiss snapshot before
+ * every team is in the same stage holds only its own stage's teams (Stage 2 at PGL Singapore:
+ * 3%), which would read as the favourites.
+ */
+const wholeField = (odds: Array<{ teamId: string; p: number }>) =>
+  Math.abs(odds.reduce((sum, t) => sum + t.p, 0) - 1) <= 0.01 ? odds : []
 
 export function eventHighlights(event: {
   config: EventConfig
@@ -73,11 +81,12 @@ export function eventHighlights(event: {
     stageId: last.stageId,
     beforeRound: last.beforeRound,
     savedAt: last.createdAt,
-    titleOdds: (last.playoffTeams?.length
-      ? last.playoffTeams.map((t) => ({ teamId: t.teamId, p: t.pTitle }))
-      : last.teams.flatMap((t) =>
-          t.pTitle === undefined ? [] : [{ teamId: t.teamId, p: t.pTitle }],
-        )
+    titleOdds: wholeField(
+      last.playoffTeams?.length
+        ? last.playoffTeams.map((t) => ({ teamId: t.teamId, p: t.pTitle }))
+        : last.teams.flatMap((t) =>
+            t.pTitle === undefined ? [] : [{ teamId: t.teamId, p: t.pTitle }],
+          ),
     ).sort((a, b) => b.p - a.p),
     nextMatches: last.matches
       .filter(

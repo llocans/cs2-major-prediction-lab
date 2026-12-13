@@ -38,25 +38,38 @@ import { dateInZone } from '../../../engine/event-status.ts'
 import { DEFAULT_RATING_SET, ratingSetOf, stageVersions } from '../../../engine/model-version.ts'
 import type { EventHighlights } from './event-highlights.ts'
 import { announcedSummary, type EventSummary, fullSummary } from './event-summary.ts'
+import { parseAsOf, resultsAsOf, snapshotsAsOf, todayAsOf } from './preview.ts'
 
 export type { EventSummary } from './event-summary.ts'
 
-const configs = import.meta.glob('../../../data/events/*/config.json', {
-  eager: true,
-  import: 'default',
-})
-const announcedFiles = import.meta.glob('../../../data/events/*/announced.json', {
-  eager: true,
-  import: 'default',
-})
-const teamsFiles = import.meta.glob('../../../data/events/*/teams.json', {
-  eager: true,
-  import: 'default',
-})
-const resultsFiles = import.meta.glob('../../../data/events/*/results.json', {
-  eager: true,
-  import: 'default',
-})
+// Preview states (lib/preview.ts): unset in a normal build, so the fixtures are never bundled.
+const FIXTURES = import.meta.env.VITE_PREVIEW_FIXTURES === '1'
+const asOf = parseAsOf(import.meta.env.VITE_PREVIEW_AS_OF)
+
+const configs = {
+  ...import.meta.glob('../../../data/events/*/config.json', { eager: true, import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/config.json', { eager: true, import: 'default' })
+    : {}),
+}
+const announcedFiles = {
+  ...import.meta.glob('../../../data/events/*/announced.json', { eager: true, import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/announced.json', { eager: true, import: 'default' })
+    : {}),
+}
+const teamsFiles = {
+  ...import.meta.glob('../../../data/events/*/teams.json', { eager: true, import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/teams.json', { eager: true, import: 'default' })
+    : {}),
+}
+const resultsFiles = {
+  ...import.meta.glob('../../../data/events/*/results.json', { eager: true, import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/results.json', { eager: true, import: 'default' })
+    : {}),
+}
 const snapshotFiles = import.meta.glob('../../../data/events/*/snapshots/*.json', {
   import: 'default',
 })
@@ -184,10 +197,12 @@ const fileOf = <T>(files: Record<string, T>, id: string) =>
 /** The light part of a full event: bundled for every event. */
 const fullEvents = Object.entries(configs).map(([path, raw]) => {
   const id = eventDir(path)
+  const config = EventConfig.parse(raw)
+  const results = EventResults.parse(fileOf(resultsFiles, id))
   return {
-    config: EventConfig.parse(raw),
+    config,
     teams: EventTeams.parse(fileOf(teamsFiles, id)),
-    results: EventResults.parse(fileOf(resultsFiles, id)),
+    results: { ...results, matches: resultsAsOf(config, results.matches, asOf) },
     draw: (() => {
       const draw = fileOf(drawFiles, id)
       return draw ? EventDraw.parse(draw).rounds : []
@@ -202,9 +217,14 @@ const announcedEvents = Object.values(announcedFiles).map((raw) => AnnouncedEven
 
 const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
+/** Today in a full event's time zone (YYYY-MM-DD); the preview cut's day when one is set. */
+export function eventToday(config: EventConfig): string {
+  return todayAsOf(config, asOf) ?? dateInZone(new Date(), config.timezone)
+}
+
 /** Every event we follow, full and announced, newest start first. */
 export const eventSummaries: EventSummary[] = [
-  ...fullEvents.map((event) => fullSummary(event, dateInZone(new Date(), event.config.timezone))),
+  ...fullEvents.map((event) => fullSummary(event, eventToday(event.config))),
   ...announcedEvents.map((event) =>
     announcedSummary(event, dateInZone(new Date(), event.timezone ?? visitorZone)),
   ),
@@ -249,8 +269,16 @@ async function buildEvent(id: string): Promise<EventData> {
   ])
   return {
     ...light,
-    snapshots: snapshots.map((raw) => Snapshot.parse(raw)),
-    alongsideSnapshots: alongside.map((raw) => Snapshot.parse(raw)),
+    snapshots: snapshotsAsOf(
+      light.config,
+      snapshots.map((raw) => Snapshot.parse(raw)),
+      asOf,
+    ),
+    alongsideSnapshots: snapshotsAsOf(
+      light.config,
+      alongside.map((raw) => Snapshot.parse(raw)),
+      asOf,
+    ),
     benchmarks: benchmarks ? Benchmarks.parse(benchmarks).entries : [],
     bookmakerOdds: bookmakerOdds ? BookmakerOdds.parse(bookmakerOdds).entries : [],
     slips: slips ? EventSlips.parse(slips).batches : [],

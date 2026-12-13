@@ -23,6 +23,8 @@ export interface EventSummary extends EventDetails {
   status: EventStatus
   /** "full": config.json, simulated; "announced": announced.json, teams or stages still unknown. */
   kind: 'full' | 'announced'
+  /** A past event we only replay (`config.backtest`); full events only. */
+  backtest?: boolean
   /** The winner of the final, once it is played (full events only). */
   champion?: string
   /** The final, once played: who beat whom, maps won, and when. */
@@ -68,6 +70,7 @@ export function fullSummary(
     teamCount: teams.participants.length,
     status: eventStatus({ start: first.start, end: last.end, lastMatchPlayed }, today),
     kind: 'full',
+    ...(config.backtest && { backtest: true }),
     champion: final?.winner,
     final: final && {
       winner: final.winner,

@@ -201,6 +201,24 @@ Hash routes stay (any static host, no rewrites).
   `site/src/lib/event-highlights.ts` on each event's snapshots at build time: favourites won per
   stage, and the latest snapshot's title odds and matches still to play), so neither page loads
   snapshots.
+- **Built in phase 6 (2026-12-13):** `OverviewPage` in three states from `site/src/lib/overview.ts`
+  (stage boxes, next matches, "Who wins", final standings, the model's squares; tests in
+  `overview.test.ts`): live or about to start (`StageBoxes`, `NextMatchList`, `TitleRace`,
+  `ModelRecord`), finished (`ChampionBlock`, `FinalStandings`) and a backtest not run yet. "Who
+  wins" and the next matches read the latest snapshot (dated on the page, teams knocked out since
+  left out), like the home page; the Stage and Playoffs pages keep the live simulation. Title odds
+  show only when the snapshot covers the whole field (at PGL Singapore from Stage 3), on the home
+  hero too. Kickoffs come from `bookmaker-odds.json` (`startsAt`, Liquipedia), else "Time TBA".
+  Squares use the Accuracy colours (won, lost a close one, upset, to play) rather than the
+  mockup's orange, as `docs/core/design.md` keeps the accent for predictions; the champion's
+  podium step is the win colour for the same reason. `config.backtest` marks a backtest (a
+  "Backtest" badge; no Pick'Em or Market odds tab). `UpcomingPage` for announced events
+  (`site/src/lib/upcoming.ts`, `team-history.ts`) with the `UpBannerB` banner in `EventBanner`
+  (any upcoming event) and greyed tabs; `AnnouncedStage` gained `groups`, `format` and
+  `placements` for the format drawing. States today's data cannot show are checked with
+  `site/src/lib/preview.ts`: `vite --mode states` (`site/.env.states`, launch config
+  `site-states`, port 5175) shows PGL Singapore as it stood before the quarterfinals and the
+  fictional events in `site/fixtures/events/`; a normal build never includes them.
 
 ## Data and config
 

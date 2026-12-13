@@ -69,3 +69,14 @@ describe('announcedSummary', () => {
     })
   })
 })
+
+describe('backtest', () => {
+  it('marks a backtest config', () => {
+    const summary = fullSummary(
+      { config: { ...config, backtest: true }, teams, results },
+      '2026-12-13',
+    )
+    expect(summary.backtest).toBe(true)
+    expect(fullSummary({ config, teams, results }, '2026-12-13').backtest).toBeUndefined()
+  })
+})

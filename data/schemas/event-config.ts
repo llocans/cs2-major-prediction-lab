@@ -125,6 +125,12 @@ export const EventConfig = z.object({
    * `stage1-start` and `stage2-start` were set before prefixes existed.
    */
   stageTagPrefix: z.string().optional(),
+  /**
+   * True for a past event we only replay (a backtest): the model as it stood before each match,
+   * scored on the real results. The site marks it "Backtest" and leaves out Pick'Em and Market odds
+   * (no picks, no saved bookmaker odds); until its snapshots exist the overview reads TBA.
+   */
+  backtest: z.boolean().optional(),
   mapPool: z.array(z.object({ id: MapId, name: z.string() })).length(7),
   mapPoolSource: z.array(Source).min(1),
   veto: z.object({

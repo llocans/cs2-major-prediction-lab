@@ -36,7 +36,8 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    (`docs/art.md`, `node scripts/art-webp.ts`); without one the site draws a plain banner.
    An event announced before its field and stages are known starts as `announced.json` instead
    (schema `AnnouncedEvent`: dates, location, tier, prize pool if announced, team count, format
-   summary, map pool if known, known teams with how they qualified, qualifier slots, sources). It
+   summary per stage (teams, groups, Bo, where each place goes, dates when known), map pool if
+   known, known teams with how they qualified, qualifier slots, sources). It
    shows on the site as upcoming; grow it into `config.json` here and delete `announced.json`
    (`npm run validate` refuses a folder with both).
 3. Create `data/events/<id>/teams.json`: participants with `entryStage`, `stageSeed` and `vrsPoints`

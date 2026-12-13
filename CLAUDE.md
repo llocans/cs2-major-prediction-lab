@@ -39,6 +39,8 @@ future events too: formats live in config, never in code.
 - `npm run dev` / `npm run build`: site. A branch to show the user before merging: check it out as
   a worktree at `../cs2-preview`; the `branch-preview` launch config serves it on port 5174
   (next free port when taken)
+- States today's data cannot show (a live event, an announced event, a backtest):
+  `npx vite --mode states` (launch config `site-states`, port 5175; `site/src/lib/preview.ts`)
 - Scripts run as `node scripts/<name>.ts` (Node runs TypeScript natively; use `.ts` import extensions).
   Each one, its arguments and what it writes: `docs/scripts.md` (read it before running one).
 

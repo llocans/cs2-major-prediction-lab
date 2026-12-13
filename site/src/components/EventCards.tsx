@@ -1,6 +1,6 @@
 import { dateInZone } from '../../../engine/event-status.ts'
 import { highlights, lightEvent, teamName } from '../lib/data.ts'
-import { countdown, dateRange } from '../lib/event-list.ts'
+import { countdown, dateRange, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { eventHref } from '../lib/router.ts'
 
@@ -25,9 +25,7 @@ export function UpcomingCard({ event }: { event: EventSummary }) {
         className="relative h-28 overflow-hidden bg-banner"
         style={{
           borderTop: `3px solid ${event.look.colour}`,
-          backgroundColor: event.look.banner
-            ? undefined
-            : `color-mix(in srgb, ${event.look.colour} 14%, #0e0f12)`,
+          backgroundColor: event.look.banner ? undefined : plainBanner(event.look.colour),
         }}
       >
         {event.look.banner && (

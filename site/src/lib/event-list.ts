@@ -23,6 +23,9 @@ const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC'
 const day = (iso: string) => Number(iso.slice(8, 10))
 const month = (iso: string) => MONTH.format(new Date(`${iso}T12:00:00Z`))
 
+/** "Jan 14": the style of `dateRange`, for one day. */
+export const monthDay = (iso: string) => `${month(iso)} ${day(iso)}`
+
 /** "Nov 24 – Dec 13", "Jan 14–24" (one month), with the year only when the two differ. */
 export function dateRange(start: string, end: string): string {
   const year = (iso: string) => iso.slice(0, 4)
@@ -50,4 +53,19 @@ export function countdown(start: string, today: string): string {
 export function heroEvent(events: readonly EventSummary[]): EventSummary | undefined {
   const [first] = groupEvents(events)
   return first?.events[0]
+}
+
+/**
+ * An event's plain banner, before it has art (design.md, "Images"): its colour at 14% over the dark
+ * banner ground (#0e0f12), as a hex colour so the UI audit can measure text contrast on it.
+ */
+export function plainBanner(colour: string): string {
+  const channel = (hex: string, i: number) => Number.parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16)
+  return `#${[0, 1, 2]
+    .map((i) =>
+      Math.round(0.14 * channel(colour, i) + 0.86 * channel('#0e0f12', i))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`
 }

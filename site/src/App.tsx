@@ -5,8 +5,10 @@ import { HomeHero } from './components/HomeHero.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
 import {
+  announced,
   currentEventId,
   type EventData,
+  type EventSummary,
   eventConfig,
   eventSummaries,
   loadEvent,
@@ -26,6 +28,7 @@ import { PlaceholderPage } from './pages/PlaceholderPage.tsx'
 import { PlayoffsPage } from './pages/PlayoffsPage.tsx'
 import { StagePage } from './pages/StagePage.tsx'
 import { TrackRecordPage } from './pages/TrackRecordPage.tsx'
+import { UpcomingPage } from './pages/UpcomingPage.tsx'
 
 export function App() {
   const { route, query } = useLocation(currentEventId)
@@ -48,7 +51,12 @@ export function App() {
       />
       {route.page === 'home' && hero && <HomeHero event={hero} />}
       {route.page === 'event' && openEvent && (
-        <EventBanner event={openEvent} config={eventConfig(openEvent.id)} view={route.view} />
+        <EventBanner
+          event={openEvent}
+          config={eventConfig(openEvent.id)}
+          announced={announced.get(openEvent.id)}
+          view={route.view}
+        />
       )}
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
         <Page route={route} query={query} />
@@ -99,16 +107,17 @@ function Page({ route, query }: { route: Route; query: URLSearchParams }) {
       const summary = eventSummaries.find((e) => e.id === route.eventId)
       if (!summary) return <NotFound />
       if (summary.kind === 'announced') {
-        return (
-          <PlaceholderPage
-            title={summary.name}
-            dates={`${shortDate(summary.start)}–${shortDate(summary.end)}`}
-          />
+        const event = announced.get(summary.id)
+        // Only the overview works before the field and stages are known; the other tabs are greyed.
+        return event && route.view.tab === 'overview' ? (
+          <UpcomingPage event={event} />
+        ) : (
+          <NotFound />
         )
       }
       return (
         <WithEvent eventId={route.eventId}>
-          {(event) => <EventPage event={event} view={route.view} query={query} />}
+          {(event) => <EventPage event={event} summary={summary} view={route.view} query={query} />}
         </WithEvent>
       )
     }
@@ -157,11 +166,18 @@ function WithEvent(props: { eventId: string; children: (event: EventData) => Rea
   return <OpenEvent.Provider value={state.event}>{children(state.event)}</OpenEvent.Provider>
 }
 
-function EventPage(props: { event: EventData; view: EventView; query: URLSearchParams }) {
-  const { event, view, query } = props
+function EventPage(props: {
+  event: EventData
+  summary: EventSummary
+  view: EventView
+  query: URLSearchParams
+}) {
+  const { event, summary, view, query } = props
+  // A backtest has no picks and no saved bookmaker odds: no Pick'Em or Market odds tab.
+  if (event.config.backtest && (view.tab === 'pickem' || view.tab === 'market')) return <NotFound />
   switch (view.tab) {
     case 'overview':
-      return <OverviewPage event={event} />
+      return <OverviewPage event={event} summary={summary} />
     case 'stage': {
       const stage = event.config.stages.find((s) => s.id === view.stageId)
       if (stage?.type !== 'swiss') return <NotFound />

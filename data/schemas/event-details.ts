@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { IsoDate, MapId, Source, TeamId, TimeZone } from './common.ts'
+import { IsoDate, MapId, MatchFormat, Source, TeamId, TimeZone } from './common.ts'
 
 /**
  * Facts about an event that the multi-event site shows (cards, banners, the event switcher), shared
@@ -62,6 +62,22 @@ export const AnnouncedStage = z.object({
   advance: z.number().int().min(1).optional(),
   start: IsoDate.optional(),
   end: IsoDate.optional(),
+  /** Number of groups (type "groups"), e.g. 4 groups of 4. */
+  groups: z.number().int().min(1).optional(),
+  /** Match formats: most matches, and the final's when it differs (absent: TBA). */
+  format: z.object({ default: MatchFormat, final: MatchFormat.optional() }).optional(),
+  /**
+   * Where each place goes (groups and Swiss), best first, e.g. 1st to the quarterfinals, 2nd and
+   * 3rd to the round of 12; `to` absent: out of the event.
+   */
+  placements: z
+    .array(
+      z.object({
+        places: z.array(z.number().int().min(1)).min(1),
+        to: z.string().min(1).optional(),
+      }),
+    )
+    .optional(),
   note: z.string().min(1).optional(),
 })
 export type AnnouncedStage = z.infer<typeof AnnouncedStage>

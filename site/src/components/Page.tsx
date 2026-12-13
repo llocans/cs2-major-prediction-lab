@@ -52,3 +52,22 @@ export function PageHeader(props: {
     </header>
   )
 }
+
+/**
+ * A section's heading row (A2): an upper-case condensed title, with a short note or link at the
+ * right end that wraps under it on a phone.
+ */
+export function SectionHeader(props: { title: ReactNode; aside?: ReactNode; id?: string }) {
+  const { title, aside, id } = props
+  return (
+    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2
+        id={id}
+        className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]"
+      >
+        {title}
+      </h2>
+      {aside && <p className="num text-[13px] text-ink-3">{aside}</p>}
+    </div>
+  )
+}
