@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-12T14:17:03.928Z",
-  "reason": "log-result playoffs-r2-1win-furia",
+  "asOf": "2026-12-13T09:47:03.835Z",
+  "reason": "log-result playoffs-r3-1win-g2-third",
   "teams": {
     "nip": {
       "rating": 1572.6,
@@ -958,8 +958,8 @@
       ]
     },
     "g2": {
-      "rating": 1634.4,
-      "rd": 49.2,
+      "rating": 1639.2,
+      "rd": 47.9,
       "maps": {
         "anubis": {
           "offset": -7.4,
@@ -967,19 +967,19 @@
           "n": 7
         },
         "mirage": {
-          "offset": 12.7,
-          "rd": 55.4,
-          "n": 13
+          "offset": 11,
+          "rd": 54.3,
+          "n": 14
         },
         "dust2": {
-          "offset": 10.3,
-          "rd": 52.4,
-          "n": 16
+          "offset": 11.6,
+          "rd": 51.5,
+          "n": 17
         },
         "ancient": {
-          "offset": 55.3,
-          "rd": 52.4,
-          "n": 16
+          "offset": 56.5,
+          "rd": 51.5,
+          "n": 17
         },
         "nuke": {
           "offset": -82.4,
@@ -1011,13 +1011,13 @@
       ]
     },
     "1win": {
-      "rating": 1626.4,
-      "rd": 48.7,
+      "rating": 1621.6,
+      "rd": 47.4,
       "maps": {
         "dust2": {
-          "offset": -1.1,
-          "rd": 44.4,
-          "n": 27
+          "offset": -2,
+          "rd": 43.8,
+          "n": 28
         },
         "anubis": {
           "offset": 27.6,
@@ -1025,9 +1025,9 @@
           "n": 13
         },
         "mirage": {
-          "offset": 30.4,
-          "rd": 55.4,
-          "n": 13
+          "offset": 32.1,
+          "rd": 54.3,
+          "n": 14
         },
         "inferno": {
           "offset": 5.6,
@@ -1040,9 +1040,9 @@
           "n": 13
         },
         "ancient": {
-          "offset": -55.6,
-          "rd": 59.1,
-          "n": 10
+          "offset": -57.2,
+          "rd": 57.8,
+          "n": 11
         },
         "nuke": {
           "offset": -40,
@@ -1805,6 +1805,7 @@
     "playoffs-r1-1win-vitality",
     "playoffs-r1-furia-spirit",
     "playoffs-r2-g2-navi",
-    "playoffs-r2-1win-furia"
+    "playoffs-r2-1win-furia",
+    "playoffs-r3-1win-g2-third"
   ]
 }

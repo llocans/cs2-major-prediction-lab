@@ -3935,6 +3935,60 @@
         "retrievedAt": "2026-12-12",
         "license": "CC-BY-SA 3.0"
       }
+    },
+    {
+      "id": "playoffs-r3-1win-g2-third",
+      "stageId": "playoffs",
+      "round": 3,
+      "teamA": "1win",
+      "teamB": "g2",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 9,
+          "sides": {
+            "aCt": 7,
+            "aT": 6,
+            "bCt": 6,
+            "bT": 3,
+            "aFirstSide": "t"
+          }
+        },
+        {
+          "map": "ancient",
+          "scoreA": 6,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 5,
+            "aT": 1,
+            "bCt": 6,
+            "bT": 7,
+            "aFirstSide": "ct"
+          }
+        },
+        {
+          "map": "dust2",
+          "scoreA": 11,
+          "scoreB": 13,
+          "sides": {
+            "aCt": 6,
+            "aT": 5,
+            "bCt": 7,
+            "bT": 6,
+            "aFirstSide": "t"
+          }
+        }
+      ],
+      "decider": "dust2",
+      "winner": "g2",
+      "source": {
+        "name": "Liquipedia: PGL/2026/Singapore/Playoffs (rev 3480704)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Playoffs",
+        "retrievedAt": "2026-12-13",
+        "license": "CC-BY-SA 3.0"
+      }
     }
   ]
 }
