@@ -237,6 +237,14 @@ Hash routes stay (any static host, no rewrites).
   gradient). Today's picks board and its browser store are removed (last in commit 5630c8d; picks
   already saved stay in the browser); `engine/pickem.ts` and the simulation's outcome collection
   stay for the rework.
+- **Built in phase 9 (2026-12-13):** the Accuracy tab (`AccuracyPage`, `AccuracyStage`,
+  `CalibrationDots`; numbers from `site/src/lib/accuracy.ts`, tests beside it), with the same
+  scoring as the Track record page. Head: favourites won and model vs market vs coin flip. One row
+  per stage with a square per match; a click opens it below (`?stage=<id>`): score, every version
+  on the same matches, who we expected to advance (finished Swiss stages), a column per round of
+  match cards and the stage's own honesty dots. Then honesty by the favourite's chance
+  (`favouriteCalibration` in `engine/scoring.ts`; `CalibrationDots` is for Track record too) and
+  the five biggest surprises. `#/track-record` keeps today's page until phase 11.
 
 ## Data and config
 
@@ -343,3 +351,17 @@ Chosen while the phases were built unattended; change any of them on request.
   orange otherwise means the model. Decide: keep, or a neutral or other colour.
 - Phase 8, Market odds: the box reads "the market's chance, margin removed" where the board says
   "the bookmaker's", because closing lines average several bookmakers. Decide: keep the wording?
+- Phase 9, Accuracy: the boards `EvAccuracyB` / `PhAccuracy` draw "Were the percentages honest?"
+  as blue bars with an orange tick; built as the dots this plan names (said dot, won ring), with a
+  plain grey line between them where `TrackRecordB` turns it red for a wide gap. Decide: keep?
+- Phase 9, Accuracy: the model / market / coin flip scale is a plain line, not the board's
+  green-to-red gradient (design.md allows gradients in two places only). Decide: keep?
+- Phase 9, Accuracy (stage open): kept from today's page although not on the board: every team's
+  chance to advance ("Also out"), the advance error, each stage's own honesty dots, "Bo1 map
+  guessed" per version, when each round was saved, and each match's format and error. Decide: trim
+  any of them?
+- Phase 9, Accuracy (stage open, phone): the model's reason for a match shows on hover only, as
+  today, so a phone cannot read it. Decide: add a tap to show it?
+- Phase 9, Accuracy (stage open): added beyond the board a "Close <stage>" button under an open
+  stage (a phone stage is several screens long), "Final" / "3rd place" on the two last playoff
+  cards, and the key above the round columns. Decide: keep, or fold rounds on a phone too?

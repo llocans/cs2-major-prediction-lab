@@ -17,6 +17,7 @@ import { OpenEvent } from './lib/event-context.ts'
 import { heroEvent } from './lib/event-list.ts'
 import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
+import { AccuracyPage } from './pages/AccuracyPage.tsx'
 import { AllEventsPage } from './pages/AllEventsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { MarketOddsPage } from './pages/MarketOddsPage.tsx'
@@ -203,7 +204,6 @@ function EventPage(props: {
     case 'market':
       return <MarketOddsPage event={event} stageId={view.stageId} />
     case 'accuracy':
-      // Today's track record page, per event, until the Accuracy tab is built (phase 9).
-      return <TrackRecordPage event={event} />
+      return <AccuracyPage event={event} query={query} />
   }
 }

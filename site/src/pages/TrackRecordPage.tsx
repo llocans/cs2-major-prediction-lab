@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
 import type { MatchPrediction } from '../../../data/schemas/snapshot.ts'
-import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
-import { swissStandings } from '../../../engine/swiss/standings.ts'
 import {
   type RoundRecord,
   type StageTrackRecord,
@@ -13,6 +11,7 @@ import {
 } from '../../../engine/track-record.ts'
 import { Page, PageHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
+import { advancedTeams } from '../lib/accuracy.ts'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
 import { pct, shortDate } from '../lib/format.ts'
 
@@ -27,20 +26,7 @@ export function TrackRecordPage({ event }: { event: EventData }) {
   )
   const stages = event.config.stages.flatMap((stage) => {
     if (!event.snapshots.some((s) => s.stageId === stage.id)) return []
-    // Advance odds are a Swiss measure; playoff stages are scored on their matches only.
-    const seeds = stageSeeds(event.teams.participants, stage.id)
-    const standings =
-      stage.type === 'swiss' && seeds.length === stage.teamCount
-        ? swissStandings(
-            seeds,
-            event.results.matches.filter((m) => m.stageId === stage.id),
-            stage,
-          )
-        : []
-    const complete = standings.length > 0 && standings.every((s) => s.status !== 'active')
-    const advanced = complete
-      ? new Set(standings.filter((s) => s.status === 'advanced').map((s) => s.teamId))
-      : undefined
+    const advanced = advancedTeams(stage, event.teams.participants, event.results.matches)
     const own = event.snapshots.filter((s) => s.stageId === stage.id)
     const alongside = event.alongsideSnapshots.filter((s) => s.stageId === stage.id)
     return [

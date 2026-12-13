@@ -351,6 +351,11 @@ export function standings(stage: PlayoffStage, results: readonly MatchResult[]):
 
 export type Square = 'won' | 'close' | 'upset' | 'open'
 
+/** How a scored match reads as a square. */
+export function squareOf(match: { hit: boolean; pWinner: number }): Exclude<Square, 'open'> {
+  return match.hit ? 'won' : match.pWinner < UPSET_BELOW ? 'upset' : 'close'
+}
+
 export interface PredictionRow {
   stage: Stage
   /** One list of squares per round, in order; then empty ones for the matches not predicted yet. */
@@ -372,9 +377,7 @@ export function predictionRows(
   return config.stages.map((stage) => {
     const record = stageTrackRecord(stage.id, snapshots, results)
     const rounds = record.rounds.map((round): Square[] => [
-      ...round.matches.map(
-        (m): Square => (m.hit ? 'won' : m.pWinner < UPSET_BELOW ? 'upset' : 'close'),
-      ),
+      ...round.matches.map(squareOf),
       ...round.pendingMatches.map((): Square => 'open'),
     ])
     const shown = rounds.reduce((sum, r) => sum + r.length, 0)
