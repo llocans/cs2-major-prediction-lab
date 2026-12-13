@@ -6,8 +6,15 @@ import { type EventView, eventHref } from '../lib/router.ts'
 import { visitorToday } from './EventCards.tsx'
 
 const BADGE = {
-  live: { text: 'Live', className: 'bg-banner-live text-banner-on-status' },
-  finished: { text: 'Finished', className: 'bg-banner-finished text-banner-on-status' },
+  // Filled badges get a border of their own colour, the same height as the outlined ones.
+  live: {
+    text: 'Live',
+    className: 'border border-banner-live bg-banner-live text-banner-on-status',
+  },
+  finished: {
+    text: 'Finished',
+    className: 'border border-banner-finished bg-banner-finished text-banner-on-status',
+  },
   upcoming: { text: 'Upcoming', className: 'border border-banner-rule text-banner-ink' },
 } as const
 
@@ -236,7 +243,7 @@ function UpcomingBanner(props: {
                   {days === 1 ? 'tomorrow' : 'today'}
                 </span>
               )}
-              <span className="num ml-1.5 text-[13px] text-banner-ink-3">
+              <span className="num text-[13px] text-banner-ink-3 sm:ml-1.5">
                 {startDay} · first match time TBA
               </span>
             </p>
@@ -285,7 +292,7 @@ function TabRow({ items }: { items: TabItem[] }) {
         ref={row}
         data-scrolls
         onScroll={measure}
-        className="no-scrollbar flex gap-0.5 overflow-x-auto px-4 sm:px-0"
+        className="no-scrollbar relative flex gap-0.5 overflow-x-auto px-4 sm:px-0"
       >
         {items.map((tab) =>
           tab.href ? (
@@ -305,6 +312,7 @@ function TabRow({ items }: { items: TabItem[] }) {
               className="shrink-0 cursor-default whitespace-nowrap border-b-[3px] border-transparent px-3 py-3 text-sm text-banner-ink-4 lg:px-3.5"
             >
               {tab.label}
+              <span className="sr-only"> (opens as the event fills in)</span>
             </span>
           ),
         )}

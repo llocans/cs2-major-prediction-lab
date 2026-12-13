@@ -49,7 +49,7 @@ export function TitleRace({ event, race }: { event: EventData; race: Race }) {
         {playoffs && (
           <a
             href={eventHref(event.config.id, { tab: 'playoffs' })}
-            className="text-ink-3 hover:text-ink"
+            className="inline-block py-1 text-ink-3 hover:text-ink"
           >
             The Playoffs page keeps the full table →
           </a>
@@ -91,7 +91,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
         <div className="flex gap-2.5">
           {team.path.map((step) => (
             <div key={step.label} className="min-w-0 flex-1">
-              <p className="text-[11px] uppercase tracking-[0.05em] text-ink-4">{step.label}</p>
+              <p className="text-xs uppercase tracking-[0.05em] text-ink-4">{step.label}</p>
               <p
                 className={`num mt-0.5 font-display text-xl font-bold leading-none ${step.label === 'Title' ? 'text-accent' : ''}`}
               >
@@ -170,7 +170,7 @@ function Tile({ event, teams }: { event: EventData; teams: TitleContender[] }) {
         )}
       </p>
       {teams.length <= 2 && next.length === teams.length && (
-        <p className="text-[11px] leading-snug text-ink-4">
+        <p className="text-xs leading-snug text-ink-4">
           vs {next.map((n) => teamShortName(event, n.opponent)).join(', ')} ·{' '}
           {next.map((n) => pct(n.p)).join(', ')}
         </p>

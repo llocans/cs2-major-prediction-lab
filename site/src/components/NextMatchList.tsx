@@ -63,7 +63,9 @@ export function NextMatchList({ event, matches }: { event: EventData; matches: N
                     >
                       {pct(p)}
                     </span>
-                    <span className="hidden text-xs text-ink-3 sm:inline">{match.confidence}</span>
+                    <span className="hidden text-xs text-ink-3 sm:inline">
+                      {match.confidence} confidence
+                    </span>
                     <span
                       className="num font-display text-xl text-ink-4"
                       title={`${teamShortName(event, other)} wins`}

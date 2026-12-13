@@ -1,5 +1,5 @@
 import type { EventData, EventSummary } from '../lib/data.ts'
-import { teamName } from '../lib/data.ts'
+import { teamName, teamShortName } from '../lib/data.ts'
 import { monthDay } from '../lib/event-list.ts'
 import { pct } from '../lib/format.ts'
 import type { oddsBeforeStages, Standing } from '../lib/overview.ts'
@@ -50,7 +50,9 @@ export function ChampionBlock(props: {
       </div>
       {said.length > 0 && (
         <div className="min-w-0 flex-[1_1_340px] border-rule-2 md:border-l md:pl-7">
-          <p className="mb-2.5 text-[13px] text-ink-3">What the model said about {champion}</p>
+          <p className="mb-2.5 text-[13px] text-ink-3">
+            {champion}'s title chance, as the model saw it
+          </p>
           <div className="grid grid-cols-2 gap-3">
             {said.map(({ stage, p, favourite }) => (
               <div key={stage.id}>
@@ -58,9 +60,10 @@ export function ChampionBlock(props: {
                   {pct(p, 1)}
                 </p>
                 <p className="mt-1 text-[13px] text-ink-3">
-                  title chance before{' '}
-                  {stage.type === 'swiss' ? stage.name : `the ${stage.name.toLowerCase()}`}
-                  {favourite && ', our favourite'}
+                  <span className="whitespace-nowrap">
+                    before {stage.type === 'swiss' ? stage.name : `the ${stage.name.toLowerCase()}`}
+                  </span>
+                  {favourite && <span className="block">our top pick</span>}
                 </p>
               </div>
             ))}
@@ -125,7 +128,7 @@ export function FinalStandings({ event, standings }: { event: EventData; standin
                 >
                   <TeamLogo teamId={teamId} size="lg" />
                   <span className="text-center text-xs leading-tight [overflow-wrap:anywhere] sm:text-sm">
-                    {teamName(event, teamId)}
+                    {teamShortName(event, teamId)}
                   </span>
                 </li>
               ))}

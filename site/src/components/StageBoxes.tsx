@@ -54,13 +54,21 @@ export function StageBoxes(props: { event: EventData; boxes: StageBox[]; next: N
             <a
               key={stage.id}
               href={href}
-              className={`flex flex-col gap-2.5 border-t-[3px] px-[18px] pt-4 pb-[18px] ${state === 'live' ? 'border-live bg-[color-mix(in_srgb,var(--color-live)_7%,var(--color-paper-2))] hover:bg-[color-mix(in_srgb,var(--color-live)_11%,var(--color-paper-2))]' : 'border-rule-2 bg-paper-2 hover:bg-paper-3'}`}
+              className={`flex flex-col gap-1.5 border-t-[3px] px-4 pt-3 pb-3.5 sm:gap-2.5 sm:px-[18px] sm:pt-4 sm:pb-[18px] ${state === 'live' ? 'border-live bg-[color-mix(in_srgb,var(--color-live)_7%,var(--color-paper-2))] hover:bg-[color-mix(in_srgb,var(--color-live)_11%,var(--color-paper-2))]' : 'border-rule-2 bg-paper-2 hover:bg-paper-3'}`}
             >
               <span className="flex items-baseline justify-between gap-2">
-                <span className="font-display text-2xl font-bold uppercase">{stage.name}</span>
+                <span className="flex items-baseline gap-2.5">
+                  <span className="font-display text-xl font-bold uppercase sm:text-2xl">
+                    {stage.name}
+                  </span>
+                  {/* On a phone the dates sit beside the name, so the live stage stays near the top. */}
+                  <span className="num text-[13px] text-ink-3 sm:hidden">
+                    {dateRange(stage.start, stage.end)}
+                  </span>
+                </span>
                 <span className={`text-xs font-semibold ${state_.className}`}>{state_.text}</span>
               </span>
-              <span className="num -mt-1.5 text-[13px] text-ink-3">
+              <span className="num -mt-1.5 hidden text-[13px] text-ink-3 sm:block">
                 {dateRange(stage.start, stage.end)}
               </span>
               <StageContent event={event} box={box} upNext={upNext} />

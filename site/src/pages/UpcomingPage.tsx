@@ -34,8 +34,8 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
       <Teams event={event} slots={slots} />
       <div className="flex flex-wrap items-stretch gap-5">
         <Format event={event} />
-        <section className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 rounded-md border border-rule bg-paper-2 px-[22px] py-5">
-          <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em]">
+        <section className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 self-start rounded-md border border-rule bg-paper-2 px-[22px] py-5">
+          <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]">
             Predictions
           </h2>
           <div className="relative">
@@ -108,7 +108,10 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
     p.end ? dateRange(p.start, p.end) : monthDay(p.start)
   return (
     <section>
-      <SectionHeader title="Before it starts" aside="To scale, today to the last day" />
+      <SectionHeader
+        title="Before it starts"
+        aside={<span className="hidden md:inline">To scale, today to the last day</span>}
+      />
       {/* Desktop: labels alternate above and below the line, so neighbours never meet. */}
       <div className="relative mx-20 mt-2 hidden h-[132px] md:block">
         <div aria-hidden="true" className="absolute top-[64px] right-0 left-0 h-0.5 bg-rule-2" />
@@ -268,7 +271,7 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
           aria-hidden="true"
         />
         {latest
-          ? `${latest.mark} · ${latest.result}${latest.playingNow ? ' (playing now)' : ''}`
+          ? `${latest.mark} · ${latest.result}${latest.playingNow ? ' (still in)' : ''}`
           : 'No events we follow yet'}
       </p>
     </div>
@@ -283,7 +286,9 @@ function Format({ event }: { event: AnnouncedEvent }) {
   return (
     <section className="flex min-w-0 flex-[999_1_640px] flex-col gap-5 rounded-md border border-rule bg-paper-2 px-[22px] py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em]">Format</h2>
+        <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]">
+          Format
+        </h2>
         {drawn && <p className="text-[13px] text-ink-3">Draw: TBA</p>}
       </div>
       {event.stages.length === 0 && <p className="text-sm text-ink-3">Format: TBA</p>}
@@ -320,7 +325,7 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
     <div>
       <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="font-display text-lg font-bold uppercase">
-          {stage.name}
+          {stage.name}{' '}
           {dates && (
             <span className="num ml-2 font-sans text-xs font-normal normal-case text-ink-3">
               {dates}

@@ -29,7 +29,7 @@ export function OverviewPage({ event, summary }: { event: EventData; summary: Ev
       <Page className="gap-11 pb-10">
         <BacktestNotRun />
         <ChampionBlock event={event} summary={summary} said={[]} />
-        <ModelRecord eventId={config.id} rows={rows} />
+        <ModelRecord eventId={config.id} rows={rows} backtest />
         <StageBoxes event={event} boxes={boxes} next={[]} />
       </Page>
     )
