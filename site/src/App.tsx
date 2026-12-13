@@ -4,6 +4,7 @@ import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
 import { HomeHero } from './components/HomeHero.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
+import { TeamsBanner } from './components/TeamsBanner.tsx'
 import {
   announced,
   currentEventId,
@@ -17,6 +18,7 @@ import { OpenEvent } from './lib/event-context.ts'
 import { heroEvent } from './lib/event-list.ts'
 import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
+import { displayName, latestStarted, teamRows } from './lib/team-list.ts'
 import { AccuracyPage } from './pages/AccuracyPage.tsx'
 import { AllEventsPage } from './pages/AllEventsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -28,6 +30,7 @@ import { PickemPage } from './pages/PickemPage.tsx'
 import { PlaceholderPage } from './pages/PlaceholderPage.tsx'
 import { PlayoffsPage } from './pages/PlayoffsPage.tsx'
 import { StagePage } from './pages/StagePage.tsx'
+import { TeamsPage } from './pages/TeamsPage.tsx'
 import { TrackRecordPage } from './pages/TrackRecordPage.tsx'
 import { UpcomingPage } from './pages/UpcomingPage.tsx'
 
@@ -37,10 +40,13 @@ export function App() {
     route.page === 'event' ? eventSummaries.find((e) => e.id === route.eventId) : undefined
   const hero = heroEvent(eventSummaries)
   // A new page starts at the top and names itself in the tab; a what-if or a selected team (the
-  // query) changes neither.
+  // query) changes neither. A team panel is over the Teams list, so the list keeps its place.
   const page = JSON.stringify(route)
+  const scrollPage = route.page === 'teams' ? route.page : page
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if (scrollPage) window.scrollTo(0, 0)
+  }, [scrollPage])
+  useEffect(() => {
     document.title = pageTitle(JSON.parse(page) as Route)
   }, [page])
   return (
@@ -51,6 +57,12 @@ export function App() {
         switcherEventId={openEvent?.id ?? currentEventId}
       />
       {route.page === 'home' && hero && <HomeHero event={hero} />}
+      {route.page === 'teams' && isListed(route.teamId) && (
+        <TeamsBanner
+          art={latestStarted?.summary.look.banner}
+          position={latestStarted?.summary.look.bannerPosition}
+        />
+      )}
       {route.page === 'event' && openEvent && (
         <EventBanner
           event={openEvent}
@@ -69,6 +81,10 @@ export function App() {
 
 const NotFound = NotFoundPage
 
+/** `#/teams` itself, or a team the model rates. */
+const isListed = (teamId: string | undefined) =>
+  teamId === undefined || teamRows.some((r) => r.teamId === teamId)
+
 const SITE = 'CS2 Prediction Lab'
 
 /** The browser tab's title: the page, then the event, then the site. */
@@ -80,7 +96,8 @@ export function pageTitle(route: Route): string {
     case 'events':
       return named('All events')
     case 'teams':
-      return named('Teams')
+      if (!isListed(route.teamId)) return named('Page not found')
+      return route.teamId ? named(displayName(route.teamId), 'Teams') : named('Teams')
     case 'track-record':
       return named('Track record')
     case 'methodology':
@@ -123,8 +140,10 @@ function Page({ route, query }: { route: Route; query: URLSearchParams }) {
       )
     }
     case 'teams':
-      return (
-        <PlaceholderPage title="Teams" description="Every team we follow, with a panel per team." />
+      return isListed(route.teamId) ? (
+        <TeamsPage teamId={route.teamId} query={query} />
+      ) : (
+        <NotFound />
       )
     case 'track-record':
       return (

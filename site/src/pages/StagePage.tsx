@@ -14,7 +14,7 @@ import { TeamSheet } from '../components/TeamSheet.tsx'
 import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import {
   type EventData,
-  registry,
+  shortFromVrs,
   stageParams,
   stageRatings,
   syncStatus,
@@ -354,12 +354,4 @@ export function StagePage({ event, stage, query }: Props) {
 function roundStatus(round: number, real: ReadonlyArray<{ round: number }>): string {
   if (round > 5) return 'Finished'
   return real.some((m) => m.round === round) ? `Round ${round} in progress` : `Round ${round} next`
-}
-
-/** Short name for a team as Valve's VRS tables write it, falling back to that name. */
-function shortFromVrs(event: EventData, vrsName: string): string {
-  const team = registry.teams.find(
-    (t) => t.vrsName === vrsName || t.name === vrsName || t.aliases.some((a) => a.name === vrsName),
-  )
-  return team ? teamShortName(event, team.id) : vrsName
 }

@@ -5,9 +5,19 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { Benchmarks, EventConfig, EventResults, Snapshot } from './data/schemas/index.ts'
+import {
+  Benchmarks,
+  EventConfig,
+  EventResults,
+  ModelParams,
+  Ratings,
+  Snapshot,
+} from './data/schemas/index.ts'
+import { ratingSetOf } from './engine/model-version.ts'
 import { eventHighlights } from './site/src/lib/event-highlights.ts'
 import { parseAsOf, resultsAsOf, snapshotsAsOf } from './site/src/lib/preview.ts'
+import { teamNotes } from './site/src/lib/team-notes.ts'
+import type { RatingSnapshot } from './site/src/lib/teams.ts'
 
 /**
  * `virtual:engine-version`: a hash of the engine's source. The site's simulation cache keys on it, so
@@ -152,6 +162,58 @@ function eventHighlightsModule(preview: { asOf?: string; fixtures: boolean }): P
   }
 }
 
+/**
+ * `virtual:team-data`, for the Teams page: the official model's ratings after every result (the
+ * history of its rating set, oldest first) and the facts read from each team's research note
+ * (`site/src/lib/team-notes.ts`). Built here so the site never bundles the history files whole.
+ */
+function teamDataModule(): Plugin {
+  const id = 'virtual:team-data'
+  const resolved = `\0${id}`
+  const data = fileURLToPath(new URL('./data', import.meta.url))
+  return {
+    name: 'team-data',
+    resolveId: (source) => (source === id ? resolved : undefined),
+    load(moduleId) {
+      if (moduleId !== resolved) return undefined
+      const read = (file: string) => {
+        this.addWatchFile(file)
+        return readFileSync(file, 'utf8')
+      }
+      const params = ModelParams.parse(JSON.parse(read(join(data, 'model', 'params.json'))))
+      const set = ratingSetOf(params)
+      const dir = join(data, 'ratings', ...(set === 'default' ? [] : ['sets', set]), 'history')
+      const applied = new Set<string>()
+      const history: RatingSnapshot[] = (existsSync(dir) ? readdirSync(dir).sort() : [])
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => {
+          const ratings = Ratings.parse(JSON.parse(read(join(dir, file))))
+          const added = (ratings.applied ?? []).filter((match) => !applied.has(match))
+          for (const match of added) applied.add(match)
+          return {
+            asOf: ratings.asOf,
+            added,
+            ratings: Object.fromEntries(
+              Object.entries(ratings.teams).map(([team, r]) => [team, r.rating]),
+            ),
+          }
+        })
+      const teams = join(data, 'teams')
+      const notes = Object.fromEntries(
+        readdirSync(teams)
+          .filter((file) => file.endsWith('.md'))
+          .map((file) => [file.slice(0, -3), teamNotes(read(join(teams, file)))]),
+      )
+      return `export default ${JSON.stringify({ history, notes })}`
+    },
+    handleHotUpdate({ file, server }) {
+      if (!file.startsWith(data)) return
+      const mod = server.moduleGraph.getModuleById(resolved)
+      if (mod) server.moduleGraph.invalidateModule(mod)
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   // Preview states (site/src/lib/preview.ts), e.g. `vite --mode states` reads site/.env.states.
   const env = loadEnv(mode, fileURLToPath(new URL('./site', import.meta.url)), 'VITE_PREVIEW_')
@@ -165,6 +227,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       engineVersion(),
       localMarketOdds(),
+      teamDataModule(),
       eventHighlightsModule({
         asOf: env.VITE_PREVIEW_AS_OF,
         fixtures: env.VITE_PREVIEW_FIXTURES === '1',

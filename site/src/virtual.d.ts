@@ -19,6 +19,15 @@ declare module 'virtual:event-highlights' {
   export default highlights
 }
 
+/** The official ratings after every result, and facts from the team notes (vite.config.ts). */
+declare module 'virtual:team-data' {
+  const data: {
+    history: import('./lib/teams.ts').RatingSnapshot[]
+    notes: Record<string, import('./lib/team-notes.ts').TeamNotes>
+  }
+  export default data
+}
+
 /** Preview states (site/src/lib/preview.ts); unset in a normal build. */
 interface ImportMetaEnv {
   readonly VITE_PREVIEW_AS_OF?: string

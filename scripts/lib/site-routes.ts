@@ -26,6 +26,13 @@ export async function siteRoutes(page: Page, base: string): Promise<string[]> {
     )
     for (const stage of stages) routes.add(`${accuracy}?stage=${stage}`)
   }
+  // A team's panel opens over the Teams list: the first team stands for all of them.
+  if (routes.has('#/teams')) {
+    await page.goto(`${base}#/teams`)
+    await page.waitForSelector('a[href^="#/teams/"]')
+    const [team] = await hrefs(page, 'a[href^="#/teams/"]')
+    if (team) routes.add(team)
+  }
   // The Not found page, through an address that matches nothing.
   routes.add('#/not-found')
   return [...routes]

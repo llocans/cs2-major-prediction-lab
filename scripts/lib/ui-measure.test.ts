@@ -42,6 +42,19 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(result.failures).toEqual([])
   })
 
+  it('measures only an open modal dialog, not the page it covers', async () => {
+    const tab = await browser.newPage({ viewport: { width: 375, height: 600 } })
+    await tab.setContent(
+      page(
+        '<p>Behind the panel</p><dialog style="position:fixed;inset:0;margin:0"><p>In front</p><p style="margin-top:-30px">Over it</p></dialog>',
+      ),
+    )
+    await tab.evaluate(() => document.querySelector('dialog')?.showModal())
+    const result = await tab.evaluate(measure, false)
+    await tab.close()
+    expect(result.failures.map((f) => f.detail)).toEqual(['<p> "In front" / <p> "Over it"'])
+  })
+
   it('catches cut-off text', async () => {
     const result = await run('<div class="truncate" style="width:60px">Ninjas in Pyjamas</div>')
     expect(kinds(result)).toContain('cut-off')

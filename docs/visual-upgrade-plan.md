@@ -245,6 +245,17 @@ Hash routes stay (any static host, no rewrites).
   match cards and the stage's own honesty dots. Then honesty by the favourite's chance
   (`favouriteCalibration` in `engine/scoring.ts`; `CalibrationDots` is for Track record too) and
   the five biggest surprises. `#/track-record` keeps today's page until phase 11.
+- **Built in phase 10 (2026-12-13):** the Teams page (`TeamsPage`, `TeamsBanner`) and one team
+  (`TeamProfile`, a modal dialog over the list; 920 px wide, full screen below that). Ranks and
+  ratings are the latest model version's rating set; moves and the rating graph come from that set's
+  saved history (`virtual:team-data` in `vite.config.ts`, with the coach and HLTV player ratings
+  read from each team note by `site/src/lib/team-notes.ts`). Moves count from the last ratings saved
+  before the latest event started, else the first saved ones (at PGL Singapore 29 Nov). Numbers:
+  `site/src/lib/teams.ts` (pure, tested) and `team-list.ts`. An event block shows each match with
+  the official chance before it; a live event adds today's title odds and the next match, a finished
+  one the title odds before its last stage. A team the model does not rate is Not found. Filter and
+  search are in the address (`?show=`, `?q=`). The UI audit opens one team's panel, and measures
+  only the dialog while a modal one is open.
 
 ## Data and config
 
@@ -365,3 +376,18 @@ Chosen while the phases were built unattended; change any of them on request.
 - Phase 9, Accuracy (stage open): added beyond the board a "Close <stage>" button under an open
   stage (a phone stage is several screens long), "Final" / "3rd place" on the two last playoff
   cards, and the key above the round columns. Decide: keep, or fold rounds on a phone too?
+- Phase 10, Teams: the top three cards show the big "#1" in grey, not the board's faded orange,
+  which is under the contrast rule. Decide: keep, or full orange.
+- Phase 10, Teams: the rating graph's bars are solid orange (design.md allows gradients in two
+  places only), and each bar is scaled between the team's lowest and highest rating, so small
+  changes look large. Decide: keep, or bars from a fixed floor.
+- Phase 10, Team panel: player bars are grey, not orange as drawn, because HLTV's rating is not our
+  model. Decide: keep?
+- Phase 10, Teams: "moves since 29 Nov" counts from the first ratings saved for the official model
+  version (in the middle of Stage 2), so teams out before then show their move from others' results
+  only. Decide: keep, or count from before the event (needs a replay of the early results).
+- Phase 10, Team panel: a finished event shows "Title odds before the playoffs" (the last stage we
+  have them for). Decide: keep, or the odds before the team's first stage.
+- Phase 10, Teams: on a phone the panel's previous and next buttons are arrows only, and the best
+  and worst map chips on the cards drop the words "Best" and "Worst" (colour and a footnote say
+  which), as drawn. Decide: keep?
