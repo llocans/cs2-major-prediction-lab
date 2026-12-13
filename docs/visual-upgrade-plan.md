@@ -229,6 +229,14 @@ Hash routes stay (any static host, no rewrites).
   TBA"), a team still to play is one button, the title column has bars, and with a what-if on the
   table compares against a second run without it. A live Swiss stage is checked by pointing
   `site/.env.states` at a Swiss round (e.g. `…/stage-3-r4`) for that run.
+- **Built in phase 8 (2026-12-13):** Market odds as `EvMarket`: the stage sub-tabs beside the
+  title, a three-cell scoreboard, the rounds with their match rows, reasons and slips, and a "What
+  a pick is" box from the shown stage's own `marketRule` (beside the rounds when there is room,
+  else under them). `PageHeader` gained `size` (`section` for this page's smaller title). Pick'Em
+  is the `EvPickem` banner only, over the event's art (tape stripes are an SVG pattern, so no new
+  gradient). Today's picks board and its browser store are removed (last in commit 5630c8d; picks
+  already saved stay in the browser); `engine/pickem.ts` and the simulation's outcome collection
+  stay for the rework.
 
 ## Data and config
 
@@ -326,3 +334,12 @@ Chosen while the phases were built unattended; change any of them on request.
 - Phase 7, Stage (live): the status line keeps today's wording ("Checked 3 min ago, next in about
   12 min") after "Round 4 next", and "Odds now" says which ratings date it uses rather than the
   board's "updated" time. Decide: shorten either line?
+- Phase 8, Pick'Em: the tab now shows only the banner, as decided on 2026-12-11, so the picks board
+  (and picks saved in this browser) cannot be opened until the rework. Decide: keep it so, or bring
+  the old board back under the banner.
+- Phase 8, Pick'Em: the board's banner uses a second generated image that is not in the repo.
+  Used the event's banner art, cropped lower. Decide: keep, or make a second image (`docs/art.md`).
+- Phase 8, Pick'Em: the tape stripes and "Work in progress" tag are accent orange as drawn, though
+  orange otherwise means the model. Decide: keep, or a neutral or other colour.
+- Phase 8, Market odds: the box reads "the market's chance, margin removed" where the board says
+  "the bookmaker's", because closing lines average several bookmakers. Decide: keep the wording?

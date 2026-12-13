@@ -153,8 +153,9 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    phase 4 (header, event switcher, phone menu, footer, Not found, event banner), phase 5 (home
    page, All events) and phase 6 (event overview live, finished and backtest; upcoming-event
    page), phase 7 (Stage and Playoffs pages, what-ifs, phone brackets and team sheet; open
-   questions at the end of the plan). Next: Market odds and the Pick'Em banner (phase 8), then each
-   page; `npm run ui-audit` and the `ui-reviewer` agent per phase.
+   questions at the end of the plan) and phase 8 (Market odds, the Pick'Em banner). Next: the
+   Accuracy tab (phase 9), then each page; `npm run ui-audit` and the `ui-reviewer` agent per
+   phase.
    - Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it
      lags the Playoffs page's live simulation by the matches played since (the page dates it and
      drops teams knocked out). Running the same simulation there would match the Playoffs page;
@@ -242,9 +243,8 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   placement); the rest runs only in the end-to-end flow checks, which start a subprocess in a copy
   of the repo that the coverage report does not count. Covering more needs its file access passed
   in (a repo root other than this checkout): after the event, not while it is live code.
-- **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 480) and
-  `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix (UI: options first, then
-  the `ui-review` skill); the other two only when they are next changed.
+- **Large components.** `MarketOddsPage.tsx` (about 700 lines) and `SwissBracket.tsx` (about 480).
+  Split them only when they are next changed; build the reworked Pick'Em in parts from the start.
 
 **Model and research**
 - **Request LPDB access now.** Real tuning needs backtests on past Majors (see "Backtests on past
@@ -334,7 +334,9 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
   make sense. Go through it with the user first to list what should lock when (e.g. after a stage
   starts) and what feels wrong, then fix. Postponed by the user on 2026-11-27 (a bigger job; no date
   set). In the site redesign its tab shows a "work in progress" banner until this
-  rework is done (user, 2026-12-11).
+  rework is done (user, 2026-12-11): built in A2 phase 8. The old picks board and its browser
+  store are in git (`PickemPage.tsx` and `pickem-store.ts` at commit 5630c8d); `engine/pickem.ts`
+  and `useSwissOutcomeSimulation` are kept for the rework.
 - **Pick'Em history of experts (user, 2026-11-23; start Nov 24).** A tab with past Major Pick'Em
   picks by content creators, casters and players, scored against the real results and against random
   picks, to test the hunch that "by the book" picks do no better than chance. Needs dated, sourced

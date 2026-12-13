@@ -21,6 +21,12 @@ export function Page(props: {
   )
 }
 
+const TITLE = {
+  page: 'text-5xl leading-none tracking-tight',
+  large: 'text-[40px] uppercase leading-[0.95] sm:text-[52px]',
+  section: 'text-2xl uppercase leading-none tracking-[0.02em] lg:text-[26px]',
+}
+
 /**
  * The page title block: an optional small label above, the title, one line or short paragraph
  * under it, then page-level extras (freshness bar, legend, errors) a little further down.
@@ -39,8 +45,14 @@ export function PageHeader(props: {
    * end, under it on a phone.
    */
   aside?: ReactNode
+  /**
+   * `section`: the smaller upper-case title of an event's tool pages (canvas `EvMarket`). `large`:
+   * the upper-case title of the stage pages and the Pick'Em banner; the default with an `aside`.
+   */
+  size?: 'section' | 'large'
 }) {
   const { title, kicker, subtitle, tag, children, aside } = props
+  const size = props.size ?? (aside ? 'large' : undefined)
   const heading = (
     <div className="flex flex-col gap-2">
       {kicker && (
@@ -48,11 +60,7 @@ export function PageHeader(props: {
           {kicker}
         </p>
       )}
-      <h1
-        className={`font-display font-bold leading-none ${aside ? 'text-[40px] uppercase sm:text-[52px]' : 'text-5xl tracking-tight'}`}
-      >
-        {title}
-      </h1>
+      <h1 className={`font-display font-bold ${TITLE[size ?? 'page']}`}>{title}</h1>
       {subtitle && <p className="num max-w-prose text-sm text-ink-2">{subtitle}</p>}
       {tag && <p className="text-xs uppercase tracking-wider text-ink-3">{tag}</p>}
     </div>
