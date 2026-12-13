@@ -155,5 +155,6 @@ within the rate limits) and Valve's
 
 Code: [MIT](LICENSE). Data in `data/`: [CC BY-SA 4.0](data/LICENSE.md), as Liquipedia's share-alike
 terms require. Team logos in `site/public/logos/` are their teams' trademarks, shown only to identify
-the teams, and covered by neither licence. Not affiliated with Valve, PGL, Liquipedia or any team.
+the teams, and covered by neither licence. Fonts: Barlow Condensed and IBM Plex Sans (SIL OFL 1.1),
+self-hosted from the `@fontsource` packages. Not affiliated with Valve, PGL, Liquipedia or any team.
 Predictions are model output, not betting advice.
