@@ -1,5 +1,6 @@
 import type { TeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { outcomeOpen, pct, recordStatus } from '../lib/format.ts'
+import { ScrollTable, STICKY } from './ScrollTable.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 type StageKey = 'p30' | 'pAdvance' | 'p03'
@@ -15,6 +16,8 @@ interface Props {
   onSelect: (teamId: string) => void
   /** Formats whose veto is assumed, not verified, in the playoff and title odds (e.g. ["bo5"]). */
   unverifiedVeto?: readonly string[]
+  /** The odds are a finished stage's locked ones (words the footnote). */
+  locked?: boolean
   /** The stage's rules, to mark teams that are through (bold) or out (grey). */
   winsToAdvance: number
   lossesToEliminate: number
@@ -37,14 +40,14 @@ const numberWidth = 'sm:w-[13%]'
 /**
  * Full team names need about 610 px of table. The table checks its own width (a container query),
  * not the window's, so it switches to short names (NIP) whenever its column is narrower: beside the
- * team panel at 1024-1100 px, or full width at 640-680 px.
+ * team panel at 1024-1100 px, or on a phone, where the table scrolls sideways.
  */
 const fullNames = '@min-[620px]:inline'
 const shortNames = '@min-[620px]:hidden'
 
 export function OddsTable(props: Props) {
   const { teams, selected, name, short, start, onSelect, unverifiedVeto = [] } = props
-  const { winsToAdvance, lossesToEliminate } = props
+  const { winsToAdvance, lossesToEliminate, locked = false } = props
   const sorted = [...teams].sort((a, b) => b.pAdvance - a.pAdvance || b.p30 - a.p30)
   const assumed = unverifiedVeto.length > 0
   const titleNote = assumed
@@ -52,111 +55,121 @@ export function OddsTable(props: Props) {
     : ''
   return (
     <div className="@container">
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-ink text-left font-display text-xs uppercase tracking-wider text-ink-2">
-            <th className="py-1.5 pr-2 font-semibold">Team</th>
-            <th
-              className={`px-2 py-1.5 text-right font-semibold ${numberWidth}`}
-              title="Wins and losses in this stage"
-            >
-              <span className="sm:hidden">W-L</span>
-              <span className="hidden sm:inline">Record</span>
-            </th>
-            {columns.map((column) => (
+      <ScrollTable>
+        <table className="w-full min-w-[540px] border-separate border-spacing-0 text-sm">
+          <thead>
+            <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
+              <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
               <th
-                key={column.key}
-                // On wide screens the right padding skips the change column, so the label sits over
-                // the percentage (change: w-7 + gap-1.5 = 34 px).
-                className={`px-2 py-1.5 text-right font-semibold sm:pr-[42px] ${numberWidth}`}
-                title={`${column.title}. The small number is the change since round 1.`}
+                className={`px-2 py-1.5 text-right font-semibold ${numberWidth}`}
+                title="Wins and losses in this stage"
               >
-                {column.label}
+                Record
               </th>
-            ))}
-            {eventColumns.map((column, index) => (
-              <th
-                key={column.key}
-                className={`relative hidden py-1.5 text-right font-semibold sm:table-cell ${numberWidth} ${index === eventColumns.length - 1 ? 'pl-2' : 'px-2'}`}
-                title={column.key === 'pTitle' ? `${column.title}${titleNote}` : column.title}
-              >
-                {column.label}
-                {/* Hangs outside the cell, so "Title" lines up with the numbers below. */}
-                {column.key === 'pTitle' && assumed && (
-                  <span className="absolute" aria-hidden="true">
-                    *
-                  </span>
-                )}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.map((team) => {
-            const status = recordStatus(team.record, winsToAdvance, lossesToEliminate)
-            const out = status === 'eliminated'
-            return (
-              <tr
-                key={team.teamId}
-                className={`cursor-pointer border-b border-rule leading-5 ${selected === team.teamId ? 'bg-paper-2' : 'hover:bg-paper-2'}`}
-                onClick={() => onSelect(team.teamId)}
-              >
-                <td className="whitespace-nowrap py-2 pr-2">
-                  <TeamLogo teamId={team.teamId} className="mr-2 align-middle" />
-                  <span
-                    className={`${selected === team.teamId || status === 'advanced' ? 'font-semibold' : ''} ${out ? 'text-ink-3' : ''}`}
-                  >
-                    <span className={shortNames}>{short(team.teamId)}</span>
-                    <span className={`hidden ${fullNames}`}>{name(team.teamId)}</span>
-                  </span>
-                  {team.confidence === 'low' && (
-                    <span
-                      className="ml-1.5 whitespace-nowrap text-xs text-ink-3"
-                      title="Few tier-1 matches for this team, so its odds are rough"
-                    >
-                      little data
+              {columns.map((column) => (
+                <th
+                  key={column.key}
+                  // On wide screens the right padding skips the change column, so the label sits over
+                  // the percentage (change: w-7 + gap-1.5 = 34 px).
+                  className={`px-2 py-1.5 text-right font-semibold pr-[42px] ${numberWidth}`}
+                  title={`${column.title}. The small number is the change since round 1.`}
+                >
+                  {column.label}
+                </th>
+              ))}
+              {eventColumns.map((column, index) => (
+                <th
+                  key={column.key}
+                  className={`relative py-1.5 text-right font-semibold ${numberWidth} ${index === eventColumns.length - 1 ? 'pr-2 pl-2' : 'px-2'}`}
+                  title={column.key === 'pTitle' ? `${column.title}${titleNote}` : column.title}
+                >
+                  {column.label}
+                  {/* In the cell's right padding, so "Title" lines up with the numbers below (hanging
+                    outside the table it would make the box scroll). */}
+                  {column.key === 'pTitle' && assumed && (
+                    <span className="absolute right-0" aria-hidden="true">
+                      *
                     </span>
                   )}
-                </td>
-                <td className={`num px-2 py-2 text-right ${out ? 'text-ink-3' : 'text-ink-2'}`}>
-                  {team.record}
-                </td>
-                {columns.map((column) => (
-                  <td key={column.key} className="num px-2 py-2 text-right">
-                    {column.key === 'pAdvance' ||
-                    outcomeOpen(team.record, column.label as '3-0' | '0-3') ? (
-                      <Odds
-                        value={team[column.key]}
-                        start={start?.get(team.teamId)?.[column.key]}
-                        strong={column.key === 'pAdvance' && status === 'advanced'}
-                        muted={out}
-                      />
-                    ) : (
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((team) => {
+              const status = recordStatus(team.record, winsToAdvance, lossesToEliminate)
+              const out = status === 'eliminated'
+              return (
+                <tr
+                  key={team.teamId}
+                  className={`cursor-pointer leading-5 [&>td]:border-b [&>td]:border-rule ${selected === team.teamId ? 'bg-paper-2' : 'bg-paper hover:bg-paper-2'}`}
+                  onClick={() => onSelect(team.teamId)}
+                >
+                  <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>
+                    <TeamLogo teamId={team.teamId} className="mr-2 align-middle" />
+                    <button
+                      type="button"
+                      aria-pressed={selected === team.teamId}
+                      className={`${selected === team.teamId || status === 'advanced' ? 'font-semibold' : ''} ${out ? 'text-ink-3' : ''}`}
+                    >
+                      <span className={shortNames}>{short(team.teamId)}</span>
+                      <span className={`hidden ${fullNames}`}>{name(team.teamId)}</span>
+                    </button>
+                    {team.confidence === 'low' && (
                       <span
-                        className="text-ink-3 sm:mr-[34px]"
-                        title={`No longer possible at ${team.record}`}
+                        className="ml-1.5 whitespace-nowrap text-xs text-ink-3"
+                        title="Few tier-1 matches for this team, so its odds are rough"
                       >
-                        –
+                        little data
                       </span>
                     )}
                   </td>
-                ))}
-                {eventColumns.map((column, index) => {
-                  const value = team[column.key]
-                  return (
-                    <td
-                      key={column.key}
-                      className={`num hidden py-2 text-right sm:table-cell ${index === eventColumns.length - 1 ? 'pl-2' : 'px-2'} ${value === undefined || out ? 'text-ink-3' : 'text-ink-2'}`}
-                    >
-                      {value === undefined ? '–' : pct(value)}
+                  <td className={`num px-2 py-2 text-right ${out ? 'text-ink-3' : 'text-ink-2'}`}>
+                    {team.record}
+                  </td>
+                  {columns.map((column) => (
+                    <td key={column.key} className="num px-2 py-2 text-right">
+                      {column.key === 'pAdvance' ||
+                      outcomeOpen(team.record, column.label as '3-0' | '0-3') ? (
+                        <Odds
+                          value={team[column.key]}
+                          start={start?.get(team.teamId)?.[column.key]}
+                          strong={column.key === 'pAdvance' && status === 'advanced'}
+                          muted={out}
+                        />
+                      ) : (
+                        <span
+                          className="mr-[34px] text-ink-3"
+                          title={`No longer possible at ${team.record}`}
+                        >
+                          –
+                        </span>
+                      )}
                     </td>
-                  )
-                })}
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+                  ))}
+                  {eventColumns.map((column, index) => {
+                    const value = team[column.key]
+                    return (
+                      <td
+                        key={column.key}
+                        className={`num py-2 text-right ${index === eventColumns.length - 1 ? 'pr-2 pl-2' : 'px-2'} ${value === undefined || out ? 'text-ink-3' : column.key === 'pTitle' ? 'text-accent' : 'text-ink-2'}`}
+                      >
+                        {value === undefined ? '–' : pct(value)}
+                      </td>
+                    )
+                  })}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </ScrollTable>
+      {assumed && (
+        <p className="mt-2 text-xs text-ink-3">
+          * The final is {unverifiedVeto.join('/').toUpperCase()}; its ban/pick order is not
+          published{locked ? ' when these odds were locked' : ' yet'}, so title odds assume one.
+        </p>
+      )}
     </div>
   )
 }
@@ -181,7 +194,7 @@ function Odds(props: {
       </span>
       {start !== undefined && (
         <span
-          className={`hidden w-7 text-left text-xs sm:inline-block ${muted ? 'text-ink-3' : delta > 0 ? 'text-win' : delta < 0 ? 'text-loss' : 'text-ink-3'}`}
+          className={`inline-block w-7 text-left text-xs ${muted ? 'text-ink-3' : delta > 0 ? 'text-win' : delta < 0 ? 'text-loss' : 'text-ink-3'}`}
         >
           {delta === 0 ? '' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`}
         </span>

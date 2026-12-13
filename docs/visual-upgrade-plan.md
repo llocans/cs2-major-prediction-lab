@@ -219,6 +219,16 @@ Hash routes stay (any static host, no rewrites).
   `site/src/lib/preview.ts`: `vite --mode states` (`site/.env.states`, launch config
   `site-states`, port 5175) shows PGL Singapore as it stood before the quarterfinals and the
   fictional events in `site/fixtures/events/`; a normal build never includes them.
+- **Built in phase 7 (2026-12-13):** the Stage and Playoffs pages. Shared: `PageHeader` with the
+  status at the right end (`FreshnessBar`: red "Live" with the round, outlined "Final" badge),
+  `BracketHeading`, `WhatIfBar` (both pages), `ScrollTable` (wide tables scroll with the team
+  column fixed), `RoundButtons` and `useMediaQuery` (below 768 px both brackets show one round at
+  a time). Stage: groups not drawn yet are dashed boxes, the odds table shows every column on a
+  phone, the team panel has "Full team page →" and is a bottom sheet on a phone (`TeamSheet`).
+  Playoffs: match cards with kickoff times (logged kickoffs, else the result's time, else "Time
+  TBA"), a team still to play is one button, the title column has bars, and with a what-if on the
+  table compares against a second run without it. A live Swiss stage is checked by pointing
+  `site/.env.states` at a Swiss round (e.g. `…/stage-3-r4`) for that run.
 
 ## Data and config
 
@@ -292,3 +302,27 @@ goes live (user, 2026-12-13):
 - Every number on screen comes from data with a source; nothing invented, unknowns read TBA.
 - Docs that describe the changed behaviour are updated in the same PR (golden rule 12).
 - The user has seen the branch preview and said yes.
+
+## Open questions for the user
+
+Chosen while the phases were built unattended; change any of them on request.
+
+- Phase 7, Playoffs (phone): there is no phone board for the bracket. Chosen: one round at a time
+  with "Quarters / Semis / Final" buttons, like the phone Stage page. Decide: keep it, or one long
+  list of all rounds.
+- Phase 7, Playoffs: `EvPlayoffsLive` tints the final's card red. Left out, because live red means
+  "on now" (design.md). Decide: should the final card stand out, and in what colour?
+- Phase 7, Stage and Playoffs: the What-if bar sits above the bracket as drawn, so the first
+  what-if click at the top of the page moves the bracket down by the bar's height. Decide: keep it
+  there, or put it under the bracket.
+- Phase 7, Stage: the boards show the model's pick in orange with a coloured ✓ ✗; kept the muted
+  green / red marks from design.md. Decide: keep, or follow the board.
+- Phase 7, Playoffs (phone): the probabilities table uses short names and drops the Seed column,
+  so the title chance is on screen. Decide: keep, or full names with a sideways swipe.
+- Phase 7, Stage and Playoffs: the What-if bar now sticks to the top of the screen while you
+  scroll, so "Reset" stays in reach. Decide: keep, or a fixed bar at the bottom on a phone.
+- Phase 7, all kickoffs (also the overview): they read "Dec 11 14:00" while dates elsewhere read
+  "11 Dec". Decide: one day-month order everywhere?
+- Phase 7, Stage (live): the status line keeps today's wording ("Checked 3 min ago, next in about
+  12 min") after "Round 4 next", and "Odds now" says which ratings date it uses rather than the
+  board's "updated" time. Decide: shorten either line?

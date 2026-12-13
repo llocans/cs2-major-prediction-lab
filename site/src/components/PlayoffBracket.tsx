@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import type { BracketMatch } from '../../../engine/playoffs/bracket.ts'
 import { pct } from '../lib/format.ts'
+import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 import type { Pick } from '../lib/verdict.ts'
 import { PickMark } from './PickMark.tsx'
+import { RoundButtons } from './RoundButtons.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 /** How a decided match was decided. */
@@ -18,6 +21,8 @@ interface Props {
   pending: Map<string, number>
   /** The model's saved pick for finished matches, keyed "round|a|b" (absent before the seeds). */
   picks?: Map<string, Pick>
+  /** When a match is or was played, keyed by pair, in the visitor's time zone. */
+  times?: Map<string, string>
   name: (teamId: string) => string
   /** Short name for the bracket slots (design.md: short names in tight spots). */
   short: (teamId: string) => string
@@ -30,22 +35,20 @@ interface Props {
   slotsOnly?: boolean
 }
 
-/** Column, gap and card size as in the Swiss bracket (`bracket-layout.ts`), so the pages match. */
-const COLUMN = 212
-const GAP = 40
-const MATCH = 54
-/** Each match sits in a small panel whose header names it ("Semifinal 2") and its format. */
-const MATCH_HEADER = 24
-const BORDER = 1
-/** Under the card, as on its sides (4 px inset plus the border). */
-const PAD_BOTTOM = 4
-const UNIT = BORDER + MATCH_HEADER + MATCH + PAD_BOTTOM + BORDER
-/** Where a connector meets a card: the middle of the card, inside the panel. */
-const CARD_MIDDLE = BORDER + MATCH_HEADER + MATCH / 2
-const ROW_GAP = 16
+/**
+ * Column width and gap. Three columns and two gaps fit the page at 1024 px (945 px beside a classic
+ * scrollbar) without scrolling; from 1280 px they are wider, as on the canvas.
+ */
+const NARROW = { column: 280, gap: 44 }
+const WIDE = { column: 340, gap: 60 }
+/** A card: a header naming the match, then one row per team, with a line above each. */
+const HEADER = 30
+const ROW = 40
+const UNIT = HEADER + 2 * (ROW + 1) + 2
+const ROW_GAP = 20
 /** Always kept under the final, so the third-place match never moves when the note shows. */
 const NOTE = 20
-const THIRD_GAP = 40
+const THIRD_GAP = 36
 
 export const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
 
@@ -64,12 +67,17 @@ function matchName(match: BracketMatch, rounds: number): string {
 }
 
 /**
- * Single-elimination bracket: first round on the left, the final (and third place) on the right.
- * Each match is a small panel naming it (so no round labels above the columns), around the same
- * card as the Swiss bracket.
+ * Single-elimination bracket (canvas `EvPlayoffs`): first round on the left, the final (and third
+ * place) on the right, joined by lines. On a phone, one round at a time.
  */
 export function PlayoffBracket(props: Props) {
+  const phone = useMediaQuery(PHONE)
+  return phone ? <OneRound {...props} /> : <Columns {...props} />
+}
+
+function Columns(props: Props) {
   const { matches, rounds, finalNote } = props
+  const { column: COLUMN, gap: GAP } = useMediaQuery('(min-width: 1280px)') ? WIDE : NARROW
   const firstRound = matches.filter((m) => m.round === 1 && !m.thirdPlace).length
   const top = (round: number, index: number): number => {
     if (round === 1) return index * (UNIT + ROW_GAP)
@@ -86,9 +94,9 @@ export function PlayoffBracket(props: Props) {
     .filter((m) => !m.thirdPlace && m.round < rounds)
     .map((m) => {
       const x1 = left(m.round) + COLUMN
-      const y1 = top(m.round, m.index) + CARD_MIDDLE
+      const y1 = top(m.round, m.index) + UNIT / 2
       const x2 = left(m.round + 1)
-      const y2 = top(m.round + 1, Math.floor(m.index / 2)) + CARD_MIDDLE
+      const y2 = top(m.round + 1, Math.floor(m.index / 2)) + UNIT / 2
       const mid = x1 + GAP / 2
       const decidedForReal =
         m.teamA !== undefined &&
@@ -98,34 +106,17 @@ export function PlayoffBracket(props: Props) {
     })
 
   const place = (m: BracketMatch, y: number) => (
-    // A group, not a landmark: eight match regions would crowd a screen reader's landmark list.
-    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls, not a match.
     <div
       key={`${m.round}-${m.index}-${m.thirdPlace ? 'third' : ''}`}
-      role="group"
-      className="absolute flex flex-col rounded-md border border-rule bg-paper-2"
-      style={{ left: left(m.round), top: y, width: COLUMN, height: UNIT }}
-      aria-label={matchName(m, rounds)}
+      className="absolute"
+      style={{ left: left(m.round), top: y, width: COLUMN }}
     >
-      <header
-        className="flex shrink-0 items-center gap-2 px-2 font-display"
-        style={{ height: MATCH_HEADER }}
-      >
-        <span className="text-xs font-semibold uppercase tracking-wider text-ink-2">
-          {matchName(m, rounds)}
-        </span>
-        <span className="ml-auto text-xs font-semibold uppercase tracking-wider text-ink-3">
-          {m.format}
-        </span>
-      </header>
-      <div className="px-1">
-        <MatchBox match={m} {...props} />
-      </div>
+      <MatchCard {...props} match={m} />
     </div>
   )
 
   return (
-    <section className="overflow-x-auto pb-2" aria-label="Playoff bracket" data-scrolls>
+    <div className="overflow-x-auto pb-2" data-scrolls>
       <div className="relative" style={{ width, height }}>
         <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
           {lines.map((line) => (
@@ -133,9 +124,9 @@ export function PlayoffBracket(props: Props) {
               key={line.d}
               d={line.d}
               fill="none"
-              stroke="var(--rule)"
-              strokeWidth={1}
-              strokeDasharray={line.dashed ? '3 3' : undefined}
+              stroke="var(--rule-2)"
+              strokeWidth={1.5}
+              strokeDasharray={line.dashed ? '4 4' : undefined}
             />
           ))}
         </svg>
@@ -150,7 +141,53 @@ export function PlayoffBracket(props: Props) {
         )}
         {third && place(third, thirdTop)}
       </div>
-    </section>
+    </div>
+  )
+}
+
+const SHORT_ROUND: Record<string, string> = { Quarterfinals: 'Quarters', Semifinals: 'Semis' }
+
+/** Phone: one round's cards under each other; the last one holds the third-place match too. */
+function OneRound(props: Props) {
+  const { matches, rounds, finalNote } = props
+  const [picked, setPicked] = useState<number>()
+  // Opens on the first round that still has a match to play, else on the final.
+  const open = matches.find((m) => !m.thirdPlace && m.winner === undefined)?.round ?? rounds
+  const round = picked ?? open
+  const shown = matches
+    .filter((m) => (m.thirdPlace ? round === rounds : m.round === round))
+    .sort((a, b) => Number(a.thirdPlace ?? false) - Number(b.thirdPlace ?? false))
+  return (
+    <div>
+      <RoundButtons
+        rounds={Array.from({ length: rounds }, (_, i) => {
+          const full = roundName(i + 1, rounds)
+          return { round: i + 1, text: SHORT_ROUND[full] ?? full, label: full }
+        })}
+        selected={round}
+        onSelect={setPicked}
+      />
+      <div className="flex flex-col gap-3">
+        {shown.map((m) => (
+          <div key={`${m.round}-${m.index}-${m.thirdPlace ? 'third' : ''}`}>
+            <MatchCard {...props} match={m} />
+            {!m.thirdPlace && m.round < rounds && (
+              <p className="mt-1 text-xs text-ink-3">
+                Winner to{' '}
+                {m.round + 1 === rounds
+                  ? 'the final'
+                  : `${roundName(m.round + 1, rounds)
+                      .replace(/s$/, '')
+                      .toLowerCase()} ${Math.floor(m.index / 2) + 1}`}
+              </p>
+            )}
+            {!m.thirdPlace && m.round === rounds && finalNote && (
+              <p className="mt-1 text-xs text-ink-3">{finalNote}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -175,10 +212,13 @@ function shownTeams(match: BracketMatch, all: readonly BracketMatch[]): Array<st
   return [through(feeder(top)), through(feeder(bottom))]
 }
 
-/** One match card, styled like the Swiss bracket's: 20 px logos, short names, score or chance. */
-function MatchBox(props: Props & { match: BracketMatch }) {
-  const { match, matches, kinds, scores, pending, picks, name, short, seedOf, onPick, slotsOnly } =
-    props
+/**
+ * One match: its name, format and time, then both teams with seed, logo and score or chance. A
+ * team still to play is one button that forces its win.
+ */
+function MatchCard(props: Props & { match: BracketMatch }) {
+  const { match, matches, rounds, kinds, scores, pending, picks, times } = props
+  const { name, short, seedOf, onPick, slotsOnly } = props
   const key = match.teamA && match.teamB ? pairKey(match.teamA, match.teamB) : ''
   const kind = kinds.get(key)
   const pick = kind === 'real' ? picks?.get(`${match.round}|${key}`) : undefined
@@ -189,47 +229,57 @@ function MatchBox(props: Props & { match: BracketMatch }) {
     { team: first, p: pA, score: scoreA },
     { team: second, p: pA === undefined ? undefined : 1 - pA, score: scoreB },
   ]
+  const time = slotsOnly
+    ? undefined
+    : (times?.get(key) ?? (kind === 'real' ? undefined : 'Time TBA'))
 
   return (
+    // A group, not a landmark: eight match regions would crowd a screen reader's landmark list.
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls, not a match.
     <div
-      className="grid overflow-hidden rounded-sm border border-rule bg-paper"
-      style={{ height: MATCH, gridTemplateRows: '1fr 1fr' }}
+      role="group"
+      aria-label={matchName(match, rounds)}
+      className="overflow-hidden rounded-md border border-rule bg-paper-2"
     >
+      <p className="flex items-center gap-2 px-3 font-display" style={{ height: HEADER }}>
+        <span className="truncate text-[13px] font-semibold uppercase tracking-wider text-ink-3">
+          {matchName(match, rounds)} · {match.format}
+        </span>
+        {time && <span className="num ml-auto shrink-0 font-sans text-xs text-ink-3">{time}</span>}
+      </p>
       {sides.map(({ team, p, score }, index) => {
         const won = team !== undefined && match.winner === team
         const lost = match.winner !== undefined && !won
         const seed = team === undefined ? undefined : seedOf(team)
-        return (
-          <div
-            // biome-ignore lint/suspicious/noArrayIndexKey: the two sides of a match.
-            key={index}
-            className={[
-              'flex items-center gap-1.5 px-2 text-sm leading-none',
-              index === 0 ? 'border-b border-rule' : '',
-              // A dashed outline marks a what-if win (a guess, not a result), as in the Swiss bracket.
-              won && kind === 'override'
-                ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2'
-                : '',
-            ].join(' ')}
-          >
-            <span className="num w-3 shrink-0 text-right text-[11px] text-ink-3">{seed ?? ''}</span>
+        const forced = kind === 'override'
+        const open =
+          kind !== 'real' && team !== undefined && match.teamA && match.teamB && onPick
+            ? onPick
+            : undefined
+        const className = [
+          'flex w-full items-center gap-2.5 border-t border-rule px-3 text-left text-sm leading-none',
+          // A dashed outline marks a what-if win (a guess, not a result), as in the Swiss bracket.
+          won && forced ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2' : '',
+          open ? 'cursor-pointer hover:bg-accent-soft' : '',
+        ].join(' ')
+        const content = (
+          <>
+            <span className="num w-3 shrink-0 text-right text-xs text-ink-3">{seed ?? ''}</span>
             {team !== undefined && !slotsOnly ? (
               <TeamLogo teamId={team} size="md" />
             ) : (
               <span className="flex h-5 w-6 shrink-0 justify-center" aria-hidden="true">
-                <span className="h-5 w-5 rounded-full border border-rule" />
+                <span className="h-5 w-5 rounded-full border border-dashed border-rule-2" />
               </span>
             )}
             <span
               className={[
                 'min-w-0 flex-1 truncate',
-                team === undefined
+                team === undefined || lost
                   ? 'text-ink-3'
                   : won
                     ? 'font-semibold text-ink'
-                    : lost
-                      ? 'text-ink-3'
-                      : 'text-ink',
+                    : 'text-ink',
               ].join(' ')}
               title={team === undefined ? undefined : name(team)}
             >
@@ -238,35 +288,51 @@ function MatchBox(props: Props & { match: BracketMatch }) {
             {pick && pick.team === team && <PickMark pick={pick} />}
             {kind === 'real' ? (
               <span
-                className={`num min-w-4 text-right text-sm ${won ? 'font-semibold text-ink' : 'text-ink-3'}`}
+                className={`num min-w-4 text-right font-display text-xl font-semibold ${won ? 'text-ink' : 'text-ink-3'}`}
               >
                 {score}
               </span>
-            ) : team !== undefined && match.teamA && match.teamB && onPick ? (
-              <button
-                type="button"
-                onClick={() => onPick(match, team)}
-                aria-pressed={kind === 'override' && won}
-                aria-label={
-                  kind === 'override' && won
-                    ? `${name(team)} forced to win; clear the override`
-                    : `Force ${name(team)} to win${p === undefined || kind === 'override' ? '' : ` (now ${pct(p)})`}`
-                }
+            ) : open ? (
+              <span
                 // A what-if win is the viewer's own pick, not a prediction: it never pulses.
-                data-keep-accent={kind === 'override' || undefined}
-                className={[
-                  'num -mr-1 self-stretch rounded-sm px-1 text-xs',
-                  kind === 'override'
+                data-keep-accent={forced || undefined}
+                className={`num text-right font-display text-xl font-semibold ${
+                  forced
                     ? won
-                      ? 'font-semibold text-accent'
+                      ? 'text-accent'
                       : 'text-ink-3'
-                    : 'text-accent hover:bg-accent-soft',
-                ].join(' ')}
-                title={kind === 'override' && won ? 'Clear override' : `Force ${name(team)} to win`}
+                    : p !== undefined && p < 0.5
+                      ? 'text-ink-3'
+                      : 'text-accent'
+                }`}
               >
-                {kind === 'override' ? (won ? 'W*' : 'L') : p === undefined ? '…' : pct(p)}
-              </button>
+                {forced ? (won ? 'W*' : 'L') : p === undefined ? '…' : pct(p)}
+              </span>
             ) : null}
+          </>
+        )
+        return open && team !== undefined ? (
+          <button
+            // biome-ignore lint/suspicious/noArrayIndexKey: the two sides of a match.
+            key={index}
+            type="button"
+            className={className}
+            style={{ height: ROW + 1 }}
+            onClick={() => open(match, team)}
+            aria-pressed={forced && won}
+            aria-label={
+              forced && won
+                ? `${name(team)} forced to win; clear the override`
+                : `Force ${name(team)} to win${p === undefined || forced ? '' : ` (now ${pct(p)})`}`
+            }
+            title={forced && won ? 'Clear override' : `Force ${name(team)} to win`}
+          >
+            {content}
+          </button>
+        ) : (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the two sides of a match.
+          <div key={index} className={className} style={{ height: ROW + 1 }}>
+            {content}
           </div>
         )
       })}

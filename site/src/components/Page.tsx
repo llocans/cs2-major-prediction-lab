@@ -34,20 +34,39 @@ export function PageHeader(props: {
   /** A small uppercase tag under the subtitle (e.g. "Soon", "Planned"). */
   tag?: ReactNode
   children?: ReactNode
+  /**
+   * The stage and playoff pages (canvas `EvStage`): an upper-case title with the status at the right
+   * end, under it on a phone.
+   */
+  aside?: ReactNode
 }) {
-  const { title, kicker, subtitle, tag, children } = props
+  const { title, kicker, subtitle, tag, children, aside } = props
+  const heading = (
+    <div className="flex flex-col gap-2">
+      {kicker && (
+        <p className="font-display text-xs font-semibold uppercase tracking-wider text-ink-3">
+          {kicker}
+        </p>
+      )}
+      <h1
+        className={`font-display font-bold leading-none ${aside ? 'text-[40px] uppercase sm:text-[52px]' : 'text-5xl tracking-tight'}`}
+      >
+        {title}
+      </h1>
+      {subtitle && <p className="num max-w-prose text-sm text-ink-2">{subtitle}</p>}
+      {tag && <p className="text-xs uppercase tracking-wider text-ink-3">{tag}</p>}
+    </div>
+  )
   return (
     <header className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        {kicker && (
-          <p className="font-display text-xs font-semibold uppercase tracking-wider text-ink-3">
-            {kicker}
-          </p>
-        )}
-        <h1 className="font-display text-5xl font-bold leading-none tracking-tight">{title}</h1>
-        {subtitle && <p className="num max-w-prose text-sm text-ink-2">{subtitle}</p>}
-        {tag && <p className="text-xs uppercase tracking-wider text-ink-3">{tag}</p>}
-      </div>
+      {aside ? (
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          {heading}
+          {aside}
+        </div>
+      ) : (
+        heading
+      )}
       {children}
     </header>
   )

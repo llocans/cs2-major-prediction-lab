@@ -4,12 +4,14 @@ import { buildEventChain } from '../../../engine/event-chain.ts'
 import { type KnownMatch, swissBracket } from '../../../engine/swiss/bracket.ts'
 import { swissMatchFormat } from '../../../engine/swiss/format.ts'
 import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
+import { BracketHeading, ChanceKey } from '../components/BracketHeading.tsx'
 import { FreshnessBar } from '../components/FreshnessBar.tsx'
 import { OddsTable } from '../components/OddsTable.tsx'
-import { Page, PageHeader } from '../components/Page.tsx'
-import { SimStatus } from '../components/SimStatus.tsx'
+import { Page, PageHeader, SectionHeader } from '../components/Page.tsx'
 import { SwissBracket } from '../components/SwissBracket.tsx'
 import { TeamPanel } from '../components/TeamPanel.tsx'
+import { TeamSheet } from '../components/TeamSheet.tsx'
+import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import {
   type EventData,
   registry,
@@ -24,6 +26,7 @@ import { finalOutlook, lockedEventSnapshot, withLockedEventOdds } from '../lib/l
 import { marketQuote, teamStageMatches } from '../lib/market.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { eventHref, setQuery } from '../lib/router.ts'
+import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 import { stagePicks } from '../lib/verdict.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { useStageSimulation } from '../sim/useSimulation.ts'
@@ -37,6 +40,7 @@ interface Props {
 }
 
 export function StagePage({ event, stage, query }: Props) {
+  const phone = useMediaQuery(PHONE)
   const whatIf = readWhatIf(query)
   const name = (id: string) => teamName(event, id)
   const short = (id: string) => teamShortName(event, id)
@@ -154,9 +158,9 @@ export function StagePage({ event, stage, query }: Props) {
     const next = new URLSearchParams(query)
     next.set('team', teamId)
     setQuery(next)
-    // On narrow screens the panel is not beside the bracket or table, so bring it into view.
-    // After the hash change has rendered, or the navigation cancels the scroll.
-    if (window.matchMedia('(max-width: 1023px)').matches)
+    // On a tablet the panel is not beside the bracket or table, so bring it into view (on a phone
+    // it is a sheet). After the hash change has rendered, or the navigation cancels the scroll.
+    if (!phone && window.matchMedia('(max-width: 1023px)').matches)
       window.setTimeout(() => {
         document
           .getElementById('team-panel')
@@ -178,30 +182,63 @@ export function StagePage({ event, stage, query }: Props) {
       ? marketQuote(event, stage.id, currentRound, selected, nextOpponent)
       : undefined
 
+  // The what-ifs that the bracket actually uses (a stale address may hold others).
+  const forced = bracket
+    .flatMap((r) => r.groups.flatMap((g) => g.matches))
+    .filter((m) => m.kind === 'override' && m.winner !== undefined)
+    .map((m) => ({
+      winner: name(m.winner ?? ''),
+      loser: name(m.winner === m.teamA ? m.teamB : m.teamA),
+    }))
+  const reset = () => setQuery(writeWhatIf(query, { overrides: [] }))
+  const lockedOn = locked && shortDate(locked.createdAt.slice(0, 10))
+  const oddsNote = locked
+    ? `Locked ${lockedOn} · small numbers: change since round 1`
+    : [
+        currentRound !== undefined && currentRound <= 5 ? `Before round ${currentRound}` : '',
+        forced.length > 0 ? 'what-if odds' : `ratings of ${shortDate(stageRatings(stage).asOf)}`,
+        start.size > 0 ? 'small numbers: change since round 1' : '',
+      ]
+        .filter(Boolean)
+        .join(' · ')
+
+  const panel =
+    selected === '' ? undefined : (
+      <TeamPanel
+        teamId={selected}
+        ratings={stageRatings(stage)}
+        seed={seeds.indexOf(selected) + 1 || undefined}
+        outlook={outlook}
+        next={next}
+        nextRound={currentRound}
+        nextMarket={nextMarket}
+        matches={teamStageMatches(event, stage.id, selected)}
+        name={name(selected)}
+        short={short}
+        shortFromVrs={(vrsName) => shortFromVrs(event, vrsName)}
+        onClose={clearSelection}
+        finished={final !== undefined}
+        hint={!phone}
+        {...(final && start.get(selected) ? { before: start.get(selected) } : {})}
+      />
+    )
+
   return (
     <Page rough={sim.running}>
       <PageHeader
         title={stage.name}
-        subtitle={
-          <>
-            {shortDate(stage.start)}–{shortDate(stage.end)}
-            {/* A finished stage says so in its status bar. */}
-            {currentRound !== undefined && !final && <> · {roundStatus(currentRound, real)}</>}
-          </>
+        subtitle={`${shortDate(stage.start)}–${shortDate(stage.end)}`}
+        aside={
+          <FreshnessBar
+            sync={syncStatus}
+            stage={stage}
+            ratingsAsOf={stageRatings(stage).asOf}
+            finished={final !== undefined}
+            lead={currentRound === undefined ? undefined : roundStatus(currentRound, real)}
+            {...(final && locked ? { lockedAt: locked.createdAt } : {})}
+          />
         }
       >
-        <FreshnessBar
-          sync={syncStatus}
-          stage={stage}
-          ratingsAsOf={stageRatings(stage).asOf}
-          {...(final && locked ? { lockedAt: locked.createdAt } : {})}
-        />
-        <Legend
-          running={sim.running}
-          finished={final !== undefined}
-          overrides={whatIf.overrides.length}
-          onReset={() => setQuery(writeWhatIf(query, { overrides: [] }))}
-        />
         {(sim.error || bracketError) && (
           <p className="text-sm text-loss" role="alert">
             {bracketError ?? sim.error}
@@ -209,50 +246,68 @@ export function StagePage({ event, stage, query }: Props) {
         )}
       </PageHeader>
 
-      <SwissBracket
-        rounds={bracket}
-        pending={pending}
-        scores={scores}
-        picks={picks}
-        selected={selected}
-        name={name}
-        short={short}
-        formatFor={(wins, losses) =>
-          swissMatchFormat({ wins, losses }, { wins, losses }, rules, stage.format)
-        }
-        winsToAdvance={stage.winsToAdvance}
-        lossesToEliminate={stage.lossesToEliminate}
-        market={(round, team, opponent) => marketQuote(event, stage.id, round, team, opponent)}
-        onSelect={select}
-        onPick={(match, winner) => {
-          const loser = winner === match.teamA ? match.teamB : match.teamA
-          setQuery(writeWhatIf(query, toggleOverride(whatIf, match.round, winner, loser)))
-        }}
-      />
+      <WhatIfBar picks={forced} onReset={reset} />
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] xl:gap-x-20">
-        <section className="min-w-0">
-          <h2 className="mb-2 font-display text-xl font-bold">
-            {locked ? `Odds when ${stage.name} ended (locked)` : 'Probabilities'}
-          </h2>
-          {locked && lockedNext && (
-            <p className="-mt-1 mb-2 text-xs text-ink-3">
-              Saved {shortDate(locked.createdAt.slice(0, 10))} after the last {stage.name} match.
-              Live odds are on the{' '}
-              <a
-                className="underline decoration-rule underline-offset-2 hover:text-ink"
-                href={eventHref(
-                  event.config.id,
-                  lockedNext.type === 'swiss'
-                    ? { tab: 'stage', stageId: lockedNext.id }
-                    : { tab: 'playoffs' },
-                )}
-              >
-                {lockedNext.name}
-              </a>{' '}
-              page.
-            </p>
+      <section aria-label="Swiss bracket" className="min-w-0">
+        <BracketHeading running={sim.running}>
+          {!final && <ChanceKey label="the model's chance to win" />}
+          {picks.size > 0 && (
+            <span>
+              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
+              favourite won or lost
+            </span>
           )}
+          {/* A finished stage has no match left to play, so no what-ifs. */}
+          {!final && <span>click a team's % in a match still to play for a what-if win</span>}
+        </BracketHeading>
+        <SwissBracket
+          rounds={bracket}
+          pending={pending}
+          scores={scores}
+          picks={picks}
+          selected={selected}
+          name={name}
+          short={short}
+          formatFor={(wins, losses) =>
+            swissMatchFormat({ wins, losses }, { wins, losses }, rules, stage.format)
+          }
+          winsToAdvance={stage.winsToAdvance}
+          lossesToEliminate={stage.lossesToEliminate}
+          market={(round, team, opponent) => marketQuote(event, stage.id, round, team, opponent)}
+          onSelect={select}
+          onPick={(match, winner) => {
+            const loser = winner === match.teamA ? match.teamB : match.teamA
+            setQuery(writeWhatIf(query, toggleOverride(whatIf, match.round, winner, loser)))
+          }}
+        />
+      </section>
+
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <section className="min-w-0">
+          <SectionHeader
+            title={locked ? `Odds when ${stage.name} ended` : 'Odds now'}
+            aside={
+              <>
+                {oddsNote}
+                {locked && lockedNext && (
+                  <>
+                    {' · live odds are on '}
+                    <a
+                      className="underline decoration-rule underline-offset-2 hover:text-ink"
+                      href={eventHref(
+                        event.config.id,
+                        lockedNext.type === 'swiss'
+                          ? { tab: 'stage', stageId: lockedNext.id }
+                          : { tab: 'playoffs' },
+                      )}
+                    >
+                      {lockedNext.name}
+                    </a>
+                  </>
+                )}
+              </>
+            }
+          />
           {teams ? (
             <OddsTable
               teams={teams}
@@ -264,38 +319,32 @@ export function StagePage({ event, stage, query }: Props) {
               unverifiedVeto={locked ? locked.unverifiedVeto : prediction?.event?.unverifiedVeto}
               winsToAdvance={stage.winsToAdvance}
               lossesToEliminate={stage.lossesToEliminate}
+              locked={locked !== undefined}
             />
           ) : (
             <p className="text-sm text-ink-3">Simulating…</p>
           )}
         </section>
-        <div
-          id="team-panel"
-          className="order-first scroll-mt-4 lg:order-none lg:sticky lg:top-6 lg:self-start"
-        >
-          {selected === '' ? (
-            <p className="border-t border-rule pt-3 text-sm text-ink-3">
-              Click a team in the bracket or the table to see its details.
-            </p>
-          ) : (
-            <TeamPanel
-              teamId={selected}
-              ratings={stageRatings(stage)}
-              seed={seeds.indexOf(selected) + 1 || undefined}
-              outlook={outlook}
-              next={next}
-              nextRound={currentRound}
-              nextMarket={nextMarket}
-              matches={teamStageMatches(event, stage.id, selected)}
-              name={name(selected)}
-              short={short}
-              shortFromVrs={(vrsName) => shortFromVrs(event, vrsName)}
-              onClose={clearSelection}
-              finished={final !== undefined}
-              {...(final && start.get(selected) ? { before: start.get(selected) } : {})}
-            />
-          )}
-        </div>
+        {phone ? (
+          panel && (
+            <TeamSheet label={`${name(selected)} details`} onClose={clearSelection}>
+              {panel}
+            </TeamSheet>
+          )
+        ) : (
+          <div
+            id="team-panel"
+            className="order-first scroll-mt-4 lg:order-none lg:sticky lg:top-6 lg:self-start"
+          >
+            {panel ? (
+              <div className="rounded-md bg-paper-2 p-5">{panel}</div>
+            ) : (
+              <p className="border-t border-rule pt-3 text-sm text-ink-3">
+                Click a team in the bracket or the table to see its details.
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </Page>
   )
@@ -305,40 +354,6 @@ export function StagePage({ event, stage, query }: Props) {
 function roundStatus(round: number, real: ReadonlyArray<{ round: number }>): string {
   if (round > 5) return 'Finished'
   return real.some((m) => m.round === round) ? `Round ${round} in progress` : `Round ${round} next`
-}
-
-/** The bracket's key, with the simulation status at its right end, just above the bracket. */
-function Legend(props: {
-  running: boolean
-  finished: boolean
-  overrides: number
-  onReset: () => void
-}) {
-  const { running, finished, overrides, onReset } = props
-  return (
-    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-ink-3">
-      <span className="font-semibold uppercase tracking-wider">The bracket:</span>
-      <span>
-        <span className="font-semibold text-accent">62%</span> model's chance to win
-      </span>
-      {/* A finished stage has no match left to play, so no what-ifs. */}
-      {!finished && (
-        <span>
-          <span className="font-semibold text-accent">W*</span> click it to see a what-if win
-        </span>
-      )}
-      {overrides > 0 && (
-        <button
-          type="button"
-          className="text-accent underline underline-offset-2"
-          onClick={onReset}
-        >
-          Reset {overrides} override{overrides === 1 ? '' : 's'}
-        </button>
-      )}
-      <SimStatus running={running} reserve className="ml-auto" />
-    </p>
-  )
 }
 
 /** Short name for a team as Valve's VRS tables write it, falling back to that name. */

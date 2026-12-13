@@ -6,16 +6,18 @@ import { type BracketMatch, resolveBracket, roundCount } from '../../../engine/p
 import type { EventChain } from '../../../engine/simulate-event.ts'
 import { currentRound } from '../../../engine/simulate-swiss.ts'
 import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
+import { BracketHeading, ChanceKey } from '../components/BracketHeading.tsx'
 import { FreshnessBar } from '../components/FreshnessBar.tsx'
-import { Page, PageHeader } from '../components/Page.tsx'
+import { Page, PageHeader, SectionHeader } from '../components/Page.tsx'
 import { type MatchKind, PlayoffBracket, pairKey } from '../components/PlayoffBracket.tsx'
 import { PlayoffOddsTable } from '../components/PlayoffOddsTable.tsx'
-import { SimStatus } from '../components/SimStatus.tsx'
+import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import { type EventData, stageRatings, syncStatus, teamName, teamShortName } from '../lib/data.ts'
-import { shortDate } from '../lib/format.ts'
+import { kickoffLabel, shortDate, zoneLabel } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { playoffStart } from '../lib/playoff-start.ts'
 import { setQuery } from '../lib/router.ts'
+import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 import { stagePicks } from '../lib/verdict.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
 import { usePlayoffSimulation, useStageSimulation } from '../sim/useSimulation.ts'
@@ -42,8 +44,8 @@ export function PlayoffsPage({ event, stage, query }: Props) {
 }
 
 /** `status` (e.g. "2 of 7 played") follows the dates once the seeds are known. */
-function Header(props: { stage: PlayoffStage; status?: string }) {
-  const { stage, status } = props
+function Header(props: { stage: PlayoffStage; status?: string; finished?: boolean }) {
+  const { stage, status, finished = false } = props
   return (
     <PageHeader
       title={stage.name}
@@ -53,9 +55,15 @@ function Header(props: { stage: PlayoffStage; status?: string }) {
           {status && ` · ${status}`}
         </>
       }
-    >
-      <FreshnessBar sync={syncStatus} stage={stage} ratingsAsOf={stageRatings(stage).asOf} />
-    </PageHeader>
+      aside={
+        <FreshnessBar
+          sync={syncStatus}
+          stage={stage}
+          ratingsAsOf={stageRatings(stage).asOf}
+          finished={finished}
+        />
+      }
+    />
   )
 }
 
@@ -63,6 +71,7 @@ function Header(props: { stage: PlayoffStage; status?: string }) {
 function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchParams }) {
   const { event, stage, seeds, query } = props
   const whatIf = readWhatIf(query)
+  const phone = useMediaQuery(PHONE)
   const name = (id: string) => teamName(event, id)
   const rounds = roundCount(stage)
   const real = event.results.matches.filter((m) => m.stageId === stage.id)
@@ -111,6 +120,19 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
       : { ...modelRequest(event, stage), kind: 'playoffs', seeds, rules: stage, played },
   )
   const prediction = sim.prediction
+  // With a what-if on, a second run without it gives the real odds the table compares against.
+  const whatIfOn = [...kinds.values()].includes('override')
+  const realSim = usePlayoffSimulation(
+    bracketError || !whatIfOn
+      ? undefined
+      : {
+          ...modelRequest(event, stage),
+          kind: 'playoffs',
+          seeds,
+          rules: stage,
+          played: real.map(({ teamA, teamB, winner }) => ({ teamA, teamB, winner })),
+        },
+  )
   const pending = new Map(
     (prediction?.sim.upcoming ?? []).map((m) => [pairKey(m.teamA, m.teamB), m.pA]),
   )
@@ -122,16 +144,22 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
     if (!loser) return
     setQuery(writeWhatIf(query, toggleOverride(whatIf, match.round, winner, loser)))
   }
-  // Status and the override count use what is actually decided, not what-ifs or stale URL entries.
+  // Status and the what-if bar use what is actually decided, not what-ifs or stale URL entries.
   const decided = matches.filter((m) => kinds.get(pairKey(m.teamA ?? '', m.teamB ?? '')) === 'real')
-  const status =
-    matches.length > 0 && decided.length === matches.length
-      ? 'finished'
-      : `${decided.length} of ${matches.length} played`
-  const forced = [...kinds.values()].filter((kind) => kind === 'override').length
-  const finalUnverified = prediction?.unverifiedVeto.includes(stage.format.final) ?? false
+  const finished = matches.length > 0 && decided.length === matches.length
+  const forced = matches.flatMap((m) => {
+    if (!m.teamA || !m.teamB || !m.winner) return []
+    if (kinds.get(pairKey(m.teamA, m.teamB)) !== 'override') return []
+    return [{ winner: name(m.winner), loser: name(m.winner === m.teamA ? m.teamB : m.teamA) }]
+  })
+  const finalUnverified =
+    !finished && (prediction?.unverifiedVeto.includes(stage.format.final) ?? false)
   // Each team's odds frozen before the first playoff match, to show how far they have moved since.
   const start = playoffStart(event.snapshots, stage.id)
+  const whatIfReal = whatIfOn
+    ? new Map(realSim.prediction?.teams.map((t) => [t.teamId, t]) ?? [])
+    : undefined
+  const compare = whatIfReal ?? start
   // The table's columns in order: semis, final, title, then third place when there is one.
   const chances = (o: PlayoffTeamOutlook | undefined) => [
     o?.pSemifinal,
@@ -139,38 +167,70 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
     o?.pTitle,
     ...(stage.thirdPlaceDecider ? [o?.pThird] : []),
   ]
+  // Kickoffs from the logged Liquipedia times, else when the result says it was played.
+  const now = new Date()
+  const times = new Map<string, string>()
+  for (const m of real) {
+    if (m.playedAt) times.set(pairKey(m.teamA, m.teamB), kickoffLabel(m.playedAt, now))
+  }
+  for (const o of event.bookmakerOdds) {
+    if (o.stageId === stage.id && o.startsAt)
+      times.set(pairKey(o.teamA, o.teamB), kickoffLabel(o.startsAt, now))
+  }
+  const shownTimes = matches.some((m) => m.teamA && m.teamB && times.has(pairKey(m.teamA, m.teamB)))
+  const oddsNote = whatIfOn
+    ? 'What-if odds · small numbers: change from the real odds'
+    : start
+      ? 'Small numbers: change since the playoffs started'
+      : undefined
 
   return (
     <Page rough={sim.running}>
-      <Header stage={stage} status={status} />
+      <Header
+        stage={stage}
+        finished={finished}
+        {...(finished ? {} : { status: `${decided.length} of ${matches.length} played` })}
+      />
       {(bracketError ?? sim.error) && (
         <p className="text-sm text-loss" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}
-      <Legend
-        running={sim.running}
-        finished={status === 'finished'}
-        overrides={forced}
+      <WhatIfBar
+        picks={forced}
         onReset={() => setQuery(writeWhatIf(query, { ...whatIf, overrides: [] }))}
       />
-      <PlayoffBracket
-        matches={matches}
-        short={(id) => teamShortName(event, id)}
-        rounds={rounds}
-        kinds={kinds}
-        scores={scores}
-        pending={pending}
-        picks={picks}
-        name={name}
-        seedOf={(team) => seeds.indexOf(team) + 1 || undefined}
-        onPick={onPick}
-        {...(finalUnverified
-          ? { finalNote: `${stage.format.final.toUpperCase()}: ban/pick order assumed` }
-          : {})}
-      />
-      <section className="flex max-w-2xl flex-col gap-3">
-        <h2 className="font-display text-2xl font-bold">Probabilities</h2>
+      <section aria-label="Playoff bracket" className="min-w-0">
+        <BracketHeading running={sim.running}>
+          {!finished && <ChanceKey label="the model's chance to win" />}
+          {picks.size > 0 && (
+            <span>
+              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
+              favourite won or lost
+            </span>
+          )}
+          {!finished && <span>click a team still to play for a what-if win</span>}
+          {shownTimes && <span>times in your time zone ({zoneLabel(now)})</span>}
+        </BracketHeading>
+        <PlayoffBracket
+          matches={matches}
+          short={(id) => teamShortName(event, id)}
+          rounds={rounds}
+          kinds={kinds}
+          scores={scores}
+          pending={pending}
+          picks={picks}
+          times={times}
+          name={name}
+          seedOf={(team) => seeds.indexOf(team) + 1 || undefined}
+          onPick={onPick}
+          {...(finalUnverified
+            ? { finalNote: `${stage.format.final.toUpperCase()}: ban/pick order assumed` }
+            : {})}
+        />
+      </section>
+      <section className="max-w-4xl">
+        <SectionHeader title="Probabilities" aside={oddsNote} />
         {prediction ? (
           <PlayoffOddsTable
             tagLabel="Seed"
@@ -182,20 +242,27 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
                 ? [{ label: '3rd', title: 'Wins the third-place match' }]
                 : []),
             ]}
+            settled={finished}
             rows={[...prediction.teams]
+              // Then by how far each went: once played, the order is the final standings.
               .sort(
-                (a, b) => b.pTitle - a.pTitle || seeds.indexOf(a.teamId) - seeds.indexOf(b.teamId),
+                (a, b) =>
+                  b.pTitle - a.pTitle ||
+                  b.pFinal - a.pFinal ||
+                  (b.pThird ?? 0) - (a.pThird ?? 0) ||
+                  b.pSemifinal - a.pSemifinal ||
+                  seeds.indexOf(a.teamId) - seeds.indexOf(b.teamId),
               )
               .map((t) => ({
                 teamId: t.teamId,
                 tag: String(seeds.indexOf(t.teamId) + 1),
                 values: chances(t),
-                ...(start?.has(t.teamId) ? { starts: chances(start.get(t.teamId)) } : {}),
+                ...(compare?.has(t.teamId) ? { starts: chances(compare.get(t.teamId)) } : {}),
                 reason: t.reason,
               }))}
-            name={name}
-            {...(start ? { startLabel: 'Before the playoffs' } : {})}
-            {...(note ? { note } : {})}
+            name={phone ? (id) => teamShortName(event, id) : name}
+            {...(compare ? { startLabel: whatIfOn ? 'Real odds' : 'Before the playoffs' } : {})}
+            {...(note && !finished ? { note } : {})}
           />
         ) : (
           <p className="text-sm text-ink-3">Simulating…</p>
@@ -278,26 +345,24 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
           {bracketError ?? sim.error}
         </p>
       )}
-      <Legend
-        running={sim.running}
-        finished
-        overrides={0}
-        onReset={() => {}}
-        note={`The seeds are set when ${lastSwiss?.name ?? 'the last Swiss stage'} ends.`}
-      />
-      <PlayoffBracket
-        matches={skeleton}
-        rounds={rounds}
-        kinds={new Map()}
-        scores={new Map()}
-        pending={new Map()}
-        name={(slot) => `Seed ${slot}`}
-        short={(slot) => `Seed ${slot}`}
-        seedOf={() => undefined}
-        slotsOnly
-      />
-      <section className="flex max-w-2xl flex-col gap-3">
-        <h2 className="font-display text-2xl font-bold">Projected title odds</h2>
+      <section aria-label="Playoff bracket" className="min-w-0">
+        <BracketHeading running={sim.running}>
+          <span>The seeds are set when {lastSwiss?.name ?? 'the last Swiss stage'} ends.</span>
+        </BracketHeading>
+        <PlayoffBracket
+          matches={skeleton}
+          rounds={rounds}
+          kinds={new Map()}
+          scores={new Map()}
+          pending={new Map()}
+          name={(slot) => `Seed ${slot}`}
+          short={(slot) => `Seed ${slot}`}
+          seedOf={() => undefined}
+          slotsOnly
+        />
+      </section>
+      <section className="max-w-4xl">
+        <SectionHeader title="Projected title odds" />
         {!current ? (
           <p className="text-sm text-ink-3">No Swiss stage is running.</p>
         ) : eventOdds ? (
@@ -322,47 +387,5 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
         )}
       </section>
     </Page>
-  )
-}
-
-/**
- * The bracket's key, with the simulation status at its right end, just above the bracket (as on
- * the stage page), so "Simulating changes…" never pushes the page down.
- */
-function Legend(props: {
-  running: boolean
-  /** Finished, or not seeded yet: no what-ifs to make. */
-  finished: boolean
-  overrides: number
-  onReset: () => void
-  /** Shown in place of the key, e.g. before the seeds are known. */
-  note?: string
-}) {
-  const { running, finished, overrides, onReset, note } = props
-  return (
-    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-ink-3">
-      {note && <span>{note}</span>}
-      {!finished && (
-        <>
-          <span className="font-semibold uppercase tracking-wider">The bracket:</span>
-          <span>
-            <span className="font-semibold text-accent">62%</span> model's chance to win
-          </span>
-          <span>
-            <span className="font-semibold text-accent">W*</span> click it to see a what-if win
-          </span>
-        </>
-      )}
-      {overrides > 0 && (
-        <button
-          type="button"
-          className="text-accent underline underline-offset-2"
-          onClick={onReset}
-        >
-          Reset {overrides} override{overrides === 1 ? '' : 's'}
-        </button>
-      )}
-      <SimStatus running={running} reserve className="ml-auto" />
-    </p>
   )
 }

@@ -231,6 +231,11 @@ html {
   background: linear-gradient(270deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));
   pointer-events: none;
 }
+/* The same fade for a wide table that scrolls sideways on the page ground (ScrollTable.tsx). */
+.scroll-fade-paper {
+  background: linear-gradient(90deg, transparent, var(--paper));
+  pointer-events: none;
+}
 .no-scrollbar {
   scrollbar-width: none;
 }

@@ -1,5 +1,6 @@
 import { pct } from '../lib/format.ts'
 import { pointChange } from '../lib/playoff-start.ts'
+import { ScrollTable, STICKY } from './ScrollTable.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 export interface PlayoffOddsRow {
@@ -20,68 +21,90 @@ interface Props {
   name: (teamId: string) => string
   /** Footnote, e.g. an unverified veto. Marks the strong column with a "*". */
   note?: string
-  /** Set when rows carry `starts`: when they were frozen, for the tooltips ("Before the playoffs"). */
+  /** Set when rows carry `starts`: what they are, for the tooltips ("Before the playoffs"). */
   startLabel?: string
+  /** Every match is played: the values are results, not predictions. */
+  settled?: boolean
 }
 
 /** A compact odds table: team, a tag column, then probability columns (rows pre-sorted). */
-export function PlayoffOddsTable({ columns, rows, tagLabel, name, note, startLabel }: Props) {
+export function PlayoffOddsTable(props: Props) {
+  const { columns, rows, tagLabel, name, note, startLabel, settled = false } = props
   const changes = startLabel !== undefined && rows.some((row) => row.starts !== undefined)
+  // The strong column's chances also as bars, on the scale of the best one.
+  const strong = columns.findIndex((c) => c.strong)
+  const best = Math.max(0, ...rows.map((row) => row.values[strong] ?? 0))
   return (
     <div className="flex flex-col gap-2">
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-ink text-left font-display text-xs uppercase tracking-wider text-ink-2">
-            <th className="py-1.5 pr-2 font-semibold">Team</th>
-            <th className="px-2 py-1.5 text-right font-semibold">{tagLabel}</th>
-            {columns.map((column) => (
-              <th
-                key={column.label}
-                // With change numbers, the right padding on wide screens skips the change column so
-                // the label sits over the percentage (change: w-7 + gap-1.5 = 34 px).
-                className={`px-2 py-1.5 text-right font-semibold ${changes ? 'sm:pr-[42px] sm:last:pr-[34px]' : ''} last:pr-0`}
-                title={
-                  changes
-                    ? `${column.title}. The small number is the change since the playoffs began.`
-                    : column.title
-                }
+      <ScrollTable>
+        <table className="w-full min-w-[440px] border-separate border-spacing-0 text-sm">
+          <thead>
+            <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
+              <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
+              <th className="px-2 py-1.5 text-right font-semibold max-sm:hidden">{tagLabel}</th>
+              {columns.map((column) => (
+                <th
+                  key={column.label}
+                  // With change numbers, the right padding skips the change column so the label sits
+                  // over the percentage (change: w-7 + gap-1.5 = 34 px).
+                  className={`px-2 py-1.5 text-right font-semibold ${changes ? 'pr-[42px] last:pr-[34px]' : 'last:pr-0'} ${column.strong ? 'sm:w-[34%] sm:text-left' : ''}`}
+                  title={column.title}
+                >
+                  {column.label}
+                  {column.strong && note ? <span aria-hidden="true">*</span> : null}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr
+                key={row.teamId}
+                className="bg-paper [&>td]:border-b [&>td]:border-rule"
+                title={row.reason}
               >
-                {column.label}
-                {column.strong && note ? <span aria-hidden="true">*</span> : null}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.teamId} className="border-b border-rule" title={row.reason}>
-              <td className="py-1.5 pr-2">
-                <TeamLogo teamId={row.teamId} className="mr-2 align-middle" />
-                {name(row.teamId)}
-              </td>
-              <td className="num px-2 py-1.5 text-right text-ink-2">{row.tag}</td>
-              {row.values.map((value, index) => {
-                const column = columns[index]
-                const start = row.starts?.[index]
-                return (
-                  <td
-                    key={column?.label ?? index}
-                    className={`num px-2 py-1.5 text-right last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? 'font-semibold text-accent' : 'text-accent'}`}
-                  >
-                    {value === undefined ? (
+                <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>
+                  <TeamLogo teamId={row.teamId} className="mr-2 align-middle" />
+                  {name(row.teamId)}
+                </td>
+                <td className="num px-2 py-1.5 text-right text-ink-2 max-sm:hidden">{row.tag}</td>
+                {row.values.map((value, index) => {
+                  const column = columns[index]
+                  const start = row.starts?.[index]
+                  const number =
+                    value === undefined ? (
                       '–'
                     ) : changes ? (
                       <Change value={value} start={start} startLabel={startLabel} />
                     ) : (
                       pct(value)
-                    )}
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                    )
+                  return (
+                    <td
+                      key={column?.label ?? index}
+                      className={`num px-2 py-2 text-right whitespace-nowrap last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? `font-semibold ${settled ? 'text-ink' : 'text-accent'}` : 'text-ink-2'}`}
+                    >
+                      {column?.strong ? (
+                        <span className="flex items-center justify-end gap-2.5">
+                          <span className="flex w-[76px] shrink-0 justify-end">{number}</span>
+                          <span className="hidden h-1 flex-1 bg-rule-2 sm:block" aria-hidden="true">
+                            <span
+                              className="block h-1 bg-accent"
+                              style={{ width: `${best > 0 ? ((value ?? 0) / best) * 100 : 0}%` }}
+                            />
+                          </span>
+                        </span>
+                      ) : (
+                        number
+                      )}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
       {note && <p className="text-xs text-ink-3">* {note}</p>}
     </div>
   )
@@ -98,7 +121,7 @@ function Change(props: { value: number; start: number | undefined; startLabel: s
     >
       {pct(value)}
       <span
-        className={`hidden w-7 text-left text-xs font-normal sm:inline-block ${delta > 0 ? 'text-win' : delta < 0 ? 'text-loss' : 'text-ink-3'}`}
+        className={`inline-block w-7 text-left text-xs font-normal ${delta > 0 ? 'text-win' : delta < 0 ? 'text-loss' : 'text-ink-3'}`}
       >
         {delta === 0 ? '' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`}
       </span>
