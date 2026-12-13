@@ -1327,6 +1327,19 @@
         "retrievedAt": "2026-12-12"
       },
       "observedAt": "2026-12-12T12:08:04.851Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 3,
+      "teamA": "1win",
+      "teamB": "g2",
+      "pA": 0.3715,
+      "source": {
+        "name": "OddsPapi closing line (pinnacle+30; margin removed, mean), fixture od174000143514091",
+        "url": "https://oddspapi.io/docs/get-historical-odds",
+        "retrievedAt": "2026-12-13"
+      },
+      "observedAt": "2026-12-13T06:29:18.224Z"
     }
   ]
 }

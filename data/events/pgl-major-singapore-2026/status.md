@@ -1,6 +1,6 @@
 # PGL Major Singapore 2026: status
 
-Generated 2026-12-13T09:47:04.059Z by scripts. Do not edit by hand.
+Generated 2026-12-13T10:02:02.436Z by scripts. Do not edit by hand.
 
 - Stage: Playoffs, final next
 - Results logged in this stage: 7
