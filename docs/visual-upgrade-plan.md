@@ -190,6 +190,11 @@ Hash routes stay (any static host, no rewrites).
   (`EventsPage`), Teams a placeholder, Accuracy and `#/track-record` today's track record page,
   and the nav keeps the open event's tabs (phase 4 replaces it with the header and banner tabs;
   `scripts/ui-audit.ts` finds pages through the nav, so it needs a look then).
+- **Built in phase 4 (2026-12-13):** `SiteHeader` (switcher and phone menu, from 1024 px down),
+  `EventRows`, `EventBanner` (tabs; `data-scrolls` on a phone), `SiteFooter`, `NotFoundPage`,
+  banner colours in `theme.css` (`banner-*`, the same in both themes). The UI audit and the README
+  screenshots find pages through `scripts/lib/site-routes.ts` (home links, then each event's tabs,
+  plus a Not found address).
 
 ## Data and config
 

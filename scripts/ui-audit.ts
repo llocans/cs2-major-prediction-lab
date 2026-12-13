@@ -1,8 +1,9 @@
 /**
  * Measured UI checks on the built site, in a real browser (Playwright, Chromium).
  *
- * Opens every page linked from the nav at desktop (1440x900), laptop (1024x768) and mobile (375x812)
- * widths, in the light and dark themes, waits for the simulation to finish and measures:
+ * Opens every page (the home page's links and each event's tabs, `lib/site-routes.ts`) at desktop
+ * (1440x900), laptop (1024x768) and mobile (375x812) widths, in the light and dark themes, waits
+ * for the simulation to finish and measures:
  *
  * Failures (exit code 1):
  *  - console errors and uncaught page errors
@@ -28,6 +29,7 @@ import { dirname, join } from 'node:path'
 import { chromium, type Page } from 'playwright'
 import { preview } from 'vite'
 import { AUDIT_STAMP, siteFingerprint } from './lib/site-fingerprint.ts'
+import { siteRoutes } from './lib/site-routes.ts'
 import { measure } from './lib/ui-measure.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -66,11 +68,7 @@ page.on('console', (msg) => {
 })
 page.on('pageerror', (error) => pageErrors.push(error.message))
 
-await page.goto(base)
-await page.waitForSelector('nav a[href^="#/"]')
-const routes = await page.$$eval('nav a[href^="#/"]', (links) => [
-  ...new Set(links.map((a) => a.getAttribute('href') ?? '#/')),
-])
+const routes = await siteRoutes(page, base)
 
 const sections: string[] = []
 let failureCount = 0

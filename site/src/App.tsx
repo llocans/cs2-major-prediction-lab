@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
-import { ThemeToggle } from './components/ThemeToggle.tsx'
+import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
+import { SiteFooter } from './components/SiteFooter.tsx'
+import { SiteHeader } from './components/SiteHeader.tsx'
 import {
   currentEventId,
   type EventData,
@@ -10,10 +12,11 @@ import {
 } from './lib/data.ts'
 import { OpenEvent } from './lib/event-context.ts'
 import { shortDate } from './lib/format.ts'
-import { type EventView, eventHref, type Route, useLocation } from './lib/router.ts'
+import { type EventView, type Route, useLocation } from './lib/router.ts'
 import { EventsPage } from './pages/EventsPage.tsx'
 import { MarketOddsPage } from './pages/MarketOddsPage.tsx'
 import { MethodologyPage } from './pages/MethodologyPage.tsx'
+import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { OverviewPage } from './pages/OverviewPage.tsx'
 import { PickemPage } from './pages/PickemPage.tsx'
 import { PlaceholderPage } from './pages/PlaceholderPage.tsx'
@@ -21,78 +24,65 @@ import { PlayoffsPage } from './pages/PlayoffsPage.tsx'
 import { StagePage } from './pages/StagePage.tsx'
 import { TrackRecordPage } from './pages/TrackRecordPage.tsx'
 
-interface NavItem {
-  label: string
-  href: string
-  active: (route: Route) => boolean
-}
-
-/** The open event's tabs (or the current event's on site-wide pages), until phase 4's header. */
-function eventNav(eventId: string): NavItem[] {
-  const config = eventConfig(eventId)
-  if (!config) return []
-  const tab = (label: string, view: EventView): NavItem => ({
-    label,
-    href: eventHref(eventId, view),
-    active: (r) =>
-      r.page === 'event' &&
-      r.eventId === eventId &&
-      r.view.tab === view.tab &&
-      (view.tab !== 'stage' || (r.view.tab === 'stage' && r.view.stageId === view.stageId)),
-  })
-  return [
-    tab('Overview', { tab: 'overview' }),
-    ...config.stages
-      .filter((s) => s.type === 'swiss')
-      .map((s) => tab(s.name, { tab: 'stage', stageId: s.id })),
-    tab('Playoffs', { tab: 'playoffs' }),
-    tab("Pick'Em", { tab: 'pickem' }),
-    tab('Market odds', { tab: 'market' }),
-    tab('Accuracy', { tab: 'accuracy' }),
-  ]
-}
-
-const siteNav: NavItem[] = [
-  { label: 'Events', href: '#/events', active: (r) => r.page === 'events' },
-  { label: 'Teams', href: '#/teams', active: (r) => r.page === 'teams' },
-  { label: 'Track record', href: '#/track-record', active: (r) => r.page === 'track-record' },
-  { label: 'Methodology', href: '#/methodology', active: (r) => r.page === 'methodology' },
-]
-
 export function App() {
   const { route, query } = useLocation(currentEventId)
-  const navEvent =
-    route.page === 'event' && eventConfig(route.eventId) ? route.eventId : currentEventId
-  const nav = [...eventNav(navEvent), ...siteNav]
+  const openEvent =
+    route.page === 'event' ? eventSummaries.find((e) => e.id === route.eventId) : undefined
+  // A new page starts at the top and names itself in the tab; a what-if or a selected team (the
+  // query) changes neither.
+  const page = JSON.stringify(route)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    document.title = pageTitle(JSON.parse(page) as Route)
+  }, [page])
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1400px] flex-col gap-8 px-4 py-6 sm:px-8">
-      <nav className="flex flex-wrap items-baseline gap-x-5 border-b border-rule pb-2">
-        <a href="#/" className="mr-4 font-display text-sm font-bold uppercase tracking-wider">
-          CS2 Prediction Lab
-        </a>
-        {nav.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className={`py-1 text-sm ${item.active(route) ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4' : 'text-ink-2 hover:text-ink'}`}
-          >
-            {item.label}
-          </a>
-        ))}
-        <ThemeToggle />
-      </nav>
-      <main className="flex-1">
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader
+        route={route}
+        openEventId={openEvent?.id}
+        switcherEventId={openEvent?.id ?? currentEventId}
+      />
+      {route.page === 'event' && openEvent && (
+        <EventBanner event={openEvent} config={eventConfig(openEvent.id)} view={route.view} />
+      )}
+      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
         <Page route={route} query={query} />
       </main>
-      <footer className="mt-12 border-t border-rule pt-3 text-xs text-ink-3">
-        Data: Valve Regional Standings, Liquipedia (CC-BY-SA 3.0). Team logos are trademarks of
-        their teams. Predictions are model output, not advice.
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
 
-const NotFound = () => <PlaceholderPage title="Not found" description="This page does not exist." />
+const NotFound = NotFoundPage
+
+const SITE = 'CS2 Prediction Lab'
+
+/** The browser tab's title: the page, then the event, then the site. */
+export function pageTitle(route: Route): string {
+  const named = (...parts: string[]) => [...parts, SITE].join(' · ')
+  switch (route.page) {
+    case 'home':
+      return SITE
+    case 'events':
+      return named('All events')
+    case 'teams':
+      return named('Teams')
+    case 'track-record':
+      return named('Track record')
+    case 'methodology':
+      return named('Methodology')
+    case 'event': {
+      const event = eventSummaries.find((e) => e.id === route.eventId)
+      const config = eventConfig(route.eventId)
+      if (!event) return named('Page not found')
+      const tab = config && eventTabs(config).find((t) => sameTab(t.view, route.view))
+      return tab && route.view.tab !== 'overview' ? named(tab.label, event.name) : named(event.name)
+    }
+    case 'not-found':
+    case 'redirect':
+      return named('Page not found')
+  }
+}
 
 function Page({ route, query }: { route: Route; query: URLSearchParams }) {
   switch (route.page) {

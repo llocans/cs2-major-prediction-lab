@@ -75,8 +75,9 @@ The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang
 ### Event colour
 
 Each event has one colour in its config (`look.colour`, e.g. BLAST Malta `#9b7bff`): its card's
-top line, its mark, and its banner's bottom line when it is not live (live banners use the live
-colour). Never for data, never for text that must be read.
+top line, its mark in the event switcher, its plain banner (no art yet) and its banner's bottom
+line before it starts. A live banner's line is the live red, a finished one's the finished green.
+Never for data, never for text that must be read, and never the live red itself.
 
 ## Themes
 
@@ -143,7 +144,8 @@ colour). Never for data, never for text that must be read.
 ## Phone
 
 - Works from 375 px wide with no sideways page scroll; checked at 1440, 1024 and 375 px.
-- Header: logo, the theme button and a menu button; the event switcher lives in the menu.
+- Header below 1024 px: logo, the theme button and a menu button; the event switcher lives in
+  the full-screen menu.
 - Event tabs scroll sideways with the active one in view; wide tables scroll inside their box with
   the team column fixed and a fade at the edge.
 - The team panel opens as a bottom sheet on the stage page and full screen from Teams.
