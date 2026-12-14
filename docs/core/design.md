@@ -27,7 +27,7 @@ arena photo, never a brand colour.
   2026-12-14: "classic AI slop"). The one line the frame has is neutral: the thin see-through line
   along the header's bottom edge (below, "Brand").
 - No empty gaps inside a section: two parts of one section sit together, never pushed to the far
-  ends of a wide box. A section that does not fill the page is centred and only as wide as what it
+  ends of a wide box. The home page's value picks block is centred and only as wide as what it
   holds (user, review round 5, after the same complaint in every round).
 - Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
   round.
