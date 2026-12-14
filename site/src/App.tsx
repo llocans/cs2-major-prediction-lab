@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
 import { HomeHero } from './components/HomeHero.tsx'
+import { PageBanner } from './components/PageBanner.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
-import { TeamsBanner } from './components/TeamsBanner.tsx'
 import {
   announced,
   currentEventId,
@@ -39,6 +39,7 @@ export function App() {
   const openEvent =
     route.page === 'event' ? eventSummaries.find((e) => e.id === route.eventId) : undefined
   const hero = heroEvent(eventSummaries)
+  const banner = route.page !== 'teams' || isListed(route.teamId) ? BANNERS[route.page] : undefined
   // A new page starts at the top and names itself in the tab; a what-if or a selected team (the
   // query) changes neither. A team panel is over the Teams list, so the list keeps its place.
   const page = JSON.stringify(route)
@@ -57,8 +58,9 @@ export function App() {
         switcherEventId={openEvent?.id ?? currentEventId}
       />
       {route.page === 'home' && hero && <HomeHero event={hero} />}
-      {route.page === 'teams' && isListed(route.teamId) && (
-        <TeamsBanner
+      {banner && (
+        <PageBanner
+          {...banner}
           art={latestStarted?.summary.look.banner}
           position={latestStarted?.summary.look.bannerPosition}
         />
@@ -80,6 +82,19 @@ export function App() {
 }
 
 const NotFound = NotFoundPage
+
+/** The site-wide pages with a banner over the latest event's art. */
+const BANNERS: Partial<Record<Route['page'], { title: string; text: string }>> = {
+  teams: {
+    title: 'Teams',
+    text: 'Every team the model rates. Ratings move after every match at any event we follow.',
+  },
+  'track-record': {
+    title: 'Track record',
+    text: 'How the model has done at every event. Each prediction is saved before its round and never changed.',
+  },
+  methodology: { title: 'Methodology', text: 'How the odds on this site are made.' },
+}
 
 /** `#/teams` itself, or a team the model rates. */
 const isListed = (teamId: string | undefined) =>
@@ -146,17 +161,9 @@ function Page({ route, query }: { route: Route; query: URLSearchParams }) {
         <NotFound />
       )
     case 'track-record':
-      return (
-        <WithEvent eventId={currentEventId}>
-          {(event) => <TrackRecordPage event={event} />}
-        </WithEvent>
-      )
+      return <TrackRecordPage query={query} />
     case 'methodology':
-      return (
-        <WithEvent eventId={currentEventId}>
-          {(event) => <MethodologyPage event={event} />}
-        </WithEvent>
-      )
+      return <MethodologyPage />
     case 'not-found':
     case 'redirect':
       return <NotFound />

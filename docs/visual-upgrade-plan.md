@@ -257,6 +257,15 @@ Hash routes stay (any static host, no rewrites).
   events get no block in the panel. Filter and
   search are in the address (`?show=`, `?q=`). The UI audit opens one team's panel, and measures
   only the dialog while a modal one is open.
+- **Built in phase 11 (2026-12-14):** the site-wide Track record (`TrackRecordPage`,
+  `TrackEvent`, `VersionBars`; totals in `site/src/lib/track.ts`, tested) and Methodology. Track
+  record loads every started or backtest event when opened and scores each with `eventAccuracy`
+  (the Accuracy tab's numbers), so the page adds no scoring of its own; backtests keep a row but
+  are left out of the headline numbers and the calibration dots. An event row opens with
+  `?event=<id>` (`site/src/lib/use-open-row.ts`, shared with Accuracy) and the UI audit opens each one.
+  Methodology reads only bundled data: "In use now" is the live stage's model version, else the
+  latest one, with its rating set's last update, run count, map data window and alongside
+  versions. `TeamsBanner` became `PageBanner`, the banner of Teams, Track record and Methodology.
 
 ## Data and config
 
@@ -399,3 +408,14 @@ Chosen while the phases were built unattended; change any of them on request.
   Esports"), though design.md says never a longer variant. Decide: keep or drop it.
 - Phase 10, Team panel: on played matches the % follows the bracket's pick marks (✓ ✗, muted) as
   design.md says, not the board's orange; a caption says what the % is. Decide: keep?
+- Phase 11, Track record: the version bars start at zero, so gaps of a few thousandths look small;
+  each bar prints its number and the best is named. The board's bars start higher. Decide: keep,
+  or zoom the scale.
+- Phase 11, Track record (event open): "Our error" is coloured by the matches that have bookmaker
+  odds, and a second line "ours on these" shows when that is not every match. "Who goes through"
+  reads "–" for the playoffs, where the board says "after the final" (we score no such number).
+  Decide: keep?
+- Phase 11, Track record: backtests (none run yet) are kept out of the headline numbers and the
+  calibration dots, as they are replays rather than predictions saved beforehand. Decide: keep?
+- Phase 11, Methodology: "In use" is accent orange, not the board's green (green means finished or
+  a win in design.md), and between events "In use now" reads "Made the odds at …". Decide: keep?

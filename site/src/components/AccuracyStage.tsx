@@ -4,6 +4,7 @@ import type { VersionScore } from '../../../engine/track-record.ts'
 import type { AccuracyMatch, AccuracyRound, ExpectedTeam, StageAccuracy } from '../lib/accuracy.ts'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
 import { pct, shortDate } from '../lib/format.ts'
+import { marketSide } from '../lib/track.ts'
 import { CalibrationDots } from './CalibrationDots.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
@@ -21,8 +22,9 @@ const error = (brier: number) => brier.toFixed(3)
 
 /** Who was closer on the same matches, in words; 0.005 apart or less reads as level. */
 export function marketVerdict(model: number, market: number): string {
-  if (Math.abs(model - market) <= 0.005) return 'About level with the market'
-  return model < market ? 'The model was a little better' : 'The market was a little better'
+  const side = marketSide(model, market)
+  if (side === 0) return 'About level with the market'
+  return side < 0 ? 'The model was a little better' : 'The market was a little better'
 }
 
 export function StageDetail({ event, stage }: { event: EventData; stage: StageAccuracy }) {

@@ -262,7 +262,9 @@ The model never reads market odds; this is scoring only.
 ## Scoring and retuning
 - `engine/track-record.ts` compares each round's snapshot with the results: hit or miss, upsets (the
   winner had under 40%), Brier per match and round, calibration, and pre-stage advance odds once the
-  stage is complete. The Track record page (`#/track-record`) and `scripts/score-stage.ts` both use it.
+  stage is complete. Each event's Accuracy tab, the site-wide Track record page (`#/track-record`,
+  every event added up in `site/src/lib/track.ts`; backtests are left out of its totals) and
+  `scripts/score-stage.ts` all use it.
 
 - Per stage: Brier score of match predictions, calibration in 10-point bins, compared with "higher VRS
   wins", 50/50 and the market benchmark. Written to `data/events/<id>/accuracy.md`.
@@ -306,8 +308,8 @@ stage runs on.
   in another set than the snapshot's uses that set's history for its alongside snapshot, else the
   set's prior with every result logged before the round.
 - The Track record page shows each stage's model version and, when an older version runs
-  alongside, a table scoring both on the same matches (Brier, favourite won, Bo1 map guessed;
-  `versionScores` in `engine/track-record.ts`). `score-stage.ts` scores the stage's own version
+  alongside, one bar per version of its Brier score on the same matches; the Accuracy tab adds
+  favourite won and Bo1 map guessed (`versionScores` in `engine/track-record.ts`). `score-stage.ts` scores the stage's own version
   only. An alongside snapshot that fails is reported and skipped; it never stops the poller.
 - `node scripts/replay-stage.ts <event> <stage> [version ...]` replays a stage's saved rounds with
   each version, from the ratings, earlier results, modifiers and draw each snapshot had, and scores

@@ -26,6 +26,15 @@ export async function siteRoutes(page: Page, base: string): Promise<string[]> {
     )
     for (const stage of stages) routes.add(`${accuracy}?stage=${stage}`)
   }
+  // Track record's event rows open in the page (`?event=`), like the stage rows above.
+  if (routes.has('#/track-record')) {
+    await page.goto(`${base}#/track-record`)
+    await page.waitForSelector('button[data-event]')
+    const events = await page.$$eval('button[data-event]', (rows) =>
+      rows.map((row) => row.getAttribute('data-event') ?? ''),
+    )
+    for (const event of events) routes.add(`#/track-record?event=${event}`)
+  }
   // A team's panel opens over the Teams list: the first team stands for all of them.
   if (routes.has('#/teams')) {
     await page.goto(`${base}#/teams`)

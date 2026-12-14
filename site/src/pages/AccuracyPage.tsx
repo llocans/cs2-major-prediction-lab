@@ -1,7 +1,8 @@
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { marketVerdict, StageDetail } from '../components/AccuracyStage.tsx'
 import { CalibrationDots } from '../components/CalibrationDots.tsx'
 import { Page, SectionHeader } from '../components/Page.tsx'
+import { SQUARE, SquareLegend } from '../components/SquareLegend.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import {
   type Accuracy,
@@ -13,14 +14,7 @@ import {
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
 import { pct } from '../lib/format.ts'
 import type { Square } from '../lib/overview.ts'
-import { setQuery } from '../lib/router.ts'
-
-const SQUARE: Record<Square, string> = {
-  won: 'bg-win',
-  close: 'bg-loss-close',
-  upset: 'bg-upset',
-  open: 'border-[1.5px] border-ink-4',
-}
+import { useOpenRow } from '../lib/use-open-row.ts'
 
 /**
  * The event's Accuracy tab (canvas `EvAccuracyB`, `PhAccuracy`): predictions saved before each
@@ -39,21 +33,7 @@ export function AccuracyPage({ event, query }: { event: EventData; query: URLSea
       }),
     [event],
   )
-  const open = query.get('stage')
-  // Closing the stage open above would move the clicked row away: keep it where it was.
-  const anchor = useRef<{ row: Element; top: number }>(undefined)
-  useLayoutEffect(() => {
-    const kept = anchor.current
-    anchor.current = undefined
-    if (kept) window.scrollBy(0, kept.row.getBoundingClientRect().top - kept.top)
-  })
-  const toggle = (id: string, row: Element) => {
-    anchor.current = { row, top: row.getBoundingClientRect().top }
-    const next = new URLSearchParams(query)
-    if (open === id) next.delete('stage')
-    else next.set('stage', id)
-    setQuery(next)
-  }
+  const [open, toggle] = useOpenRow(query, 'stage')
   return (
     <Page className="pb-4">
       <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
@@ -80,7 +60,7 @@ export function AccuracyPage({ event, query }: { event: EventData; query: URLSea
             />
           ))}
         </div>
-        <Legend />
+        <SquareLegend />
       </section>
 
       <div className="grid items-start gap-5 lg:grid-cols-2">
@@ -286,25 +266,6 @@ function StageRow(props: {
         </div>
       )}
     </div>
-  )
-}
-
-function Legend() {
-  const items: Array<[Square, string]> = [
-    ['won', 'Favourite won'],
-    ['close', 'Favourite lost a close one'],
-    ['upset', 'Upset (winner had under 40%)'],
-    ['open', 'To play'],
-  ]
-  return (
-    <p className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-ink-3 sm:flex sm:flex-wrap">
-      {items.map(([kind, text]) => (
-        <span key={kind} className="inline-flex items-center gap-[7px]">
-          <span className={`box-border size-3 shrink-0 rounded-sm ${SQUARE[kind]}`} />
-          {text}
-        </span>
-      ))}
-    </p>
   )
 }
 
