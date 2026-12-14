@@ -455,7 +455,7 @@ The user's second round on the branch preview. Built straight away (no options a
   team panel says "Current rating" on a finished stage; the playoff bracket uses the event's team
   names, as its table does; home's next matches are in kickoff order with times.
 
-Options, switched in the dev server (`site/src/lib/variants.ts`; `?home=`, `?header=`, `?name=`
+Options, switched in the dev server (`variants.ts`; `?home=`, `?header=`, `?name=`
 before the `#`, or the switcher in the corner; a normal build shows the defaults and has no
 switcher). After the pick the losing options and the switcher are removed:
 
@@ -483,7 +483,7 @@ Built straight away (no options asked for):
 - Teams: the top three's rank number and top edge in gold, silver and bronze.
 - Home: no title-odds bars; the live card shows only the title favourite in one line.
 
-Options, switched in the dev server (`site/src/lib/variants.ts`; `?palette=`, `?logo=`, `?home=`,
+Options, switched in the dev server (`variants.ts`; `?palette=`, `?logo=`, `?home=`,
 `?copy=` before the `#`, or the switcher in the corner):
 
 - Palette: A Cobalt, B Ultraviolet, C Event-led, x off (greyscale, to compare).
@@ -545,7 +545,7 @@ and x, home B and the logo options are removed. The user called the blue logo fi
 lines on banners and section headings generic, so the site has no brand colour any more: no heading
 ticks, no blue header line, no brand wash or line on site banners; Methodology is back in ink.
 
-Options, switched in the dev server (`site/src/lib/variants.ts`; `?brand=` and `?copy=` before the
+Options, switched in the dev server (`variants.ts`; `?brand=` and `?copy=` before the
 `#`, or the switcher in the corner). The brand shows in the header, the footer, the home hero and
 the site-wide banners (All events, Teams, Track record, Methodology); event pages keep their art.
 
@@ -592,7 +592,7 @@ just below its crop), so at 68 px it read as scratches rather than light; scan l
 lattice doubled the texture; and every page stacked two unrelated crops with a hard seam under the
 bar (the operator on home, the truss again on the site-wide banners, the event's art on its pages).
 
-Options (`?head=` before the `#`, or the corner switcher; `site/src/lib/variants.ts`):
+Options (`?head=` before the `#`, or the corner switcher; `variants.ts`):
 
 - a: as in step 1b (for comparison).
 - b Lights: the bar shows the lit spotlights, out of focus, without scan lines.

@@ -147,7 +147,7 @@
 
 /*
  * The site's frame (review round 3: palette C, grey grounds). The site itself has no brand colour:
- * its character comes from the brand option (lib/variants.ts, "brand"; the `.brand-*` rules below).
+ * its character comes from the brand (components/Brand.tsx; "The brand" below).
  * On an event's pages (`data-event`, with `--event` set on the event's frame) the event's own colour
  * leads: its banner line and wash, its heading strips and the edition line of its name. Never data:
  * Signal's orange, red, green and loss keep their meanings.
@@ -210,18 +210,8 @@
   --live: #e5484d;
   --live-ink: #131012;
 }
-/* The dark layer over the photo. Head a: strongest at both ends, behind the name and the controls. */
+/* The header's own photo: dark behind the name and the pages, the lights showing towards the right. */
 .band-layer-head {
-  background: linear-gradient(
-    90deg,
-    rgb(11 12 15 / 0.86) 0%,
-    rgb(11 12 15 / 0.4) 40%,
-    rgb(11 12 15 / 0.4) 70%,
-    rgb(11 12 15 / 0.86) 100%
-  );
-}
-/* Head b: dark behind the name and the pages, the lights showing through towards the right. */
-.band-layer-soft {
   background: linear-gradient(
     90deg,
     rgb(11 12 15 / 0.9) 0%,
@@ -230,7 +220,7 @@
     rgb(11 12 15 / 0.72) 100%
   );
 }
-/* Head b: the spotlights out of focus, so the bar shows light rather than steel. */
+/* The header's spotlights out of focus, so the bar shows light rather than steel. */
 .head-lights {
   filter: blur(2px) saturate(0.7);
   transform: scale(1.06);
@@ -255,8 +245,8 @@
 }
 
 /*
- * Head c ("over", App.tsx): on a page with a top image (home, the site-wide banners, an event's
- * banner) the bar has no photo of its own and sits on the top image, which runs up under it: one
+ * "over" (App.tsx): on a page with a top image (home, the site-wide banners, an event's banner)
+ * the bar has no photo of its own and sits on the top image, which runs up under it: one
  * photo, no seam. A short dark fade keeps the bar's text readable. `--head-h` is the bar's height
  * with its bottom line (SiteHeader.tsx: 60 px + 1 on a phone, 68 px + 1 from 1024 px).
  */

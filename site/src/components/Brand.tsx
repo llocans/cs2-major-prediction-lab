@@ -1,20 +1,17 @@
-import { useVariant } from '../lib/variants.ts'
-
 /**
  * The site's brand (review round 3, picked: brand A "Arena"): the % sight mark, and an empty arena
  * under its lighting truss behind the header, the footer and the site-wide banners, with broadcast
  * scan lines over the banners. The header and the footer are dark in both themes (theme.css,
  * `.brand-frame`). The image follows docs/art.md (no logos, text or people; prompt and seed there).
- * How the header shows it is still an option (`lib/variants.ts`, "head").
+ * On a page with a top image the header has no photo of its own and sits on that image (App.tsx,
+ * theme.css "over"): one photo per page, no seam.
  */
 export const BRAND_ART = {
   file: 'brand-arena.webp',
-  /** Where the lit spotlights sit, for the header's crop (head b). */
+  /** Where the lit spotlights sit: the header's own crop, on a page without a top image. */
   lights: '50% 21%',
   banner: '50% 30%',
 }
-
-export const useHead = () => useVariant('head')
 
 /*
  * The mark: a percent sign whose upper ring is a sight (a ring with a crosshair gap inside it) and
@@ -85,32 +82,25 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
 }
 
 /**
- * The brand image behind the dark frame. The footer shows the arena's seats with scan lines. The
- * header (options, "head"): a the truss as it was (steel lattice and scan lines), b the lit
- * spotlights softened into light, without scan lines, c nothing of its own when it sits on the
- * page's top image (App.tsx), else as b, d no image (a plain dark bar).
+ * The brand image behind the dark frame. The footer shows the arena's seats under scan lines. The
+ * header shows the lit spotlights out of focus, so the bar reads as light rather than steel; it is
+ * hidden where the header sits on the page's own top image (theme.css, "over").
  */
 export function BrandBand({ place }: { place: 'head' | 'foot' }) {
-  const head = useHead()
-  if (place === 'head' && head === 'd') return null
-  const truss = place === 'head' && head === 'a'
+  const head = place === 'head'
   return (
     <div
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${place === 'head' ? 'head-band' : ''}`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${head ? 'head-band' : ''}`}
       aria-hidden="true"
     >
       <img
         src={`art/${BRAND_ART.file}`}
         alt=""
-        className={`absolute inset-0 h-full w-full object-cover ${place === 'head' && !truss ? 'head-lights' : ''}`}
-        style={{
-          objectPosition: place === 'foot' ? '50% 70%' : truss ? '50% 6%' : BRAND_ART.lights,
-        }}
+        className={`absolute inset-0 h-full w-full object-cover ${head ? 'head-lights' : ''}`}
+        style={{ objectPosition: head ? BRAND_ART.lights : '50% 70%' }}
       />
-      <div
-        className={`absolute inset-0 ${place === 'foot' ? 'band-layer-foot' : truss ? 'band-layer-head' : 'band-layer-soft'}`}
-      />
-      {(place === 'foot' || truss) && <div className="scan absolute inset-0" />}
+      <div className={`absolute inset-0 ${head ? 'band-layer-head' : 'band-layer-foot'}`} />
+      {!head && <div className="scan absolute inset-0" />}
     </div>
   )
 }

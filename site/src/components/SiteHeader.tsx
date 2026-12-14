@@ -87,7 +87,7 @@ export function SiteHeader(props: {
   route: Route
   openEventId?: string
   switcherEventId: string
-  /** On the page's top image (header option c): the image's dark ground, for the UI audit. */
+  /** On the page's top image (App.tsx): names the image's dark ground for the UI audit. */
   over?: boolean
 }) {
   const { route, openEventId, switcherEventId, over = false } = props

@@ -6,7 +6,6 @@ import { HomeTop } from './components/HomeHero.tsx'
 import { PageBanner } from './components/PageBanner.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
-import { VariantSwitcher } from './components/VariantSwitcher.tsx'
 import {
   announced,
   currentEventId,
@@ -20,7 +19,6 @@ import { OpenEvent } from './lib/event-context.ts'
 import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
 import { displayName, teamRows } from './lib/team-list.ts'
-import { SWITCHABLE, useVariant } from './lib/variants.ts'
 import { AccuracyPage } from './pages/AccuracyPage.tsx'
 import { AllEventsPage } from './pages/AllEventsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -51,13 +49,12 @@ export function App() {
   useEffect(() => {
     document.title = pageTitle(JSON.parse(page) as Route)
   }, [page])
-  // Header option c: the bar sits on the page's own top image when it has one (theme.css, "over").
-  const head = useVariant('head')
-  const topImage = route.page === 'home' || banner !== undefined || openEvent !== undefined
-  const headMode = head === 'c' ? (topImage ? 'over' : 'b') : head
+  // The header sits on the page's own top image when it has one (theme.css, "over"); else it shows
+  // its own crop of the brand image.
+  const over = route.page === 'home' || banner !== undefined || openEvent !== undefined
   useLayoutEffect(() => {
-    document.documentElement.dataset.head = headMode
-  }, [headMode])
+    document.documentElement.dataset.head = over ? 'over' : 'bar'
+  }, [over])
   // An event's pages carry its colour: it leads there (theme.css, `data-event`).
   const eventFrame = openEvent
     ? { 'data-event': '', style: { '--event': openEvent.look.colour } as CSSProperties }
@@ -68,7 +65,7 @@ export function App() {
         route={route}
         openEventId={openEvent?.id}
         switcherEventId={openEvent?.id ?? currentEventId}
-        over={headMode === 'over'}
+        over={over}
       />
       {route.page === 'home' && <HomeTop />}
       {banner && <PageBanner {...banner} art={BRAND_ART.file} position={BRAND_ART.banner} />}
@@ -86,7 +83,6 @@ export function App() {
         </main>
       </div>
       <SiteFooter />
-      {SWITCHABLE && <VariantSwitcher />}
     </div>
   )
 }
