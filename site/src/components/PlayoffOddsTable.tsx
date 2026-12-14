@@ -107,7 +107,7 @@ export function PlayoffOddsTable(props: Props) {
           </tbody>
         </table>
       </ScrollTable>
-      {note && <p className="text-xs text-ink-3">* {note}</p>}
+      {note && <p className="max-w-prose text-xs text-ink-3">* {note}</p>}
     </div>
   )
 }

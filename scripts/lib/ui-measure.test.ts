@@ -1,15 +1,22 @@
 import { existsSync } from 'node:fs'
 import { type Browser, chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { type Measured, measure } from './ui-measure.ts'
+import {
+  LINE_MAX_CHARS,
+  type Measured,
+  measure,
+  SPREAD_MIN_BOX,
+  SPREAD_MIN_PX,
+  SPREAD_MIN_SHARE,
+} from './ui-measure.ts'
 
 /**
  * Feeds `measure` small pages with one known problem each (and a clean one), so the UI audit can
  * never quietly stop catching what it is meant to catch.
  */
-const page = (body: string) => `<!doctype html><html><head><style>
+const page = (body: string, column = 300) => `<!doctype html><html><head><style>
   body { margin: 0; background: #f5f4ef; color: #15171b; font: 14px sans-serif; }
-  main { width: 300px; margin: 0 16px; }
+  main { width: ${column}px; margin: 0 16px; }
   .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style></head><body><main>${body}</main></body></html>`
 
@@ -26,9 +33,9 @@ afterAll(async () => {
   await browser?.close()
 })
 
-async function run(body: string, mobile = false): Promise<Measured> {
-  const tab = await browser.newPage({ viewport: { width: 375, height: 600 } })
-  await tab.setContent(page(body))
+async function run(body: string, mobile = false, column = 300): Promise<Measured> {
+  const tab = await browser.newPage({ viewport: { width: column + 75, height: 600 } })
+  await tab.setContent(page(body, column))
   const result = await tab.evaluate(measure, mobile)
   await tab.close()
   return result
@@ -128,6 +135,87 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(on.failures).toEqual([])
     const off = await run('<div><p style="color:#ecebe6">on the page</p></div>')
     expect(off.failures[0]?.kind).toBe('contrast')
+  })
+
+  it('catches two neighbours pushed to the far ends of a row', async () => {
+    const result = await run(
+      '<div style="display:flex;justify-content:space-between"><span>Playoffs</span><span>5/8</span></div>',
+      false,
+      600,
+    )
+    expect(kinds(result)).toEqual(['spread'])
+    expect(result.failures[0]?.detail).toMatch(
+      /^\d{3}px empty .* between <span> "Playoffs" and <span> "5\/8"/,
+    )
+    expect(result.failures[0]?.rect?.width).toBeGreaterThan(200)
+  })
+
+  it('measures what is drawn, so a stretched empty box does not hide a gap', async () => {
+    const stretched = await run(
+      '<div style="display:flex"><span style="flex:1">Playoffs</span><span>5/8</span></div>',
+      false,
+      600,
+    )
+    expect(kinds(stretched)).toEqual(['spread'])
+    // A painted box (a bar's track) is drawn, so it fills the row.
+    const bar = await run(
+      '<div style="display:flex"><span style="flex:1;background:#ccc">bar</span><span>5/8</span></div>',
+      false,
+      600,
+    )
+    expect(bar.failures).toEqual([])
+  })
+
+  it('passes neighbours that sit together, and small gaps in a narrow box', async () => {
+    const grouped = await run(
+      '<div style="display:flex;gap:12px"><span>Playoffs</span><span>5/8</span></div>',
+      false,
+      600,
+    )
+    expect(grouped.failures).toEqual([])
+    // Under 400 px a number at the row's end is a column (a bracket's score), not a gap.
+    const narrow = await run(
+      '<div style="display:flex;justify-content:space-between"><span>Stage 1</span><span>Done</span></div>',
+    )
+    expect(narrow.failures).toEqual([])
+  })
+
+  it('leaves charts out and lists a gap marked data-spread as a warning', async () => {
+    const row =
+      '<div style="display:flex;justify-content:space-between"><span>40%</span><span>100%</span></div>'
+    expect(
+      (await run(`<figure data-chart style="margin:0">${row}</figure>`, false, 600)).failures,
+    ).toEqual([])
+    const marked = await run(
+      '<div data-spread="axis ends" style="display:flex;justify-content:space-between"><span>a</span><span>b</span></div>',
+      false,
+      600,
+    )
+    expect(marked.failures).toEqual([])
+    expect(marked.warnings.map((w) => w.detail)).toEqual(['1x data-spread="axis ends"'])
+  })
+
+  it('reports repeated rows once, with how many there are', async () => {
+    const row =
+      '<div class="row" style="display:flex;justify-content:space-between"><span>a</span><span>b</span></div>'
+    const result = await run(row.repeat(3), false, 600)
+    expect(result.failures.map((f) => f.detail.match(/\((\d) like it/)?.[1])).toEqual(['3'])
+  })
+
+  it('catches lines too long to read', async () => {
+    const long = await run(
+      `<p style="font-size:5px">${'Every prediction is saved before its round starts and never edited. '.repeat(3)}</p>`,
+    )
+    expect(kinds(long)).toEqual(['long-line'])
+  })
+
+  it('keeps the limits inside measure equal to the exported ones', () => {
+    const source = measure.toString()
+    const value = (name: string) => Number(source.match(new RegExp(`${name} = ([\\d.]+)`))?.[1])
+    expect(value('spreadMinPx')).toBe(SPREAD_MIN_PX)
+    expect(value('spreadMinShare')).toBe(SPREAD_MIN_SHARE)
+    expect(value('spreadMinBox')).toBe(SPREAD_MIN_BOX)
+    expect(value('lineMaxChars')).toBe(LINE_MAX_CHARS)
   })
 
   it('warns about crowded small tap targets on mobile only', async () => {

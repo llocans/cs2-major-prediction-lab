@@ -102,7 +102,10 @@ export function TeamProfile(props: {
       // A click on the backdrop reaches the dialog itself, left of its box.
       onClick={(e) => e.target === ref.current && e.clientX < e.currentTarget.offsetLeft && close()}
     >
-      <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-rule bg-paper-2 px-2 py-1.5 md:gap-3 md:px-6 md:py-3">
+      <div
+        className="sticky top-0 z-10 flex items-center gap-2 border-b border-rule bg-paper-2 px-2 py-1.5 md:gap-3 md:px-6 md:py-3"
+        data-spread="the panel's bar: back at its start, stepping and close at its end"
+      >
         <button
           type="button"
           onClick={close}
@@ -170,40 +173,42 @@ function Body({ row }: { row: TeamRow }) {
 
   return (
     <div className="flex flex-col gap-5 px-4 py-5 md:gap-6 md:px-7 md:py-6">
-      <header className="flex flex-wrap items-center gap-x-5 gap-y-4">
-        <TeamLogo teamId={teamId} size="hero" className="md:h-20 md:w-20" />
-        <div className="min-w-0 flex-1">
-          <h2 className="font-display text-[40px] font-bold uppercase leading-[0.95] md:text-[52px]">
-            {row.name}
-          </h2>
-          <p className="num mt-2 text-xs text-ink-2 md:text-[13px]">
-            {[form && `VRS #${form.vrs.rank}`, `coach ${notes.coach ?? 'TBA'}`]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
-          <p className="num mt-1 text-xs text-ink-3">
-            {[
-              form && `Valve ranking ${shortDate(form.asOf)}`,
-              notes.coachDate && `coach read ${shortDate(notes.coachDate)}`,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
-        </div>
-        <dl className="grid w-full grid-cols-2 gap-2.5 md:w-auto md:gap-7 md:text-right">
+      <header className="flex flex-wrap items-center gap-x-5 gap-y-4 md:gap-x-12">
+        <span className="flex min-w-0 items-center gap-5">
+          <TeamLogo teamId={teamId} size="hero" className="md:h-20 md:w-20" />
+          <div className="min-w-0">
+            <h2 className="font-display text-[40px] font-bold uppercase leading-[0.95] md:text-[52px]">
+              {row.name}
+            </h2>
+            <p className="num mt-2 text-xs text-ink-2 md:text-[13px]">
+              {[form && `VRS #${form.vrs.rank}`, `coach ${notes.coach ?? 'TBA'}`]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+            <p className="num mt-1 text-xs text-ink-3">
+              {[
+                form && `Valve ranking ${shortDate(form.asOf)}`,
+                notes.coachDate && `coach read ${shortDate(notes.coachDate)}`,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          </div>
+        </span>
+        <dl className="grid w-full grid-cols-2 gap-2.5 md:w-auto md:gap-7">
           <div className="rounded-md border border-rule bg-paper-2 px-3.5 py-3 md:border-0 md:bg-transparent md:p-0">
             <dt className={LABEL}>Rating</dt>
             <dd className="num mt-1.5 font-display text-[34px] font-bold leading-none md:text-[40px]">
               {Math.round(row.rating)}
             </dd>
-            <dd className="num mt-1 flex items-center gap-1.5 text-xs text-ink-3 md:justify-end">
+            <dd className="num mt-1 flex items-center gap-1.5 text-xs text-ink-3">
               #{row.rank} of {teamRows.length}
               <RankMove move={row.move} since={movesSince} />
             </dd>
           </div>
           <div className="rounded-md border border-rule bg-paper-2 px-3.5 py-3 md:border-0 md:bg-transparent md:p-0">
             <dt className={LABEL}>Form</dt>
-            <dd className="mt-2.5 flex md:justify-end">
+            <dd className="mt-2.5 flex">
               <FormSquares results={last} name={shortName} size="lg" />
             </dd>
             <dd className="num mt-2 text-xs text-ink-3">
@@ -227,7 +232,7 @@ function Body({ row }: { row: TeamRow }) {
 
       <BeforeForm teamId={teamId} />
 
-      <p className="text-xs text-ink-3">
+      <p className="max-w-prose text-xs text-ink-3">
         Ratings and chances: model v{params.version}, ratings updated{' '}
         {shortDate(officialRatings.asOf)}. Results: Liquipedia (CC BY-SA 3.0).
       </p>
@@ -282,7 +287,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
     <section
       className={`flex flex-col gap-3.5 rounded-md border border-l-[3px] border-rule bg-paper-2 p-3.5 md:px-5 md:py-4 ${playing ? 'border-l-live' : event.status === 'finished' ? 'border-l-win' : 'border-l-rule-2'}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
         <h3 className="flex items-center gap-2.5 text-sm font-semibold">
           <StatusBadge status={event.status} />
           <a
@@ -412,7 +417,7 @@ function Card(props: { title: string; note?: ReactNode; children: ReactNode }) {
   const { title, note, children } = props
   return (
     <section className="rounded-md border border-rule bg-paper-2 p-3.5 md:px-5 md:py-4">
-      <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">{title}</h3>
         {note && <p className="num text-[11px] text-ink-3">{note}</p>}
       </div>
@@ -518,7 +523,10 @@ function RatingCard({ teamId }: { teamId: string }) {
     >
       {series.length > 1 ? (
         <>
-          <p className="num flex items-baseline justify-between gap-3 text-[11px] text-ink-3">
+          <p
+            className="num flex items-baseline justify-between gap-3 text-[11px] text-ink-3"
+            data-chart
+          >
             <span>
               <b className="font-display text-[15px] text-ink">{Math.round(start.rating)}</b> on{' '}
               {movesSince}
@@ -621,11 +629,11 @@ function BeforeForm({ teamId }: { teamId: string }) {
       : undefined
   return (
     <section>
-      <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">
           {mark ? `Before ${mark}` : 'Recent form'}
         </h3>
-        <p className="num text-xs text-ink-3">
+        <p className="num max-w-prose text-xs text-ink-3">
           last {series.length} series, oldest first · {form.summary.last90Days.won} won,{' '}
           {form.summary.last90Days.lost} lost in 90 days · # is the opponent's Valve rank,{' '}
           {shortDate(form.asOf)}

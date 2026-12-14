@@ -116,8 +116,8 @@ Each prompt keeps its guardrails (date window, "already done", stage complete).
 ## 3. Pull requests and main: GitHub Actions and repository settings
 
 `.github/workflows/check.yml` runs `npm run check`, `npm run validate`, `npm run build` and the UI audit
-(`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark; report and
-screenshots uploaded as the `ui-audit` artifact) on every pull request to main or to the A2 build
+(`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark, empty gaps
+included; report and screenshots uploaded as the `ui-audit` artifact) on every pull request to main or to the A2 build
 branch `feat/a2-site` (free: public repository). The poller's data commits go straight to main and
 are validated by the poller itself.
 

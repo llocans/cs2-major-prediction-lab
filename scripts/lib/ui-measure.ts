@@ -13,9 +13,26 @@ export interface Issue {
     | 'overlap'
     | 'contrast'
     | 'tap-target'
+    | 'spread'
+    | 'long-line'
     | string
   detail: string
+  /** Where on the page (document coordinates), for issues the audit draws on a screenshot. */
+  rect?: { x: number; y: number; width: number; height: number }
 }
+
+/**
+ * Two neighbours in a row may sit this far apart at most: a gap counts when it is at least
+ * `SPREAD_MIN_PX` wide and at least `SPREAD_MIN_SHARE` of the box they sit in, in a box at least
+ * `SPREAD_MIN_BOX` wide (narrower boxes are cards and table rows, where a number at the row's end
+ * is a column: a bracket's score, a list's %). docs/core/design.md, "Space". Repeated inside
+ * `measure`, which cannot see outside variables; a test keeps them equal.
+ */
+export const SPREAD_MIN_PX = 96
+export const SPREAD_MIN_SHARE = 0.25
+export const SPREAD_MIN_BOX = 400
+/** Longest readable line, in characters (docs/core/design.md, "Space"). */
+export const LINE_MAX_CHARS = 85
 
 export interface Measured {
   /** Real problems: the audit fails. */
@@ -236,6 +253,174 @@ export function measure(mobile: boolean): Measured {
       kind: 'contrast',
       detail: `${key} is ${ratio.toFixed(2)}:1 (${count} texts, e.g. ${example})`,
     })
+
+  // Empty gaps: two neighbours in a row pushed apart, with a wide empty run between them (the
+  // record on the left, its count 300 px to the right). Each child of a box counts by its ink, what
+  // is drawn: text, pictures and painted boxes (a background, a frame, a shadow), never an empty
+  // stretched box. Charts (`data-chart`), where a position is a value, are left out; any other
+  // deliberate gap is marked `data-spread="<reason>"` on its box and listed as a warning.
+  // Repeats `SPREAD_MIN_PX`, `SPREAD_MIN_SHARE`, `SPREAD_MIN_BOX` and `LINE_MAX_CHARS` (a test
+  // keeps them equal).
+  const spreadMinPx = 96
+  const spreadMinShare = 0.25
+  const spreadMinBox = 400
+  const lineMaxChars = 85
+  const area = modal ?? document.querySelector('main')
+  interface Ink {
+    l: number
+    r: number
+    t: number
+    b: number
+  }
+  const join = (a: Ink | undefined, b: Ink | undefined): Ink | undefined =>
+    !a
+      ? b
+      : !b
+        ? a
+        : {
+            l: Math.min(a.l, b.l),
+            r: Math.max(a.r, b.r),
+            t: Math.min(a.t, b.t),
+            b: Math.max(a.b, b.b),
+          }
+  const fromRect = (r: DOMRect): Ink | undefined =>
+    r.width < 1 || r.height < 1 ? undefined : { l: r.left, r: r.right, t: r.top, b: r.bottom }
+  const painted = (el: Element): boolean => {
+    if (['IMG', 'svg', 'CANVAS', 'VIDEO', 'INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName))
+      return true
+    const style = getComputedStyle(el)
+    const bg = rgb(style.backgroundColor)
+    if ((bg && bg[3] > 0.05) || style.backgroundImage !== 'none' || style.boxShadow !== 'none')
+      return true
+    // A frame on three or four sides; a single rule (a row's bottom line) is not a box.
+    const sides = ['top', 'right', 'bottom', 'left'].filter(
+      (side) =>
+        Number.parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0 &&
+        style.getPropertyValue(`border-${side}-style`) !== 'none',
+    )
+    return sides.length >= 3
+  }
+  const inks = new Map<Node, Ink | undefined>()
+  const ink = (node: Node): Ink | undefined => {
+    if (inks.has(node)) return inks.get(node)
+    let box: Ink | undefined
+    if (node.nodeType === Node.TEXT_NODE) {
+      if ((node.textContent ?? '').trim()) {
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        for (const r of range.getClientRects()) box = join(box, fromRect(r))
+      }
+    } else if (node instanceof Element && !node.classList.contains('sr-only')) {
+      const rect = node.getBoundingClientRect()
+      const shown = node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+      if (shown && rect.width >= 1 && rect.height >= 1) {
+        if (painted(node)) box = fromRect(rect)
+        else for (const child of node.childNodes) box = join(box, ink(child))
+      }
+    }
+    inks.set(node, box)
+    return box
+  }
+  const classes = (el: Element) => (el.getAttribute('class') ?? '').slice(0, 70)
+  const spreads = new Map<string, { issue: Issue; gap: number; count: number }>()
+  const allowed = new Map<string, number>()
+  for (const box of area ? [area, ...area.querySelectorAll('*')] : []) {
+    if (!visible(box) || box.closest('svg, [data-chart]')) continue
+    if (['TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR'].includes(box.tagName)) continue
+    const kids = [...box.childNodes].flatMap((node) => {
+      const drawn = ink(node)
+      return drawn ? [{ node, ink: drawn }] : []
+    })
+    const width = box.getBoundingClientRect().width
+    if (kids.length < 2 || width < spreadMinBox) continue
+    const sameRow = (a: Ink, b: Ink, share: number) =>
+      Math.min(a.b, b.b) - Math.max(a.t, b.t) >= share * Math.min(a.b - a.t, b.b - b.t)
+    let widest: { gap: number; a: (typeof kids)[number]; b: (typeof kids)[number] } | undefined
+    for (const a of kids) {
+      for (const b of kids) {
+        if (a === b || b.ink.l < a.ink.r || !sameRow(a.ink, b.ink, 0.4)) continue
+        const gap = b.ink.l - a.ink.r
+        if (gap < spreadMinPx || gap < spreadMinShare * width) continue
+        // Only neighbours: nothing else in the row is drawn between them.
+        const between = kids.some(
+          (k) =>
+            k !== a &&
+            k !== b &&
+            k.ink.l < b.ink.l &&
+            k.ink.r > a.ink.r &&
+            (sameRow(k.ink, a.ink, 0.01) || sameRow(k.ink, b.ink, 0.01)),
+        )
+        if (!between && (!widest || gap > widest.gap)) widest = { gap, a, b }
+      }
+    }
+    if (!widest) continue
+    const reason = box.closest('[data-spread]')?.getAttribute('data-spread')
+    if (reason) {
+      allowed.set(reason, (allowed.get(reason) ?? 0) + 1)
+      continue
+    }
+    const name = (node: Node) =>
+      node instanceof Element ? describe(node) : `"${(node.textContent ?? '').trim().slice(0, 30)}"`
+    const key = `${box.tagName} ${classes(box)}`
+    const known = spreads.get(key)
+    const top = Math.max(widest.a.ink.t, widest.b.ink.t)
+    const height = Math.max(4, Math.min(widest.a.ink.b, widest.b.ink.b) - top)
+    const issue: Issue = {
+      kind: 'spread',
+      detail: `${Math.round(widest.gap)}px empty (${Math.round((widest.gap / width) * 100)}% of ${Math.round(width)}px) between ${name(widest.a.node)} and ${name(widest.b.node)} in <${box.tagName.toLowerCase()} class="${classes(box)}">`,
+      rect: { x: widest.a.ink.r + scrollX, y: top + scrollY, width: widest.gap, height },
+    }
+    if (!known) spreads.set(key, { issue, gap: widest.gap, count: 1 })
+    else {
+      known.count++
+      if (widest.gap > known.gap) Object.assign(known, { issue, gap: widest.gap })
+    }
+  }
+  for (const { issue, count } of spreads.values())
+    failures.push(
+      count > 1 ? { ...issue, detail: `${issue.detail} (${count} like it, widest shown)` } : issue,
+    )
+  for (const [reason, count] of allowed)
+    warnings.push({ kind: 'spread-allowed', detail: `${count}x data-spread="${reason}"` })
+
+  // Lines too long to read: characters per line in a block of running text.
+  const longLines = new Map<string, Issue>()
+  for (const el of area ? area.querySelectorAll('*') : []) {
+    if (!visible(el) || el.closest('svg, table, [data-chart]')) continue
+    const own = [...el.childNodes].some(
+      (n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim(),
+    )
+    if (!own || getComputedStyle(el).display.startsWith('inline')) continue
+    // Only blocks whose content flows as lines (no block inside).
+    const blockInside = [...el.querySelectorAll('*')].some(
+      (child) => !/^(inline|contents|none)/.test(getComputedStyle(child).display),
+    )
+    if (blockInside) continue
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    const middles = [...range.getClientRects()]
+      .filter((r) => r.width >= 1 && r.height >= 1)
+      .map((r) => r.top + r.height / 2)
+      .sort((x, y) => x - y)
+    const lineCount = middles.filter((m, i) => i === 0 || m - (middles[i - 1] ?? m) > 6).length
+    const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim()
+    const perLine = text.length / Math.max(1, lineCount)
+    if (perLine <= lineMaxChars) continue
+    const key = `${el.tagName} ${classes(el)}`
+    const rect = el.getBoundingClientRect()
+    if (!longLines.has(key))
+      longLines.set(key, {
+        kind: 'long-line',
+        detail: `${Math.round(perLine)} characters a line (max ${lineMaxChars}): ${describe(el)} class="${classes(el)}"`,
+        rect: {
+          x: rect.left + scrollX,
+          y: rect.top + scrollY,
+          width: rect.width,
+          height: rect.height,
+        },
+      })
+  }
+  failures.push(...longLines.values())
 
   // Mobile tap targets (warning): under 24 px and closer than 24 px to another target.
   if (mobile) {

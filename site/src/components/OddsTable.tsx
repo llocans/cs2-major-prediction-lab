@@ -165,7 +165,7 @@ export function OddsTable(props: Props) {
         </table>
       </ScrollTable>
       {assumed && (
-        <p className="mt-2 text-xs text-ink-3">
+        <p className="mt-2 max-w-prose text-xs text-ink-3">
           * The final is {unverifiedVeto.join('/').toUpperCase()}; its ban/pick order is not
           published{locked ? ' when these odds were locked' : ' yet'}, so title odds assume one.
         </p>

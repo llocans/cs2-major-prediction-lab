@@ -122,7 +122,7 @@ function LiveCard({ event }: { event: EventSummary }) {
           <div className="grain absolute inset-0" />
         </>
       )}
-      <div className="relative flex flex-wrap items-end justify-between gap-6 px-5 py-6 sm:px-7">
+      <div className="relative flex flex-wrap items-end gap-x-12 gap-y-6 px-5 py-6 sm:px-7">
         <div className="min-w-0">
           <span className="rounded-sm bg-banner-live px-2 py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em] text-banner-on-status">
             Live

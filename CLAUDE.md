@@ -34,8 +34,9 @@ future events too: formats live in config, never in code.
 - `npm run coverage`: the tests with a line and branch coverage report (`coverage/`, git-ignored)
 - `npm run ui-audit`: build the site and measure every page in Chromium (1440, 1024 and 375 px,
   light + dark): console errors, page scroll, cut-off text, overlaps, tables wider than their box,
-  contrast, then the preview-state pages (an event live, a backtest). Report and screenshots in
-  `.ui-audit/`. First time: `npx playwright install chromium`
+  contrast, empty gaps between neighbours, lines over 85 characters, then the preview-state pages
+  (an event live, a backtest). Report and screenshots (gaps boxed in red) in `.ui-audit/`.
+  First time: `npx playwright install chromium`
 - `npm run dev` / `npm run build`: site. A branch to show the user before merging: check it out as
   a worktree at `../cs2-preview`; the `branch-preview` launch config serves it on port 5174
   (next free port when taken)
@@ -80,10 +81,13 @@ future events too: formats live in config, never in code.
     your own files by path (never `git add -A`). The session start warns when the folder already has
     uncommitted changes.
 14. UI changes are checked by measurement, never only by eye. Every change to `site/` passes
-    `npm run ui-audit` (free; the Stop hook runs it when site code changed, CI on every PR). Layout
-    changes, new components and new pages also get the `ui-reviewer` agent once (fresh eyes, about
-    100k tokens), scoped to the changed pages; wording, colours and small fixes do not. The
-    `ui-review` skill picks the tier.
+    `npm run ui-audit` (free; the Stop hook runs it when site code changed, CI on every PR). It fails
+    on empty gaps: parts of one section sit together, never at the two ends of a wide box
+    (`docs/core/design.md`, "Space"); fix by grouping, capping or centring, never by an exception
+    the user has not agreed to (`data-spread`). Layout changes, new components and new pages also
+    get the `ui-reviewer` agent once (fresh eyes, about 100k tokens) and `design:design-critique`
+    on full-page screenshots, scoped to the changed pages; wording, colours and small fixes do not.
+    The `ui-review` skill picks the tier.
 
 ## Skills (`.claude/skills/`)
 

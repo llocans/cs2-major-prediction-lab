@@ -56,6 +56,7 @@ export function CalibrationDots({ bins }: { bins: CalibrationBin[] }) {
       <p
         className="num flex justify-between pl-[100px] pr-[72px] text-xs text-ink-4"
         aria-hidden="true"
+        data-chart
       >
         <span>{pct(low)}</span>
         <span>100%</span>

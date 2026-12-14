@@ -98,7 +98,7 @@ export function EventArt({ event }: { event: EventSummary }) {
 
 export function SectionTitle(props: { children: ReactNode; count?: number; aside?: ReactNode }) {
   return (
-    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
       <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em]">
         {props.children}
         {props.count !== undefined && <span className="num ml-2.5 text-ink-4">{props.count}</span>}
@@ -215,7 +215,7 @@ export function LiveCard({ event }: { event: EventSummary }) {
           <span className="text-ink-3">Title favourite</span>
           <TeamLogo teamId={leader.teamId} />
           <span className="min-w-0 truncate font-medium">{teamName(light, leader.teamId)}</span>
-          <span className="num ml-auto font-display text-xl font-semibold text-accent">
+          <span className="num font-display text-xl font-semibold text-accent">
             {pct(leader.p)}
           </span>
         </p>
@@ -229,7 +229,7 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
+      className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
     >
       <span
         className="relative block h-14 overflow-hidden rounded-sm bg-banner"
@@ -237,20 +237,23 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
       >
         <EventArt event={event} />
       </span>
-      <ThreeLines event={event} />
-      <span className="num self-start whitespace-nowrap pt-0.5 text-right text-[13px] text-ink-2">
-        {countdown(event.start, visitorToday())}
-      </span>
+      <ThreeLines event={event} when={countdown(event.start, visitorToday())} />
     </a>
   )
 }
 
-/** An event's name, dates and place, one per line (home's Upcoming and Finished). */
-function ThreeLines({ event }: { event: EventSummary }) {
+/**
+ * An event's name, dates and place, one per line (home's Upcoming and Finished); an upcoming
+ * event's countdown follows its dates.
+ */
+function ThreeLines({ event, when }: { event: EventSummary; when?: string }) {
   return (
     <span className="min-w-0">
       <span className="block font-medium leading-snug">{event.name}</span>
-      <span className="num block text-[13px] text-ink-2">{dateRange(event.start, event.end)}</span>
+      <span className="num block text-[13px] text-ink-2">
+        {dateRange(event.start, event.end)}
+        {when && <span className="text-ink-3"> · {when}</span>}
+      </span>
       <span className="block text-[13px] text-ink-3">
         {event.location.city}, {event.location.country}
       </span>
@@ -268,7 +271,7 @@ export function FinishedCard({ event }: { event: EventSummary }) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
+      className="grid grid-cols-[64px_minmax(0,max-content)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
     >
       <span
         className="relative block h-14 overflow-hidden rounded-sm bg-banner"

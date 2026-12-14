@@ -26,21 +26,29 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
 ## 2. Light (no agent)
 
 1. `npm run ui-audit` and fix every failure until it reports 0 (the Stop hook also runs it when the
-   turn ends, and stamps a pass).
-2. Look at the changed blocks only: read the 1-2 `.ui-audit/<page>-<width>-<theme>-blockN.png`
-   screenshots that show the change (desktop and mobile), not every page.
-3. Say in one line what you checked.
+   turn ends, and stamps a pass). An empty gap (`spread`) is fixed by grouping: the parts sit
+   together, the box is capped or centred (docs/core/design.md, "Space"); never by a smaller
+   threshold or by hiding the part. `data-chart` only on charts, where a position is a value;
+   `data-spread="<reason>"` only for a gap the user agreed to (the report lists each one).
+   `<page>-<width>-<theme>-gaps.png` shows each failing gap boxed in red.
+2. Look at the changed pages' full-page 1440 px screenshot (`.ui-audit/<page>-desktop-dark.png`)
+   for the layout as a whole, then the 1-2 `-blockN.png` screenshots that show the change (desktop
+   and mobile), not every page.
+3. Say in one line what you checked, with the audit's count of failures.
 
 ## 3. Full
 
 1. Light steps 1-2.
-2. Start the site (`preview_start` name `site`; use the port it reports) and run the `ui-reviewer`
+2. Layout: run `design:design-critique` on the changed pages' full-page screenshots at 1440 and
+   375 px (dark), asking about hierarchy, grouping and empty space only (the audit covers the
+   rest). Treat its findings like the reviewer's (step 4). Skip it if the plugin is not installed.
+3. Start the site (`preview_start` name `site`; use the port it reports) and run the `ui-reviewer`
    agent once, with the URL, only the changed routes, a one-line summary of the change, and anything
    already decided with the user (so it does not re-report it). A live or upcoming event that today's
    data cannot show: start `site-states` instead (`site/src/lib/preview.ts`).
-3. Go through every finding: fix bugs, clear improvements and nits within the agreed design; for
+4. Go through every finding: fix bugs, clear improvements and nits within the agreed design; for
    findings marked "(needs the user's choice)" give 2-3 options and ask (memory "UI options first");
    a skipped finding gets a one-line reason. Log open choices in `docs/roadmap.md`.
-4. Re-check with the audit. Run the reviewer a second time only when the fixes changed layout, and
+5. Re-check with the audit. Run the reviewer a second time only when the fixes changed layout, and
    then only on the affected routes, asking it to verify the listed fixes.
-5. Report in a few lines: fixed, waiting for the user's choice, skipped and why.
+6. Report in a few lines: fixed, waiting for the user's choice, skipped and why.

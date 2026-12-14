@@ -44,7 +44,7 @@ export function TitleRace({ event, race }: { event: EventData; race: Race }) {
         ))}
         {rest.length > 0 && <Others event={event} teams={rest} />}
       </div>
-      <p className="mt-3.5 text-xs text-ink-4">
+      <p className="mt-3.5 max-w-prose text-xs text-ink-4">
         Chances from the model, {saved}; teams knocked out since are left out.{' '}
         {playoffs && (
           <a

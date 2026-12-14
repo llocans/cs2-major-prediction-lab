@@ -22,6 +22,11 @@ Track record under the pointer) is 4.39:1, just under 4.5:1. The audit does not 
 Open: the audit's contrast check likely still skips `oklab(…)` colours, which Tailwind opacity
 classes such as `bg-banner/65` compute to (not confirmed in a browser).
 
+Open (gap check, 2026-12-14): the audit measures empty space across a row only. Space below a
+block (a card much taller than what it holds, e.g. home's Finished card next to a full Upcoming
+one) and gaps inside boxes under 400 px are left to the `ui-reviewer` agent. A vertical rule would
+need its own threshold; add it if the user flags one again.
+
 Open (ui-reviewer, 2026-12-14): on an announced event's page (BLAST Bounty Winter 2027 at 1440 px)
 the timeline's "South American qualifier" label runs through the dashed "Not announced yet" chips.
 Not caught by `npm run ui-audit` (the chips are not text boxes it compares).
