@@ -5,6 +5,8 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: LPDB access dropped (user, 2026-12-14): the API page offers an Enterprise plan at
+  custom pricing; backtests on past Majors use free data instead (`docs/sources.md`).
 - 2026-12-14: The main chat no longer compacts (user, 2026-12-14). It keeps its state in
   `coordinator.md` (.claude/state, git-ignored), checks its context after each turn and clears
   itself at 40%; the session start prints the state again (`coordinator` skill).

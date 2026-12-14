@@ -209,7 +209,7 @@ page" below).
 Next steps:
 - Before the playoffs (Dec 2-9): the Bo5 veto check (again before Dec 13) and the playoff stage by
   date check (below). The playoffs review is a routine on Dec 14, after the final (archive).
-- After the event: LPDB backtests (the user applies for access), real retuning, CT/T sides in the
+- After the event: backtests on past Majors from free data, real retuning, CT/T sides in the
   model, round markets; site and chore items under "After the event".
 
 ### Project review (2026-12-01)
@@ -236,10 +236,6 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 - **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 520) and
   `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix (UI: options first, then
   the `ui-review` skill); the other two only when they are next changed.
-
-**Model and research**
-- **Request LPDB access now.** Real tuning needs backtests on past Majors (see "Backtests on past
-  Majors"); access takes time to be granted, so ask before the event ends.
 
 ### Other open items
 
@@ -350,13 +346,17 @@ archive) and code (#122, #124). What they did is in `docs/roadmap-archive.md`. L
 ## After the event
 
 - **Backtests on past Majors.** Parameter changes are capped at 10% per stage until backtests exist.
-  Bracket fixtures for Austin 2025 and Cologne 2026 are in `engine/playoffs/fixtures/`; full backtests
-  need historical match data, ideally through Liquipedia's LPDB API (access has to be requested).
+  Bracket fixtures for Austin 2025 and Cologne 2026 are in `engine/playoffs/fixtures/`, Swiss
+  replays in `engine/swiss/fixtures/`. All free: each Major's results through the MediaWiki API
+  (a few pages per Major, cached), the VRS standings published before it (Valve's GitHub). Start
+  with the VRS prior alone (the map parts were about neutral in the v0.3 backtest); team map
+  histories before a past Major only if that needs them, read from HLTV in Chrome as for Singapore.
+  No LPDB (decided 2026-12-14, `docs/sources.md`).
 - **Calibration by format (idea, 2026-12-11).** The Stage 3 re-fit (archive, 2026-12-06) split by
   format: Bo1s want a sharper model (40 matches, k 2.07, range 0.55-3.95), Bo3s a flatter one (59,
   k 0.65, 0.00-1.39). Neither excludes 1, so no change now. If it holds, the cause may be how a
   map chance becomes a series chance (Bo3s compound the map edge; day form was tested and rejected
-  on 2026-12-02). Test with the LPDB backtests: fit k per format on past Majors and the history
+  on 2026-12-02). Test with the backtests on past Majors: fit k per format on past Majors and the history
   series; ship a per-format factor only if both agree, as a new version, within the cap.
 - **Matchup and odds over time (idea).** Today's two placeholder pages (head-to-head with veto
   and map chances; how each team's chances moved round by round) are dropped from the A2 site
