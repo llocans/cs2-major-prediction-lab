@@ -24,11 +24,15 @@ arena photo, never a brand colour.
   fade under a see-through header) and the thin fades at the edge of a box that scrolls sideways.
 - No decoration that carries no meaning: no accent bars or ticks before headings, no coloured lines
   along banners or the header, no shapes, no plain colour fills presented as branding (user,
-  2026-12-14: "classic AI slop"). The one line the frame has is neutral: the thin see-through line
+  2026-12-14: "classic AI slop"). The one line the frame has is neutral: the thin black line
   along the header's bottom edge (below, "Brand").
 - No empty gaps inside a section: two parts of one section sit together, never pushed to the far
   ends of a wide box. The home page's value picks block is centred and only as wide as what it
-  holds (user, review round 5, after the same complaint in every round). Measured: "Space", below.
+  holds (user, review round 5, after the same complaint in every round), its text read from the
+  left (review round 6). Measured: "Space", below.
+- Each fact once on a page: the next event's countdown is on its season tile only, not on the
+  hero's button, the Live column or the Upcoming rows (user, review round 6). Between events the
+  Live column is the next event's art with one line, "Nothing live until 14 Jan".
 - Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
   round.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) and right-aligned in tables.
@@ -166,6 +170,9 @@ judged by eye.
   Track record, Methodology), the footer, and the header on a page without a top image. An upcoming
   event's banner shows its photo across the whole banner in its own colours, with a short fade
   in the page colour behind the text only.
+- The home hero's photo is never wider than 1280 px, centred, its sides fading into the dark
+  ground: the hero is about as tall at every wide width, so a full-width photo zoomed in the
+  wider the screen (user, review round 6). From 1280 px up it shows the same crop.
 - An event without art gets a plain banner in its event colour.
 - A faint, grey, oversized team logo may sit behind a team card (Teams page only).
 
@@ -180,8 +187,8 @@ rejected as having nothing of its own.
 - The name is one unit: the mark, then "CS2" over "PREDICTION LAB" in Barlow Condensed 800.
 - The header sits on the page's own top image (the home hero, a site-wide banner, an event's
   banner), which runs up under it behind a short dark fade: one photo per page, no seam. On every
-  page a thin see-through line (the frame's ink at 16%) closes the header, so the bar and the banner
-  read as one whole with a light split (review round 5).
+  page and in both themes a thin solid black line closes the header (user, review round 6; the
+  see-through light line of round 5 read as white).
   A page without a top image shows the arena's lights, out of focus, in the header itself.
 - The header text over a photo keeps 4.5:1 against the photo's dark ground; the element names that
   ground in `data-ground` so `npm run ui-audit` can measure it.
@@ -244,6 +251,8 @@ rejected as having nothing of its own.
   at the end of the bracket legend (its space kept while idle, so the page never moves); steady
   accent numbers always mean final. Finished results are cached in the browser, so an unchanged
   page shows final odds at once.
+- The theme switch cross-fades the page in about 0.3 s (instant with reduced motion); hovers keep
+  their instant colours (user, review round 6).
 - Dates are day first, "11 Dec", kickoffs included ("11 Dec 14:00").
 - Kickoff times show in the visitor's time zone with one "(UTC+2)"-style label per list.
 - Status (upcoming, live, finished) comes from dates and results, never typed by hand.
