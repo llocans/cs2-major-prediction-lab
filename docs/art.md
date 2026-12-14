@@ -1,6 +1,7 @@
 # Event art: local image generation
 
-How banner art for the site is made (roadmap "Next up", visual upgrade). Free and offline: an
+How banner art for the site is made (the A2 visual upgrade,
+`docs/visual-upgrade-plan.md`). Free and offline: an
 open image model runs on the user's Mac (Apple M5 Pro, 24 GB). Nothing here runs in CI, the
 poller or the site build; the site only ever gets finished image files.
 

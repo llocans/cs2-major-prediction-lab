@@ -6,7 +6,7 @@ public repo). A fresh chat builds from this file, one phase and one PR at a time
 the PGL Major final (Dec 13), on the `feat/a2-site` branch (see "Build phases"). Nothing here
 changes the live site until the user switches it over.
 
-Where the decisions came from: `docs/roadmap.md`, "Next up: visual upgrade" (batches 1-4, in
+Where the decisions came from: `docs/roadmap-archive.md`, Done 2026-12-14 (mockup batches 1-4, in
 detail). This file is the short version to build from; when the two disagree, ask the user.
 
 ## Scope
@@ -336,8 +336,9 @@ goes live (user, 2026-12-13):
 11. **Track record and Methodology.**
 12. **Phone pass:** every page in the iOS Simulator at phone size, beside the desktop page (the
     user's wish: the canvas cannot give the feel of a phone); fix what it shows.
-13. **Wrap-up:** README text and screenshots (`scripts/readme-screenshots.ts`), `CLAUDE.md`,
-    skills and routine prompts that name pages or routes, roadmap to the archive.
+13. **Wrap-up:** `CLAUDE.md`, docs, skills, agents and routine prompts that name pages or routes,
+    the "Switch checklist" below, roadmap to the archive. README text and screenshots moved to after
+    the user's UI changes (user, 2026-12-14).
 
 ## Done, per phase
 
@@ -347,6 +348,48 @@ goes live (user, 2026-12-13):
 - Every number on screen comes from data with a source; nothing invented, unknowns read TBA.
 - Docs that describe the changed behaviour are updated in the same PR (golden rule 12).
 - The user has seen the branch preview and said yes.
+
+## Switch checklist
+
+For the day the user says to switch. Until then main keeps the old look.
+
+**Before**
+
+1. The user's UI changes from the preview are merged into `feat/a2-site`; the open questions below
+   are answered, or left as built on purpose.
+2. README, in a PR into `feat/a2-site`, after the UI changes. Left undone in phase 13 on purpose:
+   - screenshots in `docs/images/` (stage, market odds, track record) still show the old look:
+     `node scripts/readme-screenshots.ts`, and decide whether to add the home page;
+   - text: nothing is wrong today, but "What it does", the captions and the alt texts say nothing
+     about the home page, several events, upcoming events, Teams or the Accuracy tab.
+3. Also left for after the UI changes: any description of the look in this plan or elsewhere that
+   the changes rewrite (`docs/core/design.md` only on a `core/*` branch).
+4. Merge `origin/main` into `feat/a2-site` once more. An event set up on main since the branch was
+   cut needs the new config fields (`npm run validate` says which). `npm run check`,
+   `npm run validate` and `npm run ui-audit` pass.
+
+**The switch**
+
+5. In the PR into main (or its last commit): take `feat/a2-site` out of the `branches` lists and
+   comments in `.github/workflows/check.yml` and `guard.yml`, and out of `docs/automation.md`,
+   section 3.
+6. Tag main first (`pre-a2`), so the old site is one checkout away.
+7. Open the PR `feat/a2-site` → main. It changes `engine/` and `scripts/lib/`, so merge in a safe
+   window (`scripts/merge-window.ts <event>`) if an event is running. The repository only squash
+   merges: the branch lands as one commit, and GitHub deletes `feat/a2-site`.
+
+**After**
+
+8. On the Mac: pull main, `npm ci` (the fonts are new dependencies), remove the `../cs2-preview`
+   worktree. The `branch-preview` launch config stays for later branches.
+9. Docs: `CLAUDE.md`'s line for this file ("built on `feat/a2-site`"), this plan's header and
+   "Build phases", and the roadmap ("Next up" to the archive).
+10. Cloud routines (read 2026-12-14): no prompt names a page or route, so none has to change. The
+    weekly cleanup prompt names a README section "Current limitations" that does not exist (true
+    before A2 too); fix it with the user's yes.
+11. Test events: `site/fixtures/events/` and `site/.env.states` ship in the repository but never in
+    a normal build (`VITE_PREVIEW_FIXTURES` is unset there). Keep them: between events they are the
+    only way to see the live, upcoming and backtest states.
 
 ## Open questions for the user
 
@@ -436,3 +479,6 @@ Chosen while the phases were built unattended; change any of them on request.
   saved." to stay short while it sticks to the top. Decide: keep, or the full sentence.
 - Phase 12, Track record (phone): the three headline cards are smaller than on desktop (two of
   them side by side). Decide: keep.
+- Phase 13: the large team logos (champion, Teams cards, team panel) are drawn from 120x80 files, so
+  they may look soft on a phone screen. Decide: fetch larger copies (`research/team-logos.ts`), or
+  leave them.

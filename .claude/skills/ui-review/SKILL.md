@@ -5,8 +5,9 @@ description: Check site pages after a UI change, or when asked to review, check 
 
 # ui-review
 
-Argument: routes to check (`stage/stage-1`, `market/stage-1`, `/`, ...) or nothing for the pages
-the branch changed (`git diff origin/main...HEAD -- site engine`).
+Argument: routes to check (`#/`, `#/e/<event-id>/stage/stage-1`, `#/e/<event-id>/market/stage-1`,
+`#/teams`, ...; `site/src/lib/router.ts` has them all) or nothing for the pages the branch changed
+(`git diff origin/main...HEAD -- site engine`; on a long-running branch, diff against that branch).
 
 The builder misses small things in their own work, but a full review costs about 100k tokens. So the
 free measured audit runs on every change, and the fresh-eyes reviewer only where a human-like look
@@ -35,7 +36,8 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
 1. Light steps 1-2.
 2. Start the site (`preview_start` name `site`; use the port it reports) and run the `ui-reviewer`
    agent once, with the URL, only the changed routes, a one-line summary of the change, and anything
-   already decided with the user (so it does not re-report it).
+   already decided with the user (so it does not re-report it). A live or upcoming event that today's
+   data cannot show: start `site-states` instead (`site/src/lib/preview.ts`).
 3. Go through every finding: fix bugs, clear improvements and nits within the agreed design; for
    findings marked "(needs the user's choice)" give 2-3 options and ask (memory "UI options first");
    a skipped finding gets a one-line reason. Log open choices in `docs/roadmap.md`.
