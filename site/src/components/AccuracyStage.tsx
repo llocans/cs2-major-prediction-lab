@@ -277,6 +277,14 @@ function MatchCard(props: { event: EventData; match: AccuracyMatch; more: boolea
   ]
     .filter(Boolean)
     .join(' ')
+  // The card's last line: its tag, then format and error once "More detail" is on.
+  const line = [
+    match.tag,
+    more && match.format,
+    match.brier === undefined ? 'to play' : more && `error ${error(match.brier)}`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
   const row = (teamId: string, chance: number, favourite: boolean, maps: number | undefined) => {
     const lost = played && match.winner !== teamId
     const won = match.winner === teamId
@@ -308,22 +316,18 @@ function MatchCard(props: { event: EventData; match: AccuracyMatch; more: boolea
     >
       {row(match.favourite, match.p, true, match.maps?.[0])}
       {row(match.other, 1 - match.p, false, match.maps?.[1])}
-      <p className="num text-xs text-ink-4">
-        {[
-          match.tag,
-          more && match.format,
-          match.brier === undefined ? 'to play' : more && `error ${error(match.brier)}`,
-        ]
-          .filter(Boolean)
-          .join(' · ')}
-        {match.older.length > 0 && (
-          <>
-            <br />
-            older{' '}
-            {match.older.map((p) => (p === undefined ? '–' : Math.round(p * 100))).join(' · ')}
-          </>
-        )}
-      </p>
+      {(line !== '' || match.older.length > 0) && (
+        <p className="num text-xs text-ink-4">
+          {line}
+          {match.older.length > 0 && (
+            <>
+              {line !== '' && <br />}
+              older{' '}
+              {match.older.map((p) => (p === undefined ? '–' : Math.round(p * 100))).join(' · ')}
+            </>
+          )}
+        </p>
+      )}
       {note && (
         <>
           <button

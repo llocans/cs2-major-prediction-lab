@@ -73,13 +73,13 @@ export function marketSide(model: number, market: number): -1 | 0 | 1 {
 }
 
 /**
- * The version bars' zoomed scale: from the round 0.05 below the smallest error to the one above the
- * largest, so gaps of a few thousandths show. The chart says the axis does not start at 0.
+ * The version bars' zoomed scale: from about 0.02 below the smallest error to just above the largest,
+ * in whole hundredths, so gaps of a few thousandths show. The chart says the axis does not start at 0.
  */
 export function zoomScale(values: readonly number[]): { low: number; high: number } {
   const steps = values.map((v) => Math.round(v * 1000))
-  const low = Math.max(0, Math.floor((Math.min(...steps) - 10) / 50) * 50)
-  const high = Math.ceil((Math.max(...steps) + 1) / 50) * 50
+  const low = Math.max(0, Math.floor((Math.min(...steps) - 20) / 10) * 10)
+  const high = Math.ceil((Math.max(...steps) + 5) / 10) * 10
   return { low: low / 1000, high: high / 1000 }
 }
 

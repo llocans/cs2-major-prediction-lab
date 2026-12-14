@@ -257,12 +257,6 @@ export function StagePage({ event, stage, query }: Props) {
               favourite won or lost
             </span>
           )}
-          {/* A finished stage has no match left to play, so no what-ifs. */}
-          {!final && (
-            <span>
-              {phone ? 'tap' : 'click'} a team's % in a match still to play for a what-if win
-            </span>
-          )}
         </BracketHeading>
         <SwissBracket
           rounds={bracket}

@@ -22,7 +22,7 @@ export function WhatIfBar(props: {
       <p
         className={`flex items-center rounded-md border border-dashed border-rule-2 px-4 text-sm text-ink-3 max-md:px-3 ${HEIGHT}`}
       >
-        {phone ? 'Tap' : 'Click'} a team in a match still to play to try a what-if.
+        {phone ? 'Tap' : 'Click'} a team's % in a match still to play to try a what-if.
       </p>
     )
   }

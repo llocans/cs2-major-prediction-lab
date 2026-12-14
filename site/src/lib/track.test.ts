@@ -90,9 +90,9 @@ describe('marketSide', () => {
 })
 
 describe('zoomScale', () => {
-  it('leaves room below the smallest error and above the largest, in steps of 0.05', () => {
-    expect(zoomScale([0.25, 0.224, 0.231])).toEqual({ low: 0.2, high: 0.3 })
-    expect(zoomScale([0.25, 0.205])).toEqual({ low: 0.15, high: 0.3 })
-    expect(zoomScale([0.005])).toEqual({ low: 0, high: 0.05 })
+  it('leaves room below the smallest error and above the largest, in whole hundredths', () => {
+    expect(zoomScale([0.25, 0.224, 0.231])).toEqual({ low: 0.2, high: 0.26 })
+    expect(zoomScale([0.25, 0.205])).toEqual({ low: 0.18, high: 0.26 })
+    expect(zoomScale([0.005])).toEqual({ low: 0, high: 0.01 })
   })
 })
