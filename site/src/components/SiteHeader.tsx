@@ -83,8 +83,14 @@ function MenuButton(props: {
  * the event switcher and the theme button; below 1024 px the name, the theme button and a menu
  * button. The name at the left, the pages as tabs on the bar (review round 2, header B).
  */
-export function SiteHeader(props: { route: Route; openEventId?: string; switcherEventId: string }) {
-  const { route, openEventId, switcherEventId } = props
+export function SiteHeader(props: {
+  route: Route
+  openEventId?: string
+  switcherEventId: string
+  /** On the page's top image (header option c): the image's dark ground, for the UI audit. */
+  over?: boolean
+}) {
+  const { route, openEventId, switcherEventId, over = false } = props
   const [menu, setMenu] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const closeMenu = useCallback(() => {
@@ -120,7 +126,10 @@ export function SiteHeader(props: { route: Route; openEventId?: string; switcher
     <PhoneMenu route={route} openEventId={openEventId} onClose={closeMenu} />
   )
   return (
-    <header className="brand-frame relative z-30 border-b border-b-rule bg-paper text-ink">
+    <header
+      className="brand-frame site-head relative z-30 border-b border-b-rule bg-paper text-ink"
+      data-ground={over ? '#131012' : undefined}
+    >
       <BrandBand place="head" />
       <div className="relative mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:h-[68px] lg:items-stretch lg:gap-8 lg:py-0">
         <div className="flex min-w-0 flex-1 items-center lg:flex-none">{home}</div>

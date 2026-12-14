@@ -1,23 +1,19 @@
 /**
- * Design options for the user's third review round, step 1b (docs/visual-upgrade-plan.md, "Review
- * round 3"): the brand and the hero line, switched in the dev server (5176, 5177) by
- * `?brand=a&copy=a` before the `#`, or with the switcher in the corner. A normal build has no
- * switcher and always shows the defaults. Temporary: the losing options are removed once the user
- * picks. Picks already built in: header B, event name B, palette C (grey grounds, the event's colour
- * on its pages), home A, the Teams top-three metals.
+ * Design options for the user's third review round, step 1c (docs/visual-upgrade-plan.md, "Review
+ * round 3"): how the header shows the brand image, switched in the dev server (5176, 5177) by
+ * `?head=a` before the `#`, or with the switcher in the corner. A normal build has no switcher and
+ * always shows the default. Temporary: the losing options are removed once the user picks. Picks
+ * already built in: header B, event name B, palette C, home A, the Teams top-three metals, brand A
+ * (Arena), hero line C.
  */
 import { useSyncExternalStore } from 'react'
 
 export const OPTIONS = {
-  brand: {
-    a: 'Arena: a stage-light photo and broadcast scan lines in the header, footer and banners; the % sight mark',
-    b: 'Sight: an LED wall glow in the header, footer and banners; the mark lit like it; the name huge in the footer',
-    c: 'On the record: a stamped seal (saved before the round, scored after) on printed paper grain',
-  },
-  copy: {
-    a: '"Every Major, played 12,000 times before it\'s played once."',
-    b: '"Odds before the round. Receipts after."',
-    c: '"Find the gap."',
+  head: {
+    a: 'As in round 3b: a slice of the truss (steel lattice) under scan lines',
+    b: 'Lights: the lit spotlights, softened into light; no scan lines in the bar',
+    c: "One photo: the bar sits on the page's own top image (home, banners, events), no seam",
+    d: 'Plain: a dark bar without a photo; the arena stays in the banners and the footer',
   },
 } as const
 
@@ -26,8 +22,7 @@ export type Choice<A extends Axis> = keyof (typeof OPTIONS)[A] & string
 
 /** What a normal build shows (the recommendation). */
 export const DEFAULTS: { [A in Axis]: Choice<A> } = {
-  brand: 'a',
-  copy: 'a',
+  head: 'c',
 }
 
 /** Whether this build lets the viewer switch (the dev server only; a normal build strips it). */

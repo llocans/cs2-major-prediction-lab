@@ -192,12 +192,11 @@
 }
 
 /*
- * The brand (review round 3, step 1b; components/Brand.tsx, lib/variants.ts "brand"). A and B put
- * the header and the footer (`.brand-frame`) on a dark photo in both themes, like a broadcast's
- * bar: the dark tokens apply inside them. C keeps the page ground and prints a paper grain on it.
+ * The brand (review round 3: brand A, "Arena"; components/Brand.tsx). The header and the footer
+ * (`.brand-frame`) sit on the dark arena photo in both themes, like a broadcast's bar: the dark
+ * tokens apply inside them.
  */
-:root[data-brand="a"] .brand-frame,
-:root[data-brand="b"] .brand-frame {
+.brand-frame {
   color-scheme: dark;
   --paper: #0b0c0f;
   --paper-2: #16171b;
@@ -211,7 +210,7 @@
   --live: #e5484d;
   --live-ink: #131012;
 }
-/* The dark layer over the brand photo: strongest behind the name and the controls. */
+/* The dark layer over the photo. Head a: strongest at both ends, behind the name and the controls. */
 .band-layer-head {
   background: linear-gradient(
     90deg,
@@ -221,29 +220,72 @@
     rgb(11 12 15 / 0.86) 100%
   );
 }
+/* Head b: dark behind the name and the pages, the lights showing through towards the right. */
+.band-layer-soft {
+  background: linear-gradient(
+    90deg,
+    rgb(11 12 15 / 0.9) 0%,
+    rgb(11 12 15 / 0.78) 42%,
+    rgb(11 12 15 / 0.42) 72%,
+    rgb(11 12 15 / 0.72) 100%
+  );
+}
+/* Head b: the spotlights out of focus, so the bar shows light rather than steel. */
+.head-lights {
+  filter: blur(2px) saturate(0.7);
+  transform: scale(1.06);
+}
 .band-layer-foot {
   background: linear-gradient(180deg, rgb(11 12 15 / 0.6) 0%, rgb(11 12 15 / 0.92) 70%);
 }
-/* A: broadcast scan lines over the photo (the texture of a PGL hero, a stage screen up close). */
+/* Broadcast scan lines over a photo (the texture of a PGL hero, a stage screen up close). */
 .scan {
   background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.34) 0 1px, transparent 1px 3px);
   pointer-events: none;
 }
-/* B: the mark lit like the LED wall behind it: warm white with a soft bloom. */
-.led-glow {
-  color: #f7e6c8;
-  filter: drop-shadow(0 0 5px rgb(247 210 160 / 0.55));
+
+/* The site-wide banners: one height on every such page. */
+.page-banner {
+  height: 184px;
 }
-/* B: the LED photo mirrored, so its glow sits at the right, away from the name, the pages and the
-   banner titles at the left. */
-img[src$="brand-led.webp"] {
-  transform: scaleX(-1);
+@media (min-width: 640px) {
+  .page-banner {
+    height: 200px;
+  }
 }
-/* C: printed paper. A fine grain on the page ground, the header and the footer. */
-.print-grain,
-:root[data-brand="c"] body {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
+
+/*
+ * Head c ("over", App.tsx): on a page with a top image (home, the site-wide banners, an event's
+ * banner) the bar has no photo of its own and sits on the top image, which runs up under it: one
+ * photo, no seam. A short dark fade keeps the bar's text readable. `--head-h` is the bar's height
+ * with its bottom line (SiteHeader.tsx: 60 px + 1 on a phone, 68 px + 1 from 1024 px).
+ */
+:root {
+  --head-h: 61px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --head-h: 69px;
+  }
+}
+:root[data-head="over"] .site-head {
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.75) 0%, rgb(11 12 15 / 0) 100%);
+  border-bottom-color: transparent;
+}
+:root[data-head="over"] .head-band {
+  display: none;
+}
+:root[data-head="over"] .top-image {
+  margin-top: calc(-1 * var(--head-h));
+  padding-top: var(--head-h);
+}
+:root[data-head="over"] .page-banner {
+  height: calc(184px + var(--head-h));
+}
+@media (min-width: 640px) {
+  :root[data-head="over"] .page-banner {
+    height: calc(200px + var(--head-h));
+  }
 }
 
 /* Team logos with a separate dark version (TeamLogo.tsx): show the one for the theme on screen. */

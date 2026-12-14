@@ -43,8 +43,8 @@ export function headline() {
   return { events: followed.length, scored, won }
 }
 
-/** The operator image under the dark layer and grain: the home page's own art (design.md). */
-export function OperatorBackdrop({ scan = false }: { scan?: boolean }) {
+/** The operator image under the dark layer and scan lines: the home page's own art (design.md). */
+export function OperatorBackdrop() {
   return (
     <>
       <img
@@ -54,7 +54,7 @@ export function OperatorBackdrop({ scan = false }: { scan?: boolean }) {
         style={{ objectPosition: SITE_ART.position }}
       />
       <div className="banner-layer absolute inset-0" />
-      <div className={`absolute inset-0 ${scan ? 'scan' : 'grain'}`} />
+      <div className="scan absolute inset-0" />
     </>
   )
 }

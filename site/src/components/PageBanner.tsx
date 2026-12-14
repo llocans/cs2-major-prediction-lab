@@ -1,8 +1,6 @@
-import { useBrand } from './Brand.tsx'
-
 /**
  * The banner of a site-wide page (canvas `Teams`, `TrackRecordB`, `Methodology`; All events too):
- * the brand's image (components/Brand.tsx; else the home page's operator) under the dark layer,
+ * the brand's arena image (components/Brand.tsx) under the dark layer and scan lines,
  * the page's title and one line about it. One fixed height on every such page, whatever the
  * line's length, so moving between them never jumps.
  */
@@ -13,9 +11,8 @@ export function PageBanner(props: {
   position?: string
 }) {
   const { title, text, art, position } = props
-  const brand = useBrand()
   return (
-    <section className="relative h-[184px] overflow-hidden bg-banner text-banner-ink sm:h-[200px]">
+    <section className="top-image page-banner relative overflow-hidden bg-banner text-banner-ink">
       {art && (
         <>
           <img
@@ -25,7 +22,7 @@ export function PageBanner(props: {
             style={{ objectPosition: position ?? '50% 50%' }}
           />
           <div className="banner-layer absolute inset-0" />
-          <div className={`absolute inset-0 ${brand === 'a' ? 'scan' : 'grain'}`} />
+          <div className="scan absolute inset-0" />
         </>
       )}
       <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-end px-4 pb-6 sm:px-8 sm:pb-8">

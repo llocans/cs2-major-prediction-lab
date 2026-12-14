@@ -174,8 +174,20 @@ export function measure(mobile: boolean): Measured {
       .map(Number)
     return [r, g, b, a]
   }
+  // An element over a photo that is not its ancestor (the see-through header on the page's top
+  // image) names that photo's ground colour in `data-ground`, as a banner's own section does with
+  // its background colour under the image.
   const background = (el: Element): [number, number, number] => {
     for (let p: Element | null = el; p; p = p.parentElement) {
+      const ground = p
+        .getAttribute('data-ground')
+        ?.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i)
+      if (ground)
+        return [1, 2, 3].map((i) => Number.parseInt(ground[i] ?? '0', 16)) as [
+          number,
+          number,
+          number,
+        ]
       const c = rgb(getComputedStyle(p).backgroundColor)
       if (c && c[3] > 0.5) return [c[0], c[1], c[2]]
     }

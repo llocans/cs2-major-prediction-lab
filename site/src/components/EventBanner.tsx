@@ -106,7 +106,7 @@ export function EventBanner(props: {
   return (
     <section
       aria-label={event.name}
-      className="relative overflow-hidden bg-banner text-banner-ink"
+      className="top-image relative overflow-hidden bg-banner text-banner-ink"
       style={{
         borderBottom: `2px solid ${line}`,
         backgroundColor: image ? undefined : plainBanner(event.look.colour),
@@ -201,7 +201,7 @@ function UpcomingBanner(props: {
       }}
     >
       <div
-        className="relative overflow-hidden"
+        className="top-image relative overflow-hidden"
         style={{
           backgroundColor: image ? undefined : plainBanner(event.look.colour),
         }}

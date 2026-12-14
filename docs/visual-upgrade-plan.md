@@ -579,3 +579,29 @@ After the pick (step 2): delete `variants.ts`, `VariantSwitcher.tsx`, the losing
 `.print-grain`), the losing image and its row in `docs/art.md`; then the `ui-reviewer` agent once,
 and the rules into `docs/core/design.md` on a `core/*` branch (the frame rules above, the brand,
 Market odds' win and loss colours for money won or lost).
+
+## Review round 3, step 1c (2026-12-14): the header image
+
+Picked from step 1b and built in: brand A, Arena (the % sight mark, the arena photo with scan lines
+on the dark header, the footer and the site-wide banners) and hero line C, "Find the gap.". Brands B
+and C, the other hero lines and `brand-led.webp` are removed.
+
+The user found the header image "nice and subtle, but something not quite right". What was wrong,
+measured on screenshots: the bar showed only the steel lattice of the truss (the lit spotlights sit
+just below its crop), so at 68 px it read as scratches rather than light; scan lines on top of the
+lattice doubled the texture; and every page stacked two unrelated crops with a hard seam under the
+bar (the operator on home, the truss again on the site-wide banners, the event's art on its pages).
+
+Options (`?head=` before the `#`, or the corner switcher; `site/src/lib/variants.ts`):
+
+- a: as in step 1b (for comparison).
+- b Lights: the bar shows the lit spotlights, out of focus, without scan lines.
+- c One photo (default): on a page with a top image (home, the site-wide banners, an event's
+  banner) the bar has no photo of its own and sits on that image, which runs up under it behind a
+  short dark fade: one photo per page, no seam; on an event's pages the event's art reaches the top.
+  Pages without a top image (not found) fall back to b.
+- d Plain: a dark bar without a photo; the arena stays in the banners and the footer.
+
+The UI audit reads the see-through bar's text against the photo's dark ground through
+`data-ground` (`scripts/lib/ui-measure.ts`), the way a banner's text is read against its section's
+background colour. All four pass `npm run ui-audit`.
