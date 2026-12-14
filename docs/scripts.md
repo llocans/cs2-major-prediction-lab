@@ -35,6 +35,11 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`
 - `simulate.ts <event> <stage> [--model <version>]` (prints odds; Swiss or playoffs) · `snapshot.ts <event> <stage>`
   (pre-round, once; round 2+ waits for the full draw unless `--engine-draw`)
+- `replay-ratings.ts <event> --model <version> [--write]` → the early history points a named rating
+  set never saved because it started mid-event (`data/ratings/sets/<set>/history/`, marked
+  `replay`; `docs/model.md`, "Replayed history"). Checks first that the prior replays to every
+  saved point and `current.json` exactly; writes only new files, and only with `--write`. Reads
+  git history for when each result was logged. Done for set 0.4 on 2026-12-14
 - `replay-stage.ts <event> <stage> [version ...]` → replays a stage's saved rounds with each model
   version and scores them (Brier, hits, map guesses); used before releasing a version (`docs/model.md`)
 - `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan]` → predicts each map (or with
