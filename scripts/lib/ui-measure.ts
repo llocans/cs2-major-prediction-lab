@@ -165,7 +165,7 @@ export function measure(mobile: boolean): Measured {
   }
 
   // Contrast (WCAG AA), grouped by colour pair.
-  // Chromium reports a `color-mix` as `color(srgb r g b / a)`, channels 0-1.
+  // Chromium reports a `color-mix(in srgb, …)` as `color(srgb r g b / a)`, channels 0-1.
   const rgb = (value: string): [number, number, number, number] | undefined => {
     const mixed = value.match(/color\(srgb ([^)]+)\)/)
     if (mixed?.[1]) {

@@ -161,7 +161,7 @@ async function serve(config: Parameters<typeof preview>[0]) {
 
 /**
  * The states pages worth measuring, only those today's data does not already show: home, All
- * events and Teams with an event live; the live event's overview, playoffs and Accuracy tab (its
+ * events, Teams and Track record (with its opened rows) with an event live; the live event's overview, playoffs and Accuracy tab (its
  * stage tabs hold the same finished stages as the real build); and each fixture event's overview,
  * first stage, playoffs and Accuracy tab.
  */
@@ -169,9 +169,15 @@ async function statesRoutes(statesBase: string): Promise<string[]> {
   const env = loadEnv('states', join(root, 'site'), 'VITE_PREVIEW_')
   const live = env.VITE_PREVIEW_AS_OF?.split('/')[0]
   const wanted = new RegExp(
-    `^#/(|events|teams|e/${live}/(|playoffs|accuracy)|e/fixture-[^/]+/(|stage/stage-1|playoffs|accuracy))$`,
+    `^#/(|events|teams|track-record([?]event=.+)?|e/${live}/(|playoffs|accuracy)|e/fixture-[^/]+/(|stage/stage-1|playoffs|accuracy))$`,
   )
-  return (await siteRoutes(page, statesBase)).filter((route) => wanted.test(route))
+  const found = (await siteRoutes(page, statesBase)).filter((route) => wanted.test(route))
+  // The filter must never quietly match nothing, e.g. after a renamed fixture or stage.
+  for (const needed of [`#/e/${live}/`, '#/e/fixture-']) {
+    if (!found.some((route) => route.startsWith(needed)))
+      throw new Error(`No preview-state page starts with ${needed}: check site/.env.states`)
+  }
+  return found
 }
 
 /** Waits until no "Simulating" text or grey "rough" numbers remain. False on timeout. */

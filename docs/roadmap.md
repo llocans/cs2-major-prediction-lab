@@ -18,6 +18,8 @@ Start here when the user asks what to do next. The A2 multi-event site is built 
 
 Open: dark theme, the live red as text on a raised box (`paper-3`, e.g. a live event's row on
 Track record under the pointer) is 4.39:1, just under 4.5:1. The audit does not measure hover.
+Open: the audit's contrast check likely still skips `oklab(…)` colours, which Tailwind opacity
+classes such as `bg-banner/65` compute to (not confirmed in a browser).
 
 Open (ui-reviewer, 2026-12-14): on an announced event's page (BLAST Bounty Winter 2027 at 1440 px)
 the timeline's "South American qualifier" label runs through the dashed "Not announced yet" chips.
