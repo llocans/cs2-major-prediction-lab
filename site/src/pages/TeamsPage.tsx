@@ -152,7 +152,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
   )
 }
 
-/** Gold, silver and bronze for the top three's rank and top edge (theme.css; grey without a palette). */
+/** Gold, silver and bronze for the top three's rank and top edge (theme.css). */
 const METAL: Record<number, { text: string; edge: string }> = {
   1: { text: 'text-gold', edge: 'border-t-gold' },
   2: { text: 'text-silver', edge: 'border-t-silver' },

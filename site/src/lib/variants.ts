@@ -1,32 +1,23 @@
 /**
- * Design options for the user's third review round (docs/visual-upgrade-plan.md, "Review round 3"):
- * the palette, the logo, the home page and its hero line, switched in the dev server (5173, 5175)
- * by `?palette=a&logo=a&home=a&copy=a` before the `#`, or with the switcher in the corner. A normal
- * build has no switcher and always shows the defaults. Temporary: the losing options are removed
- * once the user picks. Round 2's picks are built in: header B (tabs on the bar), event name B (two
- * lines).
+ * Design options for the user's third review round, step 1b (docs/visual-upgrade-plan.md, "Review
+ * round 3"): the brand and the hero line, switched in the dev server (5176, 5177) by
+ * `?brand=a&copy=a` before the `#`, or with the switcher in the corner. A normal build has no
+ * switcher and always shows the defaults. Temporary: the losing options are removed once the user
+ * picks. Picks already built in: header B, event name B, palette C (grey grounds, the event's colour
+ * on its pages), home A, the Teams top-three metals.
  */
 import { useSyncExternalStore } from 'react'
 
 export const OPTIONS = {
-  palette: {
-    a: 'Cobalt: a blue brand colour, blue-black grounds; the brand on every page',
-    b: 'Ultraviolet: a violet brand colour, plum-black grounds; the brand on every page',
-    c: "Event-led: grey grounds, a blue logo; on an event's pages its own colour takes the brand's place",
-    x: 'Off: greyscale, as built (to compare)',
-  },
-  logo: {
-    a: 'Block: the mark, CS2 and PREDICTION LAB in one brand-coloured block',
-    b: 'Lockup: a brand mark and brand CS2 over PREDICTION LAB, no block',
-  },
-  home: {
-    a: 'Season + board: the season row, then Live, Upcoming and Finished as three columns',
-    b: 'Season + desk: the season row, then Live (with its next matches), Upcoming and our record',
+  brand: {
+    a: 'Arena: a stage-light photo and broadcast scan lines in the header, footer and banners; the % sight mark',
+    b: 'Sight: an LED wall glow in the header, footer and banners; the mark lit like it; the name huge in the footer',
+    c: 'On the record: a stamped seal (saved before the round, scored after) on printed paper grain',
   },
   copy: {
-    a: '"Called before the round."',
-    b: '"No hindsight."',
-    c: '"Every call on the record."',
+    a: '"Every Major, played 12,000 times before it\'s played once."',
+    b: '"Odds before the round. Receipts after."',
+    c: '"Find the gap."',
   },
 } as const
 
@@ -35,9 +26,7 @@ export type Choice<A extends Axis> = keyof (typeof OPTIONS)[A] & string
 
 /** What a normal build shows (the recommendation). */
 export const DEFAULTS: { [A in Axis]: Choice<A> } = {
-  palette: 'a',
-  logo: 'a',
-  home: 'b',
+  brand: 'a',
   copy: 'a',
 }
 

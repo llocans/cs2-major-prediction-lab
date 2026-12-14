@@ -1,32 +1,38 @@
+import { params } from '../lib/data.ts'
 import { countdown } from '../lib/event-list.ts'
 import { pct } from '../lib/format.ts'
 import { eventHref } from '../lib/router.ts'
 import { useVariant } from '../lib/variants.ts'
+import { Seal, useBrand } from './Brand.tsx'
 import { visitorToday } from './EventCards.tsx'
 import { headline, homeEvents, liveStage, OperatorBackdrop } from './HomeParts.tsx'
 
 /**
- * The hero line and the one line under it (options in `lib/variants.ts`, "copy"). Each says only
- * what the site does: a rating model's odds, saved before each round, then checked.
+ * The hero line and the one line under it (options in `lib/variants.ts`, "copy"). Each says what
+ * the site is: a rating model's odds on every match of the big CS2 events, value picks against the
+ * bookmakers, saved before each round and scored after. Never "AI": the model is ratings plus a
+ * Monte Carlo simulation. The run count is the model's own (`params.sim.runs`), never typed in.
  */
+const RUNS = params.sim.runs.toLocaleString('en-GB')
 const COPY = {
   a: {
-    title: 'Called before the round.',
-    line: 'Rating-model odds for the big CS2 events. Saved before each round, scored after.',
+    title: `Played ${RUNS} times before it's played once.`,
+    line: 'A rating model plays out every match of the big CS2 events. Its odds are saved before each round and scored after.',
   },
   b: {
-    title: 'No hindsight.',
-    line: 'Every prediction is saved before its round, then checked against the result.',
+    title: 'Odds before the round. Receipts after.',
+    line: 'Model odds on every match of the big CS2 events, saved before each round starts and checked against every result.',
   },
   c: {
-    title: 'Every call on the record.',
-    line: 'Odds from a rating model, locked before each round of the big CS2 events.',
+    title: 'Find the gap.',
+    line: "Our model's odds against the bookmakers' on every match of the big CS2 events. Value picks saved before each round, scored after.",
   },
 } as const
 
 /** The site as the home page's lead: what it does in a line, what is on, the numbers. */
 export function HomeTop() {
   const copy = COPY[useVariant('copy')]
+  const brand = useBrand()
   const { live, upcoming } = homeEvents()
   const numbers = headline()
   const on = live[0] ?? upcoming[0]
@@ -35,15 +41,24 @@ export function HomeTop() {
     <section
       aria-label="CS2 Prediction Lab"
       className="relative overflow-hidden bg-banner text-banner-ink"
-      style={{ borderBottom: '2px solid var(--banner-line)' }}
     >
-      <OperatorBackdrop />
+      <OperatorBackdrop scan={brand === 'a'} />
       <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-x-14 gap-y-8 px-4 pt-8 pb-8 sm:px-8 lg:pt-12 lg:pb-11">
         <div className="min-w-0 flex-[1_1_560px]">
-          <h1 className="max-w-[860px] font-display text-[40px] font-extrabold uppercase leading-[0.92] lg:text-[60px]">
-            {copy.title}
-          </h1>
-          <p className="mt-3 max-w-[620px] text-[15px] text-banner-ink-2">{copy.line}</p>
+          <div className="flex items-center gap-6">
+            <h1 className="max-w-[880px] text-balance font-display text-[44px] font-extrabold uppercase leading-[0.9] lg:text-[72px]">
+              {copy.title}
+            </h1>
+            {brand === 'c' && (
+              <Seal
+                size={150}
+                className="-rotate-[10deg] hidden text-banner-ink-2 opacity-90 md:block"
+              />
+            )}
+          </div>
+          <p className="mt-4 max-w-[640px] text-base text-banner-ink-2 lg:text-[17px]">
+            {copy.line}
+          </p>
           {on && (
             <a
               href={eventHref(on.id, stage?.view ?? { tab: 'overview' })}

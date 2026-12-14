@@ -12,7 +12,7 @@ const SIZE = {
 
 /**
  * An event's name as a heading on a dark banner or card: the series big and white ("PGL MAJOR"),
- * the edition under it, smaller and in the palette's colour ("SINGAPORE 2026"; theme.css,
+ * the edition under it, smaller and in the event's colour ("SINGAPORE 2026"; theme.css,
  * `.edition`). A name without a series is one line.
  */
 export function EventName(props: {

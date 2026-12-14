@@ -533,3 +533,49 @@ Text contrast stays 4.5:1 on every ground, panel and strip in both themes (`npm 
 
 Still for `docs/core/design.md` with the pick: Market odds keeps the win and loss colours for money
 won or lost.
+
+## Review round 3, step 1b (2026-12-14): the brand and the hero line
+
+Picked by the user from round 3 and built in: home A (the season row, then Live, Upcoming and
+Finished as three columns, then our record), palette C (grey grounds; on an event's pages the
+event's own colour leads: its banner line and wash, its heading strips and the edition line of its
+name), header B with the one-unit wordmark, event name B, the Teams top-three metals, and the
+tinted heading strips (a heading on its own shade, the content below on another). Palettes A, B
+and x, home B and the logo options are removed. The user called the blue logo fill and the blue
+lines on banners and section headings generic, so the site has no brand colour any more: no heading
+ticks, no blue header line, no brand wash or line on site banners; Methodology is back in ink.
+
+Options, switched in the dev server (`site/src/lib/variants.ts`; `?brand=` and `?copy=` before the
+`#`, or the switcher in the corner). The brand shows in the header, the footer, the home hero and
+the site-wide banners (All events, Teams, Track record, Methodology); event pages keep their art.
+
+- Brand A, Arena: an empty arena under its lighting truss (`brand-arena.webp`) behind the header,
+  the footer and the site-wide banners, with broadcast scan lines over it (the texture of PGL's
+  hero). The header and the footer are dark in both themes, like a broadcast's bar. The mark: a %
+  whose upper ring is a sight (a ring with a crosshair gap) and whose lower dot is the hit: the odds,
+  aimed (`components/Brand.tsx`, `SightMark`).
+- Brand B, Sight: the same frame on an LED video wall's glow (`brand-led.webp`, mirrored so the
+  glow sits away from the text), the mark lit warm like the wall, and the name set huge in the
+  footer with the mark drawn in LED pixels (`PixelMark`).
+- Brand C, On the record: no photo; a printed paper grain on the page, the header and the footer,
+  and a stamped seal ("Saved before the round · scored after") around the mark in the hero and the
+  footer (`Seal`).
+- Hero line A: "Played 12,000 times before it's played once." (the run count read from
+  `params.sim.runs`), B: "Odds before the round. Receipts after.", C: "Find the gap.", each with
+  one line saying what the site is. Never "AI": the model is team ratings plus a Monte Carlo
+  simulation.
+
+What each brand took from real sites (looked at 2026-12-14): PGL's site sets the event name on a
+monochrome arena photo under fine scan lines, and its wordmark is drawn letters, not a font (A);
+BLAST.tv gives every event its own key art and lets the art carry the page, while the site's own
+frame stays plain (the event-led rule); ESL Pro Tour's pages lean on huge condensed type and big
+photo planes (B's footer); broadcast packages keep one constant dark bar on every show and put
+numbers on LED boards (A and B's frame, B's pixel mark). Liquipedia was behind a bot check in the
+built-in browser and HLTV and bo3.gg were not opened (Claude in Chrome only): not used.
+
+After the pick (step 2): delete `variants.ts`, `VariantSwitcher.tsx`, the losing brands' branches in
+`Brand.tsx`, `SiteFooter.tsx`, `HomeHero.tsx` (COPY), `PageBanner.tsx`, `HomeParts.tsx`
+(`OperatorBackdrop`'s scan) and theme.css (`[data-brand]` rules, `.scan`, `.led-glow`,
+`.print-grain`), the losing image and its row in `docs/art.md`; then the `ui-reviewer` agent once,
+and the rules into `docs/core/design.md` on a `core/*` branch (the frame rules above, the brand,
+Market odds' win and loss colours for money won or lost).

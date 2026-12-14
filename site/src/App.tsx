@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useState } from 'react'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
+import { BRAND_ART } from './components/Brand.tsx'
 import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
 import { HomeTop } from './components/HomeHero.tsx'
 import { PageBanner } from './components/PageBanner.tsx'
@@ -51,11 +52,11 @@ export function App() {
   useEffect(() => {
     document.title = pageTitle(JSON.parse(page) as Route)
   }, [page])
-  const palette = useVariant('palette')
+  const brand = useVariant('brand')
   useLayoutEffect(() => {
-    document.documentElement.dataset.palette = palette
-  }, [palette])
-  // An event's pages carry its colour, for the palette that lets the event lead (theme.css).
+    document.documentElement.dataset.brand = brand
+  }, [brand])
+  // An event's pages carry its colour: it leads there (theme.css, `data-event`).
   const eventFrame = openEvent
     ? { 'data-event': '', style: { '--event': openEvent.look.colour } as CSSProperties }
     : {}
@@ -67,7 +68,13 @@ export function App() {
         switcherEventId={openEvent?.id ?? currentEventId}
       />
       {route.page === 'home' && <HomeTop />}
-      {banner && <PageBanner {...banner} art={SITE_ART.file} position={SITE_ART.position} />}
+      {banner && (
+        <PageBanner
+          {...banner}
+          art={BRAND_ART[brand]?.file ?? SITE_ART.file}
+          position={BRAND_ART[brand]?.banner ?? SITE_ART.position}
+        />
+      )}
       <div className="flex flex-1 flex-col" {...eventFrame}>
         {route.page === 'event' && openEvent && (
           <EventBanner

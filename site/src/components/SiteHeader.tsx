@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { eventSummaries } from '../lib/data.ts'
 import type { Route } from '../lib/router.ts'
-import { useVariant } from '../lib/variants.ts'
+import { BrandBand, Wordmark } from './Brand.tsx'
 import { EventRows } from './EventRows.tsx'
-import { LogoMark } from './LogoMark.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
 export const MAIN_PAGES: Array<{ label: string; href: string; active: (r: Route) => boolean }> = [
@@ -48,45 +47,6 @@ function useDismiss(
       box?.removeEventListener('click', onClick)
     }
   }, [open, close, ref])
-}
-
-/**
- * The site's name as one unit (options in `lib/variants.ts`, "logo"): the mark, "CS2" and
- * "PREDICTION LAB" stacked in one brand-coloured block, or the same lockup with only the mark and
- * "CS2" in the brand colour. `compact`: the phone bar, the phone menu and the footer.
- */
-export function Wordmark({ compact = false }: { compact?: boolean }) {
-  const variant = useVariant('logo')
-  const lines = (
-    <span className="flex flex-col">
-      <span
-        className={`font-display font-extrabold leading-none tracking-[0.16em] ${compact ? 'text-[11px]' : 'text-xs'} ${variant === 'a' ? '' : 'text-brand'}`}
-      >
-        CS2
-      </span>
-      <span
-        className={`mt-[3px] whitespace-nowrap font-display font-extrabold uppercase leading-none tracking-[0.03em] ${compact ? 'text-[17px]' : 'text-[20px]'}`}
-      >
-        Prediction Lab
-      </span>
-    </span>
-  )
-  if (variant === 'a') {
-    return (
-      <span
-        className={`inline-flex items-center rounded-sm bg-brand text-brand-on ${compact ? 'h-10 gap-2 px-2.5' : 'h-11 gap-2.5 px-3'}`}
-      >
-        <LogoMark size={compact ? 20 : 22} className="stroke-brand-on" />
-        {lines}
-      </span>
-    )
-  }
-  return (
-    <span className={`inline-flex items-center ${compact ? 'gap-2' : 'gap-2.5'}`}>
-      <LogoMark size={compact ? 24 : 28} className="stroke-brand" />
-      {lines}
-    </span>
-  )
 }
 
 function MenuButton(props: {
@@ -160,8 +120,9 @@ export function SiteHeader(props: { route: Route; openEventId?: string; switcher
     <PhoneMenu route={route} openEventId={openEventId} onClose={closeMenu} />
   )
   return (
-    <header className="relative z-30 border-t-[3px] border-b border-t-[color:var(--head-line)] border-b-rule bg-head">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:h-[68px] lg:items-stretch lg:gap-8 lg:py-0">
+    <header className="brand-frame relative z-30 border-b border-b-rule bg-paper text-ink">
+      <BrandBand place="head" />
+      <div className="relative mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:h-[68px] lg:items-stretch lg:gap-8 lg:py-0">
         <div className="flex min-w-0 flex-1 items-center lg:flex-none">{home}</div>
         <nav aria-label="Main" className="hidden items-stretch gap-7 lg:flex">
           {MAIN_PAGES.map((page) => (

@@ -29,11 +29,8 @@
   --color-win-soft: var(--win-soft);
   --color-loss-soft: var(--loss-soft);
   --color-transparent: transparent;
-  /* The brand layer (review round 3 options, lib/variants.ts "palette"): never data. */
-  --color-brand: var(--brand);
-  --color-brand-on: var(--brand-on);
+  /* The frame: heading strips and the Teams page's top-three metals. Never data. */
   --color-strip: var(--strip);
-  --color-head: var(--head);
   --color-gold: var(--gold);
   --color-silver: var(--silver);
   --color-bronze: var(--bronze);
@@ -149,172 +146,33 @@
 }
 
 /*
- * The brand layer: review round 3's palette options (lib/variants.ts, "palette"; rules drafted in
- * docs/visual-upgrade-plan.md, "Review round 3"). It colours the site's own frame only: the logo,
- * the header, section-heading ticks, panel header strips, banner washes and lines, and the Teams
- * page's top three in metal colours. Never data: Signal's orange, red, green and loss keep their
- * meanings. Without a palette (x) everything here falls back to the greyscale build.
+ * The site's frame (review round 3: palette C, grey grounds). The site itself has no brand colour:
+ * its character comes from the brand option (lib/variants.ts, "brand"; the `.brand-*` rules below).
+ * On an event's pages (`data-event`, with `--event` set on the event's frame) the event's own colour
+ * leads: its banner line and wash, its heading strips and the edition line of its name. Never data:
+ * Signal's orange, red, green and loss keep their meanings.
  */
 :root {
-  --brand: var(--ink);
-  --brand-on: var(--paper);
-  --tick: transparent;
-  --head-line: transparent;
-  --banner-line: var(--rule-2);
+  --banner-line: transparent;
   --wash: transparent;
-  --name-2: #b4b7bd;
-  --strip: var(--paper-2);
-  --head: var(--paper);
-  --gold: var(--ink-4);
-  --silver: var(--ink-4);
-  --bronze: var(--ink-4);
-}
-:root[data-palette="a"],
-:root[data-palette="b"],
-:root[data-palette="c"] {
-  --tick: var(--brand);
-  --head-line: var(--brand);
-  --banner-line: var(--brand-wash);
-  --wash: var(--brand-wash);
-  --strip: color-mix(in srgb, var(--brand) 9%, var(--paper-2));
-  --head: color-mix(in srgb, var(--brand) 4%, var(--paper));
+  --strip: var(--paper-3);
   --gold: var(--metal-gold);
   --silver: var(--metal-silver);
   --bronze: var(--metal-bronze);
 }
-/* Grey grounds in C: only the brand colour and the event colours. */
-:root[data-palette="c"] {
-  --head: var(--paper);
-  --strip: color-mix(in srgb, var(--brand) 6%, var(--paper-2));
-}
-
-/* A: Cobalt. Light first, then dark (the same properties in both, so dark always wins in dark). */
-:root[data-palette="a"] {
-  --brand: #2453c7;
-  --brand-on: #ffffff;
-  --brand-wash: #4d8dff;
-  --name-2: #8fb3ff;
-  --paper: #e3e6ec;
-  --paper-2: #f0f2f6;
-  --paper-3: #d6dbe4;
-  --rule: #c8cfda;
-  --rule-2: #bac3d0;
-}
-:root[data-palette="a"][data-theme="dark"] {
-  --brand: #4d8dff;
-  --brand-on: #0b0e15;
-  --brand-wash: #4d8dff;
-  --name-2: #8fb3ff;
-  --paper: #0b0e15;
-  --paper-2: #121722;
-  --paper-3: #151b27;
-  --rule: #1e2533;
-  --rule-2: #283041;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="a"]:not([data-theme="light"]) {
-    --brand: #4d8dff;
-    --brand-on: #0b0e15;
-    --brand-wash: #4d8dff;
-    --name-2: #8fb3ff;
-    --paper: #0b0e15;
-    --paper-2: #121722;
-    --paper-3: #151b27;
-    --rule: #1e2533;
-    --rule-2: #283041;
-  }
-}
-
-/* B: Ultraviolet. */
-:root[data-palette="b"] {
-  --brand: #5b3fd1;
-  --brand-on: #ffffff;
-  --brand-wash: #9d87ff;
-  --name-2: #c4b8ff;
-  --paper: #e6e2ea;
-  --paper-2: #f2f0f5;
-  --paper-3: #ddd8e4;
-  --rule: #cbc4d4;
-  --rule-2: #bfb7ca;
-}
-:root[data-palette="b"][data-theme="dark"] {
-  --brand: #a08cff;
-  --brand-on: #0e0c13;
-  --brand-wash: #9d87ff;
-  --name-2: #c4b8ff;
-  --paper: #0e0c13;
-  --paper-2: #16131e;
-  --paper-3: #191622;
-  --rule: #241f2e;
-  --rule-2: #2e283a;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="b"]:not([data-theme="light"]) {
-    --brand: #a08cff;
-    --brand-on: #0e0c13;
-    --brand-wash: #9d87ff;
-    --name-2: #c4b8ff;
-    --paper: #0e0c13;
-    --paper-2: #16131e;
-    --paper-3: #191622;
-    --rule: #241f2e;
-    --rule-2: #2e283a;
-  }
-}
-
-/* C: Event-led. The grey grounds stay; the brand is A's blue; an event's pages and cards use the
-   event's own colour (`data-event`, with `--event` set on the event's frame) in the brand's place. */
-:root[data-palette="c"] {
-  --brand: #2453c7;
-  --brand-on: #ffffff;
-  --brand-wash: #4d8dff;
-}
-:root[data-palette="c"][data-theme="dark"] {
-  --brand: #4d8dff;
-  --brand-on: #0e0f12;
-  --brand-wash: #4d8dff;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="c"]:not([data-theme="light"]) {
-    --brand: #4d8dff;
-    --brand-on: #0e0f12;
-    --brand-wash: #4d8dff;
-  }
-}
-:root[data-palette="c"] [data-event] {
-  --tick: var(--event);
+[data-event] {
   --wash: var(--event);
   --banner-line: var(--event);
   --strip: color-mix(in srgb, var(--event) 8%, var(--paper-2));
 }
 
-/* The edition line of an event's name (EventName.tsx): the palette's light tint, the event's own
-   colour in C. Banners and cards are dark in both themes. */
+/* The edition line of an event's name (EventName.tsx), in the event's colour. Banners and cards are
+   dark in both themes. */
 .edition {
-  color: var(--name-2);
-}
-:root[data-palette="c"] .edition {
-  color: var(--event, var(--name-2));
+  color: var(--event, #b4b7bd);
 }
 
-/* The short bar before a section heading. */
-.brand-tick::before {
-  content: "";
-  display: inline-block;
-  flex: none;
-  width: 4px;
-  height: 0.66em;
-  margin-right: 0.42em;
-  border-radius: 1px;
-  background: var(--tick);
-  vertical-align: 0.04em;
-}
-:root:not([data-palette]) .brand-tick::before,
-:root[data-palette="x"] .brand-tick::before {
-  display: none;
-}
-
-/* The brand's (or the event's) wash over a banner image, strongest at the right, away from the text. */
+/* The event's wash over its banner image, strongest at the right, away from the text. */
 .wash {
   background: linear-gradient(
     90deg,
@@ -331,6 +189,61 @@
       color-mix(in srgb, var(--wash) 24%, transparent) 100%
     );
   }
+}
+
+/*
+ * The brand (review round 3, step 1b; components/Brand.tsx, lib/variants.ts "brand"). A and B put
+ * the header and the footer (`.brand-frame`) on a dark photo in both themes, like a broadcast's
+ * bar: the dark tokens apply inside them. C keeps the page ground and prints a paper grain on it.
+ */
+:root[data-brand="a"] .brand-frame,
+:root[data-brand="b"] .brand-frame {
+  color-scheme: dark;
+  --paper: #0b0c0f;
+  --paper-2: #16171b;
+  --paper-3: #1d1f24;
+  --ink: #ecebe6;
+  --ink-2: #c9cbd0;
+  --ink-3: #a3a6ad;
+  --ink-4: #8b8f97;
+  --rule: #24272d;
+  --rule-2: #353941;
+  --live: #e5484d;
+  --live-ink: #131012;
+}
+/* The dark layer over the brand photo: strongest behind the name and the controls. */
+.band-layer-head {
+  background: linear-gradient(
+    90deg,
+    rgb(11 12 15 / 0.86) 0%,
+    rgb(11 12 15 / 0.4) 40%,
+    rgb(11 12 15 / 0.4) 70%,
+    rgb(11 12 15 / 0.86) 100%
+  );
+}
+.band-layer-foot {
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.6) 0%, rgb(11 12 15 / 0.92) 70%);
+}
+/* A: broadcast scan lines over the photo (the texture of a PGL hero, a stage screen up close). */
+.scan {
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.34) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+/* B: the mark lit like the LED wall behind it: warm white with a soft bloom. */
+.led-glow {
+  color: #f7e6c8;
+  filter: drop-shadow(0 0 5px rgb(247 210 160 / 0.55));
+}
+/* B: the LED photo mirrored, so its glow sits at the right, away from the name, the pages and the
+   banner titles at the left. */
+img[src$="brand-led.webp"] {
+  transform: scaleX(-1);
+}
+/* C: printed paper. A fine grain on the page ground, the header and the footer. */
+.print-grain,
+:root[data-brand="c"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
 
 /* Team logos with a separate dark version (TeamLogo.tsx): show the one for the theme on screen. */
@@ -510,9 +423,4 @@ dialog:focus-visible {
   .sim-pulse {
     animation: none;
   }
-}
-
-/* In a flex heading the gap already spaces the tick. */
-.flex.brand-tick::before {
-  margin-right: 0;
 }

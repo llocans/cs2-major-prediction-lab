@@ -1,15 +1,8 @@
 import type { ReactNode } from 'react'
-import {
-  eventConfig,
-  eventSummaries,
-  highlights,
-  lightEvent,
-  teamName,
-  teamShortName,
-} from '../lib/data.ts'
+import { eventConfig, eventSummaries, highlights, lightEvent, teamName } from '../lib/data.ts'
 import { countdown, dateRange, dayMonth, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
-import { kickoffLabel, pct, zoneLabel } from '../lib/format.ts'
+import { pct } from '../lib/format.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
 import { SITE_ART } from '../lib/site-art.ts'
 import { teams, visitorToday } from './EventCards.tsx'
@@ -51,7 +44,7 @@ export function headline() {
 }
 
 /** The operator image under the dark layer and grain: the home page's own art (design.md). */
-export function OperatorBackdrop() {
+export function OperatorBackdrop({ scan = false }: { scan?: boolean }) {
   return (
     <>
       <img
@@ -61,8 +54,7 @@ export function OperatorBackdrop() {
         style={{ objectPosition: SITE_ART.position }}
       />
       <div className="banner-layer absolute inset-0" />
-      <div className="wash absolute inset-0" />
-      <div className="grain absolute inset-0" />
+      <div className={`absolute inset-0 ${scan ? 'scan' : 'grain'}`} />
     </>
   )
 }
@@ -95,7 +87,7 @@ export function EventArt({ event }: { event: EventSummary }) {
 export function SectionTitle(props: { children: ReactNode; count?: number; aside?: ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 className="brand-tick font-display text-2xl font-bold uppercase tracking-[0.02em]">
+      <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em]">
         {props.children}
         {props.count !== undefined && <span className="num ml-2.5 text-ink-4">{props.count}</span>}
       </h2>
@@ -189,64 +181,6 @@ export function LiveCard({ event }: { event: EventSummary }) {
   )
 }
 
-/**
- * The live event's matches still to play, soonest first: one row each with the kickoff in the
- * visitor's time zone (one label for the list) and both sides' chances from the latest saved run.
- */
-export function NextMatches({ event, limit = 5 }: { event: EventSummary; limit?: number }) {
-  const latest = highlights.get(event.id)?.latest
-  const light = lightEvent(event.id)
-  const stage = eventConfig(event.id)?.stages.find((s) => s.id === latest?.stageId)
-  if (!latest || !light || !stage || latest.nextMatches.length === 0) return null
-  const now = new Date()
-  const href = eventHref(
-    event.id,
-    stage.type === 'swiss' ? { tab: 'stage', stageId: stage.id } : { tab: 'playoffs' },
-  )
-  const shown = latest.nextMatches.slice(0, limit)
-  return (
-    <div className="mt-4">
-      <p className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-[13px]">
-        <span className="font-display text-[15px] font-bold uppercase tracking-[0.06em]">
-          Next matches
-        </span>
-        <span className="text-ink-3">times in your time zone ({zoneLabel(now)})</span>
-      </p>
-      {shown.map((match) => {
-        const aFavoured = match.pA >= 0.5
-        return (
-          <a
-            key={`${match.teamA}-${match.teamB}`}
-            href={href}
-            className="grid grid-cols-[84px_minmax(0,1fr)_auto_auto_minmax(0,1fr)] items-center gap-x-2 border-b border-rule py-2 text-sm last:border-b-0 hover:bg-paper-3"
-          >
-            <span className="num truncate text-xs text-ink-3">
-              {match.startsAt ? kickoffLabel(match.startsAt, now) : 'Time TBA'}
-            </span>
-            <span className={`truncate text-right ${aFavoured ? 'font-semibold' : ''}`}>
-              {teamShortName(light, match.teamA)}
-            </span>
-            <span className="num w-10 text-right font-display text-base font-semibold text-accent">
-              {pct(match.pA)}
-            </span>
-            <span className="num w-10 font-display text-base font-semibold text-accent">
-              {pct(1 - match.pA)}
-            </span>
-            <span className={`truncate ${aFavoured ? '' : 'font-semibold'}`}>
-              {teamShortName(light, match.teamB)}
-            </span>
-          </a>
-        )
-      })}
-      {latest.nextMatches.length > shown.length && (
-        <a href={href} className="mt-2 inline-flex min-h-6 text-[13px] text-ink-3 hover:text-ink">
-          {latest.nextMatches.length - shown.length} more in {stage.name} →
-        </a>
-      )}
-    </div>
-  )
-}
-
 /** An upcoming event as a compact row: art thumbnail, name, place and dates, countdown. */
 export function UpcomingRow({ event }: { event: EventSummary }) {
   return (
@@ -274,7 +208,7 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
 }
 
 /** How often the model's favourite won at one event, in all and per stage. */
-export function OurRecord({ event, bare = false }: { event: EventSummary; bare?: boolean }) {
+export function OurRecord({ event }: { event: EventSummary }) {
   const record = highlights.get(event.id)
   if (!record || record.scored === 0) return null
   const link = (
@@ -283,8 +217,8 @@ export function OurRecord({ event, bare = false }: { event: EventSummary; bare?:
     </a>
   )
   return (
-    <section className={bare ? 'flex flex-1 flex-col' : ''}>
-      {!bare && <SectionTitle aside={link}>Our record</SectionTitle>}
+    <section>
+      <SectionTitle aside={link}>Our record</SectionTitle>
       <a
         href={eventHref(event.id, { tab: 'accuracy' })}
         className="flex items-baseline gap-3 border-b border-rule pt-1 pb-3.5 hover:bg-paper-2"
@@ -307,7 +241,6 @@ export function OurRecord({ event, bare = false }: { event: EventSummary; bare?:
           </div>
         ))}
       </div>
-      {bare && <span className="mt-auto pt-3">{link}</span>}
     </section>
   )
 }

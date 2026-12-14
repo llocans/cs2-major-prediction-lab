@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { type Axis, OPTIONS, setVariant, useVariant } from '../lib/variants.ts'
 
 const LABEL: Record<Axis, string> = {
-  palette: 'Palette',
-  logo: 'Logo',
-  home: 'Home',
+  brand: 'Brand',
   copy: 'Hero line',
 }
 
