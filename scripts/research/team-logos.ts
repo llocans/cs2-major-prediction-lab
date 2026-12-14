@@ -1,6 +1,6 @@
 /**
  * Team logos from Liquipedia's TeamShort team template, saved as small copies (scaled by Liquipedia
- * to fit 120x80 px) in site/public/logos/:
+ * to fit 240x160 px) in site/public/logos/:
  * - each team's own logo (template without a date) → `logo` in data/teams/registry.json,
  *   files `logos/<team-id>.png` (+ `-dark.png` when the team has a separate dark-theme logo);
  * - for a team that plays under another name at this event (`shortName` in its teams.json, e.g.
@@ -24,8 +24,8 @@ import { readJson, repoPath, writeJson } from '../lib/files.ts'
 import { downloadFile, expandTemplates, imageThumbUrls } from '../lib/liquipedia.ts'
 import { parseTeamLogoLines } from '../lib/wikitext.ts'
 
-/** Twice the largest size the site shows (the team panel heading), for sharp high-DPI screens. */
-const BOX = { width: 120, height: 80 }
+/** Three times the largest size the site shows (80 px, the team panel heading), for phone screens. */
+const BOX = { width: 240, height: 160 }
 
 const [eventId] = process.argv.slice(2)
 if (!eventId) {
