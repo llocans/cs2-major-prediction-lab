@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 type Theme = 'light' | 'dark'
 
@@ -41,14 +42,22 @@ export function ThemeToggle() {
   }, [])
 
   const next: Theme = theme === 'dark' ? 'light' : 'dark'
-  const toggle = () => {
+  const apply = () => {
     document.documentElement.dataset.theme = next
     try {
       localStorage.setItem(KEY, next)
     } catch {
       // Private mode or storage off: the switch still works for this visit.
     }
-    setTheme(next)
+    flushSync(() => setTheme(next))
+  }
+  // A short cross-fade from the old colours to the new (user, review round 6: "a subtle change, not
+  // just blank poof"; theme.css, "view-transition"). Instant with reduced motion or in a browser
+  // without view transitions. Only the switch fades: hovers keep their instant colours.
+  const toggle = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce || typeof document.startViewTransition !== 'function') apply()
+    else document.startViewTransition(apply)
   }
 
   return (

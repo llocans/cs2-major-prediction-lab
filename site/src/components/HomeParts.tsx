@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { eventConfig, eventSummaries, highlights, lightEvent, teamName } from '../lib/data.ts'
-import { countdown, dateRange, dayMonth, daysUntil, plainBanner } from '../lib/event-list.ts'
+import { countdown, dateRange, dayMonth, placeName, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { pct } from '../lib/format.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
@@ -55,16 +55,24 @@ export function headline() {
   }
 }
 
-/** The operator image under the dark layer and scan lines: the home page's own art (design.md). */
+/**
+ * The operator image under the dark layer and scan lines: the home page's own art (design.md). The
+ * hero is about as tall at every width from 1024 px, so a photo filling the whole width would be
+ * cropped harder the wider the screen (57% of its height at 1920, 43% at 2560: user, review round 6,
+ * "too zoomed in"). The photo's box stops at `.hero-art`'s width, centred, its sides fading into the
+ * dark ground: from that width up it shows the same crop.
+ */
 export function OperatorBackdrop() {
   return (
     <>
-      <img
-        src={`art/${SITE_ART.file}`}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: SITE_ART.position }}
-      />
+      <div className="hero-art absolute inset-y-0 left-1/2 w-full -translate-x-1/2">
+        <img
+          src={`art/${SITE_ART.file}`}
+          alt=""
+          className="h-full w-full object-cover"
+          style={{ objectPosition: SITE_ART.position }}
+        />
+      </div>
       <div className="banner-layer absolute inset-0" />
       <div className="scan absolute inset-0" />
     </>
@@ -108,12 +116,19 @@ export function SectionTitle(props: { children: ReactNode; count?: number; aside
   )
 }
 
-export const AllEventsLink = ({ show }: { show?: 'upcoming' | 'finished' }) => (
+export const AllEventsLink = ({
+  show,
+  more,
+}: {
+  show?: 'upcoming' | 'finished'
+  /** Events in this list the column does not show: named in the link ("3 more →"). */
+  more?: number
+}) => (
   <a
     href={show ? `#/events?show=${show}` : '#/events'}
     className="inline-flex min-h-6 items-center text-sm text-ink-3 hover:text-ink max-lg:min-h-11"
   >
-    All events →
+    {more ? `${more} more →` : 'All events →'}
   </a>
 )
 
@@ -127,55 +142,27 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 /**
- * The Live column between events: an off-air card on the next event's art, the two sentences on
- * their own lines and the days to go as the big number.
+ * The Live column between events: the next event's art and one line (user, review round 6, variant
+ * C). The next event's name sits on the hero's button and its countdown on its season tile, so the
+ * card names neither: each fact once on the page.
  */
 export function NothingLive({ next }: { next?: EventSummary }) {
-  const days = next ? daysUntil(next.start, visitorToday()) : undefined
+  const box =
+    'relative flex min-h-56 flex-1 flex-col justify-end overflow-hidden rounded-md bg-banner p-4 text-banner-ink'
+  const line = (
+    <p className="relative font-display text-2xl font-bold uppercase leading-tight">
+      {next ? `Nothing live until ${dayMonth(next.start)}` : 'Nothing live right now'}
+    </p>
+  )
+  if (!next) return <div className={box}>{line}</div>
+  // Its art is the next event's, so the card opens it (ui-reviewer, review round 6).
   return (
-    <div className="relative flex min-h-56 flex-1 flex-col overflow-hidden rounded-md bg-banner p-4 text-banner-ink">
-      {next && (
-        <>
-          <EventArt event={next} />
-          {/* Darker at the top and the bottom, where the text sits. */}
-          <div className="absolute inset-0 bg-linear-to-b from-banner/90 via-banner/45 to-banner/90" />
-        </>
-      )}
-      <span className="relative flex items-center gap-2 self-start rounded-sm border border-banner-rule px-[7px] py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em] text-banner-ink-2">
-        <span className="size-[7px] rounded-full border border-banner-ink-3" aria-hidden="true" />
-        Off air
-      </span>
-      <p className="relative mt-3 font-display text-2xl font-bold uppercase leading-tight">
-        Nothing live right now.
-      </p>
-      {next ? (
-        <>
-          <p className="relative mt-1 text-sm text-banner-ink-2">
-            Next event starts {dayMonth(next.start)}.
-          </p>
-          <a
-            href={eventHref(next.id, { tab: 'overview' })}
-            className="group relative mt-auto flex items-end gap-3 pt-6"
-          >
-            {days !== undefined && days > 0 && (
-              <span className="flex items-baseline gap-1.5">
-                <span className="num font-display text-[56px] font-bold leading-[0.85]">
-                  {days}
-                </span>
-                <span className="font-display text-sm font-bold uppercase tracking-[0.08em] text-banner-ink-2">
-                  {days === 1 ? 'day' : 'days'}
-                </span>
-              </span>
-            )}
-            <span className="mb-0.5 min-w-0 text-sm font-semibold group-hover:underline">
-              {next.name} →
-            </span>
-          </a>
-        </>
-      ) : (
-        <p className="relative mt-1 text-sm text-banner-ink-2">No events announced yet.</p>
-      )}
-    </div>
+    <a href={eventHref(next.id, { tab: 'overview' })} className={`group ${box}`}>
+      <EventArt event={next} />
+      {/* Darker towards the bottom, where the line sits. */}
+      <div className="absolute inset-0 bg-linear-to-b from-banner/30 via-banner/45 to-banner/90" />
+      {line}
+    </a>
   )
 }
 
@@ -237,26 +224,21 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
       >
         <EventArt event={event} />
       </span>
-      <ThreeLines event={event} when={countdown(event.start, visitorToday())} />
+      <ThreeLines event={event} />
     </a>
   )
 }
 
 /**
- * An event's name, dates and place, one per line (home's Upcoming and Finished); an upcoming
- * event's countdown follows its dates.
+ * An event's name, dates and place, one per line (home's Upcoming and Finished). No countdown: it
+ * is on the event's season tile (review round 6, each fact once on the page).
  */
-function ThreeLines({ event, when }: { event: EventSummary; when?: string }) {
+function ThreeLines({ event }: { event: EventSummary }) {
   return (
     <span className="min-w-0">
       <span className="block font-medium leading-snug">{event.name}</span>
-      <span className="num block text-[13px] text-ink-2">
-        {dateRange(event.start, event.end)}
-        {when && <span className="text-ink-3"> · {when}</span>}
-      </span>
-      <span className="block text-[13px] text-ink-3">
-        {event.location.city}, {event.location.country}
-      </span>
+      <span className="num block text-[13px] text-ink-2">{dateRange(event.start, event.end)}</span>
+      <span className="block text-[13px] text-ink-3">{placeName(event.location)}</span>
     </span>
   )
 }

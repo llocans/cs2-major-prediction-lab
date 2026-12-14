@@ -238,6 +238,26 @@
   pointer-events: none;
 }
 
+/* The theme switch's cross-fade (ThemeToggle.tsx): the whole page fades from the old colours to the
+   new in 280 ms, eased; nothing moves. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: ease-in-out;
+}
+
+/* The home hero's photo (HomeParts.tsx, `OperatorBackdrop`): never wider than 1280 px, so a wide
+   screen shows the same crop as 1280 px rather than zooming in; past that its sides fade into the
+   dark ground (the photo's own edges are near black). */
+.hero-art {
+  max-width: 1280px;
+}
+@media (min-width: 1281px) {
+  .hero-art {
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+}
+
 /* The site-wide banners: one height on every such page. */
 .page-banner {
   height: 184px;
@@ -262,10 +282,10 @@
     --head-h: 69px;
   }
 }
-/* The thin line under the header, on every page: over a photo it splits the bar from the banner
-   while the image runs under both, so it is a see-through ink rather than a solid rule. */
+/* The thin line under the header, on every page and in both themes: solid black (user, review
+   round 6), so the bar ends in one dark rule over the photo that runs under both. */
 .site-head {
-  border-bottom-color: rgb(236 235 230 / 0.16);
+  border-bottom-color: #000;
 }
 :root[data-head="over"] .site-head {
   /* Drawn from the border box, so the gradient does not start again in the bottom border's row. */

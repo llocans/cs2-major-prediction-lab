@@ -87,11 +87,11 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   Methodology.
 - **Not found** (`NotFound`). "Page not found" with links to Home, All events and Teams.
 - **Home** (`ArenaImgOperator`, phone `PhHome`; redrawn in review rounds 2 to 4). The operator
-  image hero with "MODEL vs MARKET" over two lines, a button to what is on now or next and two site
-  numbers (matches predicted, how often our 70%+ favourites won); the season's events as a
-  draggable row with "today" marked; three columns, Live (the title favourite, or an off-air card
-  counting down to the next event), Upcoming and Finished (art, name, dates, place; the winner's
-  logo).
+  image hero with "AI vs MARKET" over two lines, a button to what is on now or next and two site
+  numbers (matches predicted, how often the AI's 70%+ favourites won); the season's events as a
+  draggable row with "today" marked; three columns, Live (the title favourite, or the next event's
+  art with "Nothing live until 14 Jan"), Upcoming (the next three) and Finished (art, name, dates,
+  place; the winner's logo); the value picks to close.
 - **All events** (`AllEvents`, new, `#/events`). Reached from "All events →" on the home page,
   in the switcher and in the footer. Filter buttons (All, Live, Upcoming, Finished, with counts);
   the live event as a wide card with its favourite to win; upcoming events as the home page's
@@ -687,3 +687,45 @@ the `ui-reviewer` agent, which found the gap still there below 768 px (fixed).
 Seen by the reviewer and left for the user: the Market odds page shows each stage's record, not the
 all-events total; the champion card on a finished event's overview is narrow with empty room to
 its right.
+
+## Review round 6 (2026-12-14): picked and built
+
+The user's notes on the home page, answered and built (picks from options for the live card and
+value picks; screenshots at 1440).
+
+- Hero zoom: the hero is about 361 px tall at every width from 1280 px, and the photo (3:1) filled
+  the whole width, so it showed 76% of its height at 1440, 57% at 1920 and 43% at 2560: the wider
+  the window, the more zoomed in. Not a recent change (the hero's size has stood since round 3). The
+  photo's box now stops at 1280 px, centred, its sides fading into the dark ground (`.hero-art`):
+  85% of its height at 1280, 1440, 1920 and 2560.
+- Header line: round 5 made it the frame's ink at 16% on every page (before: none over a photo, the
+  dark `#24272d` on a page without one); it read as white. Now solid black on every page, in both
+  themes (`.site-head`).
+- Each fact once on the page: the next event's countdown was on the hero's button, the Live card,
+  the Upcoming row and the season tile. Now only on the season tile; the hero's button says "Next:
+  <event> →". The Live card between events (variant C of three; "Off air" dropped at the user's
+  word): the next event's art with one line, "Nothing live until 14 Jan".
+- Upcoming on home: the next three (the season row above shows them all), so a long list no longer
+  stretches the Live and Finished columns into empty boxes. Two more real events from Liquipedia
+  (BLAST Open Singapore 2027, IEM Rio 2027, with banners), so the season row overflows and scrolls
+  at 1440 and 1920 with real data.
+- Value picks (variant 1 of three: left-aligned, stat line with cards, a slip): heading with
+  "Market odds →" after it, the picks read from the left with the result at each one's end, the
+  record's numbers on its panel's axis, and in place of the units note "If you had bet 1 unit on
+  every AI value pick." with "Counted at odds without the bookmaker's margin; real odds pay a
+  little less." under it.
+- Wording: "of our 70%+ favourites won" is now "of AI's 70%+ favourites won" ("19 of 27 games
+  correct" unchanged). No other "our" or "we" in the hero or the value picks.
+- Theme switch: a 280 ms cross-fade of the whole page (View Transitions), instant with reduced
+  motion or in a browser without them; hovers stay instant.
+- Found by the UI audit on the two new events' pages and fixed for every upcoming event: the
+  "Before it starts" labels only alternated above and below the line, so three dates within nine
+  days overlapped; `placeTimelineLabels` (`site/src/lib/upcoming.ts`) moves a label to the other
+  side, or joins it to the one before ("26–28 Mar, Playoffs starts · Last day"). A city-state reads
+  once ("Singapore", `placeName`); a group legend's run of places reads "4th–8th: out".
+- After the `ui-reviewer` (once, home): the Finished column is as tall as its rows (one event left
+  a 181 px empty block); the value picks rows share the panel's height (a 48 px empty strip); the
+  record's numbers share one right edge inside the centred block; the "Value picks" heading at the
+  page's section size (24 px); Upcoming's link says how many more ("3 more →"); the Live card opens
+  the event whose art it shows. Seen and kept: the black header line barely shows over the home
+  photo (it is the user's pick; it shows over the light pages' edge).
