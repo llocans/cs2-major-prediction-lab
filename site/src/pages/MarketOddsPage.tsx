@@ -122,7 +122,7 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
                 key={s.id}
                 href={eventHref(event.config.id, { tab: 'market', stageId: s.id })}
                 aria-current={s.id === record?.stageId ? 'page' : undefined}
-                className={`rounded-md px-3 py-2 ${s.id === record?.stageId ? 'bg-paper-3 font-semibold text-ink' : 'text-ink-2 hover:text-ink'}`}
+                className={`rounded-md px-3 py-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center ${s.id === record?.stageId ? 'bg-paper-3 font-semibold text-ink' : 'text-ink-2 hover:text-ink'}`}
               >
                 {s.name}
               </a>
@@ -465,7 +465,7 @@ function MatchRows(props: {
                   e.stopPropagation()
                   toggle()
                 }}
-                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
+                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 max-lg:-my-3 max-lg:-mx-3 max-lg:w-9 max-lg:py-3.5 max-lg:px-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
               >
                 {open ? '▾' : '▸'}
               </button>

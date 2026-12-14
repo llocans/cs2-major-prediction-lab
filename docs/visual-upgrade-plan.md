@@ -266,6 +266,14 @@ Hash routes stay (any static host, no rewrites).
   Methodology reads only bundled data: "In use now" is the live stage's model version, else the
   latest one, with its rating set's last update, run count, map data window and alongside
   versions. `TeamsBanner` became `PageBanner`, the banner of Teams, Track record and Methodology.
+- **Built in phase 12 (2026-12-14):** the phone pass, every page in the iOS Simulator (iPhone 17e)
+  beside its phone board. Header and footer links, the small text links, filter buttons, stage tabs
+  on Market odds and the phone bracket's team rows are at least 44 px high (Swiss bracket rows stay,
+  see the open questions). Track record's three headline cards are compact (two across), so the
+  first event row is on the first phone screen; the what-if bar is half as tall; the playoff
+  probabilities keep the title column and its change on screen; Upcoming shows the team slots two
+  across, as `PhUpcoming` draws them. The team panel and team sheet take the focus themselves when
+  they open, so no button starts with a ring.
 
 ## Data and config
 
@@ -419,3 +427,12 @@ Chosen while the phases were built unattended; change any of them on request.
   calibration dots, as they are replays rather than predictions saved beforehand. Decide: keep?
 - Phase 11, Methodology: "In use" is accent orange, not the board's green (green means finished or
   a win in design.md), and between events "In use now" reads "Made the odds at …". Decide: keep?
+- Phase 12, Stage (phone): the Swiss bracket's team rows and % buttons are about 25 px high, over
+  the 24 px in design.md but under 44; taller rows would make every round much longer. Decide:
+  keep, or taller.
+- Phase 12, Stage and Playoffs (phone): the hints now say "tap" where the desktop says "click"
+  (Methodology still says "Click a prediction"). Decide: keep.
+- Phase 12, what-if bar (phone): it drops "The bracket and the odds below include it; nothing is
+  saved." to stay short while it sticks to the top. Decide: keep, or the full sentence.
+- Phase 12, Track record (phone): the three headline cards are smaller than on desktop (two of
+  them side by side). Decide: keep.

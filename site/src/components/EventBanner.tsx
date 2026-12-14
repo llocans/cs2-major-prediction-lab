@@ -227,10 +227,11 @@ function UpcomingBanner(props: {
               {event.name}
             </Title>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-[13px] text-banner-ink-3">Starts</span>
+              <span className="text-[13px] text-banner-ink-3">
+                {days > 1 ? 'Starts in' : 'Starts'}
+              </span>
               {days > 1 ? (
                 <>
-                  <span className="text-[13px] text-banner-ink-3">in</span>
                   <span className="num font-display text-[44px] font-bold leading-none">
                     {days}
                   </span>

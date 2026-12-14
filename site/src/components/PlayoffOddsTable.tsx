@@ -37,7 +37,7 @@ export function PlayoffOddsTable(props: Props) {
   return (
     <div className="flex flex-col gap-2">
       <ScrollTable>
-        <table className="w-full min-w-[440px] border-separate border-spacing-0 text-sm">
+        <table className="w-full min-w-[440px] max-sm:min-w-0 border-separate border-spacing-0 text-sm">
           <thead>
             <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
               <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
@@ -47,7 +47,7 @@ export function PlayoffOddsTable(props: Props) {
                   key={column.label}
                   // With change numbers, the right padding skips the change column so the label sits
                   // over the percentage (change: w-7 + gap-1.5 = 34 px).
-                  className={`px-2 py-1.5 text-right font-semibold ${changes ? 'pr-[42px] last:pr-[34px]' : 'last:pr-0'} ${column.strong ? 'sm:w-[34%] sm:text-left' : ''}`}
+                  className={`px-2 py-1.5 text-right font-semibold max-sm:px-1 ${changes ? 'pr-[42px] last:pr-[34px] max-sm:pr-[38px]' : 'last:pr-0'} ${column.strong ? 'sm:w-[34%] sm:text-left' : ''}`}
                   title={column.title}
                 >
                   {column.label}
@@ -82,11 +82,13 @@ export function PlayoffOddsTable(props: Props) {
                   return (
                     <td
                       key={column?.label ?? index}
-                      className={`num px-2 py-2 text-right whitespace-nowrap last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? `font-semibold ${settled ? 'text-ink' : 'text-accent'}` : 'text-ink-2'}`}
+                      className={`num px-2 py-2 text-right whitespace-nowrap max-sm:px-1 last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? `font-semibold ${settled ? 'text-ink' : 'text-accent'}` : 'text-ink-2'}`}
                     >
                       {column?.strong ? (
                         <span className="flex items-center justify-end gap-2.5">
-                          <span className="flex w-[76px] shrink-0 justify-end">{number}</span>
+                          <span className="flex w-[76px] shrink-0 justify-end max-sm:w-auto">
+                            {number}
+                          </span>
                           <span className="hidden h-1 flex-1 bg-rule-2 sm:block" aria-hidden="true">
                             <span
                               className="block h-1 bg-accent"

@@ -246,7 +246,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
         </p>
         <a
           href={eventHref(summary.id, { tab: 'accuracy' })}
-          className="inline-block py-1 text-sm font-semibold text-accent hover:underline"
+          className="inline-block py-1 text-sm font-semibold text-accent hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
         >
           Open this event's Accuracy page →
         </a>

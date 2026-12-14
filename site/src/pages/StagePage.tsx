@@ -258,7 +258,11 @@ export function StagePage({ event, stage, query }: Props) {
             </span>
           )}
           {/* A finished stage has no match left to play, so no what-ifs. */}
-          {!final && <span>click a team's % in a match still to play for a what-if win</span>}
+          {!final && (
+            <span>
+              {phone ? 'tap' : 'click'} a team's % in a match still to play for a what-if win
+            </span>
+          )}
         </BracketHeading>
         <SwissBracket
           rounds={bracket}

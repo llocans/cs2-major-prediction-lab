@@ -202,7 +202,7 @@ function Teams({ event, slots }: { event: AnnouncedEvent; slots: TeamSlot[] }) {
           />
         ))}
       </div>
-      <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4">
         {slots.map((slot, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: slots are in a fixed order.
           <li key={i} className="min-w-0">
@@ -217,10 +217,10 @@ function Teams({ event, slots }: { event: AnnouncedEvent; slots: TeamSlot[] }) {
 function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEvent>[1] }) {
   const { slot, history } = props
   const unknown = (title: string, sub: string) => (
-    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-dashed border-ink-4 p-3.5">
+    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-dashed border-ink-4 p-3 max-md:min-h-0 md:p-3.5">
       <div className="flex items-center gap-3">
         <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-dashed border-ink-4 font-display text-xl font-bold text-ink-4"
+          className="flex size-8 md:size-10 shrink-0 items-center justify-center rounded-full border border-dashed border-ink-4 font-display text-xl font-bold text-ink-4"
           aria-hidden="true"
         >
           ?
@@ -241,20 +241,20 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
   }
   const latest = slot.teamId ? latestEvent(slot.teamId, history) : undefined
   return (
-    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-rule bg-paper-2 p-3.5">
+    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-rule bg-paper-2 p-3 md:p-3.5">
       <div className="flex items-center gap-3">
         {slot.teamId && slot.rank !== undefined ? (
-          <TeamLogo teamId={slot.teamId} size="lg" />
+          <TeamLogo teamId={slot.teamId} size="card" />
         ) : (
           <span
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rule font-display text-xl font-bold text-ink-3"
+            className="flex size-8 md:size-10 shrink-0 items-center justify-center rounded-full bg-rule font-display text-xl font-bold text-ink-3"
             aria-hidden="true"
           >
             {slot.name.slice(0, 1).toUpperCase()}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <p className="text-base font-semibold leading-snug [overflow-wrap:anywhere]">
+          <p className="text-sm font-semibold leading-snug [overflow-wrap:anywhere] md:text-base">
             {slot.name}
           </p>
           <p className="num mt-0.5 text-xs text-ink-2">
@@ -270,13 +270,30 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
           className={`mt-[5px] size-1.5 shrink-0 rounded-full ${latest?.playingNow ? 'bg-live' : 'bg-rule-2'}`}
           aria-hidden="true"
         />
-        {latest
-          ? `${latest.mark} · ${latest.result}${latest.playingNow ? ' (still in)' : ''}`
-          : 'No events we follow yet'}
+        <span>
+          {latest
+            ? keepScores(
+                `${latest.mark} · ${latest.result}${latest.playingNow ? ' (still in)' : ''}`,
+              )
+            : 'No events we follow yet'}
+        </span>
       </p>
     </div>
   )
 }
+
+/** The line with each score (3-0) kept whole when a narrow card wraps it. */
+const keepScores = (text: string) =>
+  text.split(/(\d+-\d+)/).map((part, i) =>
+    i % 2 === 1 ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed line.
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
 
 const OUTCOME: Record<PlaceOutcome, string> = { best: 'bg-win', on: 'bg-ink-4', out: 'bg-loss' }
 

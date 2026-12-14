@@ -155,7 +155,7 @@ Background and the plan: "Multi-event site" and "Season timeline" under "After t
    page), phase 7 (Stage and Playoffs pages, what-ifs, phone brackets and team sheet; open
    questions at the end of the plan), phase 8 (Market odds, the Pick'Em banner) and phase 9
    (the Accuracy tab) and phase 10 (Teams and the team panel), phase 11 (site-wide Track record
-   and Methodology). Next: the phone pass and the wrap-up;
+   and Methodology). Phase 12, the phone pass (2026-12-14). Next: the wrap-up;
    `npm run ui-audit` and the `ui-reviewer` agent per phase.
    - Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it
      lags the Playoffs page's live simulation by the matches played since (the page dates it and
