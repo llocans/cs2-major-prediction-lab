@@ -5,13 +5,13 @@ import { visitorToday } from './EventCards.tsx'
 import { headline, homeEvents, liveStage, OperatorBackdrop } from './HomeParts.tsx'
 
 /**
- * The first word of the hero title, in the model's orange (review round 4). "Model", not "AI": the
- * model is team ratings plus a Monte Carlo simulation (design.md, "Brand").
+ * The first word of the hero title, in the model's orange. "AI" is the user's choice (review round
+ * 5), made knowing the model is team ratings plus a Monte Carlo simulation (design.md, "Brand").
  */
-const MODEL_WORD = 'Model'
+const MODEL_WORD = 'AI'
 
-/** What the site is, in two lines under the title (user, review round 4). */
-const LINES = ["Our model's odds against the bookmakers.", 'Value picks saved before each round.']
+/** What the site is, in two lines under the title (user, review round 5). */
+const LINES = ["AI model's odds against the bookmakers.", 'Value picks before each game.']
 
 /** The site as the home page's lead: what it does, what is on, the numbers. */
 export function HomeTop() {
@@ -59,13 +59,15 @@ export function HomeTop() {
         <dl className="grid grid-cols-2 gap-x-10 gap-y-1 lg:gap-x-14">
           <Stat value={String(numbers.scored)} label="matches predicted" />
           {/* Confident calls: favourites we gave 70% or more, and how many won (Track record's
-              calibration), with what we said beside it so the share is not read as a hit rate. */}
+              calibration). The label names that group, so the share is not read as the hit rate of
+              every favourite. In the win green: picks that came right. */}
           <Stat
             value={confident.matches > 0 ? pct(confident.won / confident.matches) : 'TBA'}
             label="of our 70%+ favourites won"
+            tone={confident.matches > 0 ? 'win' : undefined}
             sub={
               confident.matches > 0
-                ? `${confident.won} of ${confident.matches} · we said ${pct(confident.pSum / confident.matches)} on average`
+                ? `${confident.won} of ${confident.matches} games correct`
                 : undefined
             }
           />
@@ -75,14 +77,17 @@ export function HomeTop() {
   )
 }
 
-function Stat(props: { value: string; label: string; sub?: string }) {
+function Stat(props: { value: string; label: string; sub?: string; tone?: 'win' }) {
   return (
     <div className="flex max-w-[230px] flex-col-reverse justify-end">
       <dt className="mt-1.5 text-balance text-xs leading-snug text-banner-ink-3 lg:text-[13px]">
         <span className="block text-banner-ink-2">{props.label}</span>
         {props.sub && <span className="block">{props.sub}</span>}
       </dt>
-      <dd className="num whitespace-nowrap font-display text-4xl font-bold leading-none lg:text-[56px]">
+      <dd
+        // The banners' green (the win colour on their dark ground).
+        className={`num whitespace-nowrap font-display text-4xl font-bold leading-none lg:text-[56px] ${props.tone === 'win' ? 'text-banner-finished' : ''}`}
+      >
         {props.value}
       </dd>
     </div>

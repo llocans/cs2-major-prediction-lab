@@ -13,10 +13,14 @@ import type {
   MatchFormat,
   Snapshot,
 } from '../../../data/schemas/index.ts'
+import { displayOdds, stageMarketPicks } from '../../../engine/market-picks.ts'
 import { stageTrackRecord } from '../../../engine/track-record.ts'
 
 /** A favourite the model gave at least this chance counts as a confident call (the home hero). */
 export const CONFIDENT = 0.7
+
+/** Value picks kept per event for the home page. */
+const LATEST_PICKS = 6
 
 export interface StageRecordSummary {
   stageId: string
@@ -25,6 +29,19 @@ export interface StageRecordSummary {
   scored: number
   /** Of those, how many the side we favoured won (an exact 50% counts as a miss). */
   favouriteWon: number
+}
+
+/** One value pick (Market odds page): the side the model rated above the market. */
+export interface ValuePick {
+  stageId: string
+  round: number
+  team: string
+  opponent: string
+  /** The model's and the market's margin-free chance for `team`. */
+  model: number
+  market: number
+  /** Profit from 1 unit at margin-free odds; unset until played. */
+  units?: number
 }
 
 export interface EventHighlights {
@@ -37,6 +54,11 @@ export interface EventHighlights {
    * favourites' chances added up (divided by `matches`: what we said on average).
    */
   confident: { matches: number; won: number; pSum: number }
+  /**
+   * Value picks under each stage's `marketRule`: played ones won and lost, their profit in units
+   * at margin-free odds, and the latest few, newest first.
+   */
+  picks: { won: number; lost: number; units: number; latest: ValuePick[] }
   /** The latest saved snapshot: what the model said before the round still to come. */
   latest?: {
     stageId: string
@@ -134,8 +156,40 @@ export function eventHighlights(event: {
       })
       .sort((a, b) => (a.startsAt ?? '~').localeCompare(b.startsAt ?? '~')),
   }
+  // Pre-match odds where they were read before the round, the closing line for the rest, as on
+  // the Market odds page.
+  const priced = displayOdds(odds, benchmarks)
+  const picks = { won: 0, lost: 0, units: 0 }
+  // One list per round, oldest round first.
+  const made: ValuePick[][] = []
+  for (const stage of config.stages) {
+    if (!stage.marketRule) continue
+    const t = stageMarketPicks(stage.id, stage.marketRule, snapshots, priced, results.matches)
+    picks.won += t.won
+    picks.lost += t.lost
+    picks.units += t.units
+    for (const { round, matches: inRound } of t.rounds) {
+      const ofRound: ValuePick[] = []
+      made.push(ofRound)
+      for (const m of inRound) {
+        if (!m.pick || m.marketA === undefined) continue
+        const a = m.pick === m.teamA
+        ofRound.push({
+          stageId: stage.id,
+          round,
+          team: m.pick,
+          opponent: a ? m.teamB : m.teamA,
+          model: a ? m.modelA : 1 - m.modelA,
+          market: a ? m.marketA : 1 - m.marketA,
+          ...(m.units !== undefined && { units: m.units }),
+        })
+      }
+    }
+  }
   return {
     eventId: config.id,
+    // Newest round first, each round in the snapshot's order (the final before 3rd place).
+    picks: { ...picks, latest: made.reverse().flat().slice(0, LATEST_PICKS) },
     stages,
     scored: stages.reduce((sum, s) => sum + s.scored, 0),
     favouriteWon: stages.reduce((sum, s) => sum + s.favouriteWon, 0),

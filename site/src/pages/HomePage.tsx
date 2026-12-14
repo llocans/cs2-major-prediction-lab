@@ -9,11 +9,12 @@ import {
   SeasonRail,
   UpcomingRow,
 } from '../components/HomeParts.tsx'
+import { HomeValuePicks } from '../components/HomeValuePicks.tsx'
 import { Page } from '../components/Page.tsx'
 
 /**
  * The home page under its hero (`HomeTop`): the season in date order, then a calm board of three
- * columns (Live, Upcoming, Finished), each with an honest empty state.
+ * columns (Live, Upcoming, Finished), each with an honest empty state, and the value picks to close.
  */
 export function HomePage() {
   const { live, upcoming, finished } = homeEvents()
@@ -59,6 +60,7 @@ export function HomePage() {
           </span>
         </Column>
       </div>
+      <HomeValuePicks />
     </Page>
   )
 }

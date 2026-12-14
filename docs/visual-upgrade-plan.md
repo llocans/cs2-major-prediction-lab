@@ -662,3 +662,28 @@ favourites the model was right 7 of 19; our title favourite before Stage 3 was M
 Checked for losses from merging: merging `origin/main` brought in only `docs/automation.md`, and
 the site files differ from `feat/a2-site` only in this round's changes. The podium metals were not
 lost; they had never been built (only the Teams top three had them).
+
+## Review round 5 (2026-12-14): picked and built
+
+Built straight away: the hero "AI vs MARKET" ("AI" is the user's choice, made knowing the model is
+team ratings plus a simulation) with "AI model's odds against the bookmakers." and "Value picks
+before each game."; the confident-calls share in the win green with "of our 70%+ favourites won" and
+"19 of 27 games correct" ("our favourites" alone would overstate: all favourites won 64 of 107); the
+thin line under the header on every page, over the banner image too (lost in the round 3 header
+work, which made the border transparent over a photo); the champion card's captions on two lines
+each (the title chance's place in our odds); a steel-blue, stronger silver step in the light theme;
+no season row arrows on phones.
+
+The home page's end, picked from three options (top teams, value picks, how it works; switcher
+removed): **value picks** (`site/src/components/HomeValuePicks.tsx`). The running record (won,
+lost, units, with what the units assume) beside the six latest picks of the newest event that has
+any; the totals add up every event, backtests left out. The user's note with the pick: the empty
+gap between the two halves, a complaint that had come back every round. So it is one centred block
+only as wide as what it holds, each pick led by its result so nothing is pushed to a far edge; the
+record sits above the picks below 1024 px, the picks go in two columns from 640 px, and each
+pick is centred in its cell; heading and "Market odds" link are centred above and below. Checked by
+the `ui-reviewer` agent, which found the gap still there below 768 px (fixed).
+
+Seen by the reviewer and left for the user: the Market odds page shows each stage's record, not the
+all-events total; the champion card on a finished event's overview is narrow with empty room to
+its right.

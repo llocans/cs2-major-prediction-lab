@@ -81,7 +81,8 @@
   --win-soft: #d8ddd5;
   --loss-soft: #e4d8d1;
   --metal-gold: #7a5d0c;
-  --metal-silver: #59626d;
+  --metal-silver: #3f5b78;
+  --silver-tint: 14%;
   --metal-bronze: #8b5430;
 }
 
@@ -112,6 +113,7 @@
   --loss-soft: #2a1715;
   --metal-gold: #e3bb4f;
   --metal-silver: #b9c2cc;
+  --silver-tint: 7%;
   --metal-bronze: #c88d60;
 }
 
@@ -138,6 +140,7 @@
     --loss-soft: #2a1715;
     --metal-gold: #e3bb4f;
     --metal-silver: #b9c2cc;
+    --silver-tint: 7%;
     --metal-bronze: #c88d60;
   }
 }
@@ -259,10 +262,14 @@
     --head-h: 69px;
   }
 }
+/* The thin line under the header, on every page: over a photo it splits the bar from the banner
+   while the image runs under both, so it is a see-through ink rather than a solid rule. */
+.site-head {
+  border-bottom-color: rgb(236 235 230 / 0.16);
+}
 :root[data-head="over"] .site-head {
   /* Drawn from the border box, so the gradient does not start again in the bottom border's row. */
   background: linear-gradient(180deg, rgb(11 12 15 / 0.8) 0%, rgb(11 12 15 / 0) 100%) border-box;
-  border-bottom-color: transparent;
 }
 /* Over a photo the pages not open use ink-2: a spotlight can sit right behind them. */
 :root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]) {

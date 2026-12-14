@@ -390,13 +390,13 @@ export function predictionRows(
 
 /**
  * What the model said about a team before each stage: its title chance in each stage's first
- * snapshot that simulated the whole event, and whether it was our favourite then.
+ * snapshot that simulated the whole event, and its place in our title odds then (1 = our favourite).
  */
 export function oddsBeforeStages(
   config: EventConfig,
   snapshots: readonly Snapshot[],
   teamId: string,
-): Array<{ stage: Stage; p: number; favourite: boolean }> {
+): Array<{ stage: Stage; p: number; rank: number }> {
   return config.stages.flatMap((stage) => {
     const first = snapshots.find((s) => s.stageId === stage.id && s.beforeRound === 1)
     if (!first) return []
@@ -408,7 +408,7 @@ export function oddsBeforeStages(
     const total = odds.reduce((sum, t) => sum + t.p, 0)
     const own = odds.find((t) => t.teamId === teamId)
     if (!own || Math.abs(total - 1) > 0.01) return []
-    const favourite = odds.every((t) => t.p <= own.p)
-    return [{ stage, p: own.p, favourite }]
+    const rank = 1 + odds.filter((t) => t.p > own.p).length
+    return [{ stage, p: own.p, rank }]
   })
 }

@@ -9,6 +9,7 @@ const HIDDEN = 16
 /**
  * A row that scrolls sideways without a visible scrollbar (home's season row): drag it with the
  * mouse or a finger, or use the arrow buttons that sit over its edges while there is more to see.
+ * Phones have no arrows: they would cover the tile peeking in, and a finger swipes the row.
  * Keyboard: the links inside scroll into view as they get focus, and the edge buttons are buttons.
  */
 export function DragRow(props: { children: ReactNode; className?: string }) {
@@ -110,7 +111,7 @@ function EdgeButton(props: { side: 'left' | 'right'; show: boolean; onClick: () 
       // Out of the tab order and hidden while there is nothing more that way.
       tabIndex={props.show ? 0 : -1}
       aria-hidden={!props.show}
-      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md border border-banner-rule bg-banner/85 text-banner-ink backdrop-blur-sm transition-opacity hover:bg-banner ${left ? '-left-1 sm:-left-3' : '-right-1 sm:-right-3'} ${props.show ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center max-sm:hidden justify-center rounded-md border border-banner-rule bg-banner/85 text-banner-ink backdrop-blur-sm transition-opacity hover:bg-banner ${left ? '-left-1 sm:-left-3' : '-right-1 sm:-right-3'} ${props.show ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
     >
       <svg
         width="18"
