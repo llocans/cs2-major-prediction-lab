@@ -544,8 +544,7 @@ function RatingCard({ teamId }: { teamId: string }) {
         </>
       ) : (
         <p className="num text-[13px] text-ink-3">
-          {Math.round(end.rating)}: no match since {movesSince}, where this model version's saved
-          ratings start.
+          {Math.round(end.rating)}: no match since {movesSince}.
         </p>
       )}
     </Card>

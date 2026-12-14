@@ -141,7 +141,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
           Squares: the last 5 matches at events we follow. Best and worst map are by rating. The
           line at the bottom is the team's latest event; a red dot means it is playing now. Ratings:
           model v{params.version}, updated {shortDate(officialRatings.asOf)}
-          {movesSince && `; moves count from ${movesSince}, where its saved ratings start`}.
+          {movesSince && `; moves count from ${movesSince}, before the event`}.
         </p>
       </section>
 
