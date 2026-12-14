@@ -246,7 +246,7 @@ export function StagePage({ event, stage, query }: Props) {
         )}
       </PageHeader>
 
-      <WhatIfBar picks={forced} onReset={reset} />
+      <WhatIfBar picks={forced} available={final === undefined} onReset={reset} />
 
       <section aria-label="Swiss bracket" className="min-w-0">
         <BracketHeading running={sim.running}>

@@ -216,13 +216,15 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
                     )}
                   </td>
                   <td className={cell}>
-                    {expected
-                      ? expected.brier.toFixed(3)
-                      : pending
-                        ? 'after the stage'
-                        : scored === 0
-                          ? 'TBA'
-                          : '–'}
+                    {stage.stage.type === 'single-elimination'
+                      ? 'n/a · knockout'
+                      : expected
+                        ? expected.brier.toFixed(3)
+                        : pending
+                          ? 'after the stage'
+                          : scored === 0
+                            ? 'TBA'
+                            : '–'}
                   </td>
                   <td className={`${cell} pr-0`}>
                     {version
@@ -237,8 +239,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
       </ScrollTable>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="max-w-prose text-xs text-ink-4">
-          Green: on the matches with odds we beat the market; red: the market did better; plain:
-          level (within 0.005). Error = Brier, lower is better, coin flip 0.250.
+          Error = Brier, lower is better, coin flip 0.250.
         </p>
         <a
           href={eventHref(summary.id, { tab: 'accuracy' })}

@@ -5,6 +5,7 @@ import { kickoffLabel, shortDate, zoneLabel } from '../lib/format.ts'
 import { stageBoxes } from '../lib/overview.ts'
 import { followedEvents, latestStarted, shortName } from '../lib/team-list.ts'
 import { versionName } from '../lib/track.ts'
+import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 
 const runs = params.sim.runs.toLocaleString('en-US')
 
@@ -80,6 +81,7 @@ const listed = new Intl.ListFormat('en-GB', { type: 'conjunction' })
  * the ratings and the event configs. The full spec is docs/model.md.
  */
 export function MethodologyPage() {
+  const phone = useMediaQuery(PHONE)
   const now = new Date()
   return (
     <Page as="article" className="pb-4">
@@ -207,7 +209,7 @@ export function MethodologyPage() {
               }
             >
               <span className="text-accent">Orange</span> is a prediction, plain text a real result.
-              Click a prediction to try a what-if; it is never saved.
+              {phone ? 'Tap' : 'Click'} a prediction to try a what-if; it is never saved.
             </Good>
             <Good icon={<path d="M5 10h14v10H5zM8 10V7a4 4 0 0 1 8 0v3" />}>
               Each round’s predictions are saved before it starts and never changed: see{' '}

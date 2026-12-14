@@ -1,33 +1,26 @@
 import { useId } from 'react'
 import { Page, PageHeader } from '../components/Page.tsx'
-import { plainBanner } from '../lib/event-list.ts'
 
 /**
  * Pick'Em while it is rebuilt (canvas `EvPickem`; roadmap, "Fix the Pick'Em page"): only the tag
- * and the heading between warning-tape stripes, over the event's art. Dark in both themes, like
- * every banner.
+ * and the heading between warning-tape stripes, over its own "work in progress" image (docs/art.md,
+ * the same for every event). Dark in both themes, like every banner.
  */
-export function PickemPage({ look }: { look: { colour: string; banner?: string | undefined } }) {
-  const image = look.banner ? `art/${look.banner}` : undefined
+export function PickemPage() {
   return (
     <Page>
       <section
         aria-label="Pick'Em"
         className="relative overflow-hidden rounded-md border border-rule-2 bg-banner text-banner-ink"
-        style={{ backgroundColor: image ? undefined : plainBanner(look.colour) }}
       >
-        {image && (
-          <>
-            <img
-              src={image}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: '50% 80%' }}
-            />
-            <div className="banner-layer absolute inset-0" />
-            <div className="grain absolute inset-0" />
-          </>
-        )}
+        <img
+          src="art/pickem-wip.webp"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: '50% 55%' }}
+        />
+        <div className="banner-layer absolute inset-0" />
+        <div className="grain absolute inset-0" />
         <Tape />
         <div className="relative px-5 py-10 sm:px-12 sm:pt-12 sm:pb-[52px]">
           <PageHeader title="Pick'Em is being rebuilt" size="large">

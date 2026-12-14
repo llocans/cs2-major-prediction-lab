@@ -62,6 +62,7 @@ mflux-generate-flux2 \
 
 | Event | File | Image | Prompt, seed, model |
 | --- | --- | --- | --- |
+| Every event's Pick'Em tab | `pickem-wip.webp` | scaffolding and a work floodlight in a dim hall, "work in progress" (user, 2026-12-14) | `runs/2026-12-14-pickem-wip/scaffold_seed_21.metadata.json`: "a construction site inside a dim concrete arena hall, steel scaffolding, wooden planks, stacked crates and a single work floodlight cutting through dust, empty, low-key cinematic photograph, dark, deep shadows, cold blue light with muted amber highlights, haze, heavy film grain, no people, no text, no letters, no logos", seed 21, FLUX.2 klein 4B 8-bit, 4 steps |
 | PGL Major Singapore 2026 | `pgl-major-singapore-2026.webp` | operator (chosen for the home hero and the event banner on the canvas, 2026-12-10) | `runs/2026-12-10-cs-themes/operator_seed_7.metadata.json`: the "operator" prompt below, seed 7, FLUX.2 klein 4B 8-bit, 4 steps |
 
 ## Tests
@@ -93,3 +94,7 @@ mflux-generate-flux2 \
   the Parliament in fog, seed 21), Kraków (gothic brick towers over a wet square, seed 7) and
   Singapore (Marina Bay, seed 21). The first three read as their city; Singapore's skyline is
   still generic, as in the first test.
+- 2026-12-14, Pick'Em "work in progress" (`runs/2026-12-14-pickem-wip/`): three scenes (armorer's
+  workbench, scaffolding in an arena hall, unfinished bunker corridor), seeds 7 and 21, about 12 s
+  each. All clean of text and people; the scaffolding (seed 21) reads as construction at a glance
+  and keeps its left side dark for the heading.

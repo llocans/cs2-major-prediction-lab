@@ -198,6 +198,7 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
       )}
       <WhatIfBar
         picks={forced}
+        available={!finished}
         onReset={() => setQuery(writeWhatIf(query, { ...whatIf, overrides: [] }))}
       />
       <section aria-label="Playoff bracket" className="min-w-0">

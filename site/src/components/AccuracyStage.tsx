@@ -1,5 +1,5 @@
 /** A stage row of the Accuracy tab, opened (canvas `AccStageOpen`). */
-import type { CSSProperties, ReactNode } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import type { VersionScore } from '../../../engine/track-record.ts'
 import type { AccuracyMatch, AccuracyRound, ExpectedTeam, StageAccuracy } from '../lib/accuracy.ts'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
@@ -28,6 +28,8 @@ export function marketVerdict(model: number, market: number): string {
 }
 
 export function StageDetail({ event, stage }: { event: EventData; stage: StageAccuracy }) {
+  // The extras the stage does not need at a glance, folded away until asked for.
+  const [more, setMore] = useState(false)
   if (stage.scored === 0 && stage.rounds.length === 0) {
     return <p className="text-sm text-ink-3">No predictions saved for this stage yet.</p>
   }
@@ -35,9 +37,21 @@ export function StageDetail({ event, stage }: { event: EventData; stage: StageAc
     <div className="flex flex-col gap-6">
       <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,.9fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
         <Score stage={stage} />
-        {stage.versions?.some((v) => v.matches > 0) && <Versions versions={stage.versions} />}
-        {stage.stage.type === 'swiss' && <Expected event={event} stage={stage} />}
+        {stage.versions?.some((v) => v.matches > 0) && (
+          <Versions versions={stage.versions} more={more} />
+        )}
+        {stage.stage.type === 'swiss' && <Expected event={event} stage={stage} more={more} />}
       </div>
+
+      <button
+        type="button"
+        data-more
+        aria-expanded={more}
+        onClick={() => setMore((value) => !value)}
+        className="-my-2 min-h-11 w-fit rounded-md border border-rule-2 px-4 text-sm font-semibold hover:bg-paper-3"
+      >
+        {more ? 'Less detail' : 'More detail'}
+      </button>
 
       {stage.rounds.length > 0 && (
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-3">
@@ -48,7 +62,7 @@ export function StageDetail({ event, stage }: { event: EventData; stage: StageAc
               .
             </span>
           )}
-          <span>Error: the squared error of our chance (Brier), 0 is perfect.</span>
+          {more && <span>Error: the squared error of our chance (Brier), 0 is perfect.</span>}
         </p>
       )}
 
@@ -58,10 +72,10 @@ export function StageDetail({ event, stage }: { event: EventData; stage: StageAc
         style={{ '--rounds': Math.max(4, stage.rounds.length) } as CSSProperties}
       >
         {stage.rounds.map((round) => (
-          <Round key={round.round} event={event} round={round} />
+          <Round key={round.round} event={event} round={round} more={more} />
         ))}
       </div>
-      {stage.calibration.length > 0 && (
+      {more && stage.calibration.length > 0 && (
         <Card label={`Were the ${stage.stage.name} percentages honest?`} className="max-w-2xl">
           <CalibrationDots bins={stage.calibration} />
         </Card>
@@ -131,7 +145,7 @@ const inOrder = (versions: VersionScore[]) =>
     a.role === b.role ? a.version.localeCompare(b.version) : a.role === 'main' ? -1 : 1,
   )
 
-function Versions({ versions }: { versions: VersionScore[] }) {
+function Versions({ versions, more }: { versions: VersionScore[]; more: boolean }) {
   const matches = versions[0]?.matches ?? 0
   // Bars share one scale, wide enough for a version worse than a coin flip.
   const scale = Math.max(0.3, ...versions.map((v) => v.brier ?? 0))
@@ -156,7 +170,7 @@ function Versions({ versions }: { versions: VersionScore[] }) {
           </span>
           <span className="num col-start-2 col-end-4 text-xs text-ink-4">
             {v.matches > 0 ? `favourite won ${v.hits} of ${v.matches}` : 'no shared match yet'}
-            {v.bo1Map.of > 0 && ` · Bo1 map guessed ${v.bo1Map.right} of ${v.bo1Map.of}`}
+            {more && v.bo1Map.of > 0 && ` · Bo1 map guessed ${v.bo1Map.right} of ${v.bo1Map.of}`}
           </span>
         </div>
       ))}
@@ -167,7 +181,8 @@ function Versions({ versions }: { versions: VersionScore[] }) {
   )
 }
 
-function Expected({ event, stage }: { event: EventData; stage: StageAccuracy }) {
+function Expected(props: { event: EventData; stage: StageAccuracy; more: boolean }) {
+  const { event, stage, more } = props
   const { expected } = stage
   const next = expected?.next ?? event.config.stages.find((s) => s.id === advanceTo(stage))?.name
   const target = next === 'Playoffs' ? 'the playoffs' : (next ?? 'the next stage')
@@ -204,7 +219,7 @@ function Expected({ event, stage }: { event: EventData; stage: StageAccuracy }) 
         <b className="text-ink">
           {made} of our top {expected.top.length}
         </b>{' '}
-        made it. Chances from before round 1; error {error(expected.brier)}.
+        made it. Chances from before round 1{more && `; error ${error(expected.brier)}`}.
       </p>
       <ul className="flex flex-wrap gap-1.5">{chips(expected.top)}</ul>
       {expected.fromLower.length > 0 && (
@@ -213,7 +228,7 @@ function Expected({ event, stage }: { event: EventData; stage: StageAccuracy }) 
           {chips(expected.fromLower)}
         </ul>
       )}
-      {expected.rest.length > 0 && (
+      {more && expected.rest.length > 0 && (
         <ul className="flex flex-wrap items-center gap-1.5">
           <li className="text-xs text-ink-4">Also out:</li>
           {chips(expected.rest)}
@@ -226,25 +241,34 @@ function Expected({ event, stage }: { event: EventData; stage: StageAccuracy }) 
 const advanceTo = (stage: StageAccuracy) =>
   stage.stage.type === 'swiss' ? stage.stage.advanceTo : undefined
 
-function Round({ event, round }: { event: EventData; round: AccuracyRound }) {
+function Round(props: { event: EventData; round: AccuracyRound; more: boolean }) {
+  const { event, round, more } = props
   return (
     <section className="flex min-w-0 flex-col gap-2">
       <div>
         <h3 className="font-display text-base font-bold uppercase">{round.label}</h3>
         <p className="num text-xs text-ink-3">
           {round.scored > 0 &&
-            `${round.favouriteWon} of ${round.scored} · ${error(round.brier ?? 0)} · `}
-          saved {shortDate(round.savedAt)}
+            `${round.favouriteWon} of ${round.scored} · ${error(round.brier ?? 0)}`}
+          {more && `${round.scored > 0 ? ' · ' : ''}saved ${shortDate(round.savedAt)}`}
         </p>
       </div>
       {round.matches.map((match) => (
-        <MatchCard key={`${match.favourite}-${match.other}`} event={event} match={match} />
+        <MatchCard
+          key={`${match.favourite}-${match.other}`}
+          event={event}
+          match={match}
+          more={more}
+        />
       ))}
     </section>
   )
 }
 
-function MatchCard({ event, match }: { event: EventData; match: AccuracyMatch }) {
+function MatchCard(props: { event: EventData; match: AccuracyMatch; more: boolean }) {
+  const { event, match, more } = props
+  // Hover shows the reason on a computer; a touch screen needs a tap.
+  const [why, setWhy] = useState(false)
   const played = match.winner !== undefined
   const upset = match.kind === 'upset'
   const note = [
@@ -285,9 +309,13 @@ function MatchCard({ event, match }: { event: EventData; match: AccuracyMatch })
       {row(match.favourite, match.p, true, match.maps?.[0])}
       {row(match.other, 1 - match.p, false, match.maps?.[1])}
       <p className="num text-xs text-ink-4">
-        {match.tag && `${match.tag} · `}
-        {match.format}
-        {match.brier === undefined ? ' · to play' : ` · error ${error(match.brier)}`}
+        {[
+          match.tag,
+          more && match.format,
+          match.brier === undefined ? 'to play' : more && `error ${error(match.brier)}`,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
         {match.older.length > 0 && (
           <>
             <br />
@@ -296,6 +324,19 @@ function MatchCard({ event, match }: { event: EventData; match: AccuracyMatch })
           </>
         )}
       </p>
+      {note && (
+        <>
+          <button
+            type="button"
+            aria-expanded={why}
+            onClick={() => setWhy((value) => !value)}
+            className="-my-1 min-h-6 w-fit text-xs font-semibold text-ink-2 underline underline-offset-2 max-md:-my-2 max-md:min-h-11"
+          >
+            {why ? 'Hide why' : 'Why?'}
+          </button>
+          {why && <p className="text-xs text-ink-2">{note}</p>}
+        </>
+      )}
     </article>
   )
 }

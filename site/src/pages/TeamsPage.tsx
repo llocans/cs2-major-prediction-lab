@@ -138,7 +138,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
           </button>
         )}
         <p className="mt-3.5 text-xs text-ink-3">
-          Squares: the last 5 matches at events we follow. Green: the best map; red: the worst. The
+          Squares: the last 5 matches at events we follow. Best and worst map are by rating. The
           line at the bottom is the team's latest event; a red dot means it is playing now. Ratings:
           model v{params.version}, updated {shortDate(officialRatings.asOf)}
           {movesSince && `; moves count from ${movesSince}, where its saved ratings start`}.
@@ -230,11 +230,11 @@ function Card({ row, query }: { row: TeamRow; query: URLSearchParams }) {
               className="rounded-md bg-paper-3 px-1.5 py-px font-semibold text-ink"
               title="Best map"
             >
-              <span className="max-md:sr-only">Best: </span>
+              <span>Best </span>
               {maps.best.name}
             </span>
             <span className="rounded-md border border-rule-2 px-1.5 text-ink-3" title="Worst map">
-              <span className="max-md:sr-only">Worst: </span>
+              <span>Worst </span>
               {maps.worst.name}
             </span>
           </span>

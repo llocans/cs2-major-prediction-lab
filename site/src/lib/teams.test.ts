@@ -6,6 +6,7 @@ import {
   matchLabel,
   moveBaseline,
   rankByRating,
+  ratingScale,
   ratingSeries,
   teamResults,
   teamRoad,
@@ -141,5 +142,16 @@ describe('maps', () => {
     ])
     expect(bestAndWorst(maps)).toMatchObject({ best: { map: 'mirage' }, worst: { map: 'nuke' } })
     expect(bestAndWorst(mapStrengths(pool, undefined, undefined))).toBeUndefined()
+  })
+})
+
+describe('ratingScale', () => {
+  it('is one scale for every team, rounded out to hundreds', () => {
+    const history = [
+      { asOf: '2026-11-29T00:00:00Z', added: [], ratings: { a: 1342, b: 1718 } },
+      { asOf: '2026-11-30T00:00:00Z', added: [], ratings: { a: 1288, b: 1730 } },
+    ]
+    expect(ratingScale(history)).toEqual({ floor: 1200, ceiling: 1800 })
+    expect(ratingScale([])).toEqual({ floor: 0, ceiling: 100 })
   })
 })

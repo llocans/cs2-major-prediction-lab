@@ -46,6 +46,9 @@ const HEADER = 30
 const ROW = 40
 /** A team row on a phone: the whole row is the what-if button. */
 const PHONE_ROW = 44
+/** The final's card is a little larger than the others, with a neutral edge and a "Final" tag. */
+const FINAL_ROW = ROW + 6
+const FINAL_UNIT = HEADER + 2 * (FINAL_ROW + 1) + 4
 const UNIT = HEADER + 2 * (ROW + 1) + 2
 const ROW_GAP = 20
 /** Always kept under the final, so the third-place match never moves when the note shows. */
@@ -60,6 +63,8 @@ function roundName(round: number, rounds: number): string {
   if (round === rounds - 2) return 'Quarterfinals'
   return `Round ${round}`
 }
+
+const isFinal = (match: BracketMatch, rounds: number) => match.round === rounds && !match.thirdPlace
 
 function matchName(match: BracketMatch, rounds: number): string {
   if (match.thirdPlace) return 'Third place'
@@ -89,6 +94,8 @@ function Columns(props: Props) {
   const finalTop = top(rounds, 0)
   const third = matches.find((m) => m.thirdPlace)
   const thirdTop = finalTop + UNIT + NOTE + THIRD_GAP
+  // The larger final card stays centred on the line that leads into it.
+  const finalRise = (FINAL_UNIT - UNIT) / 2
   const width = rounds * COLUMN + (rounds - 1) * GAP
   const height = Math.max(top(1, firstRound - 1) + UNIT, third ? thirdTop + UNIT : 0) + 4
 
@@ -113,7 +120,7 @@ function Columns(props: Props) {
       className="absolute"
       style={{ left: left(m.round), top: y, width: COLUMN }}
     >
-      <MatchCard {...props} match={m} />
+      <MatchCard {...props} match={m} {...(isFinal(m, rounds) ? { row: FINAL_ROW } : {})} />
     </div>
   )
 
@@ -132,11 +139,13 @@ function Columns(props: Props) {
             />
           ))}
         </svg>
-        {matches.filter((m) => !m.thirdPlace).map((m) => place(m, top(m.round, m.index)))}
+        {matches
+          .filter((m) => !m.thirdPlace)
+          .map((m) => place(m, top(m.round, m.index) - (m.round === rounds ? finalRise : 0)))}
         {finalNote && (
           <p
             className="absolute text-[11px] leading-tight text-ink-3"
-            style={{ left: left(rounds), top: finalTop + UNIT + 4, width: COLUMN }}
+            style={{ left: left(rounds), top: finalTop + UNIT + finalRise + 4, width: COLUMN }}
           >
             {finalNote}
           </p>
@@ -242,12 +251,19 @@ function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
     <div
       role="group"
       aria-label={matchName(match, rounds)}
-      className="overflow-hidden rounded-md border border-rule bg-paper-2"
+      className={`overflow-hidden rounded-md bg-paper-2 ${isFinal(match, rounds) ? 'border-2 border-ink-3' : 'border border-rule'}`}
     >
       <p className="flex items-center gap-2 px-3 font-display" style={{ height: HEADER }}>
-        <span className="truncate text-[13px] font-semibold uppercase tracking-wider text-ink-3">
-          {matchName(match, rounds)} · {match.format}
-        </span>
+        {isFinal(match, rounds) ? (
+          <span className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-ink-3">
+            <span className="rounded-sm bg-ink px-1.5 font-bold text-paper">Final</span>
+            {match.format}
+          </span>
+        ) : (
+          <span className="truncate text-[13px] font-semibold uppercase tracking-wider text-ink-3">
+            {matchName(match, rounds)} · {match.format}
+          </span>
+        )}
         {time && <span className="num ml-auto shrink-0 font-sans text-xs text-ink-3">{time}</span>}
       </p>
       {sides.map(({ team, p, score }, index) => {
