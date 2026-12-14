@@ -51,7 +51,6 @@ VRS #38, 1391 points (2026-11-02) · Stage 1, seed 12 · Last updated 2026-11-21
 
 ## Context
 - Recent Majors: Austin 2025: Stage 1 2-3 (a previous roster, per [IG]) [FX]
-- VRS region Americas; Singapore is 11 to 13 hours ahead of the Americas
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines

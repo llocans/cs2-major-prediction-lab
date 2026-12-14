@@ -57,7 +57,6 @@ VRS #18, 1548 points (2026-11-02) · Stage 1, seed 3 · Last updated 2026-11-21
 
 ## Context
 - Recent Majors: Austin 2025: Stage 1 3-0, Stage 2 2-3; Cologne 2026: Stage 1 1-3 [FX]
-- VRS region Europe; Singapore (UTC+8) is about 7 hours ahead of CET
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines

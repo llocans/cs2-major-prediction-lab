@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-14 13:12 UTC · checkup fixes · removed 3 expired modifiers (9z, astralis, legacy) and the stale "VRS region" time-zone line from 32 team files
 - 2026-12-14 08:05 UTC · replay-ratings · rating set 0.4: 47 replayed history points before its first saved one (prior + 54 Stage 1-2 results, from 2026-11-21); saved points unchanged
 - 2026-12-13 18:47 UTC · weekly cleanup · marked 1 stale lineup claim (m80), refreshed data/checkup.md
 - 2026-12-13 16:02 UTC · poll-liquipedia · market odds for 1 match (OddsPapi closing line)

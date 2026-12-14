@@ -57,7 +57,6 @@ VRS #19, 1546 points (2026-11-02) · Stage 2, seed 8 · Last updated 2026-11-28
 
 ## Context
 - Recent Majors: Austin 2025 stage 2 2-3; Cologne 2026 stage 1 3-1; Cologne 2026 stage 2 1-3 [FX]
-- VRS region Americas; Singapore is 11 to 13 hours ahead of the Americas
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines

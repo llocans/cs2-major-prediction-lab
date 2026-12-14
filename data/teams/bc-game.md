@@ -53,7 +53,6 @@ VRS #45, 1337 points (2026-11-02) · Stage 1, seed 13 · Last updated 2026-11-21
 
 ## Context
 - Recent Majors: none found in Austin 2025 or Cologne 2026 [FX]
-- VRS region Asia; time difference depends on the team's base (not verified)
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines

@@ -65,7 +65,6 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 
 ## Context
 - Recent Majors: Austin 2025 Stage 1 3-2; Austin 2025 Stage 2 3-0; Austin 2025 Stage 3 2-3; Cologne 2026 Stage 2 3-2; Cologne 2026 Stage 3 1-3 [FX]
-- VRS region Americas; Singapore is 11 to 13 hours ahead of the Americas
 - Bo1 vs Bo3 split: not needed for Stage 3 (all Bo3)
 
 ## Strengths / weaknesses / storylines
@@ -73,7 +72,7 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 - Series form: 14-12 in 90 days, 20-17 vs VRS top 30 [VRS]
 
 ## Modifiers
-- `legacy-ksloks-2026-11`: −10 until 2026-12-13 (stand-in with 10 maps; map stats mostly with n1ssim) [HLTV-E] [PLEY]
+- none active; `legacy-ksloks-2026-11` (−10, stand-in with 10 maps; map stats mostly with n1ssim) expired 2026-12-13, removed 2026-12-14 [HLTV-E] [PLEY]
 
 ## Sources
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/12468/legacy?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
