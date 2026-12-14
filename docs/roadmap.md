@@ -10,8 +10,9 @@ Start here when the user asks what to do next. The A2 multi-event site is built 
 `feat/a2-site`; plan in `docs/visual-upgrade-plan.md`, how it was decided and built in
 `docs/roadmap-archive.md`, Done 2026-12-14). Main still has the old look. Left, in this order:
 
-1. **The user's click-through.** Rounds 1-3 are built and the README is rewritten (2026-12-14;
-   plan, "Decided" to "Review round 3, step 1c"; archive, Done 2026-12-14). Next: click through
+1. **The user's click-through.** Rounds 1-4 are built and the README is rewritten (2026-12-14;
+   plan, "Decided" to "Review round 4"; archive, Done 2026-12-14). Open: whether the hero says
+   "AI" instead of "Model" (`MODEL_WORD` in `HomeHero.tsx`; "AI" would be untrue). Next: click through
    again; any change is a PR into `feat/a2-site` (retake the screenshots if it shows in them).
 2. **The switch:** main gets `feat/a2-site` when the user decides; every step is in the plan,
    "Switch checklist".
