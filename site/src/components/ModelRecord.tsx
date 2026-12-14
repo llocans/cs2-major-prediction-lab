@@ -33,13 +33,19 @@ export function ModelRecord(props: {
 }) {
   const { eventId, rows, backtest = false } = props
   const openText = backtest ? 'not run yet' : 'to play'
+  const count = (row: PredictionRow) =>
+    row.scored > 0 ? `${row.favouriteWon} of ${row.scored}` : backtest ? 'TBA' : '–'
   const scored = rows.reduce((sum, r) => sum + r.scored, 0)
   const won = rows.reduce((sum, r) => sum + r.favouriteWon, 0)
   // Every square the same size on every row: 10 px, smaller only when the largest stage would not
   // fit its row (a phone).
   const most = Math.max(1, ...rows.map((r) => r.rounds.reduce((n, round) => n + round.length, 0)))
   const roundGaps = Math.max(0, ...rows.map((r) => r.rounds.length - 1))
-  const square = `min(10px, calc((100% - ${(most - 1) * 2 + roundGaps * 4}px) / ${most}))`
+  // Measured against the row's squares cell (a CSS container), so every row's squares are the same
+  // size while each row's count sits right after its own last square. On wider screens the count
+  // shares the cell (`--count-room`); on a phone it sits above the squares.
+  const square = `min(10px, calc((100cqw - var(--count-room) - ${(most - 1) * 2 + roundGaps * 4}px) / ${most}))`
+  const track = most * 10 + (most - 1) * 2 + roundGaps * 4
   return (
     <section>
       <SectionHeader title="Model's predictions" />
@@ -59,34 +65,41 @@ export function ModelRecord(props: {
           {rows.map((row) => (
             <div
               key={row.stage.id}
-              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-[5px] md:grid-cols-[64px_minmax(0,1fr)_64px]"
+              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-[5px] md:grid-cols-[64px_minmax(0,calc(var(--track)+72px))] md:gap-x-4"
+              style={{ '--track': `${track}px` } as CSSProperties}
             >
               <span className="text-[13px] text-ink-3">{row.stage.name}</span>
-              <span
-                className="col-span-2 row-start-2 flex gap-0.5 md:col-span-1 md:row-start-auto"
-                role="img"
-                aria-label={
-                  row.scored > 0
-                    ? `${row.stage.name}: the favourite won ${row.favouriteWon} of ${row.scored}`
-                    : `${row.stage.name}: no scored matches yet`
-                }
-              >
-                {row.rounds.flatMap((round, i) =>
-                  round.map((kind, j) => (
-                    <Mark
-                      // biome-ignore lint/suspicious/noArrayIndexKey: squares are fixed and in order.
-                      key={`${i}-${j}`}
-                      kind={kind}
-                      // A wider gap between rounds.
-                      className={`shrink-0 ${i > 0 && j === 0 ? 'ml-1' : ''}`}
-                      style={{ width: square, aspectRatio: '1' }}
-                    />
-                  )),
-                )}
-              </span>
-              <span className="num col-start-2 row-start-1 text-right text-[13px] md:col-start-3">
-                {row.scored > 0 ? `${row.favouriteWon} of ${row.scored}` : backtest ? 'TBA' : '–'}
-              </span>
+              <span className="num text-right text-[13px] md:hidden">{count(row)}</span>
+              <div className="@container col-span-2 flex items-center gap-3 [--count-room:0px] md:col-span-1 md:[--count-room:72px]">
+                <span
+                  className="flex gap-0.5"
+                  role="img"
+                  aria-label={
+                    row.scored > 0
+                      ? `${row.stage.name}: the favourite won ${row.favouriteWon} of ${row.scored}`
+                      : `${row.stage.name}: no scored matches yet`
+                  }
+                >
+                  {row.rounds.flatMap((round, i) =>
+                    round.map((kind, j) => (
+                      <Mark
+                        // biome-ignore lint/suspicious/noArrayIndexKey: squares are fixed and in order.
+                        key={`${i}-${j}`}
+                        kind={kind}
+                        // A wider gap between rounds.
+                        className={`shrink-0 ${i > 0 && j === 0 ? 'ml-1' : ''}`}
+                        style={{ width: square, aspectRatio: '1' }}
+                      />
+                    )),
+                  )}
+                </span>
+                <span
+                  className="num hidden whitespace-nowrap text-[13px] md:inline"
+                  aria-hidden="true"
+                >
+                  {count(row)}
+                </span>
+              </div>
             </div>
           ))}
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-4">

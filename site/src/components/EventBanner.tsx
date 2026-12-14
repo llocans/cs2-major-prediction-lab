@@ -94,12 +94,10 @@ export function EventBanner(props: {
   const badge = BADGE[event.status]
   const line = event.status === 'live' ? 'var(--color-banner-live)' : 'var(--color-banner-finished)'
   const image = event.look.banner ? `art/${event.look.banner}` : undefined
+  // The name already says the series and the edition: the line adds only where and when.
   const facts = [
-    event.organizer,
-    event.tier.publisher ?? event.tier.liquipedia,
-    event.location.city,
+    `${event.location.city}, ${event.location.country}`,
     dateRange(event.start, event.end),
-    `${event.teamCount} teams`,
   ].join(' · ')
   // The event name is the page title on the overview; elsewhere the page has its own.
   const Title = view.tab === 'overview' ? 'h1' : 'p'

@@ -5,21 +5,21 @@ import { visitorToday } from './EventCards.tsx'
 import { headline, homeEvents, liveStage, OperatorBackdrop } from './HomeParts.tsx'
 
 /**
- * The hero line and the one line under it (review round 3, line C): what the site is, the model's
- * odds against the bookmakers' on every match, value picks saved before each round, scored after.
- * Never "AI": the model is team ratings plus a Monte Carlo simulation.
+ * The first word of the hero title, in the model's orange (review round 4). "Model", not "AI": the
+ * model is team ratings plus a Monte Carlo simulation (design.md, "Brand").
  */
-const COPY = {
-  title: 'Find the gap.',
-  line: "Our model's odds against the bookmakers' on every match of the big CS2 events. Value picks saved before each round, scored after.",
-}
+const MODEL_WORD = 'Model'
 
-/** The site as the home page's lead: what it does in a line, what is on, the numbers. */
+/** What the site is, in two lines under the title (user, review round 4). */
+const LINES = ["Our model's odds against the bookmakers.", 'Value picks saved before each round.']
+
+/** The site as the home page's lead: what it does, what is on, the numbers. */
 export function HomeTop() {
   const { live, upcoming } = homeEvents()
   const numbers = headline()
   const on = live[0] ?? upcoming[0]
   const stage = live[0] && liveStage(live[0])
+  const confident = numbers.confident
   return (
     <section
       aria-label="CS2 Prediction Lab"
@@ -28,11 +28,13 @@ export function HomeTop() {
       <OperatorBackdrop />
       <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-x-14 gap-y-8 px-4 pt-8 pb-8 sm:px-8 lg:pt-12 lg:pb-11">
         <div className="min-w-0 flex-[1_1_560px]">
-          <h1 className="max-w-[880px] text-balance font-display text-[44px] font-extrabold uppercase leading-[0.9] lg:text-[72px]">
-            {COPY.title}
+          <h1 className="font-display text-[44px] font-extrabold uppercase leading-[0.9] lg:text-[72px]">
+            <span className="text-banner-accent">{MODEL_WORD}</span>{' '}
+            <span className="text-[0.6em]">vs</span> Market
           </h1>
           <p className="mt-4 max-w-[640px] text-base text-banner-ink-2 lg:text-[17px]">
-            {COPY.line}
+            <span className="block">{LINES[0]}</span>
+            <span className="block">{LINES[1]}</span>
           </p>
           {on && (
             <a
@@ -45,7 +47,7 @@ export function HomeTop() {
                   aria-hidden="true"
                 />
               )}
-              <span>
+              <span className="text-balance">
                 {on.status === 'live'
                   ? `Live: ${on.name}`
                   : `Next: ${on.name}, ${countdown(on.start, visitorToday())}`}
@@ -54,24 +56,35 @@ export function HomeTop() {
             </a>
           )}
         </div>
-        <dl className="grid grid-cols-3 gap-x-8 gap-y-1 lg:gap-x-12">
-          {[
-            { label: 'Events followed', value: String(numbers.events) },
-            { label: 'Matches predicted', value: String(numbers.scored) },
-            {
-              label: 'Favourite won',
-              value: numbers.scored > 0 ? pct(numbers.won / numbers.scored) : 'TBA',
-            },
-          ].map((item) => (
-            <div key={item.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 text-xs text-banner-ink-3 lg:text-[13px]">{item.label}</dt>
-              <dd className="num font-display text-4xl font-bold leading-none lg:text-[56px]">
-                {item.value}
-              </dd>
-            </div>
-          ))}
+        <dl className="grid grid-cols-2 gap-x-10 gap-y-1 lg:gap-x-14">
+          <Stat value={String(numbers.scored)} label="matches predicted" />
+          {/* Confident calls: favourites we gave 70% or more, and how many won (Track record's
+              calibration), with what we said beside it so the share is not read as a hit rate. */}
+          <Stat
+            value={confident.matches > 0 ? pct(confident.won / confident.matches) : 'TBA'}
+            label="of our 70%+ favourites won"
+            sub={
+              confident.matches > 0
+                ? `${confident.won} of ${confident.matches} · we said ${pct(confident.pSum / confident.matches)} on average`
+                : undefined
+            }
+          />
         </dl>
       </div>
     </section>
+  )
+}
+
+function Stat(props: { value: string; label: string; sub?: string }) {
+  return (
+    <div className="flex max-w-[230px] flex-col-reverse justify-end">
+      <dt className="mt-1.5 text-balance text-xs leading-snug text-banner-ink-3 lg:text-[13px]">
+        <span className="block text-banner-ink-2">{props.label}</span>
+        {props.sub && <span className="block">{props.sub}</span>}
+      </dt>
+      <dd className="num whitespace-nowrap font-display text-4xl font-bold leading-none lg:text-[56px]">
+        {props.value}
+      </dd>
+    </div>
   )
 }

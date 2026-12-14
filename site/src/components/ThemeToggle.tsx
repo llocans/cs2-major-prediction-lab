@@ -55,7 +55,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink-2 hover:text-ink"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-ink-2 hover:text-ink"
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >

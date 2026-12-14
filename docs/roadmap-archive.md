@@ -5,6 +5,12 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: A2 review round 4 (`docs/visual-upgrade-plan.md`, "Review round 4"), picked by the
+  user from options in the dev server: the hero "MODEL vs MARKET" over two lines, "70% of our 70%+
+  favourites won" next to the matches predicted, art thumbnails and the winner's logo on finished
+  cards, the gold champion card (compact) and podium metals. Built straight away: a draggable
+  season row with edge arrows, an off-air Live card, three-line event cards, a two-line footer,
+  shorter banner facts. "Our record" left the home page; no trophy images (no usable licence).
 - 2026-12-14: A2 pre-switch on `feat/a2-site`: README and its screenshots rewritten for the
   multi-event site; the live stage box's "Live" (now the filled live badge) and "Next" labels keep
   4.5:1; the UI audit reads `color-mix` colours, which it had skipped, and also measures the

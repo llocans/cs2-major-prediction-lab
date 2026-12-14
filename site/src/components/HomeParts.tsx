@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { eventConfig, eventSummaries, highlights, lightEvent, teamName } from '../lib/data.ts'
-import { countdown, dateRange, dayMonth, plainBanner } from '../lib/event-list.ts'
+import { countdown, dateRange, dayMonth, daysUntil, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { pct } from '../lib/format.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
 import { SITE_ART } from '../lib/site-art.ts'
-import { teams, visitorToday } from './EventCards.tsx'
+import { DragRow } from './DragRow.tsx'
+import { visitorToday } from './EventCards.tsx'
 import { EventName } from './EventName.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
@@ -32,15 +33,26 @@ export function homeEvents() {
 }
 
 /**
- * The headline numbers on the home hero, all from saved data: events we follow, matches the model
- * predicted before they were played, and how often its favourite won (backtests left out, as on
- * Track record).
+ * The headline numbers on the home hero, all from saved data and added up over every event
+ * (backtests left out, as on Track record): matches the model predicted before they were played,
+ * and its confident calls (favourites at `CONFIDENT` or more) and how many of them won.
  */
 export function headline() {
-  const followed = eventSummaries.filter((e) => !e.backtest)
-  const scored = followed.reduce((sum, e) => sum + (highlights.get(e.id)?.scored ?? 0), 0)
-  const won = followed.reduce((sum, e) => sum + (highlights.get(e.id)?.favouriteWon ?? 0), 0)
-  return { events: followed.length, scored, won }
+  const lights = eventSummaries
+    .filter((e) => !e.backtest)
+    .flatMap((e) => {
+      const h = highlights.get(e.id)
+      return h && h.scored > 0 ? [h] : []
+    })
+  const sum = (f: (h: (typeof lights)[number]) => number) => lights.reduce((n, h) => n + f(h), 0)
+  return {
+    scored: sum((h) => h.scored),
+    confident: {
+      matches: sum((h) => h.confident.matches),
+      won: sum((h) => h.confident.won),
+      pSum: sum((h) => h.confident.pSum),
+    },
+  }
 }
 
 /** The operator image under the dark layer and scan lines: the home page's own art (design.md). */
@@ -114,25 +126,56 @@ export function Empty({ children }: { children: ReactNode }) {
   )
 }
 
-/** "Nothing live right now. Next: … starts 14 Jan (in 31 days)." */
+/**
+ * The Live column between events: an off-air card on the next event's art, the two sentences on
+ * their own lines and the days to go as the big number.
+ */
 export function NothingLive({ next }: { next?: EventSummary }) {
+  const days = next ? daysUntil(next.start, visitorToday()) : undefined
   return (
-    <Empty>
-      Nothing live right now.
+    <div className="relative flex min-h-56 flex-1 flex-col overflow-hidden rounded-md bg-banner p-4 text-banner-ink">
       {next && (
         <>
-          {' '}
-          Next:{' '}
-          <a
-            href={eventHref(next.id, { tab: 'overview' })}
-            className="font-medium text-ink underline underline-offset-2"
-          >
-            {next.name}
-          </a>{' '}
-          starts {dayMonth(next.start)} ({countdown(next.start, visitorToday())}).
+          <EventArt event={next} />
+          {/* Darker at the top and the bottom, where the text sits. */}
+          <div className="absolute inset-0 bg-linear-to-b from-banner/90 via-banner/45 to-banner/90" />
         </>
       )}
-    </Empty>
+      <span className="relative flex items-center gap-2 self-start rounded-sm border border-banner-rule px-[7px] py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em] text-banner-ink-2">
+        <span className="size-[7px] rounded-full border border-banner-ink-3" aria-hidden="true" />
+        Off air
+      </span>
+      <p className="relative mt-3 font-display text-2xl font-bold uppercase leading-tight">
+        Nothing live right now.
+      </p>
+      {next ? (
+        <>
+          <p className="relative mt-1 text-sm text-banner-ink-2">
+            Next event starts {dayMonth(next.start)}.
+          </p>
+          <a
+            href={eventHref(next.id, { tab: 'overview' })}
+            className="group relative mt-auto flex items-end gap-3 pt-6"
+          >
+            {days !== undefined && days > 0 && (
+              <span className="flex items-baseline gap-1.5">
+                <span className="num font-display text-[56px] font-bold leading-[0.85]">
+                  {days}
+                </span>
+                <span className="font-display text-sm font-bold uppercase tracking-[0.08em] text-banner-ink-2">
+                  {days === 1 ? 'day' : 'days'}
+                </span>
+              </span>
+            )}
+            <span className="mb-0.5 min-w-0 text-sm font-semibold group-hover:underline">
+              {next.name} →
+            </span>
+          </a>
+        </>
+      ) : (
+        <p className="relative mt-1 text-sm text-banner-ink-2">No events announced yet.</p>
+      )}
+    </div>
   )
 }
 
@@ -181,7 +224,7 @@ export function LiveCard({ event }: { event: EventSummary }) {
   )
 }
 
-/** An upcoming event as a compact row: art thumbnail, name, place and dates, countdown. */
+/** An upcoming event as a compact row: art thumbnail, then name, dates and place on three lines. */
 export function UpcomingRow({ event }: { event: EventSummary }) {
   return (
     <a
@@ -189,71 +232,69 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
       className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
     >
       <span
-        className="relative block h-12 overflow-hidden rounded-sm bg-banner"
+        className="relative block h-14 overflow-hidden rounded-sm bg-banner"
         style={{ borderTop: `2px solid ${event.look.colour}` }}
       >
         <EventArt event={event} />
       </span>
-      <span className="min-w-0">
-        <span className="block font-medium leading-snug">{event.name}</span>
-        <span className="num block text-[13px] text-ink-3">
-          {event.location.city} · {dateRange(event.start, event.end)} · {teams(event)}
-        </span>
-      </span>
-      <span className="num whitespace-nowrap text-right text-[13px] text-ink-2">
+      <ThreeLines event={event} />
+      <span className="num self-start whitespace-nowrap pt-0.5 text-right text-[13px] text-ink-2">
         {countdown(event.start, visitorToday())}
       </span>
     </a>
   )
 }
 
-/** How often the model's favourite won at one event, in all and per stage. */
-export function OurRecord({ event }: { event: EventSummary }) {
-  const record = highlights.get(event.id)
-  if (!record || record.scored === 0) return null
-  const link = (
-    <a href="#/track-record" className="text-sm text-ink-3 hover:text-ink">
-      Track record →
-    </a>
-  )
+/** An event's name, dates and place, one per line (home's Upcoming and Finished). */
+function ThreeLines({ event }: { event: EventSummary }) {
   return (
-    <section>
-      <SectionTitle aside={link}>Our record</SectionTitle>
-      <a
-        href={eventHref(event.id, { tab: 'accuracy' })}
-        className="flex items-baseline gap-3 border-b border-rule pt-1 pb-3.5 hover:bg-paper-2"
-      >
-        <span className="num font-display text-5xl font-bold leading-none">
-          {pct(record.favouriteWon / record.scored)}
-        </span>
-        <span className="text-sm text-ink-3">
-          of the model's favourites won: {record.favouriteWon} of {record.scored} matches at{' '}
-          {event.name}
-        </span>
-      </a>
-      <div className="grid grid-cols-2 gap-2.5 pt-3.5 sm:grid-cols-4">
-        {record.stages.map((stage) => (
-          <div key={stage.stageId}>
-            <p className="num font-display text-2xl font-semibold">
-              {pct(stage.favouriteWon / stage.scored)}
-            </p>
-            <p className="text-xs text-ink-3">{stage.name}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <span className="min-w-0">
+      <span className="block font-medium leading-snug">{event.name}</span>
+      <span className="num block text-[13px] text-ink-2">{dateRange(event.start, event.end)}</span>
+      <span className="block text-[13px] text-ink-3">
+        {event.location.city}, {event.location.country}
+      </span>
+    </span>
   )
 }
 
-/** The newest event with scored predictions: the one "Our record" shows. */
-export const recordEvent = () =>
-  homeEvents()
-    .finished.concat(homeEvents().live)
-    .find((e) => !e.backtest && (highlights.get(e.id)?.scored ?? 0) > 0)
+/**
+ * A finished event on home: its art as a thumbnail (as on Upcoming), name, dates and place on three
+ * lines, and the winner's logo with the name under it.
+ */
+export function FinishedCard({ event }: { event: EventSummary }) {
+  const light = lightEvent(event.id)
+  const winner = event.champion && light ? teamName(light, event.champion) : undefined
+  return (
+    <a
+      href={eventHref(event.id, { tab: 'overview' })}
+      className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
+    >
+      <span
+        className="relative block h-14 overflow-hidden rounded-sm bg-banner"
+        style={{ borderTop: `2px solid ${event.look.colour}` }}
+      >
+        <EventArt event={event} />
+      </span>
+      <ThreeLines event={event} />
+      <span className="flex w-20 flex-col items-center justify-center gap-1.5 text-center">
+        {event.champion ? (
+          <>
+            <TeamLogo teamId={event.champion} size="lg" />
+            <span className="max-w-full truncate text-[13px] font-medium">{winner}</span>
+          </>
+        ) : (
+          <span className="text-[13px] text-ink-3">TBA</span>
+        )}
+      </span>
+    </a>
+  )
+}
 
 /**
  * Every event in date order on one line (finished, live, upcoming), with a "Today" mark where the
- * past ends: the season at a glance. Scrolls sideways when it does not fit.
+ * past ends: the season at a glance. Dragged sideways, or stepped with the edge arrows, when it
+ * does not fit (`DragRow`).
  */
 export function SeasonRail() {
   const { live, upcoming, finished } = homeEvents()
@@ -296,8 +337,8 @@ export function SeasonRail() {
   return (
     <section>
       <SectionTitle aside={<AllEventsLink />}>The season</SectionTitle>
-      <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:px-8" data-scrolls>
-        <div className="flex items-stretch gap-3">
+      <DragRow>
+        <div className="flex w-max items-stretch gap-3">
           {past.map(tile)}
           {live.map(tile)}
           <div className="flex w-10 shrink-0 flex-col items-center gap-2 pt-1" aria-hidden="true">
@@ -313,7 +354,7 @@ export function SeasonRail() {
             </div>
           )}
         </div>
-      </div>
+      </DragRow>
     </section>
   )
 }

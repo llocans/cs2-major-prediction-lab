@@ -90,7 +90,7 @@ export function AllEventsPage({ query }: { query: URLSearchParams }) {
           {group.label === 'Finished' && (
             <div className="border-t border-rule">
               {group.events.map((event) => (
-                <FinishedRow key={event.id} event={event} wide />
+                <FinishedRow key={event.id} event={event} />
               ))}
             </div>
           )}

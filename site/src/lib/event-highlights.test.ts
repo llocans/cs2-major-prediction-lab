@@ -28,6 +28,12 @@ describe('eventHighlights (PGL Singapore 2026)', () => {
     expect(highlights.scored).toBe(highlights.stages.reduce((n, s) => n + s.scored, 0))
   })
 
+  it('counts the confident calls like the Track record calibration', () => {
+    // Track record: 70-80% won 14 of 22, 80% and up 5 of 5.
+    expect(highlights.confident).toMatchObject({ matches: 27, won: 19 })
+    expect(highlights.confident.pSum / highlights.confident.matches).toBeCloseTo(0.762, 3)
+  })
+
   it('has no matches left to play once the final is logged', () => {
     expect(highlights.latest?.stageId).toBe('playoffs')
     expect(highlights.latest?.nextMatches).toEqual([])

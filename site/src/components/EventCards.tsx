@@ -70,15 +70,15 @@ export function favouriteWon(eventId: string): string | undefined {
   return `${h.favouriteWon} of ${h.scored} (${Math.round((100 * h.favouriteWon) / h.scored)}%)`
 }
 
-/** A finished event as a row: its colour, name and facts, the winner and our record there. */
-export function FinishedRow({ event, wide = false }: { event: EventSummary; wide?: boolean }) {
+/** A finished event as a row (All events): its colour, name and facts, the winner and our record. */
+export function FinishedRow({ event }: { event: EventSummary }) {
   const light = lightEvent(event.id)
   const winner = event.champion && light ? teamName(light, event.champion) : undefined
   const record = favouriteWon(event.id)
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className={`grid grid-cols-[3px_1fr_auto] items-center gap-x-3.5 gap-y-1 border-b border-rule py-3.5 hover:bg-paper-2 ${wide ? 'sm:grid-cols-[3px_1fr_10rem_13rem_auto]' : ''}`}
+      className="grid grid-cols-[3px_1fr_auto] items-center gap-x-3.5 gap-y-1 border-b border-rule py-3.5 hover:bg-paper-2 sm:grid-cols-[3px_1fr_10rem_13rem_auto]"
     >
       <span
         className="h-[30px] w-[3px] self-start sm:self-center"
@@ -90,33 +90,19 @@ export function FinishedRow({ event, wide = false }: { event: EventSummary; wide
           {event.location.city} · {dateRange(event.start, event.end)} · {teams(event)}
         </span>
       </span>
-      {wide ? (
-        <>
-          <span className="col-start-2 row-start-2 sm:col-start-auto sm:row-start-auto">
-            <span className="block text-xs uppercase tracking-wider text-ink-4">Winner</span>
-            <span className="font-medium">{winner ?? 'TBA'}</span>
-          </span>
-          <span className="col-start-3 row-start-2 sm:col-start-auto sm:row-start-auto">
-            <span className="block text-xs uppercase tracking-wider text-ink-4">
-              Model's favourite won
-            </span>
-            <span className="num">{record ?? 'TBA'}</span>
-          </span>
-          <span className="col-start-3 row-start-1 text-sm text-ink-3 sm:col-start-auto sm:row-start-auto">
-            Open →
-          </span>
-        </>
-      ) : (
-        <span className="text-right text-[13px] text-ink-3">
-          {winner ? (
-            <>
-              Won by <span className="font-medium text-ink">{winner}</span>
-            </>
-          ) : (
-            'TBA'
-          )}
+      <span className="col-start-2 row-start-2 sm:col-start-auto sm:row-start-auto">
+        <span className="block text-xs uppercase tracking-wider text-ink-4">Winner</span>
+        <span className="font-medium">{winner ?? 'TBA'}</span>
+      </span>
+      <span className="col-start-3 row-start-2 sm:col-start-auto sm:row-start-auto">
+        <span className="block text-xs uppercase tracking-wider text-ink-4">
+          Model's favourite won
         </span>
-      )}
+        <span className="num">{record ?? 'TBA'}</span>
+      </span>
+      <span className="col-start-3 row-start-1 text-sm text-ink-3 sm:col-start-auto sm:row-start-auto">
+        Open →
+      </span>
     </a>
   )
 }

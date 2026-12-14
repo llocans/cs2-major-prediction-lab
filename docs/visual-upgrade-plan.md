@@ -86,17 +86,19 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   are model output, not advice") plus a new column of links: All events, Teams, Track record,
   Methodology.
 - **Not found** (`NotFound`). "Page not found" with links to Home, All events and Teams.
-- **Home** (`ArenaImgOperator`, phone `PhHome`; redrawn in review rounds 2 and 3). The operator
-  image hero with "Find the gap.", a button to what is on now or next and three site numbers;
-  the season's events as a row with "today" marked; three columns, Live (the title favourite and
-  next matches), Upcoming and Finished; then "Our record".
+- **Home** (`ArenaImgOperator`, phone `PhHome`; redrawn in review rounds 2 to 4). The operator
+  image hero with "MODEL vs MARKET" over two lines, a button to what is on now or next and two site
+  numbers (matches predicted, how often our 70%+ favourites won); the season's events as a
+  draggable row with "today" marked; three columns, Live (the title favourite, or an off-air card
+  counting down to the next event), Upcoming and Finished (art, name, dates, place; the winner's
+  logo).
 - **All events** (`AllEvents`, new, `#/events`). Reached from "All events →" on the home page,
   in the switcher and in the footer. Filter buttons (All, Live, Upcoming, Finished, with counts);
   the live event as a wide card with its favourite to win; upcoming events as the home page's
   cards; finished events as rows (winner, favourite won N of M, "Open →"). Backtests not run show
   TBA.
-- **Event banner and tabs (every event page).** Event image, status badge, name, organiser,
-  place, dates, team count; tabs Overview, one per stage (from the config), Playoffs, Pick'Em,
+- **Event banner and tabs (every event page).** Event image, status badge, name, place and dates
+  (an upcoming event also organiser, team count and prize pool); tabs Overview, one per stage (from the config), Playoffs, Pick'Em,
   Market odds, Accuracy. Phone: tabs scroll sideways, the active one in view.
 - **Event overview, live** (`EvOverview`). Stage boxes with the logos of the teams that advanced
   (live stage red, finished green); next matches with kickoff times in the visitor's time zone
@@ -610,3 +612,53 @@ background colour. All four pass `npm run ui-audit`.
 Picked: c (user, 2026-12-14, "C without a doubt"). Built in with the switcher removed; option b's
 blurred lights stay as the header's own photo on pages without a top image. The rules are in
 `docs/core/design.md`, "Brand".
+
+## Review round 4 (2026-12-14): picked and built
+
+The user's notes after clicking through rounds 1-3, then their picks from the options (dev-server
+switcher, removed again). Built:
+
+- Home hero: the title "MODEL vs MARKET", the first word in the model's orange, "vs" smaller,
+  "MARKET" in ink (the user asked for "AI vs MARKET"; "AI" would be untrue, the model is ratings
+  plus a simulation, so the word is one constant, `MODEL_WORD` in `HomeHero.tsx`, while the user
+  decides). Under it two lines: "Our model's odds against the bookmakers." and "Value picks saved
+  before each round." "Find the gap." and "Events followed" are gone.
+- Hero numbers: "107 matches predicted", and "70%" "of our 70%+ favourites won" with "19 of 27 ·
+  we said 76% on average" under it (Track record's calibration, worked out at build time in
+  `site/src/lib/event-highlights.ts`, `confident`). The old "Favourite won 60%" said nothing about
+  what it meant.
+- "Our record" is off the home page: the user called the three variants tried (every match as a
+  square, one big share on a bar, a scoreboard of three) bad. Track record keeps the full record.
+- Season row: no visible scrollbar; the tiles drag sideways with the mouse (a press that moves more
+  than 5 px is a drag and opens nothing) or a finger, and arrow buttons sit over the row's edges
+  while there is more that way (`components/DragRow.tsx`). Keyboard: the tiles are links that scroll
+  into view on focus; the arrows are buttons.
+- Live box between events: an "Off air" card on the next event's art (dark in both themes), with
+  "Nothing live right now." and "Next event starts 14 Jan." on their own lines and the days to go
+  as the big number, linked to the next event.
+- Upcoming and Finished on home: the event's art as a thumbnail, then the name, the dates and the
+  place (city, country) on three lines; no team count. A finished event shows its winner's logo
+  with the name under it instead of "Won by".
+- Trophy instead of the line on finished cards: no trophy image with a usable licence was found.
+  Liquipedia marks event images as fair use or used with permission, and a trophy is itself a
+  copyrighted design. Organiser logos stay out; the art thumbnail was picked over the colour line
+  and a cup drawn for the site.
+- Footer: two lines, "Model predictions, not betting advice. Team logos belong to their teams."
+  and "Data: Liquipedia (CC-BY-SA 3.0), Valve Regional Standings.", with links.
+- Header: the theme button has no border.
+- Event banner (live or finished): the facts line is only the place and the dates.
+- Finished overview: the champion as a compact card (as wide as its content) with a gold top edge,
+  a gold "Champion" label and a faint gold wash; the podium's first three steps in gold, silver and
+  bronze (number and top edge; they had the win colour's step for the champion only); 5th-8th are
+  logos and names in narrow columns without boxes; in "Model's predictions" each stage's count
+  sits right after its squares.
+
+Numbers checked against the pages before the options were built (PGL Singapore, the only event):
+value picks 31 won, 29 lost, +14.8 units at margin-free odds; error 0.232 vs the market's 0.235 on
+104 matches; favourites at 70% or more won 19 of 27, where we said 76% on average. Left out as
+spin: per match the market was closer on 54 of 104; where model and market picked different
+favourites the model was right 7 of 19; our title favourite before Stage 3 was MOUZ.
+
+Checked for losses from merging: merging `origin/main` brought in only `docs/automation.md`, and
+the site files differ from `feat/a2-site` only in this round's changes. The podium metals were not
+lost; they had never been built (only the Teams top three had them).

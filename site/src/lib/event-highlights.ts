@@ -15,6 +15,9 @@ import type {
 } from '../../../data/schemas/index.ts'
 import { stageTrackRecord } from '../../../engine/track-record.ts'
 
+/** A favourite the model gave at least this chance counts as a confident call (the home hero). */
+export const CONFIDENT = 0.7
+
 export interface StageRecordSummary {
   stageId: string
   name: string
@@ -29,6 +32,11 @@ export interface EventHighlights {
   stages: StageRecordSummary[]
   scored: number
   favouriteWon: number
+  /**
+   * Scored matches whose favourite had at least `CONFIDENT`, how many of those it won, and the
+   * favourites' chances added up (divided by `matches`: what we said on average).
+   */
+  confident: { matches: number; won: number; pSum: number }
   /** The latest saved snapshot: what the model said before the round still to come. */
   latest?: {
     stageId: string
@@ -66,11 +74,19 @@ export function eventHighlights(event: {
   odds?: BookmakerOdds['entries']
 }): EventHighlights {
   const { config, results, snapshots, benchmarks = [], odds = [] } = event
+  const confident = { matches: 0, won: 0, pSum: 0 }
   const stages = config.stages.flatMap((stage): StageRecordSummary[] => {
     if (!snapshots.some((s) => s.stageId === stage.id)) return []
     const record = stageTrackRecord(stage.id, snapshots, results.matches, benchmarks)
     const matches = record.rounds.flatMap((round) => round.matches)
     if (matches.length === 0) return []
+    for (const m of matches) {
+      const p = Math.max(m.pA, 1 - m.pA)
+      if (p < CONFIDENT) continue
+      confident.matches++
+      confident.pSum += p
+      if (m.hit) confident.won++
+    }
     return [
       {
         stageId: stage.id,
@@ -123,6 +139,7 @@ export function eventHighlights(event: {
     stages,
     scored: stages.reduce((sum, s) => sum + s.scored, 0),
     favouriteWon: stages.reduce((sum, s) => sum + s.favouriteWon, 0),
+    confident,
     latest,
   }
 }
