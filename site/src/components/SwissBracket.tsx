@@ -254,6 +254,7 @@ function MatchRow(props: {
   onSelect: (teamId: string) => void
 }) {
   const { match, pA, score, pick, selected, name, short, market, onPick, onSelect } = props
+  const phone = useMediaQuery(PHONE)
   const sides = [
     { team: match.teamA, p: pA },
     { team: match.teamB, p: pA === undefined ? undefined : 1 - pA },
