@@ -158,7 +158,7 @@ function Headline({ totals }: { totals: TrackTotals }) {
           market ? (
             <>
               <span className="text-accent">{market.model.toFixed(3)}</span>{' '}
-              <span className="text-lg text-ink-3 md:text-[28px]">
+              <span className="whitespace-nowrap text-lg text-ink-3 md:text-[28px]">
                 vs {market.market.toFixed(3)}
               </span>
             </>

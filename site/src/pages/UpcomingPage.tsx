@@ -270,13 +270,30 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
           className={`mt-[5px] size-1.5 shrink-0 rounded-full ${latest?.playingNow ? 'bg-live' : 'bg-rule-2'}`}
           aria-hidden="true"
         />
-        {latest
-          ? `${latest.mark} · ${latest.result}${latest.playingNow ? ' (still in)' : ''}`
-          : 'No events we follow yet'}
+        <span>
+          {latest
+            ? keepScores(
+                `${latest.mark} · ${latest.result}${latest.playingNow ? ' (still in)' : ''}`,
+              )
+            : 'No events we follow yet'}
+        </span>
       </p>
     </div>
   )
 }
+
+/** The line with each score (3-0) kept whole when a narrow card wraps it. */
+const keepScores = (text: string) =>
+  text.split(/(\d+-\d+)/).map((part, i) =>
+    i % 2 === 1 ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed line.
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
 
 const OUTCOME: Record<PlaceOutcome, string> = { best: 'bg-win', on: 'bg-ink-4', out: 'bg-loss' }
 

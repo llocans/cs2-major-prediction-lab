@@ -21,7 +21,7 @@ export function WhatIfBar(props: {
       >
         What-if
       </span>
-      <p className="min-w-0 flex-1 basis-72 text-sm text-ink-2 max-md:order-last max-md:basis-full">
+      <p className="min-w-0 flex-1 basis-72 text-sm text-ink-2 max-md:order-last max-md:line-clamp-2 max-md:basis-full">
         You picked{' '}
         {picks.map((pick, i) => (
           <span key={`${pick.winner}-${pick.loser}`}>
