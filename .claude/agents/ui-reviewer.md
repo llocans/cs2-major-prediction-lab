@@ -16,8 +16,10 @@ that shows it is clean.
 ## Inputs (from the prompt)
 
 The site URL (dev server), the pages or routes to check, what changed, and anything already decided
-with the user (do not re-report those). If the prompt names no pages, check only the pages whose
-components changed (`git diff origin/main...HEAD -- site engine`).
+with the user (do not re-report those). Routes are hash routes: site-wide pages (`#/`, `#/events`,
+`#/teams`, `#/track-record`, `#/methodology`) and event pages under `#/e/<event-id>/`
+(`site/src/lib/router.ts`). If the prompt names no pages, check only the pages whose components
+changed (`git diff origin/main...HEAD -- site engine`).
 
 ## Budget
 
@@ -39,10 +41,11 @@ One pass, about 40 tool calls at most. Spend them where the eye is needed:
 ## How to look
 
 For each page: desktop 1440x900 in light and dark (`resize_window` with `colorScheme`), then
-1024x768 (the tightest two-column layout), then the `mobile` preset. Screenshots are scaled down: `zoom` into every region before judging it. Select a
-team with finished matches (`?team=<id>`) and click through what a reader would click (a team in the
-bracket, a table row, a what-if %, a folded section). Reload after switching teams once to compare
-with a fresh render. Measure with `javascript_tool` rather than guessing.
+1024x768 (the tightest two-column layout), then the `mobile` preset. Screenshots are scaled down: `zoom` into every region before judging it. On a Stage
+page, select a team with finished matches (`?team=<id>`). Click through what a reader would click (a
+team in the bracket, a table row, a what-if % or a team still to play, a folded section, an Accuracy
+stage row, a Track record event row, a team card on Teams). Reload after switching teams once to
+compare with a fresh render. Measure with `javascript_tool` rather than guessing.
 
 Check, and measure where you can:
 

@@ -83,13 +83,14 @@ Each check inside a run:
 
 `node scripts/install-launchd.ts pull` installs a launchd job that every 10 minutes fast-forwards main
 (only if the checkout is on main with no local changes) and mirrors `poll-status` into
-`.cache/sync-status.json`. The stage page's status bar reads it:
+`.cache/sync-status.json`. The status line on the Stage and Playoffs pages reads it:
 
 | Word        | Meaning                                                                         |
 | ----------- | ------------------------------------------------------------------------------- |
-| **Waiting** | No stage running yet (checks start the day before) or the stage is finished     |
+| **Waiting** | No stage running yet (checks start the day before), or late results still due   |
 | **Live**    | A check reached this computer within 45 minutes; shows when, and the next check |
 | **Problem** | The last check failed, or no update for 45+ minutes during a stage              |
+| **Final**   | Every match of the stage is played                                              |
 
 The local poller (`install-launchd.ts poll <event> [--commit]`) is a fallback only. Never run it with
 `--commit` next to the cloud poller.

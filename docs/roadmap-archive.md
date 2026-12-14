@@ -5,6 +5,180 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: A2 visual upgrade, phases 0-13 built on `feat/a2-site` (not yet on main; what is left
+  is in the roadmap, "Next up"). Phase 13, the wrap-up: skills, agents and docs name the new routes
+  and pages, and the plan has a "Switch checklist"; README text and screenshots wait for the user's
+  UI changes. The record of how it was decided and built, as it stood in the roadmap:
+
+  1. **Art test with local image generation (mflux).** Setup done 2026-12-10: mflux 0.24.0 with
+     FLUX.2 klein 4B (8-bit, 8.6 GB, Apache 2.0), about 10 s per banner. Tool, model, setup, the
+     working command and the rules: `docs/art.md`.
+     - Why: art drawn in code is only shapes, lines and gradients; banners with real atmosphere need
+       an image model. Gemini's API showed no free image quota on 2026-12-09; the Gemini app is free
+       but by hand only.
+     - Done: a first Singapore banner (mood right, skyline generic) and a CS-themed batch (results
+       in `docs/art.md`, "Tests").
+     - Tried in mockup "A2" (canvas, 2026-12-10, user's verdict): untouched images behind the hero
+       with only a dark layer and grain work; filters (duotone, halftone, dither, scanlines) look
+       bad and are dropped. The operator silhouette looks really good; the arena is good but the
+       garbled letters on its stage screens give it away. Paused there ("fine for now").
+     - Done 2026-12-11 (user's comment on the canvas): a city banner on each "Upcoming" card
+       (Malta, Bucharest, Kraków, Singapore; `docs/art.md`, "Tests"), and the cards name the event
+       in full ("PGL Bucharest", "IEM Kraków") instead of short marks ("BUC", "KRK"). Same rules
+       for later events: no logos, no text, no Valve agents or maps; one prompt template and a
+       fixed seed per event; prompt, seed and model kept with each image.
+  2. **Mock up the other pages in the A2 style** on the canvas, in batches. The user comments on each
+     batch (strictly, small details too); all fixes go in one pass, then the next batch. Paused
+     2026-12-10 after batch 1; continue here.
+     - Rules (user, 2026-12-10): a mockup keeps every section and feature of today's page (arrows,
+       connectors, bracket shape, tables, panels) and changes only the look. Anything new carries a
+       yellow "New" tag and is listed as a proposal, never slipped in. Real data only; an example
+       state (like a finished event) says so on the artboard and leaves unknowns as [placeholders].
+     - **Batch 1, inside an event: done and confirmed by the user (2026-12-11).**
+       Canvas row "Batch 1": event overview live (`EvOverview`), the same event finished
+       (`EvOverviewDone`), stage page (`EvStage`), playoffs (`EvPlayoffs`). Decided:
+       - Event banner with the operator image; tabs Overview, Stage 1-3, Playoffs, Pick'Em, Market
+         odds, Accuracy. Live is red; Finished is green (banner badge and stage labels).
+       - Overview: four stage boxes with the logos of the teams that advanced (no team counts, no
+         map pool); next matches with kickoff times, no likely maps; title odds (kept for now, the
+         user is unsure); "Model's predictions" (59 of 99 won by the favourite, one square per
+         match). Dropped: title race chart, Brier numbers, a "road so far" timeline, a calmer
+         "Up next" variant.
+       - Finished overview: champion block with the title odds we gave them; final standings as a
+         podium (2nd, 1st, 3rd, 4th) with 5th-8th as four tiles; stage boxes; model's predictions.
+       - Stage page: today's sections in the new look (bracket with win/loss arrows, the locked odds
+         table with changes, the team panel). Approved as is.
+       - Playoffs: only the dates under the title; a real bracket with connectors; probabilities table.
+       - Times: in the visitor's own time zone, with one "(UTC+2)"-style label.
+     - **Batch 2, event tools: done (2026-12-11).** Canvas row "Batch 2". Decided:
+       - Pick'Em (`EvPickem`): skipped (today's page is bad and gets its own rework, "Fix the
+         Pick'Em page" below). Its tab shows only a "Work in progress" tag and the heading
+         "Pick'Em is being rebuilt" between warning-tape stripes; no text, no buttons.
+       - Market odds (`EvMarket`): today's sections in the new look, approved as is. Proposal on it:
+         a "What a pick is" box (value pick, often the underdog, not a tip on who wins).
+       - Accuracy (`EvAccuracyB`): today's Track record page was too much to read, so it is a
+         remake (option B, chosen over a simpler version of today's page). A big "favourite won
+         60 / 101", the model's score against the bookmakers and a coin flip, every match as a
+         coloured square in one row per stage (won, lost close, upset, to play), "Were the
+         percentages honest?" by the favourite's chance, and the biggest surprises. A stage row
+         opens its matches round by round (drawn and approved, `AccStageOpen`); today's per-match tables, the old
+         versions and the advance odds live there.
+     - **Batch 3, site-wide: done and confirmed by the user (2026-12-11).** Canvas row "Batch 3".
+       Decided over two rounds of comments:
+       - Teams (`Teams`): a general page, not tied to one event (the first version was too much
+         about Singapore, looked like a spreadsheet, and its rating bar said little). The top 3 as
+         large cards, then every team as a card with a faint oversized logo behind it: rank and
+         move since a date, the last 5 matches as W/L squares, best map (green) and worst map
+         (red), the latest event and how far the team got (red dot: playing now). Search, "Top 10"
+         and "Playing now" filters. Rating, form and latest event come from every event we follow.
+       - One team (`TeamFuria`): opens as a panel over the dimmed team list, with "All teams",
+         "Team 1 of 32", previous / next team and close. Inside: rating, form, title odds, one
+         block per event (this event's road as match cards), map strength, rating over the event,
+         lineup, form before the event.
+       - Track record (`TrackRecord`): headline numbers (favourite won, Brier, against the
+         bookmakers), one card per event, then model versions on the same matches and
+         calibration. The event card has the numbers on the left and one line of squares per
+         stage on the right, all on one scale, with gaps between rounds (chosen over the stages
+         side by side). Playoff rounds not played yet show as empty boxes, so the whole bracket
+         is visible; the bracket size comes from the event config. Backtests not run show
+         [placeholders].
+       - Methodology (`Methodology`): today's content in the new look, plus an "In use now" block
+         (version, when the ratings last updated, simulation runs, map data window, versions
+         scored alongside) and an "In use" tag on the versions timeline.
+       - Accuracy (`EvAccuracyB`, batch 2) got the same empty playoff boxes.
+     - **Open points, all decided** (user answers 2026-12-11; canvas row "Open points", drawn Dec 11):
+       - Home hero: the operator image (decided). Its dark layer and grain stay on the home hero;
+         the upcoming-event page gets its own banner. Picked (Dec 11): B, the event's photo across
+         the whole banner in its own colours, no grain, a short fade only behind the text, tabs on
+         a plain strip below (`UpBannerB`). Not chosen: A, a plain block in the event colour
+         (`UpBannerA`).
+       - Track record graphs ("Do new model versions help?" had overlapping dots and a ring that
+         was hard to see; "Were the percentages honest?" too). Picked (Dec 11): B, one bar per
+         version on a common scale with a coin-flip line, and two dots per row for said vs won
+         (`TrackRecordB`); Accuracy's "Were the percentages honest?" uses the same dots. Not
+         chosen: A, plain tables (`TrackRecordA`).
+       - Detail views approved as drawn (Dec 11): an Accuracy stage row opened (`AccStageOpen`,
+         Stage 3: score and market, every version on the same matches, who we expected to reach
+         the playoffs, then each round's matches as small cards with the chance, maps won and the
+         older versions' chance) and a Track record event row opened (`TrackEventOpen`: one line
+         per stage with favourites won, our error, the market's, who-goes-through error, the
+         official version, and a link to the event's Accuracy page).
+       - Event names: the organiser's own name. BLAST's page calls the January event "BLAST
+         Premier Bounty S1 2027" (blast.tv, read Dec 11); "Winter 2027" is Liquipedia's label and
+         stays only as the page we read the data from. BLAST's page also says Jan 11-24 where
+         Liquipedia says Jan 14-24; the build takes the dates with their source.
+       - The Market odds "What a pick is" box: fine for now (user); maybe a small upgrade with
+         "Market odds page: wording", under "After the event". (Overview title odds: settled
+         2026-12-11, see the plan.)
+       - Teams has no "next event" per team: who plays an upcoming event is not in our data.
+       - Canvas data is a snapshot of 2026-12-11; artboards differ by a result or two.
+       - Phone views are hard to judge on the canvas (user, 2026-12-11): the feel of the phone
+         experience needs a real phone size, e.g. the built pages in the iOS Simulator, perhaps
+         side by side with the desktop page. Later: during the build (step 4), not in the mockups.
+     - **Batch 4, an upcoming event and phone views: done and confirmed by the user (2026-12-11,
+       "looks good as is").** Canvas row "Batch 4" (8 artboards):
+       - Upcoming event (`EvUpcoming`, phone `PhUpcoming`): BLAST Premier Bounty S1 2027, from
+         Liquipedia (`BLAST/Bounty/2027/Winter`, rev 3476144, read Dec 11); the name is BLAST's
+         own (see "Open points, all decided"). Not all unknown: 12 of 16 teams are already invited by VRS ranking; 4 come from
+         qualifiers (Europe and South America on Jan 1-3; North America and Asia without dates).
+         Banner with the Malta image and an "Upcoming" badge, a countdown in days, a to-scale
+         "Before it starts" timeline with the unannounced steps as [TBA] chips, 16 team slots (our
+         rank and latest event for the 10 we rate; 1w Team and HOTU "not rated yet"; dashed
+         qualifier slots), the format drawn (4 GSL groups, where each place goes, a 12-team
+         playoff bracket, map pool) and an empty Predictions box. Event tabs that cannot work yet
+         are greyed. A Tweak shows the same page with no teams known. All of it is new (tagged).
+       - Phones (390 px): home (`PhHome`), event overview (`PhOverview`), stage page (`PhStage`),
+         Accuracy (`PhAccuracy`), Teams (`PhTeams`), one team (`PhTeamPanel`). Same sections as
+         the approved desktop pages, stacked; a menu button for the main nav; event tabs scroll
+         sideways; the stage bracket shows one round at a time (round buttons 1-5) with "winners
+         to / losers to" under each group; wide tables scroll inside their box; the stage team
+         panel is a bottom sheet; a team from Teams opens full screen; Teams shows 12 teams and
+         "Show all 32".
+     - **Canvas cleanup and missing boards (2026-12-12).** The canvas is now one row per page in
+       click order with a Map board on top; 25 old boards moved to an Archive row. New boards for
+       what was missing: the switcher and the phone menu opened, the footer, Not found, All events,
+       a backtest event, a live stage page and live playoffs with a what-if; the stage team panel
+       links to the full team page. In the plan (`docs/visual-upgrade-plan.md`).
+  3. **Handoff plan: written 2026-12-11,** `docs/visual-upgrade-plan.md`. The look, every page,
+     routes, config and data, where the art lives, 14 build phases (one PR each) and what "done"
+     means. Light theme: kept, drawn and confirmed (2026-12-11): a softer "soft" tone (today's light
+     theme is too bright) with the banners kept dark; canvas row "Light theme". Title odds on the
+     overview: redesigned as "Who wins the Major?" (three cards and a 2x2 box), chosen 2026-12-11.
+  4. **After Dec 13: build it** from the handoff on one long-running branch, `feat/a2-site`
+     (started 2026-12-13): each phase is a PR into that branch, main is merged into it regularly,
+     the branch preview on port 5174 shows it, and main gets one merge at the switch, when the user
+     decides. Done there (all 2026-12-13): phase 0 (`docs/core/design.md` for A2), phase 1
+     (tokens, self-hosted fonts, grain) and phase 2 (event details, announced events, status from
+     dates, per-event loading, banner art), phase 3 (event URLs, redirects from old links) and
+     phase 4 (header, event switcher, phone menu, footer, Not found, event banner), phase 5 (home
+     page, All events) and phase 6 (event overview live, finished and backtest; upcoming-event
+     page), phase 7 (Stage and Playoffs pages, what-ifs, phone brackets and team sheet; open
+     questions at the end of the plan), phase 8 (Market odds, the Pick'Em banner) and phase 9
+     (the Accuracy tab) and phase 10 (Teams and the team panel), phase 11 (site-wide Track record
+     and Methodology). Phase 12, the phone pass (2026-12-14). Next: the wrap-up;
+     `npm run ui-audit` and the `ui-reviewer` agent per phase.
+
+  Decided so far: direction is mockup "A" toned down ("A2"; the first "A" tried too hard), the
+  season timeline from mockup "B" is kept for later, and nothing changes on the live site during the
+  Major. The `frontend-design` plugin (Anthropic) is optional: written design guidance only, it
+  cannot make images; not installed as of 2026-12-09.
+
+  - **Multi-event site (user, 2026-12-09).** From a Major prediction site to a CS2 event prediction
+    site that holds 5-10 events. Mockups are in a private design canvas (the user has the link).
+    Direction: mockup "A", toned down ("A2", to confirm). Dark; the live event as a banner with
+    title odds and next matches; upcoming events as tiles with their own colour, mark and
+    countdown; finished events with winner and our score. The first "A" tried too hard. Plan:
+    - Routes: `#/` becomes the events home; each event at `#/e/<event-id>/…` with today's pages
+      (stages, playoffs, Pick'Em, market odds, accuracy); old routes redirect to the current event.
+      Teams, track record and methodology become site-wide.
+    - Nav: site links plus an event switcher (live, upcoming, finished); stage tabs move under the
+      event's header.
+    - Data: `site/src/lib/data.ts` already loads every event's config; add tier, location, prize pool
+      and a look (colour, short mark, pattern) to the config, and a light "announced" config for
+      events whose teams are not known yet. Load each event's snapshots only when it is opened.
+    - No organiser logos (trademarks): each event gets its own mark, colour and pattern.
+    - The `docs/core/design.md` change (status colours, event colours, image gradients) is phase 0
+      on `feat/a2-site` (2026-12-13); main keeps today's rules until the switch.
 - 2026-12-06: Calibration re-fit and veto re-test after Stage 3: no change, no new version. Re-fit
   on all 99 Swiss matches (one factor k on the log-odds, maximum likelihood, profile-likelihood 95%
   range, v0.4.0 replays): Stage 3 0.57 (0.00-1.39), all 99 0.92 (0.29-1.61), Bo3s 0.65
