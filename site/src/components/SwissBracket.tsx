@@ -265,7 +265,11 @@ function MatchRow(props: {
   return (
     <div
       className="grid overflow-hidden rounded-sm border border-rule bg-paper"
-      style={{ height: LAYOUT.matchHeight, gridTemplateRows: '1fr 1fr' }}
+      // A phone's rows of a match still to play are taller than the drawn bracket's fixed box.
+      style={{
+        height: phone && match.kind !== 'real' ? undefined : LAYOUT.matchHeight,
+        gridTemplateRows: '1fr 1fr',
+      }}
     >
       {sides.map(({ team, p }, index) => {
         const won = match.winner === team
