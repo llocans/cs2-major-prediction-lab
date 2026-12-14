@@ -6,7 +6,6 @@ import {
   homeEvents,
   LiveCard,
   NothingLive,
-  OurRecord,
   SeasonRail,
   UpcomingRow,
 } from '../components/HomeParts.tsx'
@@ -14,7 +13,7 @@ import { Page } from '../components/Page.tsx'
 
 /**
  * The home page under its hero (`HomeTop`): the season in date order, then a calm board of three
- * columns (Live, Upcoming, Finished), each with an honest empty state, then our record.
+ * columns (Live, Upcoming, Finished), each with an honest empty state.
  */
 export function HomePage() {
   const { live, upcoming, finished } = homeEvents()
@@ -59,9 +58,6 @@ export function HomePage() {
             <AllEventsLink show="finished" />
           </span>
         </Column>
-      </div>
-      <div className="max-w-4xl">
-        <OurRecord />
       </div>
     </Page>
   )
