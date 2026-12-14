@@ -24,7 +24,11 @@ arena photo, never a brand colour.
   fade under a see-through header) and the thin fades at the edge of a box that scrolls sideways.
 - No decoration that carries no meaning: no accent bars or ticks before headings, no coloured lines
   along banners or the header, no shapes, no plain colour fills presented as branding (user,
-  2026-12-14: "classic AI slop").
+  2026-12-14: "classic AI slop"). The one line the frame has is neutral: the thin see-through line
+  along the header's bottom edge (below, "Brand").
+- No empty gaps inside a section: two parts of one section sit together, never pushed to the far
+  ends of a wide box. The home page's value picks block is centred and only as wide as what it
+  holds (user, review round 5, after the same complaint in every round).
 - Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
   round.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) and right-aligned in tables.
@@ -42,7 +46,7 @@ Anything that has none of these meanings is neutral.
 | --- | --- | --- | --- |
 | Orange: the model | `#ff7a3d` | `#a63808` | predicted %, the model's bars, its pick marks on unplayed matches, the what-if outline and bar, the model's marks and lines in charts |
 | Red: live | `#e5484d` | `#b3262b` | on now: badge, dot, banner line. Never a match square, never a loss |
-| Green: win | `#5fbf8a` | `#2a6248` | wins, a pick that came right, finished stages and events |
+| Green: win | `#5fbf8a` | `#2a6248` | wins, a pick that came right (also their share, the home hero's), finished stages and events |
 | Loss | `#e87a6a` | `#8f3328` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square |
 | Loss, soft | `#8a4a44` | `#b07068` | match squares only: the favourite lost a close one |
 | Ink (`ink`) | `#ecebe6` | `#15171b` | selected or active (tabs: an ink underline; a selected item) and keyboard focus |
@@ -63,7 +67,7 @@ Anything that has none of these meanings is neutral.
   "Final" label.
 - Market odds keeps the win and loss colours for money: units won in the win colour, units lost
   in the loss colour (a bet that came right or went wrong is a result).
-- Metals mean a top-three place: gold `#e3bb4f` / `#7a5d0c`, silver `#b9c2cc` / `#59626d`, bronze
+- Metals mean a top-three place: gold `#e3bb4f` / `#7a5d0c`, silver `#b9c2cc` / `#3f5b78`, bronze
   `#c88d60` / `#8b5430` (dark / light). They appear only on the Teams page's top three (the rank
   number and the card's top edge), on a finished event's podium (each of the first three steps'
   place and top edge, with a faint wash of its metal) and on its champion card (the gold top edge,
@@ -151,14 +155,16 @@ rejected as having nothing of its own.
   Drawn in the frame's ink, never filled with a colour, never on a coloured block.
 - The name is one unit: the mark, then "CS2" over "PREDICTION LAB" in Barlow Condensed 800.
 - The header sits on the page's own top image (the home hero, a site-wide banner, an event's
-  banner), which runs up under it behind a short dark fade: one photo per page, no seam, no line.
+  banner), which runs up under it behind a short dark fade: one photo per page, no seam. On every
+  page a thin see-through line (the frame's ink at 16%) closes the header, so the bar and the banner
+  read as one whole with a light split (review round 5).
   A page without a top image shows the arena's lights, out of focus, in the header itself.
 - The header text over a photo keeps 4.5:1 against the photo's dark ground; the element names that
   ground in `data-ground` so `npm run ui-audit` can measure it.
-- The home hero says what the site is: the title "MODEL vs MARKET" ("Model" in the model's
-  orange, "vs" smaller, "Market" in ink) over two lines, "Our model's odds against the
-  bookmakers." and "Value picks saved before each round." (review round 4). Never "AI": the model
-  is team ratings plus a Monte Carlo simulation.
+- The home hero says what the site is: the title "AI vs MARKET" ("AI" in the model's orange,
+  "vs" smaller, "Market" in ink) over two lines, "AI model's odds against the bookmakers." and
+  "Value picks before each game." (review round 5). "AI" is the user's choice, made knowing the
+  model is team ratings plus a Monte Carlo simulation; the Methodology page says what it is.
 
 ## Real vs predicted
 
