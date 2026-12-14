@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
 import type { EventData, EventSummary } from '../lib/data.ts'
 import { teamName, teamShortName } from '../lib/data.ts'
 import { dayMonth } from '../lib/event-list.ts'
 import { pct } from '../lib/format.ts'
 import type { oddsBeforeStages, Standing } from '../lib/overview.ts'
+import { useVariant } from '../lib/variants.ts'
 import { SectionHeader } from './Page.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
@@ -34,42 +36,108 @@ export function ChampionBlock(props: {
   }
   const champion = teamName(event, final.winner)
   return (
-    <section className="flex flex-wrap items-center gap-x-12 gap-y-7">
-      <div className="flex min-w-0 flex-[999_1_480px] items-center gap-5 lg:gap-7">
-        <TeamLogo teamId={final.winner} size="xl" />
-        <div className="min-w-0">
-          <p className="text-sm text-ink-3">Champion</p>
-          <p className="mt-1.5 font-display text-5xl font-bold uppercase leading-none lg:mt-2.5 lg:text-[64px]">
-            {champion}
-          </p>
-          <p className="num mt-1.5 text-[15px] text-ink-2">
-            Beat {teamName(event, final.loser)} {final.mapsWon}–{final.mapsLost} in the final
-            {final.playedAt && ` on ${dayMonth(final.playedAt.slice(0, 10))}`}
-          </p>
-        </div>
-      </div>
-      {said.length > 0 && (
-        <div className="min-w-0 flex-[1_1_340px] border-rule-2 md:border-l md:pl-7">
-          <p className="mb-2.5 text-[13px] text-ink-3">
-            {champion}'s title chance, as the model saw it
-          </p>
-          <div className="grid grid-cols-2 gap-3">
-            {said.map(({ stage, p, favourite }) => (
-              <div key={stage.id}>
-                <p className="num font-display text-[32px] font-bold leading-none text-accent">
-                  {pct(p, 1)}
-                </p>
-                <p className="mt-1 text-[13px] text-ink-3">
-                  <span className="whitespace-nowrap">
-                    before {stage.type === 'swiss' ? stage.name : `the ${stage.name.toLowerCase()}`}
-                  </span>
-                  {favourite && <span className="block">our top pick</span>}
-                </p>
-              </div>
-            ))}
+    <ChampionFrame summary={summary} winner={final.winner}>
+      {(onArt) => (
+        <>
+          <div className="flex min-w-0 flex-[999_1_480px] items-center gap-5 lg:gap-7">
+            <TeamLogo teamId={final.winner} size="xl" onDark={onArt} />
+            <div className="min-w-0">
+              <p
+                className={`font-display text-sm font-bold uppercase tracking-[0.14em] ${onArt ? 'text-banner-gold' : 'text-gold'}`}
+              >
+                Champion
+              </p>
+              <p className="mt-1.5 font-display text-5xl font-bold uppercase leading-none lg:mt-2.5 lg:text-[64px]">
+                {champion}
+              </p>
+              <p className={`num mt-1.5 text-[15px] ${onArt ? 'text-banner-ink-2' : 'text-ink-2'}`}>
+                Beat {teamName(event, final.loser)} {final.mapsWon}–{final.mapsLost} in the final
+                {final.playedAt && ` on ${dayMonth(final.playedAt.slice(0, 10))}`}
+              </p>
+            </div>
           </div>
-        </div>
+          {said.length > 0 && (
+            <div
+              className={`min-w-0 flex-[1_1_340px] md:border-l md:pl-7 ${onArt ? 'border-banner-rule' : 'border-rule-2'}`}
+            >
+              <p className={`mb-2.5 text-[13px] ${onArt ? 'text-banner-ink-3' : 'text-ink-3'}`}>
+                {champion}'s title chance, as the model saw it
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                {said.map(({ stage, p, favourite }) => (
+                  <div key={stage.id}>
+                    <p
+                      className={`num font-display text-[32px] font-bold leading-none ${onArt ? 'text-banner-accent' : 'text-accent'}`}
+                    >
+                      {pct(p, 1)}
+                    </p>
+                    <p className={`mt-1 text-[13px] ${onArt ? 'text-banner-ink-3' : 'text-ink-3'}`}>
+                      <span className="whitespace-nowrap">
+                        before{' '}
+                        {stage.type === 'swiss' ? stage.name : `the ${stage.name.toLowerCase()}`}
+                      </span>
+                      {favourite && <span className="block">our top pick</span>}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
+    </ChampionFrame>
+  )
+}
+
+/**
+ * The champion's frame, one of three (`?champ=`): a gold edge and a faint gold wash; the event's
+ * art behind it (dark in both themes); or the winner's logo faint and oversized behind it. Gold is
+ * the first place's metal (design.md, "Colours").
+ */
+function ChampionFrame(props: {
+  summary: EventSummary
+  winner: string
+  children: (onArt: boolean) => ReactNode
+}) {
+  const champ = useVariant('champ')
+  const base =
+    'relative flex flex-wrap items-center gap-x-12 gap-y-7 overflow-hidden rounded-md border-t-[3px] px-5 py-6 lg:px-8 lg:py-8'
+  if (champ === 'b' && props.summary.look.banner) {
+    return (
+      <section className={`${base} border-banner-gold bg-banner text-banner-ink`}>
+        <img
+          src={`art/${props.summary.look.banner}`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: props.summary.look.bannerPosition ?? '50% 50%' }}
+        />
+        <div className="banner-layer absolute inset-0" />
+        <div className="grain absolute inset-0" />
+        <div className="relative flex w-full flex-wrap items-center gap-x-12 gap-y-7">
+          {props.children(true)}
+        </div>
+      </section>
+    )
+  }
+  if (champ === 'c') {
+    return (
+      <section className={`${base} border-gold bg-paper-2`}>
+        <TeamLogo
+          teamId={props.winner}
+          size="mark"
+          className="watermark absolute -bottom-16 left-[38%] md:-bottom-20"
+        />
+        <div className="relative flex w-full flex-wrap items-center gap-x-12 gap-y-7">
+          {props.children(false)}
+        </div>
+      </section>
+    )
+  }
+  return (
+    <section
+      className={`${base} border-gold bg-[color-mix(in_srgb,var(--color-gold)_7%,var(--color-paper-2))]`}
+    >
+      {props.children(false)}
     </section>
   )
 }
@@ -78,7 +146,7 @@ const HEIGHT = ['h-[200px]', 'h-[150px]', 'h-[110px]', 'h-[76px]']
 
 /**
  * The final standings (canvas `EvOverviewDone`): a podium in the order 2nd, 1st, 3rd, 4th, then
- * the 5th-8th places as tiles. Real results: ink, the champion's step in the win colour.
+ * the 5th-8th places as logos and names, without boxes. Real results: ink, the champion's step in the win colour.
  */
 export function FinalStandings({ event, standings }: { event: EventData; standings: Standing[] }) {
   // The top four teams, one per step, with their place (3rd–4th twice without a third-place match).
@@ -120,12 +188,9 @@ export function FinalStandings({ event, standings }: { event: EventData; standin
         {tiles && (
           <div className="min-w-0 flex-[1_1_280px]">
             <p className="num mb-2.5 text-center font-display text-xl font-bold">{tiles.label}</p>
-            <ul className="grid grid-cols-4 gap-2.5 sm:grid-cols-2">
+            <ul className="grid grid-cols-4 gap-x-2.5 gap-y-6 sm:grid-cols-2">
               {tiles.teams.map((teamId) => (
-                <li
-                  key={teamId}
-                  className="flex aspect-square flex-col items-center justify-center gap-2 rounded-md bg-paper-2 p-2 sm:gap-2.5"
-                >
+                <li key={teamId} className="flex flex-col items-center gap-2 sm:gap-2.5">
                   <TeamLogo teamId={teamId} size="lg" />
                   <span className="text-center text-xs leading-tight [overflow-wrap:anywhere] sm:text-sm">
                     {teamShortName(event, teamId)}

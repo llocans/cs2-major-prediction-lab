@@ -24,10 +24,23 @@ export function SiteFooter() {
           >
             <Wordmark compact />
           </a>
-          <p className="max-w-[640px] text-[13px] leading-relaxed text-ink-3">
-            Predictions are model output, not advice. Data: Valve Regional Standings, Liquipedia
-            (CC-BY-SA 3.0). Team logos are trademarks of their teams.
-          </p>
+          <div className="flex flex-col gap-1 text-[13px] leading-relaxed text-ink-3">
+            <p>Model predictions, not betting advice. Team logos belong to their teams.</p>
+            <p>
+              Data:{' '}
+              <a href="https://liquipedia.net/counterstrike/" className="underline hover:text-ink">
+                Liquipedia
+              </a>{' '}
+              (
+              <a
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                className="underline hover:text-ink"
+              >
+                CC-BY-SA 3.0
+              </a>
+              ), Valve Regional Standings.
+            </p>
+          </div>
         </div>
         <nav
           aria-label="Footer"

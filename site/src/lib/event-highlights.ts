@@ -13,7 +13,11 @@ import type {
   MatchFormat,
   Snapshot,
 } from '../../../data/schemas/index.ts'
-import { stageTrackRecord } from '../../../engine/track-record.ts'
+import { displayOdds, stageMarketPicks } from '../../../engine/market-picks.ts'
+import { stageTrackRecord, UPSET_BELOW } from '../../../engine/track-record.ts'
+
+/** A favourite the model gave at least this chance counts as a confident call (home record). */
+export const CONFIDENT = 0.7
 
 export interface StageRecordSummary {
   stageId: string
@@ -22,6 +26,11 @@ export interface StageRecordSummary {
   scored: number
   /** Of those, how many the side we favoured won (an exact 50% counts as a miss). */
   favouriteWon: number
+  /**
+   * One square per scored match in round order, as on the overview (`overview.ts`, `squareOf`):
+   * the favourite won, lost a close one, or an upset.
+   */
+  squares: Array<'won' | 'close' | 'upset'>
 }
 
 export interface EventHighlights {
@@ -29,6 +38,21 @@ export interface EventHighlights {
   stages: StageRecordSummary[]
   scored: number
   favouriteWon: number
+  /**
+   * Scored matches whose favourite had at least `CONFIDENT`, how many of those it won, and the
+   * favourites' chances added up (divided by `matches`: what we said on average).
+   */
+  confident: { matches: number; won: number; pSum: number }
+  /**
+   * Model and market error (Brier) on the scored matches with logged market odds
+   * (`benchmarks.json`), as on Track record; undefined without any.
+   */
+  market?: { matches: number; model: number; market: number }
+  /**
+   * Value picks (Market odds page, each stage's `marketRule`): played picks won and lost, and the
+   * profit staking 1 unit on each at the market's margin-free odds.
+   */
+  picks: { won: number; lost: number; units: number }
   /** The latest saved snapshot: what the model said before the round still to come. */
   latest?: {
     stageId: string
@@ -66,17 +90,33 @@ export function eventHighlights(event: {
   odds?: BookmakerOdds['entries']
 }): EventHighlights {
   const { config, results, snapshots, benchmarks = [], odds = [] } = event
+  const confident = { matches: 0, won: 0, pSum: 0 }
+  const market = { matches: 0, model: 0, market: 0 }
   const stages = config.stages.flatMap((stage): StageRecordSummary[] => {
     if (!snapshots.some((s) => s.stageId === stage.id)) return []
     const record = stageTrackRecord(stage.id, snapshots, results.matches, benchmarks)
     const matches = record.rounds.flatMap((round) => round.matches)
     if (matches.length === 0) return []
+    for (const m of matches) {
+      const p = Math.max(m.pA, 1 - m.pA)
+      if (p < CONFIDENT) continue
+      confident.matches++
+      confident.pSum += p
+      if (m.hit) confident.won++
+    }
+    if (record.market) {
+      // Weighted by matches, so the sums divide into the mean over all of them.
+      market.matches += record.market.matches
+      market.model += record.market.model * record.market.matches
+      market.market += record.market.market * record.market.matches
+    }
     return [
       {
         stageId: stage.id,
         name: stage.name,
         scored: matches.length,
         favouriteWon: matches.filter((m) => m.hit).length,
+        squares: matches.map((m) => (m.hit ? 'won' : m.pWinner < UPSET_BELOW ? 'upset' : 'close')),
       },
     ]
   })
@@ -118,11 +158,31 @@ export function eventHighlights(event: {
       })
       .sort((a, b) => (a.startsAt ?? '~').localeCompare(b.startsAt ?? '~')),
   }
+  // Pre-match odds where they were read before the round, the closing line for the rest, as on
+  // the Market odds page.
+  const priced = displayOdds(odds, benchmarks)
+  const picks = { won: 0, lost: 0, units: 0 }
+  for (const stage of config.stages) {
+    if (!stage.marketRule) continue
+    const t = stageMarketPicks(stage.id, stage.marketRule, snapshots, priced, results.matches)
+    picks.won += t.won
+    picks.lost += t.lost
+    picks.units += t.units
+  }
   return {
     eventId: config.id,
     stages,
     scored: stages.reduce((sum, s) => sum + s.scored, 0),
     favouriteWon: stages.reduce((sum, s) => sum + s.favouriteWon, 0),
+    confident,
+    ...(market.matches > 0 && {
+      market: {
+        matches: market.matches,
+        model: market.model / market.matches,
+        market: market.market / market.matches,
+      },
+    }),
+    picks,
     latest,
   }
 }

@@ -40,6 +40,9 @@ export function ModelRecord(props: {
   const most = Math.max(1, ...rows.map((r) => r.rounds.reduce((n, round) => n + round.length, 0)))
   const roundGaps = Math.max(0, ...rows.map((r) => r.rounds.length - 1))
   const square = `min(10px, calc((100% - ${(most - 1) * 2 + roundGaps * 4}px) / ${most}))`
+  // The squares' column is as wide as the largest stage at full size, so each count sits right
+  // after its squares instead of at the far edge.
+  const track = most * 10 + (most - 1) * 2 + roundGaps * 4
   return (
     <section>
       <SectionHeader title="Model's predictions" />
@@ -59,7 +62,8 @@ export function ModelRecord(props: {
           {rows.map((row) => (
             <div
               key={row.stage.id}
-              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-[5px] md:grid-cols-[64px_minmax(0,1fr)_64px]"
+              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-[5px] md:grid-cols-[64px_minmax(0,var(--track))_auto] md:gap-x-4"
+              style={{ '--track': `${track}px` } as CSSProperties}
             >
               <span className="text-[13px] text-ink-3">{row.stage.name}</span>
               <span
@@ -84,7 +88,7 @@ export function ModelRecord(props: {
                   )),
                 )}
               </span>
-              <span className="num col-start-2 row-start-1 text-right text-[13px] md:col-start-3">
+              <span className="num col-start-2 row-start-1 text-right text-[13px] md:col-start-3 md:text-left">
                 {row.scored > 0 ? `${row.favouriteWon} of ${row.scored}` : backtest ? 'TBA' : '–'}
               </span>
             </div>

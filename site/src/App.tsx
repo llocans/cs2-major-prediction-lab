@@ -6,6 +6,7 @@ import { HomeTop } from './components/HomeHero.tsx'
 import { PageBanner } from './components/PageBanner.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
+import { VariantSwitcher } from './components/VariantSwitcher.tsx'
 import {
   announced,
   currentEventId,
@@ -19,6 +20,7 @@ import { OpenEvent } from './lib/event-context.ts'
 import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
 import { displayName, teamRows } from './lib/team-list.ts'
+import { SWITCHABLE } from './lib/variants.ts'
 import { AccuracyPage } from './pages/AccuracyPage.tsx'
 import { AllEventsPage } from './pages/AllEventsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -83,6 +85,7 @@ export function App() {
         </main>
       </div>
       <SiteFooter />
+      {SWITCHABLE && <VariantSwitcher />}
     </div>
   )
 }

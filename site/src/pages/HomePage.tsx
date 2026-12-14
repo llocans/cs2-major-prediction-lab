@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react'
-import { FinishedRow } from '../components/EventCards.tsx'
 import {
   AllEventsLink,
   Empty,
+  FinishedCard,
   homeEvents,
   LiveCard,
   NothingLive,
   OurRecord,
-  recordEvent,
   SeasonRail,
   UpcomingRow,
 } from '../components/HomeParts.tsx'
@@ -19,7 +18,6 @@ import { Page } from '../components/Page.tsx'
  */
 export function HomePage() {
   const { live, upcoming, finished } = homeEvents()
-  const record = recordEvent()
   const liveColumn = (
     <Column title="Live" count={live.length} live>
       {live.length > 0 ? (
@@ -53,7 +51,7 @@ export function HomePage() {
         {upcomingColumn}
         <Column title="Finished" count={finished.length}>
           {finished.length > 0 ? (
-            finished.map((event) => <FinishedRow key={event.id} event={event} />)
+            finished.map((event) => <FinishedCard key={event.id} event={event} />)
           ) : (
             <Empty>No finished events yet.</Empty>
           )}
@@ -62,11 +60,9 @@ export function HomePage() {
           </span>
         </Column>
       </div>
-      {record && (
-        <div className="max-w-3xl">
-          <OurRecord event={record} />
-        </div>
-      )}
+      <div className="max-w-4xl">
+        <OurRecord />
+      </div>
     </Page>
   )
 }

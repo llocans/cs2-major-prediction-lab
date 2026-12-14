@@ -610,3 +610,68 @@ background colour. All four pass `npm run ui-audit`.
 Picked: c (user, 2026-12-14, "C without a doubt"). Built in with the switcher removed; option b's
 blurred lights stay as the header's own photo on pages without a top image. The rules are in
 `docs/core/design.md`, "Brand".
+
+## Review round 4 (2026-12-14): options waiting for the user's pick
+
+The user's notes after clicking through rounds 1-3. Built straight away (no options asked for):
+
+- Home hero: "Events followed" is gone; "Matches predicted" stays (107, "before they were played").
+  The hero text is the user's two lines: "Our model's odds against the bookmakers." and "Value
+  picks saved before each round."
+- Season row: no visible scrollbar; the tiles drag sideways with the mouse (a press that moves
+  more than 5 px is a drag and opens nothing) or a finger (native scroll), and arrow buttons sit
+  over the row's edges while there is more that way (`components/DragRow.tsx`). Keyboard: the tiles
+  are links that scroll into view on focus; the arrows are buttons.
+- Live box between events: an "Off air" card on the next event's art (dark in both themes), with
+  "Nothing live right now." and "Next event starts 14 Jan." on their own lines and the days to go
+  as the big number, linked to the next event.
+- Upcoming and Finished on home: the name, the dates and the place (city, country) on three lines;
+  no team count. A finished event shows its winner's logo with the name under it instead of "Won by".
+- Footer: two lines, "Model predictions, not betting advice. Team logos belong to their teams."
+  and "Data: Liquipedia (CC-BY-SA 3.0), Valve Regional Standings.", with links.
+- Header: the theme button has no border.
+- Event banner (live or finished): the facts line is only the place and the dates (no organiser,
+  tier or team count; the name says the series).
+- Finished overview: 5th-8th are logos and names without boxes; in "Model's predictions" the
+  "19 of 33" count sits right after each stage's squares.
+- The home numbers are worked out at build time with the other event highlights
+  (`lib/event-highlights.ts`): value picks won, lost and units per event (as on Market odds), the
+  model's and the market's error on the matches with odds (as on Track record), the favourites we
+  gave 70% or more, and one square per scored match.
+
+Numbers checked against the pages (PGL Singapore, the only event so far): value picks 31 won, 29
+lost, +14.8 units at margin-free odds (Market odds, per stage 8-8, 8-9, 12-9, 3-3); error 0.232
+vs the market's 0.235 on 104 matches (Track record); favourites at 70% or more won 19 of 27, where
+we said 76% on average. Left out as not honest or not flattering-free: per match the market was
+closer on 54 of 104 (so "beat the bookies" would be spin); where model and market picked different
+favourites the model was right 7 of 19; our title favourite before Stage 3 was MOUZ (FURIA from
+Stage 3 round 2), so "our title favourite won" needs a "when".
+
+Trophy (finished cards): no trophy image with a usable licence was found (2026-12-14). Liquipedia
+marks event images as fair use or used with permission, not a free licence, and a trophy is
+itself a copyrighted design, so even a free photo of one is doubtful. Organiser logos stay out
+(design.md). Options instead: keep the event-colour line, a plain cup drawn for the site, or the
+event's own art as a thumbnail.
+
+Options, switched in the dev server (`variants.ts`; `?copy=`, `?stat=`, `?record=`, `?mark=`,
+`?champ=` before the `#`, or the switcher in the corner):
+
+- Hero text: a the two lines as the headline (default), b "Find the gap." over them, c "Model vs
+  market." over them.
+- Hero stat next to 107: a value picks, "+14.8 units" with "31 won, 29 lost · margin-free odds"
+  (default); b our error against the bookmakers', 0.232 vs 0.235 (lower is better); c "19 of 27"
+  favourites we gave 70%+ won, "we said 76% on average".
+- Our record (over every event, backtests left out): a every scored match as a square, one row per
+  event, with "64 of 107" (default); b one big "60%" on a bar with guessing's 50% marked; c a
+  scoreboard of three (favourites, error vs the bookmakers', value picks).
+- Finished cards' mark: a the event-colour line, b the drawn cup, c the event's art thumbnail as on
+  Upcoming (default).
+- Champion block: a gold top edge, gold "Champion" label and a faint gold wash (default); b the
+  event's art behind it with a gold edge; c the winner's logo faint and oversized behind it with a
+  gold edge. Any of them puts the metal gold outside the Teams page: `docs/core/design.md`
+  ("Colours", metals) changes with the pick, on a `core/*` branch.
+
+After the pick: delete `variants.ts`, `VariantSwitcher.tsx` and its line in `App.tsx`, and the
+losing branches in `HomeHero.tsx` (`TITLE`, `SecondStat`), `HomeParts.tsx` (`RecordWall`,
+`RecordNumber`, `RecordBoard`, `FinishedCard`'s marks, `TrophyMark` if b loses) and
+`Standings.tsx` (`ChampionFrame`); unused highlight fields go too.
