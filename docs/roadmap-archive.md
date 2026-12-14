@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: Rating set 0.4 history before 29 Nov, for the A2 Teams page's rating moves and graph
+  (user, 2026-12-13). `scripts/replay-ratings.ts` replayed the 0.4 prior through the 54 Stage 1-2
+  results its first saved point had applied at once: 47 new points from 2026-11-21, marked
+  `replay`; all 47 saved points and `current.json` reproduced exactly first.
 - 2026-12-06: Calibration re-fit and veto re-test after Stage 3: no change, no new version. Re-fit
   on all 99 Swiss matches (one factor k on the log-odds, maximum likelihood, profile-likelihood 95%
   range, v0.4.0 replays): Stage 3 0.57 (0.00-1.39), all 99 0.92 (0.29-1.61), Bo3s 0.65

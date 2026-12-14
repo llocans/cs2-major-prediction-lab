@@ -305,6 +305,18 @@ stage runs on.
   `replay-stage.ts` and the site read the ratings of the version they show. A replay of a version
   in another set than the snapshot's uses that set's history for its alongside snapshot, else the
   set's prior with every result logged before the round.
+- **Replayed history.** A named set started mid-event saves its first history point with every
+  result so far applied at once, so it has no points for earlier results. `replay-ratings.ts
+  <event> --model <version>` fills them in once: the prior, dated at the default set's last
+  pre-event build, then one point per poll that logged those results, dated when it logged them
+  (the default-set history file of the commit that added the result; two results of one poll share
+  a point). Each carries `replay` (results file and prior, model version, date made). It writes
+  nothing unless replaying the prior through every saved point gives them back exactly and the
+  last replayed point equals the first saved one. The prior point's date is borrowed (the set's
+  `prior.json` was built on 2026-11-29 from data up to its build window's end, before the event);
+  only its order matters. Run once: it exits when the set already has replayed points, since the
+  modifiers it replays with may be cleaned up later. Set 0.4 (PGL Singapore): replayed 2026-12-14,
+  54 results of Stage 1 and 2 from 2026-11-21, all 47 saved points reproduced (difference 0).
 - The Track record page shows each stage's model version and, when an older version runs
   alongside, a table scoring both on the same matches (Brier, favourite won, Bo1 map guessed;
   `versionScores` in `engine/track-record.ts`). `score-stage.ts` scores the stage's own version
