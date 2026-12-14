@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { eventSummaries } from '../lib/data.ts'
+import { countdown } from '../lib/event-list.ts'
+import type { EventSummary } from '../lib/event-summary.ts'
 import type { Route } from '../lib/router.ts'
+import { eventHref } from '../lib/router.ts'
+import { useVariant } from '../lib/variants.ts'
+import { visitorToday } from './EventCards.tsx'
 import { EventRows } from './EventRows.tsx'
 import { LogoMark } from './LogoMark.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
@@ -9,7 +14,7 @@ export const MAIN_PAGES: Array<{ label: string; href: string; active: (r: Route)
   {
     label: 'Events',
     href: '#/events',
-    active: (r) => r.page === 'events' || r.page === 'event' || r.page === 'home',
+    active: (r) => r.page === 'events' || r.page === 'event',
   },
   { label: 'Teams', href: '#/teams', active: (r) => r.page === 'teams' },
   { label: 'Track record', href: '#/track-record', active: (r) => r.page === 'track-record' },
@@ -61,31 +66,231 @@ function NavLabel({ label }: { label: string }) {
   )
 }
 
+/** The live event, else the next to start: the header's status line. */
+function headerStatus(): { live: boolean; event: EventSummary } | undefined {
+  const live = eventSummaries.find((e) => e.status === 'live')
+  if (live) return { live: true, event: live }
+  const next = eventSummaries
+    .filter((e) => e.status === 'upcoming')
+    .sort((a, b) => a.start.localeCompare(b.start))[0]
+  return next && { live: false, event: next }
+}
+
+/** "Live · PGL Major Singapore 2026", or "Next · BLAST Bounty Winter 2027 · in 31 days". */
+function StatusLink({ className = '' }: { className?: string }) {
+  const status = headerStatus()
+  if (!status) return null
+  const { live, event } = status
+  return (
+    <a
+      href={eventHref(event.id, { tab: 'overview' })}
+      className={`inline-flex min-h-6 min-w-0 items-center gap-2 text-[13px] text-ink-3 hover:text-ink ${className}`}
+    >
+      {live ? (
+        <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-live" aria-hidden="true" />
+      ) : null}
+      <span className="shrink-0 font-display font-semibold uppercase tracking-[0.12em] text-ink-2">
+        {live ? 'Live' : 'Next'}
+      </span>
+      <span className="truncate">
+        {event.name}
+        {!live && ` · ${countdown(event.start, visitorToday())}`}
+      </span>
+    </a>
+  )
+}
+
 /**
- * The header on every page (canvas `NavSwitcher`, `PhMenu`): logo, the four main pages, the event
- * switcher and the theme button; below 1024 px the logo, the theme button and a menu button.
+ * The site's name (options in `lib/variants.ts`, "header"): a stacked lockup, an ink block or a
+ * masthead line. `compact`: the phone bar and the phone menu.
+ */
+export function Wordmark({ compact = false }: { compact?: boolean }) {
+  const variant = useVariant('header')
+  if (variant === 'b') {
+    return (
+      <span className="flex items-center gap-3">
+        <span className="flex h-9 items-center gap-1.5 rounded-sm bg-ink px-2.5 text-paper lg:h-10">
+          <LogoMark size={18} className="stroke-paper" />
+          <span className="font-display text-[22px] font-extrabold leading-none tracking-[0.02em]">
+            CS2
+          </span>
+        </span>
+        <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">
+          Prediction Lab
+        </span>
+      </span>
+    )
+  }
+  if (variant === 'c') {
+    return (
+      <span className="flex items-center gap-2.5">
+        <LogoMark size={compact ? 22 : 28} />
+        <span
+          className={`whitespace-nowrap font-display font-extrabold uppercase leading-none tracking-[0.03em] ${compact ? 'text-xl' : 'text-[28px]'}`}
+        >
+          Prediction Lab
+        </span>
+        <span className="rounded-sm border border-ink-4 px-1.5 py-px font-display text-xs font-bold tracking-[0.14em] text-ink-2">
+          CS2
+        </span>
+      </span>
+    )
+  }
+  return (
+    <span className="flex items-center gap-2.5">
+      <LogoMark size={compact ? 24 : 28} />
+      <span className="flex flex-col">
+        <span className="font-display text-[11px] font-semibold uppercase leading-none tracking-[0.34em] text-ink-3">
+          CS2
+        </span>
+        <span className="mt-0.5 whitespace-nowrap font-display text-xl font-extrabold uppercase leading-none tracking-[0.04em]">
+          Prediction Lab
+        </span>
+      </span>
+    </span>
+  )
+}
+
+function MenuButton(props: {
+  open: boolean
+  onOpen: () => void
+  button: React.Ref<HTMLButtonElement>
+}) {
+  return (
+    <button
+      ref={props.button}
+      type="button"
+      onClick={props.onOpen}
+      aria-label="Menu"
+      aria-expanded={props.open}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink lg:hidden"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
+        <path d="M2 4h14M2 9h14M2 14h14" />
+      </svg>
+    </button>
+  )
+}
+
+/**
+ * The header on every page (canvas `NavSwitcher`, `PhMenu`): the site's name, the four main pages,
+ * the event switcher and the theme button; below 1024 px the name, the theme button and a menu
+ * button. Three structures to choose from (`lib/variants.ts`, "header").
  */
 export function SiteHeader(props: { route: Route; openEventId?: string; switcherEventId: string }) {
   const { route, openEventId, switcherEventId } = props
+  const variant = useVariant('header')
   const [menu, setMenu] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const closeMenu = useCallback(() => {
     setMenu(false)
     menuButton.current?.focus()
   }, [])
+  const home = (
+    <a
+      href="#/"
+      aria-label="CS2 Prediction Lab, home"
+      className="flex min-h-11 min-w-0 flex-1 items-center lg:min-h-0 lg:flex-none"
+    >
+      <span className="lg:hidden">
+        <Wordmark compact />
+      </span>
+      <span className="hidden lg:block">
+        <Wordmark />
+      </span>
+    </a>
+  )
+  const switcher = (
+    <div className="hidden lg:block">
+      <EventSwitcher openEventId={openEventId} buttonEventId={switcherEventId} />
+    </div>
+  )
+  const tail = (
+    <>
+      <ThemeToggle />
+      <MenuButton open={menu} onOpen={() => setMenu(true)} button={menuButton} />
+    </>
+  )
+  const phoneMenu = menu && (
+    <PhoneMenu route={route} openEventId={openEventId} onClose={closeMenu} />
+  )
+  if (variant === 'b') {
+    return (
+      <header className="relative z-30 border-b border-rule bg-paper">
+        <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:h-[68px] lg:items-stretch lg:gap-8 lg:py-0">
+          <div className="flex min-w-0 flex-1 items-center lg:flex-none">{home}</div>
+          <nav aria-label="Main" className="hidden items-stretch gap-7 lg:flex">
+            {MAIN_PAGES.map((page) => (
+              <a
+                key={page.href}
+                href={page.href}
+                aria-current={page.active(route) ? 'page' : undefined}
+                className={`-mb-px flex items-center border-b-2 font-display text-[15px] font-semibold uppercase tracking-[0.08em] ${page.active(route) ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink'}`}
+              >
+                {page.label}
+              </a>
+            ))}
+          </nav>
+          <div className="hidden flex-1 lg:block" />
+          <div className="flex items-center gap-3 lg:gap-4">
+            {switcher}
+            {tail}
+          </div>
+        </div>
+        {phoneMenu}
+      </header>
+    )
+  }
+  if (variant === 'c') {
+    return (
+      <header className="relative z-30 border-b border-rule bg-paper">
+        <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:gap-6 lg:py-4">
+          {home}
+          <div className="hidden flex-1 lg:block" />
+          {switcher}
+          {tail}
+        </div>
+        <div className="hidden border-t border-rule bg-paper-2 lg:block">
+          <div className="mx-auto flex h-11 max-w-[1400px] items-stretch gap-8 px-8">
+            <nav aria-label="Main" className="flex items-stretch gap-7 text-sm">
+              {MAIN_PAGES.map((page) => (
+                <a
+                  key={page.href}
+                  href={page.href}
+                  aria-current={page.active(route) ? 'page' : undefined}
+                  className={`-mb-px flex items-center border-b-2 ${page.active(route) ? 'border-ink font-semibold text-ink' : 'border-transparent text-ink-3 hover:text-ink'}`}
+                >
+                  <NavLabel label={page.label} />
+                </a>
+              ))}
+            </nav>
+            <div className="flex-1" />
+            <StatusLink className="max-w-[460px]" />
+          </div>
+        </div>
+        {phoneMenu}
+      </header>
+    )
+  }
   return (
     <header className="relative z-30 border-b border-rule bg-paper">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:gap-6 lg:py-3.5">
-        <a
-          href="#/"
-          className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 lg:min-h-0 lg:flex-none"
-        >
-          <LogoMark />
-          <span className="whitespace-nowrap font-display text-lg font-bold uppercase tracking-[0.06em]">
-            CS2 Prediction Lab
-          </span>
-        </a>
-        <nav aria-label="Main" className="hidden gap-5 text-sm lg:flex">
+      <div className="hidden border-b border-rule lg:block">
+        <div className="mx-auto flex h-8 max-w-[1400px] items-center px-8">
+          <StatusLink />
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:gap-7 lg:py-3.5">
+        {home}
+        <span className="hidden h-9 w-px bg-rule-2 lg:block" aria-hidden="true" />
+        <nav aria-label="Main" className="hidden gap-6 text-sm lg:flex">
           {MAIN_PAGES.map((page) => (
             <a
               key={page.href}
@@ -100,32 +305,10 @@ export function SiteHeader(props: { route: Route; openEventId?: string; switcher
           ))}
         </nav>
         <div className="hidden flex-1 lg:block" />
-        <div className="hidden lg:block">
-          <EventSwitcher openEventId={openEventId} buttonEventId={switcherEventId} />
-        </div>
-        <ThemeToggle />
-        <button
-          ref={menuButton}
-          type="button"
-          onClick={() => setMenu(true)}
-          aria-label="Menu"
-          aria-expanded={menu}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink lg:hidden"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          >
-            <path d="M2 4h14M2 9h14M2 14h14" />
-          </svg>
-        </button>
+        {switcher}
+        {tail}
       </div>
-      {menu && <PhoneMenu route={route} openEventId={openEventId} onClose={closeMenu} />}
+      {phoneMenu}
     </header>
   )
 }
@@ -233,11 +416,12 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
       className="fixed inset-0 z-50 overflow-y-auto bg-paper lg:hidden"
     >
       <div className="flex items-center gap-3 border-b border-rule px-4 py-2 sm:px-8">
-        <a href="#/" className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5">
-          <LogoMark />
-          <span className="whitespace-nowrap font-display text-lg font-bold uppercase tracking-[0.06em]">
-            CS2 Prediction Lab
-          </span>
+        <a
+          href="#/"
+          aria-label="CS2 Prediction Lab, home"
+          className="flex min-h-11 min-w-0 flex-1 items-center"
+        >
+          <Wordmark compact />
         </a>
         <ThemeToggle />
         <button

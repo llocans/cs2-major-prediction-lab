@@ -18,8 +18,7 @@
   "look": {
     "colour": "#4cc7b0",
     "mark": "PGL Singapore",
-    "banner": "pgl-major-singapore-2026.webp",
-    "bannerPosition": "50% 25%"
+    "banner": "pgl-major-singapore-2026.webp"
   },
   "detailsSource": [
     {
@@ -29,7 +28,7 @@
       "license": "CC-BY-SA 3.0"
     },
     {
-      "name": "Event mark and banner: A2 design canvas (user-confirmed mockups, 2026-12-10 to 12-12); banner from docs/art.md (operator, seed 7). Colour picked 2026-12-13: the canvas drew this event only while live (in the live red), so it got a teal no other event uses",
+      "name": "Event mark: A2 design canvas (user-confirmed mockups, 2026-12-10 to 12-12). Banner: docs/art.md (Singapore shophouse lane, seed 21, 2026-12-14; the operator image moved to the home page). Colour picked 2026-12-13: the canvas drew this event only while live (in the live red), so it got a teal no other event uses",
       "retrievedAt": "2026-12-13"
     }
   ],

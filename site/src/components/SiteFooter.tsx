@@ -1,4 +1,4 @@
-import { LogoMark } from './LogoMark.tsx'
+import { Wordmark } from './SiteHeader.tsx'
 
 const LINKS = [
   { label: 'All events', href: '#/events' },
@@ -13,11 +13,12 @@ export function SiteFooter() {
     <footer className="mt-12 border-t border-rule">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-start gap-x-16 gap-y-6 px-4 pt-7 pb-9 sm:px-8">
         <div className="min-w-0 flex-[1_1_420px]">
-          <a href="#/" className="inline-flex min-h-11 items-center gap-2.5 lg:min-h-0">
-            <LogoMark />
-            <span className="font-display text-base font-bold uppercase tracking-[0.06em]">
-              CS2 Prediction Lab
-            </span>
+          <a
+            href="#/"
+            aria-label="CS2 Prediction Lab, home"
+            className="inline-flex min-h-11 items-center lg:min-h-0"
+          >
+            <Wordmark compact />
           </a>
           <p className="mt-3 max-w-[640px] text-[13px] leading-relaxed text-ink-3">
             Predictions are model output, not advice. Data: Valve Regional Standings, Liquipedia

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "pgl-bucharest-2027",
+  "name": "PGL Bucharest 2027",
+  "organizer": "PGL",
+  "start": "2027-01-17",
+  "end": "2027-01-24",
+  "timezone": "Europe/Bucharest",
+  "teamCount": 16,
+  "location": {
+    "city": "Bucharest",
+    "country": "Romania",
+    "venue": "PGL Studio"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1000000,
+  "look": {
+    "colour": "#d9b44a",
+    "mark": "PGL Bucharest",
+    "banner": "pgl-bucharest-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): infobox: city, country, venue, prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 2), a gold no other event uses; banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Group stage",
+      "type": "swiss",
+      "teams": 16,
+      "advance": 8,
+      "start": "2027-01-17",
+      "format": {
+        "default": "bo3"
+      },
+      "note": "Swiss system, VRS seeding"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 8,
+      "end": "2027-01-24",
+      "format": {
+        "default": "bo3",
+        "final": "bo5"
+      }
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "teams": [
+    {
+      "name": "Team Spirit",
+      "teamId": "spirit",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Legacy",
+      "teamId": "legacy",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Team Vitality",
+      "teamId": "vitality",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "MOUZ",
+      "teamId": "mouz",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "G2 Esports",
+      "teamId": "g2",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Team Falcons",
+      "teamId": "falcons",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "FURIA",
+      "teamId": "furia",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "FUT Esports",
+      "teamId": "fut",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Aurora Gaming",
+      "teamId": "aurora",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Astralis",
+      "teamId": "astralis",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "BetBoom Team",
+      "teamId": "betboom",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "MIBR",
+      "teamId": "mibr",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "B8",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Nemiga Gaming",
+      "teamId": "nemiga",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "BBL Esports",
+      "qualifiedVia": "Closed qualifier"
+    },
+    {
+      "name": "Betclic Apogee Esports",
+      "qualifiedVia": "Closed qualifier"
+    }
+  ],
+  "qualifiers": [],
+  "source": [
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): format, map pool, participants",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

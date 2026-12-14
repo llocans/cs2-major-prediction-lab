@@ -440,3 +440,31 @@ Phone questions, decided on the iPhone simulator (the user left them to the buil
 - Team logos: fetched again at 240x160, so they are sharp on a phone.
 - Rating graph: only the first and last values are printed, with one axis label per stage; 19 bars
   cannot each carry a number.
+
+## Review round 2 (2026-12-14): options, waiting for the user's pick
+
+The user's second round on the branch preview. Built straight away (no options asked for):
+
+- One banner height (200 px, 184 px on a phone) on All events, Teams, Track record and
+  Methodology (`PageBanner`); All events got one. They show the operator image (`operator.webp`),
+  which also stays the home hero's; each event has its own art (`docs/art.md`).
+- Event art: Singapore's banner is now a Singapore scene, and the four announced events have art.
+- Real announced events from Liquipedia (`data/events/<id>/announced.json`): BLAST Bounty Winter
+  2027, PGL Bucharest 2027, IEM Kraków 2027, PGL Cluj-Napoca 2027.
+- The underdog's % is orange (a model number) in the playoff bracket, the overview and home; the
+  team panel says "Current rating" on a finished stage; the playoff bracket uses the event's team
+  names, as its table does; home's next matches are in kickoff order with times.
+
+Options, switched in the dev server (`site/src/lib/variants.ts`; `?home=`, `?header=`, `?name=`
+before the `#`, or the switcher in the corner; a normal build shows the defaults and has no
+switcher). After the pick the losing options and the switcher are removed:
+
+- Home: A front page (the site in the hero, then Live, Upcoming, Finished stacked), B live desk
+  (the hero is what is on now or next, then the season in date order), C board (a short hero,
+  then three columns).
+- Header: A lockup with a thin live/next strip above, B the name in an ink block with tabs on the
+  bar, C masthead (a name row and a navigation row with the live/next line).
+- Event name: A the place big under a small series line, B the series over the place in grey,
+  C one line.
+- Still open for `docs/core/design.md` (`core/*` branch, with the pick): Market odds keeps win and
+  loss colours for money won or lost (not written there yet); the two-line event name if chosen.

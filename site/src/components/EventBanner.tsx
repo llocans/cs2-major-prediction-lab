@@ -4,6 +4,7 @@ import { dateRange, dayMonth, daysUntil, plainBanner } from '../lib/event-list.t
 import type { EventSummary } from '../lib/event-summary.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
 import { visitorToday } from './EventCards.tsx'
+import { EventName } from './EventName.tsx'
 
 const BADGE = {
   // Filled badges get a border of their own colour, the same height as the outlined ones.
@@ -133,9 +134,7 @@ export function EventBanner(props: {
           )}
           <span className="num text-[13px] text-banner-ink-2 lg:text-sm">{facts}</span>
         </div>
-        <Title className="font-display text-4xl font-bold uppercase leading-[0.95] lg:text-[56px]">
-          {event.name}
-        </Title>
+        <EventName event={event} size="banner" as={Title} />
         <Tabs config={config} announced={announced} eventId={event.id} view={view} />
       </div>
     </section>
@@ -225,9 +224,7 @@ function UpcomingBanner(props: {
               <span className={`${badgeClass} ${BADGE.upcoming.className}`}>Upcoming</span>
               <span className="num text-[13px] text-banner-ink-2 lg:text-sm">{facts}</span>
             </div>
-            <Title className="font-display text-4xl font-bold uppercase leading-[0.95] lg:text-[56px]">
-              {event.name}
-            </Title>
+            <EventName event={event} size="banner" as={Title} />
             <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <span className="text-[13px] text-banner-ink-3">
                 {days > 1 ? 'Starts in' : 'Starts'}

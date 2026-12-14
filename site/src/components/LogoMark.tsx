@@ -1,5 +1,11 @@
 /** The site's mark: a sight in ink (canvas header). Decorative. */
-export function LogoMark({ size = 22 }: { size?: number }) {
+export function LogoMark({
+  size = 22,
+  className = 'stroke-ink',
+}: {
+  size?: number
+  className?: string
+}) {
   return (
     <svg
       width={size}
@@ -7,7 +13,7 @@ export function LogoMark({ size = 22 }: { size?: number }) {
       viewBox="0 0 26 26"
       aria-hidden="true"
       fill="none"
-      className="shrink-0 stroke-ink"
+      className={`shrink-0 ${className}`}
       strokeWidth="2"
     >
       <circle cx="13" cy="13" r="9" />

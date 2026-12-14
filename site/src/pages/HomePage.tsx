@@ -1,157 +1,182 @@
+import type { ReactNode } from 'react'
 import { FinishedRow, UpcomingCard } from '../components/EventCards.tsx'
+import {
+  AllEventsLink,
+  Empty,
+  homeEvents,
+  LiveCard,
+  NextMatches,
+  NothingLive,
+  OurRecord,
+  recordEvent,
+  SeasonRail,
+  SectionTitle,
+  UpcomingRow,
+} from '../components/HomeParts.tsx'
 import { Page } from '../components/Page.tsx'
-import { eventConfig, eventSummaries, highlights, lightEvent, teamShortName } from '../lib/data.ts'
-import { heroEvent } from '../lib/event-list.ts'
-import type { EventSummary } from '../lib/event-summary.ts'
-import { pct } from '../lib/format.ts'
-import { eventHref } from '../lib/router.ts'
-
-const AllEventsLink = () => (
-  <a
-    href="#/events"
-    className="inline-flex min-h-6 items-center text-sm text-ink-3 hover:text-ink max-lg:min-h-11"
-  >
-    All events →
-  </a>
-)
-
-const Heading = ({ children }: { children: string }) => (
-  <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em]">{children}</h2>
-)
+import { useVariant } from '../lib/variants.ts'
 
 /**
- * The home page under the hero (canvas `ArenaImgOperator`, `PhHome`): the live event's next
- * matches, upcoming events as cards, finished events with their winner, and our record.
+ * The home page under its lead (`HomeTop`): what is live, what is coming and what has finished,
+ * each with an honest empty state, plus the live event's next matches and our record. Three layouts
+ * to choose from (`lib/variants.ts`, "home").
  */
 export function HomePage() {
-  const hero = heroEvent(eventSummaries)
-  // The hero already shows the next event when nothing is live.
-  const upcoming = eventSummaries
-    .filter((e) => e.status === 'upcoming' && !(hero?.status === 'upcoming' && e.id === hero.id))
-    .sort((a, b) => a.start.localeCompare(b.start))
-  const finished = eventSummaries.filter((e) => e.status === 'finished')
-  // Our record at the newest event that has scored predictions.
-  const recordEvent = eventSummaries.find((e) => (highlights.get(e.id)?.scored ?? 0) > 0)
+  const variant = useVariant('home')
+  if (variant === 'b') return <LiveDesk />
+  if (variant === 'c') return <Board />
+  return <FrontPage />
+}
+
+const NO_UPCOMING = 'No events announced yet.'
+const NO_FINISHED = 'No finished events yet.'
+
+/** Option A: Live, Upcoming and Finished stacked, full width. */
+function FrontPage() {
+  const { live, upcoming, finished } = homeEvents()
+  const record = recordEvent()
   return (
     <Page className="gap-12">
-      {hero?.status === 'live' && <NextMatches event={hero} />}
-      {upcoming.length > 0 ? (
-        <section>
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
-            <Heading>Upcoming</Heading>
-            <AllEventsLink />
+      <section>
+        <SectionTitle count={live.length}>Live now</SectionTitle>
+        {live.length > 0 ? (
+          <div className="flex flex-col gap-4">
+            {live.map((event) => (
+              <LiveCard key={event.id} event={event} />
+            ))}
           </div>
+        ) : (
+          <NothingLive next={upcoming[0]} />
+        )}
+      </section>
+      {live[0] && <NextMatches event={live[0]} />}
+      <section>
+        <SectionTitle count={upcoming.length} aside={<AllEventsLink show="upcoming" />}>
+          Upcoming
+        </SectionTitle>
+        {upcoming.length > 0 ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3.5">
             {upcoming.map((event) => (
               <UpcomingCard key={event.id} event={event} />
             ))}
           </div>
-        </section>
-      ) : (
-        <p className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-3 text-sm text-ink-3">
-          <span>
-            <span className="font-display text-base font-bold uppercase tracking-[0.02em] text-ink">
-              Upcoming
-            </span>{' '}
-            · No events announced yet.
-          </span>
-          <AllEventsLink />
-        </p>
-      )}
+        ) : (
+          <Empty>{NO_UPCOMING}</Empty>
+        )}
+      </section>
       <div className="flex flex-wrap gap-x-14 gap-y-12">
         <section className="min-w-0 flex-[999_1_520px]">
-          <div className="mb-2">
-            <Heading>Finished</Heading>
-          </div>
+          <SectionTitle count={finished.length} aside={<AllEventsLink show="finished" />}>
+            Finished
+          </SectionTitle>
           {finished.length > 0 ? (
-            finished.map((event) => <FinishedRow key={event.id} event={event} />)
+            <div className="border-t border-rule">
+              {finished.map((event) => (
+                <FinishedRow key={event.id} event={event} />
+              ))}
+            </div>
           ) : (
-            <p className="text-sm text-ink-3">No finished events yet.</p>
+            <Empty>{NO_FINISHED}</Empty>
           )}
         </section>
-        {recordEvent && <OurRecord event={recordEvent} />}
+        {record && (
+          <div className="min-w-0 flex-[1_1_300px]">
+            <OurRecord event={record} />
+          </div>
+        )}
       </div>
     </Page>
   )
 }
 
-/** The live event's matches still to play, from its latest snapshot. */
-function NextMatches({ event }: { event: EventSummary }) {
-  const latest = highlights.get(event.id)?.latest
-  const light = lightEvent(event.id)
-  const stage = eventConfig(event.id)?.stages.find((s) => s.id === latest?.stageId)
-  if (!latest || !light || !stage || latest.nextMatches.length === 0) return null
-  const href = eventHref(
-    event.id,
-    stage.type === 'swiss' ? { tab: 'stage', stageId: stage.id } : { tab: 'playoffs' },
-  )
+/** Option B: the hero holds what is on; under it the next matches, the season and the results. */
+function LiveDesk() {
+  const { live, finished } = homeEvents()
+  const record = recordEvent()
   return (
-    <section>
-      <p className="mb-2.5 text-[13px] text-ink-3">Next matches · {stage.name}</p>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-px overflow-hidden rounded-md border border-rule bg-rule">
-        {latest.nextMatches.map((match) => {
-          const aFavoured = match.pA >= 0.5
-          return (
-            <a
-              key={`${match.teamA}-${match.teamB}`}
-              href={href}
-              className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 bg-paper px-[18px] py-3.5 hover:bg-paper-2"
-            >
-              <span className={aFavoured ? 'font-medium' : 'text-ink-3'}>
-                {teamShortName(light, match.teamA)}
-              </span>
-              <span
-                className={`num font-display text-[19px] font-semibold ${aFavoured ? 'text-accent' : 'text-ink-4'}`}
-              >
-                {pct(match.pA)}
-              </span>
-              <span className={aFavoured ? 'text-ink-3' : 'font-medium'}>
-                {teamShortName(light, match.teamB)}
-              </span>
-              <span
-                className={`num font-display text-[19px] font-semibold ${aFavoured ? 'text-ink-4' : 'text-accent'}`}
-              >
-                {pct(1 - match.pA)}
-              </span>
-            </a>
-          )
-        })}
+    <Page className="gap-12">
+      {live[0] && <NextMatches event={live[0]} />}
+      <SeasonRail />
+      <div className="flex flex-wrap gap-x-14 gap-y-12">
+        <section className="min-w-0 flex-[999_1_520px]">
+          <SectionTitle count={finished.length}>Finished</SectionTitle>
+          {finished.length > 0 ? (
+            <div className="border-t border-rule">
+              {finished.map((event) => (
+                <FinishedRow key={event.id} event={event} />
+              ))}
+            </div>
+          ) : (
+            <Empty>{NO_FINISHED}</Empty>
+          )}
+        </section>
+        {record && (
+          <div className="min-w-0 flex-[1_1_300px]">
+            <OurRecord event={record} />
+          </div>
+        )}
       </div>
+    </Page>
+  )
+}
+
+function Column(props: { title: string; count: number; live?: boolean; children: ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col rounded-md border border-rule bg-paper-2">
+      <h2 className="flex items-center gap-2.5 border-b border-rule px-4 py-3 font-display text-xl font-bold uppercase tracking-[0.02em]">
+        {props.live && props.count > 0 && (
+          <span className="h-2 w-2 rounded-full bg-live" aria-hidden="true" />
+        )}
+        {props.title}
+        <span className="num text-ink-4">{props.count}</span>
+      </h2>
+      <div className="flex flex-1 flex-col px-4 py-3">{props.children}</div>
     </section>
   )
 }
 
-/** How often the model's favourite won at one event, in all and per stage. */
-function OurRecord({ event }: { event: EventSummary }) {
-  const record = highlights.get(event.id)
-  if (!record) return null
+/** Option C: a short hero, then Live, Upcoming and Finished side by side. */
+function Board() {
+  const { live, upcoming, finished } = homeEvents()
+  const record = recordEvent()
   return (
-    <section className="flex-[1_1_300px]">
-      <div className="mb-2">
-        <Heading>Our record</Heading>
+    <Page className="gap-12">
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Column title="Live" count={live.length} live>
+          {live.length > 0 ? (
+            <div className="flex flex-col gap-3">
+              {live.map((event) => (
+                <LiveCard key={event.id} event={event} stack />
+              ))}
+            </div>
+          ) : (
+            <NothingLive next={upcoming[0]} />
+          )}
+        </Column>
+        <Column title="Upcoming" count={upcoming.length}>
+          {upcoming.length > 0 ? (
+            upcoming.map((event) => <UpcomingRow key={event.id} event={event} />)
+          ) : (
+            <Empty>{NO_UPCOMING}</Empty>
+          )}
+        </Column>
+        <Column title="Finished" count={finished.length}>
+          {finished.length > 0 ? (
+            finished.map((event) => <FinishedRow key={event.id} event={event} />)
+          ) : (
+            <Empty>{NO_FINISHED}</Empty>
+          )}
+          <span className="mt-auto pt-2">
+            <AllEventsLink />
+          </span>
+        </Column>
       </div>
-      <a
-        href={eventHref(event.id, { tab: 'accuracy' })}
-        className="flex items-baseline gap-3 border-b border-rule pt-2.5 pb-3.5 hover:bg-paper-2"
-      >
-        <span className="num font-display text-5xl font-bold leading-none">
-          {pct(record.favouriteWon / record.scored)}
-        </span>
-        <span className="text-sm text-ink-3">
-          of the model's favourites won: {record.favouriteWon} of {record.scored} matches at{' '}
-          {event.name}
-        </span>
-      </a>
-      <div className="grid grid-cols-2 gap-2.5 pt-3.5 sm:grid-cols-4">
-        {record.stages.map((stage) => (
-          <div key={stage.stageId}>
-            <p className="num font-display text-2xl font-semibold">
-              {pct(stage.favouriteWon / stage.scored)}
-            </p>
-            <p className="text-xs text-ink-3">{stage.name}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+      {live[0] && <NextMatches event={live[0]} />}
+      {record && (
+        <div className="max-w-3xl">
+          <OurRecord event={record} />
+        </div>
+      )}
+    </Page>
   )
 }
