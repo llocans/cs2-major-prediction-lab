@@ -30,29 +30,32 @@ light theme follows it.
 
 ## Colours
 
-Each status colour means one thing on every page.
+"Signal" (user, 2026-12-14): each colour has exactly one meaning, on every page, in both themes.
+Anything that has none of these meanings is neutral.
 
-| Meaning | Dark | Light ("soft") | Where |
+| Meaning | Dark | Light ("soft") | Where, and nowhere else |
 | --- | --- | --- | --- |
-| Accent: the model | `#ff7a3d` | `#a63808` | predicted %, the model's bars, the selected tab or item |
-| Live | `#e5484d` | `#b3262b` | an event or stage on now: badge, banner line, dot |
-| Finished, win | `#5fbf8a` | `#2a6248` | finished stages and events, wins, the favourite won |
-| Loss | `#e87a6a` | `#8f3328` | losses, W/L marks, eliminated teams, a missed pick |
-| Upset | `#e5484d` | `#b3262b` | match squares only: the favourite lost |
-| Lost a close one | `#8a4a44` | `#b07068` | match squares only: the favourite lost a close one |
-| Calibration | `#5f8fbf` | `#2f5f8f` | the calibration dots on Accuracy and Track record only |
+| Orange: the model | `#ff7a3d` | `#a63808` | predicted %, the model's bars, its pick marks on unplayed matches, the what-if outline and bar, the model's marks and lines in charts |
+| Red: live | `#e5484d` | `#b3262b` | on now: badge, dot, banner line. Never a match square, never a loss |
+| Green: win | `#5fbf8a` | `#2a6248` | wins, a pick that came right, finished stages and events |
+| Loss | `#e87a6a` | `#8f3328` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square |
+| Loss, soft | `#8a4a44` | `#b07068` | match squares only: the favourite lost a close one |
+| Ink (`ink`) | `#ecebe6` | `#15171b` | selected or active (tabs: an ink underline; a selected item) and keyboard focus |
 
-- Upcoming has no colour of its own: an outlined neutral badge.
-- Upset squares share the live red, as drawn on the confirmed boards; live red never sits on a
-  match square and upset red never on a badge, dot or banner line, so the place tells them apart.
+- Neutral (greyscale) is everything else: upcoming badges (outlined), links, the Pick'Em tape and
+  tag, "In use", the logo mark, the simulating badge, errors and status problems, a change in a
+  rating, a rank or a chance (the sign or arrow says which way), best and worst map.
+- Calibration has no colour of its own: an orange dot for "what we said", an ink ring for "what
+  happened".
+- A selected or active thing is never orange.
 - Text on a filled live badge is the page ground (`#131012` on the dark boards).
-- The light close-loss red stays soft (3:1 on the ground), as quiet as the dark one and clearly
-  apart from the upset red; the light calibration blue is dark enough for text (5:1). Picked in
-  phase 1 (2026-12-13).
-- The model's pick on a finished match keeps today's muted marks: the favourite's pre-match % on
-  its row, the win colour with ✓ if it won, the loss colour crossed out with ✗ if it lost, both
-  mixed 70% with the muted ink so a played bracket stays calm. The colour sits only on the pick,
-  never on the whole match, so a losing team is never green.
+- The soft loss stays quiet (3:1 on the ground) and clearly apart from the full loss colour.
+- The model's pick on a finished match keeps muted marks: the favourite's pre-match % on its row,
+  the win colour with ✓ if it won, the loss colour crossed out with ✗ if it lost, both mixed 70%
+  with the muted ink so a played bracket stays calm. The colour sits only on the pick, never on the
+  whole match, so a losing team is never green.
+- The Playoffs final stands out without colour of its own: a larger card, a neutral edge and a
+  "Final" label.
 
 ### Ground and ink
 
@@ -70,15 +73,16 @@ Each status colour means one thing on every page.
 
 The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang") and a darker
 "dim" one (user, 2026-12-11). Tokens live in `site/src/theme.css` (Tailwind classes such as
-`bg-paper-2`, `text-ink-4`, `bg-live`, `bg-upset`, `bg-loss-close`, `text-calib`).
+`bg-paper-2`, `text-ink-4`, `bg-live`, `bg-upset`, `bg-loss-close`).
 
 ### Event colour
 
-Each event has one colour in its config (`look.colour`, e.g. BLAST Malta `#9b7bff`): its card's
-top line and the large mark on its card (`look.mark`, a short name; the full name is printed
-under it), its line in the event switcher, its plain banner (no art yet) and its banner's bottom
-line before it starts. A live banner's line is the live red, a finished one's the finished green.
-Never for data, never for text that must be read on its own, and never the live red itself.
+Each event has one colour in its config (`look.colour`, e.g. BLAST Malta `#9b7bff`). It appears on
+event cards (top line and the large mark, `look.mark`, a short name; the full name is printed
+under it), as the line in the event switcher and on a plain banner (no art yet, with its bottom
+line before the event starts), and nowhere else. A live banner's line is the live red, a finished
+one's the finished green. Never for data, never for text that must be read on its own, and never
+the live red itself.
 
 ## Themes
 
@@ -111,7 +115,7 @@ Never for data, never for text that must be read on its own, and never the live 
 ## Real vs predicted
 
 - Real result: solid ink, bold winner, score shown.
-- Predicted: accent colour, the probability as a percentage, a dashed connector in the bracket.
+- Predicted: orange (the accent), the probability as a percentage, a dashed connector in the bracket.
 - What-if (a click on a team still to play): the winner marked W* with an accent outline, an accent
   "What-if" bar that names it and has "Reset", odds shown with changes from the real ones. Nothing
   is saved and nothing is written to a file.
@@ -156,10 +160,11 @@ Never for data, never for text that must be read on its own, and never the live 
 ## Behaviour
 
 - The simulation never blocks the UI (Web Worker). While it runs, predicted accent numbers on
-  screen pulse (grey instead with reduced motion) and an accent "Simulating changes…" badge shows
+  screen pulse (grey instead with reduced motion) and a neutral "Simulating changes…" badge shows
   at the end of the bracket legend (its space kept while idle, so the page never moves); steady
   accent numbers always mean final. Finished results are cached in the browser, so an unchanged
   page shows final odds at once.
+- Dates are day first, "11 Dec", kickoffs included ("11 Dec 14:00").
 - Kickoff times show in the visitor's time zone with one "(UTC+2)"-style label per list.
 - Status (upcoming, live, finished) comes from dates and results, never typed by hand.
 - Data and results are shown in the UI; chat replies stay short.
