@@ -28,7 +28,7 @@ arena photo, never a brand colour.
   along the header's bottom edge (below, "Brand").
 - No empty gaps inside a section: two parts of one section sit together, never pushed to the far
   ends of a wide box. The home page's value picks block is centred and only as wide as what it
-  holds (user, review round 5, after the same complaint in every round).
+  holds (user, review round 5, after the same complaint in every round). Measured: "Space", below.
 - Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
   round.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) and right-aligned in tables.
@@ -128,6 +128,30 @@ the live red itself.
 - Both SIL OFL, self-hosted (no Google Fonts call from the site), with system fallbacks
   (`'Arial Narrow'`, `system-ui`).
 - Spacing on a 4 px grid.
+
+## Space
+
+The complaint of every A2 review round (user, 2026-12-14: "you keep repeating the same problem"):
+content pushed to the two ends of a wide box with a big empty middle. So space is measured, not
+judged by eye.
+
+- Group, don't spread: a label and its value, a title and its note, squares and their count sit
+  together. A note or link follows its heading; a count follows its squares; a value follows its
+  name. No `justify-between`, `ml-auto` or `1fr` column that sends the second part to the far end
+  of a wide box.
+- Columns are as wide as what they hold (`minmax(0, max-content)`, a fixed width, or one grid for a
+  list so values line up), never a `1fr` stretch with short content. What is left over stays at the
+  end of the row, not between its parts.
+- Cap and centre: running text at most 85 characters a line (`max-w-prose`); a block that holds
+  little is only as wide as its content, centred when it stands alone.
+- Measured by `npm run ui-audit` at 1440, 1024 and 375 px; it fails on two neighbours in a row at
+  least 96 px and 25% of their box apart, in a box 400 px or wider (narrower boxes are cards and
+  table rows, where a number at the row's end is a column), and on lines over 85 characters.
+- Two ways out, both in the code: `data-chart` on a chart, where a position is a value (axis ends,
+  bars); `data-spread="<reason>"` on a gap the user agreed to (a dialog's bar: back at its start,
+  close at its end). The audit lists each `data-spread` with its reason.
+- Space the audit does not measure (below a block, inside a narrow card, a card much taller than
+  its content) is the `ui-reviewer` agent's first check.
 
 ## Images
 
