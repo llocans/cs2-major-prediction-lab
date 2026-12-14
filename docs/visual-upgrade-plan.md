@@ -40,14 +40,13 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
 
 - **Ground and ink.** Page `#0e0f12`; panels `#16171b` (raised `#1a1b20`); lines `#22252a` /
   `#2b2e34`; ink `#ecebe6`, secondary `#c9cbd0` / `#9a9da4`, muted `#80848c`. Text keeps 4.5:1.
-- **Colours with one meaning each.** Accent orange `#ff7a3d`: the model (predicted %, bars, the
-  selected tab). Live red `#e5484d`: an event or stage that is on now (badge, banner line, dot).
-  Finished green `#5fbf8a`: finished stages and events, wins, favourite won. Loss / upset
-  `#e87a6a` and `#e5484d`; "lost a close one" `#8a4a44`. Calibration blue `#5f8fbf` (the calibration dots on Accuracy and Track record only).
-  Upcoming: an outlined neutral badge, no colour of its own.
+- **Colours with one meaning each** ("Signal", user 2026-12-14; the table is in
+  `docs/core/design.md`). Orange `#ff7a3d`: the model only. Red `#e5484d`: live only. Green
+  `#5fbf8a`: wins and finished. Loss `#e87a6a`, with a soft strength `#8a4a44` for close losses.
+  Ink: selected, active, focus. Everything else greyscale; calibration has no colour of its own.
 - **Light theme ("soft", chosen 2026-12-11).** Ground `#e7e4dc`; cards `#f0eee8` (a touch lighter
   than the ground); raised `#dcd8ce`; lines `#cdc9be` / `#c3bfb3`; ink `#15171b`, secondary
-  `#2c3036` / `#3f434b` / `#4b4f56`, muted `#53575e`. Darker status colours: accent `#a63808`, live
+  `#2c3036` / `#3f434b` / `#4b4f56`, muted `#53575e`. Darker status colours: orange `#a63808`, live
   `#b3262b`, finished / win `#2a6248`, loss `#8f3328`. Every text colour keeps 4.5:1 on the ground,
   the cards and the raised boxes (measured). Banners and card image bands keep the dark look.
 - **Event colour.** Each event has one colour (e.g. BLAST Malta `#9b7bff`) for its card's top
@@ -269,7 +268,7 @@ Hash routes stay (any static host, no rewrites).
 - **Built in phase 12 (2026-12-14):** the phone pass, every page in the iOS Simulator (iPhone 17e)
   beside its phone board. Header and footer links, the small text links, filter buttons, stage tabs
   on Market odds and the phone bracket's team rows are at least 44 px high (Swiss bracket rows stay,
-  see the open questions). Track record's three headline cards are compact (two across), so the
+  see "Decided" at the end). Track record's three headline cards are compact (two across), so the
   first event row is on the first phone screen; the what-if bar is half as tall; the playoff
   probabilities keep the title column and its change on screen; Upcoming shows the team slots two
   across, as `PhUpcoming` draws them. The team panel and team sheet take the focus themselves when
@@ -355,8 +354,8 @@ For the day the user says to switch. Until then main keeps the old look.
 
 **Before**
 
-1. The user's UI changes from the preview are merged into `feat/a2-site`; the open questions below
-   are answered, or left as built on purpose.
+1. The user's UI changes from the preview are merged into `feat/a2-site` (the first round, "Decided"
+   below, is in).
 2. README, in a PR into `feat/a2-site`, after the UI changes. Left undone in phase 13 on purpose:
    - screenshots in `docs/images/` (stage, market odds, track record) still show the old look:
      `node scripts/readme-screenshots.ts`, and decide whether to add the home page;
@@ -391,94 +390,53 @@ For the day the user says to switch. Until then main keeps the old look.
     a normal build (`VITE_PREVIEW_FIXTURES` is unset there). Keep them: between events they are the
     only way to see the live, upcoming and backtest states.
 
-## Open questions for the user
+## Decided (2026-12-14)
 
-Chosen while the phases were built unattended; change any of them on request.
+The user's first review round on the branch preview, built the same day. Colour scheme "A · Signal"
+over a blue "said vs happened" one and a greyscale one (`docs/core/design.md`, "Colours").
 
-- Phase 7, Playoffs (phone): there is no phone board for the bracket. Chosen: one round at a time
-  with "Quarters / Semis / Final" buttons, like the phone Stage page. Decide: keep it, or one long
-  list of all rounds.
-- Phase 7, Playoffs: `EvPlayoffsLive` tints the final's card red. Left out, because live red means
-  "on now" (design.md). Decide: should the final card stand out, and in what colour?
-- Phase 7, Stage and Playoffs: the What-if bar sits above the bracket as drawn, so the first
-  what-if click at the top of the page moves the bracket down by the bar's height. Decide: keep it
-  there, or put it under the bracket.
-- Phase 7, Stage: the boards show the model's pick in orange with a coloured ✓ ✗; kept the muted
-  green / red marks from design.md. Decide: keep, or follow the board.
-- Phase 7, Playoffs (phone): the probabilities table uses short names and drops the Seed column,
-  so the title chance is on screen. Decide: keep, or full names with a sideways swipe.
-- Phase 7, Stage and Playoffs: the What-if bar now sticks to the top of the screen while you
-  scroll, so "Reset" stays in reach. Decide: keep, or a fixed bar at the bottom on a phone.
-- Phase 7, all kickoffs (also the overview): they read "Dec 11 14:00" while dates elsewhere read
-  "11 Dec". Decide: one day-month order everywhere?
-- Phase 7, Stage (live): the status line keeps today's wording ("Checked 3 min ago, next in about
-  12 min") after "Round 4 next", and "Odds now" says which ratings date it uses rather than the
-  board's "updated" time. Decide: shorten either line?
-- Phase 8, Pick'Em: the tab now shows only the banner, as decided on 2026-12-11, so the picks board
-  (and picks saved in this browser) cannot be opened until the rework. Decide: keep it so, or bring
-  the old board back under the banner.
-- Phase 8, Pick'Em: the board's banner uses a second generated image that is not in the repo.
-  Used the event's banner art, cropped lower. Decide: keep, or make a second image (`docs/art.md`).
-- Phase 8, Pick'Em: the tape stripes and "Work in progress" tag are accent orange as drawn, though
-  orange otherwise means the model. Decide: keep, or a neutral or other colour.
-- Phase 8, Market odds: the box reads "the market's chance, margin removed" where the board says
-  "the bookmaker's", because closing lines average several bookmakers. Decide: keep the wording?
-- Phase 9, Accuracy: the boards `EvAccuracyB` / `PhAccuracy` draw "Were the percentages honest?"
-  as blue bars with an orange tick; built as the dots this plan names (said dot, won ring), with a
-  plain grey line between them where `TrackRecordB` turns it red for a wide gap. Decide: keep?
-- Phase 9, Accuracy: the model / market / coin flip scale is a plain line, not the board's
-  green-to-red gradient (design.md allows gradients in two places only). Decide: keep?
-- Phase 9, Accuracy (stage open): kept from today's page although not on the board: every team's
-  chance to advance ("Also out"), the advance error, each stage's own honesty dots, "Bo1 map
-  guessed" per version, when each round was saved, and each match's format and error. Decide: trim
-  any of them?
-- Phase 9, Accuracy (stage open, phone): the model's reason for a match shows on hover only, as
-  today, so a phone cannot read it. Decide: add a tap to show it?
-- Phase 9, Accuracy (stage open): added beyond the board a "Close <stage>" button under an open
-  stage (a phone stage is several screens long), "Final" / "3rd place" on the two last playoff
-  cards, and the key above the round columns. Decide: keep, or fold rounds on a phone too?
-- Phase 10, Teams: the top three cards show the big "#1" in grey, not the board's faded orange,
-  which is under the contrast rule. Decide: keep, or full orange.
-- Phase 10, Teams: the rating graph's bars are solid orange (design.md allows gradients in two
-  places only), and each bar is scaled between the team's lowest and highest rating, so small
-  changes look large. Decide: keep, or bars from a fixed floor.
-- Phase 10, Team panel: player bars are grey, not orange as drawn, because HLTV's rating is not our
-  model. Decide: keep?
-- Phase 10, Teams: "moves since 29 Nov" counts from the first ratings saved for the official model
-  version (in the middle of Stage 2), so teams out before then show their move from others' results
-  only. Decide: keep, or count from before the event (needs a replay of the early results).
-- Phase 10, Team panel: a finished event shows "Title odds before the playoffs" (the last stage we
-  have them for). Decide: keep, or the odds before the team's first stage.
-- Phase 10, Teams: on a phone the panel's previous and next buttons are arrows only, and the best
-  and worst map chips on the cards drop the words "Best" and "Worst" (colour and a footnote say
-  which), as drawn. Decide: keep?
-- Phase 10, Teams: the saved ratings of the official model version start on 29 Nov, after Stage 1
-  and most of Stage 2, so the rating graph and the moves start there and the page says so (teams out
-  by then read "no match since 29 Nov").
-- Phase 10, Team panel: under the name it prints Liquipedia's full team name, as drawn ("FURIA
-  Esports"), though design.md says never a longer variant. Decide: keep or drop it.
-- Phase 10, Team panel: on played matches the % follows the bracket's pick marks (✓ ✗, muted) as
-  design.md says, not the board's orange; a caption says what the % is. Decide: keep?
-- Phase 11, Track record: the version bars start at zero, so gaps of a few thousandths look small;
-  each bar prints its number and the best is named. The board's bars start higher. Decide: keep,
-  or zoom the scale.
-- Phase 11, Track record (event open): "Our error" is coloured by the matches that have bookmaker
-  odds, and a second line "ours on these" shows when that is not every match. "Who goes through"
-  reads "–" for the playoffs, where the board says "after the final" (we score no such number).
-  Decide: keep?
-- Phase 11, Track record: backtests (none run yet) are kept out of the headline numbers and the
-  calibration dots, as they are replays rather than predictions saved beforehand. Decide: keep?
-- Phase 11, Methodology: "In use" is accent orange, not the board's green (green means finished or
-  a win in design.md), and between events "In use now" reads "Made the odds at …". Decide: keep?
-- Phase 12, Stage (phone): the Swiss bracket's team rows and % buttons are about 25 px high, over
-  the 24 px in design.md but under 44; taller rows would make every round much longer. Decide:
-  keep, or taller.
-- Phase 12, Stage and Playoffs (phone): the hints now say "tap" where the desktop says "click"
-  (Methodology still says "Click a prediction"). Decide: keep.
-- Phase 12, what-if bar (phone): it drops "The bracket and the odds below include it; nothing is
-  saved." to stay short while it sticks to the top. Decide: keep, or the full sentence.
-- Phase 12, Track record (phone): the three headline cards are smaller than on desktop (two of
-  them side by side). Decide: keep.
-- Phase 13: the large team logos (champion, Teams cards, team panel) are drawn from 120x80 files, so
-  they may look soft on a phone screen. Decide: fetch larger copies (`research/team-logos.ts`), or
-  leave them.
+Answered by the user:
+
+- Playoffs final: stands out without red: a larger card, a neutral edge, a "Final" tag.
+- Dates: day first everywhere, "11 Dec", kickoffs included.
+- Pick'Em: the banner only, over its own "work in progress" image (`docs/art.md`).
+- What-if bar: stays at the top, and its slot is always there while a match is still to play.
+- Live status line: short, "Live · Round 4 next · updated 14:02"; the rest on hover or tap.
+- Market odds: keeps "market".
+- Accuracy charts: the dots and the plain line stay.
+- Accuracy extras: kept, folded behind "More detail" in each opened stage (advance error, "Also
+  out", the stage's honesty dots, Bo1 map guessed, when each round was saved, each match's format
+  and error).
+- Rating graph: one scale for every team.
+- Team panel: no full-name line, for any team.
+- Team panel, finished event: title odds before the team's first stage that has them (at PGL
+  Singapore from Stage 3; title odds need a simulation of the whole event).
+- Version bars: zoomed, with the axis start written and marked on the bars.
+- Playoffs "Who goes through": "n/a · knockout".
+- Backtests: stay out of the headline numbers.
+- Accuracy additions ("Close stage", "Final" and "3rd place" labels, key above the rounds): kept.
+- Rating moves before 29 Nov: the ratings were replayed from before the event (PR 195), so moves and
+  graphs start on 21 Nov.
+
+Kept as built (no change asked): muted green and red pick marks on played matches, grey "#1" and
+grey player bars, the pick marks' % in the team panel, "Made the odds at" between events. "In use"
+is now neutral, and the Pick'Em tape too.
+
+Phone questions, decided on the iPhone simulator (the user left them to the build):
+
+- Playoffs rounds: one at a time. Four cards fill about one screen; one long list would push the
+  odds table three screens down.
+- Table names: short names, no Seed column: Semis, Final and Title are then on screen.
+- What-if bar: sticks to the top, in the slot it already has; a bottom bar would fight the
+  browser's toolbar.
+- Match reason (Accuracy): a "Why?" button, since a phone has no hover.
+- Team panel arrows: arrows only; "3 of 32" between them says what they step through.
+- Map chips: "Best" and "Worst" written out, since colour no longer tells them apart.
+- Swiss rows: taller (40 px) only for matches still to play, where the % is a button; played rounds
+  stay short.
+- "Tap" on phones, "click" elsewhere, Methodology too.
+- What-if sentence: "THE ONE over Vitality" and "Reset", one line.
+- Headline cards (Track record): stay small, two across, so the first event is on the first screen.
+- Team logos: fetched again at 240x160, so they are sharp on a phone.
+- Rating graph: only the first and last values are printed, with one axis label per stage; 19 bars
+  cannot each carry a number.

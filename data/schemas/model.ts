@@ -37,6 +37,14 @@ export const Ratings = z.object({
    * every result not listed yet, so a set that missed a poll catches up. The default set has none.
    */
   applied: z.array(z.string()).optional(),
+  /**
+   * History points rebuilt later rather than saved at `asOf` (scripts/replay-ratings.ts): what they
+   * were replayed from (`source`), with which model version, and the date the replay was made.
+   * Saved points have none.
+   */
+  replay: z
+    .object({ source: z.string().min(1), model: z.string().min(1), madeAt: IsoDate })
+    .optional(),
 })
 export type Ratings = z.infer<typeof Ratings>
 

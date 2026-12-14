@@ -8,7 +8,7 @@ import {
   officialRatings,
   params,
   ratingHistory,
-  registry,
+  ratingsReplayedUntil,
   shortFromVrs,
   teamNotesById,
 } from '../lib/data.ts'
@@ -29,8 +29,8 @@ import {
 } from '../lib/team-list.ts'
 import {
   mapStrengths,
-  matchLabel,
   type RoadMatch,
+  ratingScale,
   ratingSeries,
   teamResults,
   teamRoad,
@@ -160,7 +160,6 @@ function StepButton(props: {
 
 function Body({ row }: { row: TeamRow }) {
   const { teamId } = row
-  const registered = registry.teams.find((t) => t.id === teamId)
   const notes = teamNotesById[teamId] ?? {}
   const form = forms.get(teamId)
   // A backtest only replays a past event: no block of its own.
@@ -178,11 +177,7 @@ function Body({ row }: { row: TeamRow }) {
             {row.name}
           </h2>
           <p className="num mt-2 text-xs text-ink-2 md:text-[13px]">
-            {[
-              registered?.name !== row.name && registered?.name,
-              form && `VRS #${form.vrs.rank}`,
-              `coach ${notes.coach ?? 'TBA'}`,
-            ]
+            {[form && `VRS #${form.vrs.rank}`, `coach ${notes.coach ?? 'TBA'}`]
               .filter(Boolean)
               .join(' · ')}
           </p>
@@ -262,7 +257,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
   const titleNow = playing ? latest?.titleOdds.find((t) => t.teamId === teamId)?.p : undefined
   const titleBefore =
     event.status === 'finished' && data
-      ? oddsBeforeStages(data.config, data.snapshots, teamId).at(-1)
+      ? oddsBeforeStages(data.config, data.snapshots, teamId).at(0)
       : undefined
   const upcoming =
     playing && latest && data
@@ -292,7 +287,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
           <StatusBadge status={event.status} />
           <a
             href={eventHref(id, { tab: 'overview' })}
-            className="hover:text-accent max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-3"
+            className="hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-3"
           >
             {event.config.name}
           </a>
@@ -347,7 +342,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
 
 function MatchCard({ match }: { match: RoadMatch }) {
   const { result } = match
-  const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-accent'
+  const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-ink-4'
   return (
     <li
       className={`flex min-w-0 flex-col gap-1.5 rounded-md border-t-2 bg-paper-3 px-2.5 py-2.5 ${edge}`}
@@ -449,7 +444,7 @@ function MapCard({ teamId }: { teamId: string }) {
               <span className="absolute -top-0.5 -bottom-0.5 left-1/2 w-px bg-rule-2" />
               {m.offset !== undefined && (
                 <span
-                  className={`absolute inset-y-0 rounded-sm ${m.offset >= 0 ? 'bg-win' : 'bg-loss'}`}
+                  className={`absolute inset-y-0 rounded-sm bg-accent`}
                   style={{
                     left: `${m.offset >= 0 ? 50 : 50 - width(m.offset)}%`,
                     width: `${width(m.offset)}%`,
@@ -458,7 +453,7 @@ function MapCard({ teamId }: { teamId: string }) {
               )}
             </span>
             <span
-              className={`num text-right font-display text-[15px] font-bold ${m.offset === undefined ? 'text-ink-3' : m.offset >= 0 ? 'text-win' : 'text-loss'}`}
+              className={`num text-right font-display text-[15px] font-bold ${m.offset === undefined ? 'text-ink-3' : 'text-ink'}`}
             >
               {m.offset === undefined
                 ? '–'
@@ -493,25 +488,28 @@ function RatingCard({ teamId }: { teamId: string }) {
       </Card>
     )
   }
-  const low = Math.min(...series.map((s) => s.rating))
-  const span = Math.max(...series.map((s) => s.rating)) - low
+  const { floor, ceiling } = ratingScale(ratingHistory)
   const change = Math.round(end.rating) - Math.round(start.rating)
-  const label = (matchId: string | undefined) => {
+  // One axis label per stage, under its bars: a long run has too many bars to label each.
+  const stageOf = (matchId: string | undefined) => {
     const match = event.results.matches.find((m) => m.id === matchId)
-    if (!match) return [movesSince ?? '']
-    const full = matchLabel(event.config, event.results.matches, match.stageId, match.round, teamId)
-    const [stage, round] = full.split(' · ')
-    if (round) return [(stage ?? '').replace('Stage ', 'S'), round]
-    return [
-      { Quarterfinal: 'QF', Semifinal: 'SF', Final: 'Final', '3rd place': '3rd' }[full] ?? full,
-    ]
+    if (!match) return ''
+    const stage = event.config.stages.find((s) => s.id === match.stageId)
+    return stage?.type === 'swiss' ? stage.name.replace('Stage ', 'S') : 'PO'
+  }
+  const groups: Array<{ label: string; points: typeof series }> = []
+  for (const point of series) {
+    const label = stageOf(point.matchId)
+    const last = groups.at(-1)
+    if (last?.label === label) last.points.push(point)
+    else groups.push({ label, points: [point] })
   }
   return (
     <Card
       title="Rating"
       note={
         series.length > 1 && (
-          <span className={change >= 0 ? 'text-win' : 'text-loss'}>
+          <span className="text-ink-2">
             {change >= 0 ? '+' : '−'}
             {Math.abs(change)} since {movesSince}
           </span>
@@ -519,34 +517,53 @@ function RatingCard({ teamId }: { teamId: string }) {
       }
     >
       {series.length > 1 ? (
-        <ol className="flex h-32 items-end gap-0.5 md:gap-1.5">
-          {series.map((point) => (
-            <li
-              key={point.matchId ?? 'start'}
-              className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
-            >
-              <span className="num font-display text-[13px] font-bold">
-                {Math.round(point.rating)}
-              </span>
+        <>
+          <p className="num flex items-baseline justify-between gap-3 text-[11px] text-ink-3">
+            <span>
+              <b className="font-display text-[15px] text-ink">{Math.round(start.rating)}</b> on{' '}
+              {movesSince}
+            </span>
+            <span>
+              now <b className="font-display text-[15px] text-ink">{Math.round(end.rating)}</b>
+            </span>
+          </p>
+          <div
+            className="mt-2 flex gap-1"
+            role="img"
+            aria-label={`Rating after each match: ${series.map((s) => Math.round(s.rating)).join(', ')}`}
+          >
+            {groups.map((group) => (
               <span
-                className="block w-full rounded-t-sm bg-accent"
-                style={{ height: `${8 + (span ? (point.rating - low) / span : 0) * 44}px` }}
-                aria-hidden="true"
-              />
-              <span className="num flex h-7 flex-col items-center text-[11px] leading-[14px] text-ink-3">
-                {label(point.matchId).map((part) => (
-                  <span key={part} className="whitespace-nowrap">
-                    {part}
-                  </span>
-                ))}
+                key={group.label}
+                className="flex min-w-0 flex-col gap-1"
+                style={{ flex: `${group.points.length} 1 0` }}
+              >
+                <span className="flex h-16 items-end gap-px md:gap-0.5">
+                  {group.points.map((point) => (
+                    <span
+                      key={point.matchId ?? 'start'}
+                      className="block min-w-0 flex-1 rounded-t-sm bg-accent"
+                      style={{ height: `${((point.rating - floor) / (ceiling - floor)) * 64}px` }}
+                      title={`${Math.round(point.rating)}`}
+                    />
+                  ))}
+                </span>
+                <span className="h-4 overflow-visible whitespace-nowrap border-t border-rule-2 pt-0.5 text-center text-[11px] leading-[14px] text-ink-3">
+                  {group.label}
+                </span>
               </span>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </div>
+          <p className="num mt-2 text-[11px] text-ink-3">
+            One bar per match. Same scale for every team: a bar starts at {floor}, a full one would
+            be {ceiling}.
+            {ratingsReplayedUntil &&
+              ` Before ${shortDate(ratingsReplayedUntil)}: replayed from saved results.`}
+          </p>
+        </>
       ) : (
         <p className="num text-[13px] text-ink-3">
-          {Math.round(end.rating)}: no match since {movesSince}, where this model version's saved
-          ratings start.
+          {Math.round(end.rating)}: no match since {movesSince}.
         </p>
       )}
     </Card>

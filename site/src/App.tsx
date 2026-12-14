@@ -226,7 +226,7 @@ function EventPage(props: {
       return <PlayoffsPage event={event} stage={stage} query={query} />
     }
     case 'pickem':
-      return <PickemPage look={summary.look} />
+      return <PickemPage />
     case 'market':
       return <MarketOddsPage event={event} stageId={view.stageId} />
     case 'accuracy':

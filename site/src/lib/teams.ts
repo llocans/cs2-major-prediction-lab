@@ -56,6 +56,20 @@ export function ratingSeries(
   return [{ rating: start }, ...after]
 }
 
+/**
+ * One rating scale for every team's graph: the lowest and highest rating we ever saved, rounded out
+ * to hundreds, so a bar's height means the same in every panel.
+ */
+export function ratingScale(history: readonly RatingSnapshot[]): {
+  floor: number
+  ceiling: number
+} {
+  const all = history.flatMap((s) => Object.values(s.ratings))
+  if (all.length === 0) return { floor: 0, ceiling: 100 }
+  const floor = Math.floor(Math.min(...all) / 100) * 100
+  return { floor, ceiling: Math.max(floor + 100, Math.ceil(Math.max(...all) / 100) * 100) }
+}
+
 export interface TeamEventFiles {
   config: EventConfig
   results: EventResults

@@ -187,8 +187,8 @@ export function StagePage({ event, stage, query }: Props) {
     .flatMap((r) => r.groups.flatMap((g) => g.matches))
     .filter((m) => m.kind === 'override' && m.winner !== undefined)
     .map((m) => ({
-      winner: name(m.winner ?? ''),
-      loser: name(m.winner === m.teamA ? m.teamB : m.teamA),
+      winner: short(m.winner ?? ''),
+      loser: short(m.winner === m.teamA ? m.teamB : m.teamA),
     }))
   const reset = () => setQuery(writeWhatIf(query, { overrides: [] }))
   const lockedOn = locked && shortDate(locked.createdAt.slice(0, 10))
@@ -240,13 +240,13 @@ export function StagePage({ event, stage, query }: Props) {
         }
       >
         {(sim.error || bracketError) && (
-          <p className="text-sm text-loss" role="alert">
+          <p className="text-sm font-semibold text-ink" role="alert">
             {bracketError ?? sim.error}
           </p>
         )}
       </PageHeader>
 
-      <WhatIfBar picks={forced} onReset={reset} />
+      <WhatIfBar picks={forced} available={final === undefined} onReset={reset} />
 
       <section aria-label="Swiss bracket" className="min-w-0">
         <BracketHeading running={sim.running}>
@@ -255,12 +255,6 @@ export function StagePage({ event, stage, query }: Props) {
             <span>
               <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
               favourite won or lost
-            </span>
-          )}
-          {/* A finished stage has no match left to play, so no what-ifs. */}
-          {!final && (
-            <span>
-              {phone ? 'tap' : 'click'} a team's % in a match still to play for a what-if win
             </span>
           )}
         </BracketHeading>

@@ -24,10 +24,8 @@ export function SimStatus({
       role={running ? 'status' : undefined}
       aria-hidden={running ? undefined : true}
     >
-      <span className="sim-pulse inline-block size-2.5 self-center rounded-full bg-accent" />
-      <span className="font-semibold text-accent" data-keep-accent>
-        Simulating changes…
-      </span>
+      <span className="sim-pulse inline-block size-2.5 self-center rounded-full bg-ink-3" />
+      <span className="font-semibold text-ink-2">Simulating changes…</span>
       <span className="text-sm text-ink-2">{hint}</span>
     </span>
   )

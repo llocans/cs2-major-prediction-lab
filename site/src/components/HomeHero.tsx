@@ -35,7 +35,9 @@ export function HomeHero({ event }: { event: EventSummary }) {
       ? 'var(--color-banner-live)'
       : event.status === 'finished'
         ? 'var(--color-banner-finished)'
-        : event.look.colour
+        : event.look.banner
+          ? 'var(--color-banner-rule)'
+          : event.look.colour
   const primary = (event.status === 'live' && liveStage(event)) || {
     label: 'Open the event',
     view: { tab: 'overview' } as EventView,

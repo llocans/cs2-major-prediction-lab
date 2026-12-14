@@ -105,8 +105,7 @@ function Headline({ accuracy }: { accuracy: Accuracy }) {
         {scored ? (
           <>
             matches won by the team the model favoured. That is{' '}
-            <b className="text-accent">{pct(favouriteWon / scored)}</b>, where guessing gets about
-            50%.
+            <b className="text-ink">{pct(favouriteWon / scored)}</b>, where guessing gets about 50%.
           </>
         ) : (
           'No match with a saved prediction has been played yet.'
@@ -280,7 +279,7 @@ function Surprises({ event, surprises }: { event: EventData; surprises: Surprise
             key={`${s.stageName}-${s.roundLabel}-${s.winner}`}
             className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3 border-t border-rule py-2.5"
           >
-            <span className="num font-display text-[22px] font-bold text-upset">
+            <span className="num font-display text-[22px] font-bold text-accent">
               {pct(s.pWinner)}
             </span>
             <span className="min-w-0">

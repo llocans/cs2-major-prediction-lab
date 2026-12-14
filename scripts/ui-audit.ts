@@ -82,6 +82,8 @@ for (const route of routes) {
       await page.emulateMedia({ colorScheme: theme })
       await page.goto(`${base}${route}`)
       const settled = await waitForSimulation(page)
+      // Folded extras (an Accuracy stage's "More detail") are measured unfolded.
+      for (const toggle of await page.$$('[data-more][aria-expanded="false"]')) await toggle.click()
       const measured = await page.evaluate(measure, viewport.name === 'mobile')
       if (!settled) measured.failures.push({ kind: 'simulation', detail: 'did not finish in 90 s' })
       for (const error of pageErrors) measured.failures.push({ kind: 'console', detail: error })

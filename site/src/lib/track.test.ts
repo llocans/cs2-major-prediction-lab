@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Accuracy, AccuracyMatch } from './accuracy.ts'
-import { bestVersion, compareErrors, marketSide, trackTotals } from './track.ts'
+import { bestVersion, compareErrors, marketSide, trackTotals, zoomScale } from './track.ts'
 
 const match = (p: number, won: boolean): AccuracyMatch => ({
   kind: won ? 'won' : 'close',
@@ -86,5 +86,13 @@ describe('marketSide', () => {
     expect(marketSide(0.247, 0.248)).toBe(0)
     expect(marketSide(0.205, 0.217)).toBe(-1)
     expect(marketSide(0.244, 0.237)).toBe(1)
+  })
+})
+
+describe('zoomScale', () => {
+  it('leaves room below the smallest error and above the largest, in whole hundredths', () => {
+    expect(zoomScale([0.25, 0.224, 0.231])).toEqual({ low: 0.2, high: 0.26 })
+    expect(zoomScale([0.25, 0.205])).toEqual({ low: 0.18, high: 0.26 })
+    expect(zoomScale([0.005])).toEqual({ low: 0, high: 0.01 })
   })
 })

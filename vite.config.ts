@@ -184,10 +184,16 @@ function teamDataModule(): Plugin {
       const set = ratingSetOf(params)
       const dir = join(data, 'ratings', ...(set === 'default' ? [] : ['sets', set]), 'history')
       const applied = new Set<string>()
+      // Points replayed after the fact (Ratings `replay`) come first; the first point saved at the
+      // time ends them, and the Teams page says so.
+      let replayed = false
+      let replayedUntil: string | undefined
       const history: RatingSnapshot[] = (existsSync(dir) ? readdirSync(dir).sort() : [])
         .filter((file) => file.endsWith('.json'))
         .map((file) => {
           const ratings = Ratings.parse(JSON.parse(read(join(dir, file))))
+          if (ratings.replay) replayed = true
+          else if (replayed) replayedUntil ??= ratings.asOf
           const added = (ratings.applied ?? []).filter((match) => !applied.has(match))
           for (const match of added) applied.add(match)
           return {
@@ -204,7 +210,7 @@ function teamDataModule(): Plugin {
           .filter((file) => file.endsWith('.md'))
           .map((file) => [file.slice(0, -3), teamNotes(read(join(teams, file)))]),
       )
-      return `export default ${JSON.stringify({ history, notes })}`
+      return `export default ${JSON.stringify({ history, notes, replayedUntil })}`
     },
     handleHotUpdate({ file, server }) {
       if (!file.startsWith(data)) return

@@ -13,7 +13,7 @@ import { type MatchKind, PlayoffBracket, pairKey } from '../components/PlayoffBr
 import { PlayoffOddsTable } from '../components/PlayoffOddsTable.tsx'
 import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import { type EventData, stageRatings, syncStatus, teamName, teamShortName } from '../lib/data.ts'
-import { kickoffLabel, shortDate, zoneLabel } from '../lib/format.ts'
+import { kickoffLabel, playoffRoundName, shortDate, zoneLabel } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
 import { playoffStart } from '../lib/playoff-start.ts'
 import { setQuery } from '../lib/router.ts'
@@ -44,8 +44,14 @@ export function PlayoffsPage({ event, stage, query }: Props) {
 }
 
 /** `status` (e.g. "2 of 7 played") follows the dates once the seeds are known. */
-function Header(props: { stage: PlayoffStage; status?: string; finished?: boolean }) {
-  const { stage, status, finished = false } = props
+function Header(props: {
+  stage: PlayoffStage
+  status?: string
+  finished?: boolean
+  /** Where the playoffs are ("Semifinals next"), said in the live line. */
+  lead?: string
+}) {
+  const { stage, status, finished = false, lead } = props
   return (
     <PageHeader
       title={stage.name}
@@ -61,6 +67,7 @@ function Header(props: { stage: PlayoffStage; status?: string; finished?: boolea
           stage={stage}
           ratingsAsOf={stageRatings(stage).asOf}
           finished={finished}
+          lead={lead}
         />
       }
     />
@@ -150,8 +157,10 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
   const forced = matches.flatMap((m) => {
     if (!m.teamA || !m.teamB || !m.winner) return []
     if (kinds.get(pairKey(m.teamA, m.teamB)) !== 'override') return []
-    return [{ winner: name(m.winner), loser: name(m.winner === m.teamA ? m.teamB : m.teamA) }]
+    const short = (id: string) => teamShortName(event, id)
+    return [{ winner: short(m.winner), loser: short(m.winner === m.teamA ? m.teamB : m.teamA) }]
   })
+  const next = matches.find((m) => !m.thirdPlace && !decided.includes(m))
   const finalUnverified =
     !finished && (prediction?.unverifiedVeto.includes(stage.format.final) ?? false)
   // Each team's odds frozen before the first playoff match, to show how far they have moved since.
@@ -189,15 +198,17 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
       <Header
         stage={stage}
         finished={finished}
+        {...(next && !finished ? { lead: `${playoffRoundName(next.round, rounds)} next` } : {})}
         {...(finished ? {} : { status: `${decided.length} of ${matches.length} played` })}
       />
       {(bracketError ?? sim.error) && (
-        <p className="text-sm text-loss" role="alert">
+        <p className="text-sm font-semibold text-ink" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}
       <WhatIfBar
         picks={forced}
+        available={!finished}
         onReset={() => setQuery(writeWhatIf(query, { ...whatIf, overrides: [] }))}
       />
       <section aria-label="Playoff bracket" className="min-w-0">
@@ -208,9 +219,6 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
               <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
               favourite won or lost
             </span>
-          )}
-          {!finished && (
-            <span>{phone ? 'tap' : 'click'} a team still to play for a what-if win</span>
           )}
           {shownTimes && <span>times in your time zone ({zoneLabel(now)})</span>}
         </BracketHeading>
@@ -343,7 +351,7 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
     <Page rough={sim.running}>
       <Header stage={stage} />
       {(bracketError ?? sim.error) && (
-        <p className="text-sm text-loss" role="alert">
+        <p className="text-sm font-semibold text-ink" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}

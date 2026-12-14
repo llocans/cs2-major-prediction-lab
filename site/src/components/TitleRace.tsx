@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { EventData } from '../lib/data.ts'
 import { teamName, teamShortName } from '../lib/data.ts'
-import { monthDay } from '../lib/event-list.ts'
+import { dayMonth } from '../lib/event-list.ts'
 import { kickoffLabel, pct } from '../lib/format.ts'
 import { type TitleRace as Race, roundLabel, type TitleContender } from '../lib/overview.ts'
 import { eventHref } from '../lib/router.ts'
@@ -26,8 +26,8 @@ export function TitleRace({ event, race }: { event: EventData; race: Race }) {
   const cols = { '--cols': cards.length + (rest.length > 0 ? 1 : 0) } as CSSProperties
   const major = event.config.tier.publisher === 'Major'
   const saved = stage
-    ? `saved before ${stage.type === 'swiss' ? `${stage.name} round ${snapshot.beforeRound}` : `the ${roundLabel(stage, snapshot.beforeRound).toLowerCase()}`}, ${monthDay(snapshot.createdAt.slice(0, 10))}`
-    : `saved ${monthDay(snapshot.createdAt.slice(0, 10))}`
+    ? `saved before ${stage.type === 'swiss' ? `${stage.name} round ${snapshot.beforeRound}` : `the ${roundLabel(stage, snapshot.beforeRound).toLowerCase()}`}, ${dayMonth(snapshot.createdAt.slice(0, 10))}`
+    : `saved ${dayMonth(snapshot.createdAt.slice(0, 10))}`
   const playoffs = event.config.stages.find((s) => s.type === 'single-elimination')
   return (
     <section>
@@ -74,7 +74,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
   const { event, team, stageId } = props
   const sub = subline(event, team.teamId, stageId)
   return (
-    <div className="flex flex-col gap-3.5 rounded-lg border border-rule border-t-[3px] border-t-accent bg-paper-2 p-[18px]">
+    <div className="flex flex-col gap-3.5 rounded-lg border border-rule border-t-[3px] border-t-rule-2 bg-paper-2 p-[18px]">
       <div className="flex items-center gap-3">
         <TeamLogo teamId={team.teamId} size="lg" />
         <div className="min-w-0">

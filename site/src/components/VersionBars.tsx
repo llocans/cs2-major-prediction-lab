@@ -1,12 +1,12 @@
-import { bestVersion, versionName } from '../lib/track.ts'
+import { bestVersion, versionName, zoomScale } from '../lib/track.ts'
 import type { TrackedEvent } from '../pages/TrackRecordPage.tsx'
 
 const COIN_FLIP = 0.25
 
 /**
  * "Do new model versions help?" (canvas `TrackRecordB`): per stage that ran more than one version,
- * one bar per version of its average error on the same matches, all on one scale from zero, with a
- * coin-flip line. Shorter is better.
+ * one bar per version of its average error on the same matches, all on one zoomed scale (it does not
+ * start at zero, and says so), with a coin-flip line. Shorter is better.
  */
 export function VersionBars({ events }: { events: TrackedEvent[] }) {
   const stages = events.flatMap(({ summary, accuracy }) =>
@@ -20,13 +20,19 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
     return <p className="text-sm text-ink-3">TBA: no stage has run two versions yet.</p>
   }
   const named = new Set(stages.map((s) => s.event.id)).size > 1
-  const max = Math.max(COIN_FLIP, ...stages.flatMap((s) => s.versions.map((v) => v.brier ?? 0)))
-  const at = (value: number) => `${(value / max) * 100}%`
+  const { low, high } = zoomScale([
+    COIN_FLIP,
+    ...stages.flatMap((s) => s.versions.flatMap((v) => (v.brier === undefined ? [] : [v.brier]))),
+  ])
+  const at = (value: number) => `${((value - low) / (high - low)) * 100}%`
   return (
     <>
       <p className="mb-1.5 text-[13px] text-ink-3">
         Average error per stage: a shorter bar is better. Orange made the official odds; the dashed
-        line is a coin flip (0.250).
+        line is a coin flip (0.250).{' '}
+        <b className="font-semibold text-ink">
+          Zoomed: the axis starts at {low.toFixed(3)}, not 0.
+        </b>
       </p>
       {stages.map(({ event, stage, versions }) => (
         <div
@@ -65,6 +71,7 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
                           style={{ width: at(v.brier) }}
                         />
                       )}
+                      <AxisBreak />
                       <span
                         className="absolute -inset-y-0.5 border-l border-dashed border-ink-2"
                         style={{ left: at(COIN_FLIP) }}
@@ -82,6 +89,32 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
           </ul>
         </div>
       ))}
+      <div
+        className="grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 border-t border-rule pt-1"
+        aria-hidden="true"
+      >
+        <span />
+        <span className="grid grid-cols-[34px_minmax(0,1fr)_40px] gap-2.5">
+          <span />
+          <span className="num flex justify-between text-[11px] text-ink-3">
+            <span>≈ {low.toFixed(3)}</span>
+            <span>{high.toFixed(3)}</span>
+          </span>
+        </span>
+      </div>
     </>
+  )
+}
+
+/** Two slashes at the foot of a bar: it is cut off, the axis does not start at zero. */
+function AxisBreak() {
+  return (
+    <svg
+      className="absolute left-1 top-[3px] h-3 w-2.5 text-paper-2"
+      viewBox="0 0 10 12"
+      aria-hidden="true"
+    >
+      <path d="M1 12 5 0M5 12 9 0" stroke="currentColor" strokeWidth="2" />
+    </svg>
   )
 }

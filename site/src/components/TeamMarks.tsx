@@ -24,15 +24,10 @@ export function FormSquares(props: {
   )
 }
 
-/** Places moved in the ratings: green up, red down, a dash for none. */
+/** Places moved in the ratings: an arrow up or down, a dash for none. */
 export function RankMove({ move, since }: { move: number | undefined; since?: string }) {
   if (move === undefined) return null
-  const style =
-    move > 0
-      ? 'bg-win-soft text-win'
-      : move < 0
-        ? 'bg-loss-soft text-loss'
-        : 'bg-paper-3 text-ink-3'
+  const style = move === 0 ? 'bg-paper-3 text-ink-3' : 'bg-paper-3 text-ink'
   const words = move === 0 ? 'Same place' : `${move > 0 ? 'Up' : 'Down'} ${Math.abs(move)} places`
   return (
     <span

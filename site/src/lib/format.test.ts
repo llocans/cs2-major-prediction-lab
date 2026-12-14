@@ -40,7 +40,7 @@ describe('kickoffLabel and zoneLabel', () => {
     expect(kickoffLabel('2026-12-10T09:00:00Z', now, 'Europe/Riga')).toBe('Today 11:00')
     expect(kickoffLabel('2026-12-11T12:00:00Z', now, 'Europe/Riga')).toBe('Tomorrow 14:00')
     expect(kickoffLabel('2026-12-13T10:00:00Z', now, 'Europe/Riga')).toBe('Sun 12:00')
-    expect(kickoffLabel('2026-12-20T10:00:00Z', now, 'Europe/Riga')).toBe('Dec 20 12:00')
+    expect(kickoffLabel('2026-12-20T10:00:00Z', now, 'Europe/Riga')).toBe('20 Dec 12:00')
   })
   it('labels the offset from UTC', () => {
     expect(zoneLabel(now, 'Europe/Riga')).toBe('UTC+2')

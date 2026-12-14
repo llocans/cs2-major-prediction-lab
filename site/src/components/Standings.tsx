@@ -1,6 +1,6 @@
 import type { EventData, EventSummary } from '../lib/data.ts'
 import { teamName, teamShortName } from '../lib/data.ts'
-import { monthDay } from '../lib/event-list.ts'
+import { dayMonth } from '../lib/event-list.ts'
 import { pct } from '../lib/format.ts'
 import type { oddsBeforeStages, Standing } from '../lib/overview.ts'
 import { SectionHeader } from './Page.tsx'
@@ -44,7 +44,7 @@ export function ChampionBlock(props: {
           </p>
           <p className="num mt-1.5 text-[15px] text-ink-2">
             Beat {teamName(event, final.loser)} {final.mapsWon}–{final.mapsLost} in the final
-            {final.playedAt && ` on ${monthDay(final.playedAt.slice(0, 10))}`}
+            {final.playedAt && ` on ${dayMonth(final.playedAt.slice(0, 10))}`}
           </p>
         </div>
       </div>

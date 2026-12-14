@@ -16,15 +16,13 @@
   --color-rule: var(--rule);
   --color-rule-2: var(--rule-2);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-win: var(--win);
   --color-loss: var(--loss);
   --color-live: var(--live);
   --color-live-ink: var(--live-ink);
-  --color-upset: var(--live);
+  --color-upset: var(--loss);
   --color-loss-close: var(--loss-close);
-  --color-calib: var(--calib);
   /* Pick marks on finished matches: win/loss toned down towards ink-3, so a played bracket stays calm. */
   --color-win-muted: color-mix(in srgb, var(--win) 70%, var(--ink-3));
   --color-loss-muted: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
@@ -68,20 +66,18 @@
   --rule: #cdc9be;
   --rule-2: #c3bfb3;
   --accent: #a63808;
-  --accent-ink: #ffffff;
   --accent-soft: #dfcec0;
   --win: #2a6248;
   --loss: #8f3328;
   --live: #b3262b;
   --live-ink: #ffffff;
   --loss-close: #b07068;
-  --calib: #2f5f8f;
   --win-soft: #d8ddd5;
   --loss-soft: #e4d8d1;
 }
 
 /* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md.
-   Upset squares share the live red (--color-upset). */
+   Upset squares are the loss colour at full strength (--color-upset), close losses its soft one. */
 
 /* Dark tokens: used when the viewer picks dark (ThemeToggle.tsx), or when the system is dark and the
    viewer has not picked a theme. Keep both blocks the same. */
@@ -97,14 +93,12 @@
   --rule: #22252a;
   --rule-2: #2b2e34;
   --accent: #ff7a3d;
-  --accent-ink: #0e0f12;
   --accent-soft: #372119;
   --win: #5fbf8a;
   --loss: #e87a6a;
   --live: #e5484d;
   --live-ink: #131012;
   --loss-close: #8a4a44;
-  --calib: #5f8fbf;
   --win-soft: #13241b;
   --loss-soft: #2a1715;
 }
@@ -122,14 +116,12 @@
     --rule: #22252a;
     --rule-2: #2b2e34;
     --accent: #ff7a3d;
-    --accent-ink: #0e0f12;
     --accent-soft: #372119;
     --win: #5fbf8a;
     --loss: #e87a6a;
     --live: #e5484d;
     --live-ink: #131012;
     --loss-close: #8a4a44;
-    --calib: #5f8fbf;
     --win-soft: #13241b;
     --loss-soft: #2a1715;
   }
@@ -178,10 +170,14 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* One keyboard focus ring everywhere: the accent, a little off the element. */
+/* One keyboard focus ring everywhere: the ink, a little off the element. */
 :where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+/* Banners stay dark in both themes, so their ring is the banner's ink. */
+.bg-banner :focus-visible {
+  outline-color: var(--color-banner-ink);
 }
 
 /* A dialog takes the focus when it opens; the ring belongs to the controls inside it. */

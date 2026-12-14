@@ -10,7 +10,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `research/liquipedia-rosters.ts <event>` → dated rosters in `registry.json` (Liquipedia API)
 - `research/short-names.ts <event>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
   API call); teams renamed for the event get `shortName` in its `teams.json`
-- `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 120x80) in
+- `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 240x160) in
   `site/public/logos/` + `logo` in `registry.json`; a team renamed for the event (GOSH) gets its
   event logo in `logos/<event>/` + `logo` in its `teams.json`. Downloads only new or changed logos
 - `research/import-map-stats.ts <file> <from> <to> Top50` → `data/teams/maps/` (HLTV counts)
@@ -35,6 +35,11 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`
 - `simulate.ts <event> <stage> [--model <version>]` (prints odds; Swiss or playoffs) · `snapshot.ts <event> <stage>`
   (pre-round, once; round 2+ waits for the full draw unless `--engine-draw`)
+- `replay-ratings.ts <event> --model <version> [--write]` → the early history points a named rating
+  set never saved because it started mid-event (`data/ratings/sets/<set>/history/`, marked
+  `replay`; `docs/model.md`, "Replayed history"). Checks first that the prior replays to every
+  saved point and `current.json` exactly; writes only new files, and only with `--write`. Reads
+  git history for when each result was logged. Done for set 0.4 on 2026-12-14
 - `replay-stage.ts <event> <stage> [version ...]` → replays a stage's saved rounds with each model
   version and scores them (Brier, hits, map guesses); used before releasing a version (`docs/model.md`)
 - `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan]` → predicts each map (or with
@@ -78,6 +83,6 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   site, dark theme, 1440x900; re-run after a visible site change)
 - `art-webp.ts <image.png> <event-id> [--quality 0.72]` → `site/public/art/<event-id>.webp` (an
   event banner from the local image generator, compressed by Chromium; `docs/art.md`)
-- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (`CLAUDE.md`, "Commands")
+- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (opens folded extras, `[data-more]`, before measuring) (`CLAUDE.md`, "Commands")
 - `build-swiss-fixtures.ts` / `build-playoff-fixtures.ts` → replay fixtures of past Majors for the
   engine tests (`engine/swiss/fixtures/`, `engine/playoffs/fixtures/`) from Liquipedia (cached)

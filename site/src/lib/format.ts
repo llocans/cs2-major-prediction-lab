@@ -54,7 +54,7 @@ const zoneDay = (date: Date, timeZone?: string) =>
 
 /**
  * A kickoff in the visitor's time zone (or `timeZone`): "Today 11:00", "Tomorrow 14:00",
- * "Fri 14:00" within the week, else "Dec 18 14:00".
+ * "Fri 14:00" within the week, else "18 Dec 14:00".
  */
 export function kickoffLabel(iso: string, now: Date, timeZone?: string): string {
   const at = new Date(iso)
@@ -67,7 +67,7 @@ export function kickoffLabel(iso: string, now: Date, timeZone?: string): string 
   if (days > 1 && days < 7) {
     return `${at.toLocaleDateString('en-GB', { weekday: 'short', timeZone })} ${time}`
   }
-  const day = at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone })
+  const day = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone })
   return `${day} ${time}`
 }
 

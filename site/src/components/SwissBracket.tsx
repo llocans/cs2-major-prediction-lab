@@ -254,6 +254,7 @@ function MatchRow(props: {
   onSelect: (teamId: string) => void
 }) {
   const { match, pA, score, pick, selected, name, short, market, onPick, onSelect } = props
+  const phone = useMediaQuery(PHONE)
   const sides = [
     { team: match.teamA, p: pA },
     { team: match.teamB, p: pA === undefined ? undefined : 1 - pA },
@@ -264,7 +265,11 @@ function MatchRow(props: {
   return (
     <div
       className="grid overflow-hidden rounded-sm border border-rule bg-paper"
-      style={{ height: LAYOUT.matchHeight, gridTemplateRows: '1fr 1fr' }}
+      // A phone's rows of a match still to play are taller than the drawn bracket's fixed box.
+      style={{
+        height: phone && match.kind !== 'real' ? undefined : LAYOUT.matchHeight,
+        gridTemplateRows: '1fr 1fr',
+      }}
     >
       {sides.map(({ team, p }, index) => {
         const won = match.winner === team
@@ -283,10 +288,12 @@ function MatchRow(props: {
             key={team}
             className={[
               'flex items-center gap-1.5 px-2 text-sm leading-none',
+              // On a phone a match still to play has taller rows: its % is a what-if button.
+              phone && match.kind !== 'real' ? 'min-h-10' : '',
               index === 0 ? 'border-b border-rule' : '',
               // A soft tint marks the selected team; a dashed outline marks a what-if win (a guess,
               // not a result). A selected what-if winner shows both.
-              isSelected ? 'bg-accent-soft' : '',
+              isSelected ? 'bg-paper-3' : '',
               won && match.kind === 'override'
                 ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2'
                 : '',
@@ -319,7 +326,7 @@ function MatchRow(props: {
                 // A what-if win is the viewer's own pick, not a prediction: it never pulses.
                 data-keep-accent={match.kind === 'override' || undefined}
                 className={[
-                  'num -mr-1 self-stretch rounded-sm px-1 text-xs',
+                  'num -mr-1 self-stretch rounded-sm px-1 text-xs max-md:min-w-11 max-md:text-right max-md:text-sm',
                   match.kind === 'override'
                     ? won
                       ? 'font-semibold text-accent'
@@ -454,7 +461,7 @@ function ResultBox(props: {
                   className={[
                     'flex min-w-0 items-center gap-1.5 text-left text-sm',
                     f.override ? 'text-accent' : 'text-ink',
-                    selected === f.team ? 'bg-accent-soft' : '',
+                    selected === f.team ? 'bg-paper-3' : '',
                   ].join(' ')}
                   style={{ height: LAYOUT.resultRow }}
                 >
