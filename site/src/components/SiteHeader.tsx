@@ -152,7 +152,7 @@ function EventSwitcher(props: { openEventId?: string; buttonEventId: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className={`flex min-h-11 max-w-[260px] items-center gap-2.5 rounded-sm border px-3.5 text-sm font-medium ${open ? 'border-accent bg-paper-3' : 'border-rule-2'}`}
+        className={`flex min-h-11 max-w-[260px] items-center gap-2.5 rounded-sm border px-3.5 text-sm font-medium ${open ? 'border-ink bg-paper-3' : 'border-rule-2'}`}
       >
         {shown?.status === 'live' && (
           <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-live" aria-hidden="true" />
@@ -179,7 +179,7 @@ function EventSwitcher(props: { openEventId?: string; buttonEventId: string }) {
           <div className="mt-2 flex items-center justify-between border-t border-rule px-4 pt-3">
             <a
               href="#/events"
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-2"
             >
               All events →
             </a>
@@ -244,7 +244,7 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-accent bg-paper-3 text-ink"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-ink bg-paper-3 text-ink"
         >
           <svg
             width="18"
@@ -271,7 +271,7 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
           >
             {page.label}
             {page.active(route) && (
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
             )}
           </a>
         ))}
@@ -283,7 +283,7 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
         <EventRows events={eventSummaries} openEventId={openEventId} inset={false} />
         <a
           href="#/events"
-          className="mt-3 flex min-h-11 items-center border-t border-rule text-sm font-semibold text-accent"
+          className="mt-3 flex min-h-11 items-center border-t border-rule text-sm font-semibold text-ink underline underline-offset-2"
         >
           All events →
         </a>

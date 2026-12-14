@@ -292,7 +292,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
           <StatusBadge status={event.status} />
           <a
             href={eventHref(id, { tab: 'overview' })}
-            className="hover:text-accent max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-3"
+            className="hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-3"
           >
             {event.config.name}
           </a>
@@ -347,7 +347,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
 
 function MatchCard({ match }: { match: RoadMatch }) {
   const { result } = match
-  const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-accent'
+  const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-ink-4'
   return (
     <li
       className={`flex min-w-0 flex-col gap-1.5 rounded-md border-t-2 bg-paper-3 px-2.5 py-2.5 ${edge}`}
@@ -449,7 +449,7 @@ function MapCard({ teamId }: { teamId: string }) {
               <span className="absolute -top-0.5 -bottom-0.5 left-1/2 w-px bg-rule-2" />
               {m.offset !== undefined && (
                 <span
-                  className={`absolute inset-y-0 rounded-sm ${m.offset >= 0 ? 'bg-win' : 'bg-loss'}`}
+                  className={`absolute inset-y-0 rounded-sm bg-accent`}
                   style={{
                     left: `${m.offset >= 0 ? 50 : 50 - width(m.offset)}%`,
                     width: `${width(m.offset)}%`,
@@ -458,7 +458,7 @@ function MapCard({ teamId }: { teamId: string }) {
               )}
             </span>
             <span
-              className={`num text-right font-display text-[15px] font-bold ${m.offset === undefined ? 'text-ink-3' : m.offset >= 0 ? 'text-win' : 'text-loss'}`}
+              className={`num text-right font-display text-[15px] font-bold ${m.offset === undefined ? 'text-ink-3' : 'text-ink'}`}
             >
               {m.offset === undefined
                 ? '–'
@@ -511,7 +511,7 @@ function RatingCard({ teamId }: { teamId: string }) {
       title="Rating"
       note={
         series.length > 1 && (
-          <span className={change >= 0 ? 'text-win' : 'text-loss'}>
+          <span className="text-ink-2">
             {change >= 0 ? '+' : '−'}
             {Math.abs(change)} since {movesSince}
           </span>

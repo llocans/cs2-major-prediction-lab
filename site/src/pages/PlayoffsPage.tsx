@@ -192,7 +192,7 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
         {...(finished ? {} : { status: `${decided.length} of ${matches.length} played` })}
       />
       {(bracketError ?? sim.error) && (
-        <p className="text-sm text-loss" role="alert">
+        <p className="text-sm font-semibold text-ink" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}
@@ -343,7 +343,7 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
     <Page rough={sim.running}>
       <Header stage={stage} />
       {(bracketError ?? sim.error) && (
-        <p className="text-sm text-loss" role="alert">
+        <p className="text-sm font-semibold text-ink" role="alert">
           {bracketError ?? sim.error}
         </p>
       )}

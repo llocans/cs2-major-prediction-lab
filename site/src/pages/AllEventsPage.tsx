@@ -61,7 +61,11 @@ export function AllEventsPage({ query }: { query: URLSearchParams }) {
       {groups.length === 0 && (
         <p className="text-sm text-ink-3">
           No {LABEL[filter].toLowerCase()} events.{' '}
-          <button type="button" onClick={() => choose('all')} className="font-semibold text-accent">
+          <button
+            type="button"
+            onClick={() => choose('all')}
+            className="font-semibold text-ink underline underline-offset-2"
+          >
             Show all
           </button>
         </p>

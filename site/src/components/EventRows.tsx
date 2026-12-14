@@ -67,7 +67,7 @@ export function EventRows(props: {
                     role="img"
                     aria-label="Open now"
                     fill="none"
-                    className="shrink-0 stroke-accent"
+                    className="shrink-0 stroke-ink"
                     strokeWidth="2"
                   >
                     <path d="M3 8.5l3 3 7-7" />

@@ -23,17 +23,17 @@ const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC'
 const day = (iso: string) => Number(iso.slice(8, 10))
 const month = (iso: string) => MONTH.format(new Date(`${iso}T12:00:00Z`))
 
-/** "Jan 14": the style of `dateRange`, for one day. */
-export const monthDay = (iso: string) => `${month(iso)} ${day(iso)}`
+/** "14 Jan": the style of `dateRange`, for one day. Dates are day first (design.md). */
+export const dayMonth = (iso: string) => `${day(iso)} ${month(iso)}`
 
-/** "Nov 24 – Dec 13", "Jan 14–24" (one month), with the year only when the two differ. */
+/** "24 Nov – 13 Dec", "14–24 Jan" (one month), with the year only when the two differ. */
 export function dateRange(start: string, end: string): string {
   const year = (iso: string) => iso.slice(0, 4)
   if (year(start) !== year(end)) {
-    return `${month(start)} ${day(start)}, ${year(start)} – ${month(end)} ${day(end)}, ${year(end)}`
+    return `${dayMonth(start)} ${year(start)} – ${dayMonth(end)} ${year(end)}`
   }
-  if (start.slice(0, 7) === end.slice(0, 7)) return `${month(start)} ${day(start)}–${day(end)}`
-  return `${month(start)} ${day(start)} – ${month(end)} ${day(end)}`
+  if (start.slice(0, 7) === end.slice(0, 7)) return `${day(start)}–${dayMonth(end)}`
+  return `${dayMonth(start)} – ${dayMonth(end)}`
 }
 
 /** Whole days from `today` to `start` (both YYYY-MM-DD). */

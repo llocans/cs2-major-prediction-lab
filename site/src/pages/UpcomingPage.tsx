@@ -4,7 +4,7 @@ import { visitorToday } from '../components/EventCards.tsx'
 import { Page, SectionHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { eventSummaries, lightEvent, params, ratingsFor } from '../lib/data.ts'
-import { dateRange, monthDay } from '../lib/event-list.ts'
+import { dateRange, dayMonth } from '../lib/event-list.ts'
 import { ordinal } from '../lib/format.ts'
 import { latestEvent } from '../lib/team-history.ts'
 import {
@@ -85,7 +85,7 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
             ) : (
               s.name
             )}
-            , read {monthDay(s.retrievedAt)}
+            , read {dayMonth(s.retrievedAt)}
           </span>
         ))}
         . Unknowns stay TBA until the source has them.
@@ -95,7 +95,7 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
 }
 
 const POINT = {
-  today: 'border-accent text-accent',
+  today: 'border-ink text-ink',
   qualifier: 'border-ink-2 text-ink-2',
   stage: 'border-ink text-ink',
   end: 'border-ink text-ink',
@@ -105,7 +105,7 @@ const POINT = {
 function Timeline({ event }: { event: AnnouncedEvent }) {
   const { points, tba } = beforeItStarts(event, visitorToday())
   const date = (p: (typeof points)[number]) =>
-    p.end ? dateRange(p.start, p.end) : monthDay(p.start)
+    p.end ? dateRange(p.start, p.end) : dayMonth(p.start)
   return (
     <section>
       <SectionHeader
@@ -197,7 +197,7 @@ function Teams({ event, slots }: { event: AnnouncedEvent; slots: TeamSlot[] }) {
             key={i}
             className="h-1.5 flex-1 rounded-[1px]"
             style={{
-              backgroundColor: s.kind === 'known' ? event.look.colour : 'var(--color-rule-2)',
+              backgroundColor: s.kind === 'known' ? 'var(--color-ink-3)' : 'var(--color-rule-2)',
             }}
           />
         ))}
@@ -335,8 +335,8 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
       ? stage.start && stage.end
         ? dateRange(stage.start, stage.end)
         : stage.start
-          ? `from ${monthDay(stage.start)}`
-          : `until ${monthDay(stage.end ?? '')}`
+          ? `from ${dayMonth(stage.start)}`
+          : `until ${dayMonth(stage.end ?? '')}`
       : undefined
   return (
     <div>

@@ -1,4 +1,4 @@
-/** The site's mark: a sight in the accent colour (canvas header). Decorative. */
+/** The site's mark: a sight in ink (canvas header). Decorative. */
 export function LogoMark({ size = 22 }: { size?: number }) {
   return (
     <svg
@@ -7,7 +7,7 @@ export function LogoMark({ size = 22 }: { size?: number }) {
       viewBox="0 0 26 26"
       aria-hidden="true"
       fill="none"
-      className="shrink-0 stroke-accent"
+      className="shrink-0 stroke-ink"
       strokeWidth="2"
     >
       <circle cx="13" cy="13" r="9" />

@@ -3,7 +3,7 @@ import { eventToday } from '../lib/data.ts'
 import { pct } from '../lib/format.ts'
 import { stageBoxes } from '../lib/overview.ts'
 import { eventHref } from '../lib/router.ts'
-import { marketSide, versionName } from '../lib/track.ts'
+import { versionName } from '../lib/track.ts'
 import type { TrackedEvent } from '../pages/TrackRecordPage.tsx'
 import { ScrollTable, STICKY } from './ScrollTable.tsx'
 import { SQUARE } from './SquareLegend.tsx'
@@ -148,8 +148,6 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
   )
 }
 
-const COLOUR = { '-1': 'text-win', 0: '', 1: 'text-loss' } as const
-
 function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
   const { summary, data, accuracy } = event
   const boxes = stageBoxes(data.config, data.results.matches, eventToday(data.config))
@@ -176,8 +174,6 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
           <tbody>
             {accuracy.stages.map((stage, i) => {
               const { market, scored, favouriteWon, brier, expected, version } = stage
-              const versus = market ? marketSide(market.model, market.market) : 0
-              // The colour sits on the number compared: ours on the matches with odds.
               const partial = market !== undefined && market.matches < scored
               const pending = stage.stage.type === 'swiss' && boxes[i]?.state !== 'finished'
               return (
@@ -201,7 +197,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
                       'TBA'
                     )}
                   </td>
-                  <td className={`${cell} font-semibold ${partial ? '' : COLOUR[versus]}`}>
+                  <td className={`${cell} font-semibold`}>
                     {brier === undefined ? 'TBA' : brier.toFixed(3)}
                   </td>
                   <td className={cell}>
@@ -210,7 +206,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
                         {market.market.toFixed(3)}{' '}
                         <span className="text-xs text-ink-4">({market.matches})</span>
                         {partial && (
-                          <span className={`block text-xs ${COLOUR[versus] || 'text-ink-4'}`}>
+                          <span className={`block text-xs text-ink-4`}>
                             ours on these {market.model.toFixed(3)}
                           </span>
                         )}
@@ -246,7 +242,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
         </p>
         <a
           href={eventHref(summary.id, { tab: 'accuracy' })}
-          className="inline-block py-1 text-sm font-semibold text-accent hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+          className="inline-block py-1 text-sm font-semibold text-ink underline underline-offset-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
         >
           Open this event's Accuracy page →
         </a>

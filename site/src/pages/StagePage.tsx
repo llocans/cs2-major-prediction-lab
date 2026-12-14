@@ -240,7 +240,7 @@ export function StagePage({ event, stage, query }: Props) {
         }
       >
         {(sim.error || bracketError) && (
-          <p className="text-sm text-loss" role="alert">
+          <p className="text-sm font-semibold text-ink" role="alert">
             {bracketError ?? sim.error}
           </p>
         )}

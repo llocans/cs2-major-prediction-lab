@@ -286,7 +286,7 @@ function MatchRow(props: {
               index === 0 ? 'border-b border-rule' : '',
               // A soft tint marks the selected team; a dashed outline marks a what-if win (a guess,
               // not a result). A selected what-if winner shows both.
-              isSelected ? 'bg-accent-soft' : '',
+              isSelected ? 'bg-paper-3' : '',
               won && match.kind === 'override'
                 ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2'
                 : '',
@@ -454,7 +454,7 @@ function ResultBox(props: {
                   className={[
                     'flex min-w-0 items-center gap-1.5 text-left text-sm',
                     f.override ? 'text-accent' : 'text-ink',
-                    selected === f.team ? 'bg-accent-soft' : '',
+                    selected === f.team ? 'bg-paper-3' : '',
                   ].join(' ')}
                   style={{ height: LAYOUT.resultRow }}
                 >

@@ -194,7 +194,7 @@ function Odds(props: {
       </span>
       {start !== undefined && (
         <span
-          className={`inline-block w-7 text-left text-xs ${muted ? 'text-ink-3' : delta > 0 ? 'text-win' : delta < 0 ? 'text-loss' : 'text-ink-3'}`}
+          className={`inline-block w-7 text-left text-xs ${muted || delta === 0 ? 'text-ink-3' : 'text-ink-2'}`}
         >
           {delta === 0 ? '' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`}
         </span>

@@ -86,19 +86,19 @@ export function MethodologyPage() {
       <p className="max-w-[900px] text-balance font-display text-2xl font-semibold leading-tight sm:text-[32px]">
         Each team gets a strength rating per map. The model plays out the map veto, turns rating
         gaps into win chances and plays the rest of the event{' '}
-        <span className="num text-accent">{runs}</span> times.
+        <span className="num font-semibold text-ink">{runs}</span> times.
       </p>
 
       <section
         aria-label="In use now"
-        className="grid gap-6 rounded-md border border-l-[3px] border-rule border-l-accent bg-paper-2 px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center md:gap-8"
+        className="grid gap-6 rounded-md border border-l-[3px] border-rule border-l-ink-4 bg-paper-2 px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center md:gap-8"
       >
         <div>
-          <p className="flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-accent">
-            <span className="size-2 rounded-full bg-accent" />
+          <p className="flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-ink-2">
+            <span className="size-2 rounded-full bg-ink-3" />
             In use now
           </p>
-          <p className="num mt-2.5 font-display text-[64px] font-bold leading-none text-accent">
+          <p className="num mt-2.5 font-display text-[64px] font-bold leading-none text-ink">
             {versionName(inUse.version)}
           </p>
           <p className="mt-2 text-sm text-ink-2">
@@ -145,12 +145,12 @@ export function MethodologyPage() {
         {STEPS.map(([title, text, icon], i) => (
           <li
             key={title}
-            className="flex flex-col gap-3 rounded-md border border-t-[3px] border-rule border-t-accent bg-paper-2 px-5 py-[18px]"
+            className="flex flex-col gap-3 rounded-md border border-t-[3px] border-rule border-t-rule-2 bg-paper-2 px-5 py-[18px]"
           >
             <span className="flex items-center justify-between">
               <svg
                 viewBox="0 0 24 24"
-                className="size-8 text-accent"
+                className="size-8 text-ink-2"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -182,7 +182,7 @@ export function MethodologyPage() {
                 key={name}
                 className="flex flex-col gap-2 rounded-md border border-rule bg-paper-2 px-5 py-[18px]"
               >
-                <span className="font-display text-xs uppercase tracking-[0.14em] text-accent">
+                <span className="font-display text-xs uppercase tracking-[0.14em] text-ink-3">
                   {tag}
                 </span>
                 <span className="text-base font-semibold">{name}</span>
@@ -202,7 +202,7 @@ export function MethodologyPage() {
               icon={
                 <>
                   <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="4" className="fill-accent stroke-none" />
+                  <circle cx="12" cy="12" r="4" className="fill-ink stroke-none" />
                 </>
               }
             >
@@ -243,12 +243,12 @@ export function MethodologyPage() {
               <li key={version} className="flex flex-col border-t border-rule-2 pt-4">
                 <p className="flex items-center gap-2.5">
                   <span
-                    className={`num font-display text-[30px] font-bold leading-none ${current ? 'text-accent' : 'text-ink-3'}`}
+                    className={`num font-display text-[30px] font-bold leading-none ${current ? 'text-ink' : 'text-ink-3'}`}
                   >
                     v{version}
                   </span>
                   {current && (
-                    <span className="rounded-sm border border-accent px-[7px] py-0.5 text-xs font-semibold text-accent">
+                    <span className="rounded-sm border border-ink-4 px-[7px] py-0.5 text-xs font-semibold text-ink">
                       In use
                     </span>
                   )}

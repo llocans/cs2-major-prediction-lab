@@ -57,7 +57,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
   return (
     <Page>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-        <label className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-rule-2 px-3.5 text-sm text-ink-3 focus-within:border-accent sm:w-80">
+        <label className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-rule-2 px-3.5 text-sm text-ink-3 focus-within:border-ink sm:w-80">
           <SearchIcon />
           <input
             type="search"
@@ -114,7 +114,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
             <button
               type="button"
               onClick={() => setQuery(new URLSearchParams())}
-              className="font-semibold text-accent"
+              className="font-semibold text-ink underline underline-offset-2"
             >
               Show all teams
             </button>
@@ -155,7 +155,7 @@ function TopCard({ row, query }: { row: TeamRow; query: URLSearchParams }) {
   return (
     <a
       href={teamHref(row.teamId, query)}
-      className="relative flex min-h-[220px] w-[280px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-lg border border-t-[3px] border-rule border-t-accent bg-paper-2 p-[18px] hover:border-x-rule-2 hover:border-b-rule-2 md:w-auto md:min-h-[236px] md:p-[22px]"
+      className="relative flex min-h-[220px] w-[280px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-lg border border-t-[3px] border-rule border-t-ink-4 bg-paper-2 p-[18px] hover:border-x-rule-2 hover:border-b-rule-2 md:w-auto md:min-h-[236px] md:p-[22px]"
     >
       <TeamLogo
         teamId={row.teamId}
@@ -226,11 +226,14 @@ function Card({ row, query }: { row: TeamRow; query: URLSearchParams }) {
         <FormSquares results={row.form} name={shortName} />
         {maps && (
           <span className="flex flex-wrap gap-1 text-[11px] md:flex-col md:items-end md:text-xs">
-            <span className="rounded-md bg-win-soft px-1.5 py-px text-win" title="Best map">
+            <span
+              className="rounded-md bg-paper-3 px-1.5 py-px font-semibold text-ink"
+              title="Best map"
+            >
               <span className="max-md:sr-only">Best: </span>
               {maps.best.name}
             </span>
-            <span className="rounded-md bg-loss-soft px-1.5 py-px text-loss" title="Worst map">
+            <span className="rounded-md border border-rule-2 px-1.5 text-ink-3" title="Worst map">
               <span className="max-md:sr-only">Worst: </span>
               {maps.worst.name}
             </span>

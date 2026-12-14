@@ -21,7 +21,7 @@ interface Props {
 const STYLE = {
   live: { mark: 'bg-live', word: 'text-live' },
   waiting: { mark: 'bg-ink-3', word: 'text-ink-2' },
-  problem: { mark: 'bg-loss', word: 'text-loss' },
+  problem: { mark: 'bg-ink', word: 'text-ink' },
   final: { mark: '', word: 'text-ink' },
 } as const
 
@@ -53,7 +53,7 @@ export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt, finished, lea
       className={
         // A quiet line while all is well; a box only when something needs attention.
         status.state === 'problem'
-          ? 'num w-fit max-w-full rounded-sm border border-loss px-3 py-2'
+          ? 'num w-fit max-w-full rounded-sm border border-ink px-3 py-2'
           : 'num'
       }
       role={status.state === 'problem' ? 'alert' : 'status'}

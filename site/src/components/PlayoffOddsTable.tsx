@@ -123,7 +123,7 @@ function Change(props: { value: number; start: number | undefined; startLabel: s
     >
       {pct(value)}
       <span
-        className={`inline-block w-7 text-left text-xs font-normal ${delta > 0 ? 'text-win' : delta < 0 ? 'text-loss' : 'text-ink-3'}`}
+        className={`inline-block w-7 text-left text-xs font-normal ${delta === 0 ? 'text-ink-3' : 'text-ink-2'}`}
       >
         {delta === 0 ? '' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)}`}
       </span>

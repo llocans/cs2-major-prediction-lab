@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnnouncedEvent, EventConfig } from '../../../data/schemas/index.ts'
-import { dateRange, daysUntil, monthDay, plainBanner } from '../lib/event-list.ts'
+import { dateRange, dayMonth, daysUntil, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
 import { visitorToday } from './EventCards.tsx'
@@ -191,12 +191,14 @@ function UpcomingBanner(props: {
     weekday: 'short',
     timeZone: 'UTC',
   })
-  const startDay = `${weekday}, ${monthDay(event.start)}`
+  const startDay = `${weekday}, ${dayMonth(event.start)}`
   return (
     <section
       aria-label={event.name}
       className="relative bg-banner text-banner-ink"
-      style={{ borderBottom: `2px solid ${event.look.colour}` }}
+      style={{
+        borderBottom: `2px solid ${image ? 'var(--color-banner-rule)' : event.look.colour}`,
+      }}
     >
       <div
         className="relative overflow-hidden"
@@ -301,7 +303,7 @@ function TabRow({ items }: { items: TabItem[] }) {
               key={tab.label}
               href={tab.href}
               aria-current={tab.active ? 'page' : undefined}
-              className={`shrink-0 whitespace-nowrap border-b-[3px] px-3 py-3 text-sm lg:px-3.5 ${tab.active ? 'border-banner-accent font-semibold text-banner-ink' : 'border-transparent text-banner-ink-3 hover:text-banner-ink'}`}
+              className={`shrink-0 whitespace-nowrap border-b-[3px] px-3 py-3 text-sm lg:px-3.5 ${tab.active ? 'border-banner-ink font-semibold text-banner-ink' : 'border-transparent text-banner-ink-3 hover:text-banner-ink'}`}
             >
               {tab.label}
             </a>

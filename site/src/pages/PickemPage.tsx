@@ -31,7 +31,7 @@ export function PickemPage({ look }: { look: { colour: string; banner?: string |
         <Tape />
         <div className="relative px-5 py-10 sm:px-12 sm:pt-12 sm:pb-[52px]">
           <PageHeader title="Pick'Em is being rebuilt" size="large">
-            <p className="-order-1 w-fit rounded-sm border border-banner-accent px-[9px] py-[3px] font-display text-[13px] font-bold uppercase tracking-[0.14em] text-banner-accent">
+            <p className="-order-1 w-fit rounded-sm border border-banner-rule px-[9px] py-[3px] font-display text-[13px] font-bold uppercase tracking-[0.14em] text-banner-ink">
               Work in progress
             </p>
           </PageHeader>
@@ -46,7 +46,7 @@ export function PickemPage({ look }: { look: { colour: string; banner?: string |
 function Tape() {
   const id = useId()
   return (
-    <svg className="relative block h-2.5 w-full text-banner-accent" aria-hidden="true">
+    <svg className="relative block h-2.5 w-full text-banner-ink" aria-hidden="true">
       <pattern
         id={id}
         width="28"

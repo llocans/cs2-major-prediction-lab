@@ -172,7 +172,7 @@ export function TeamPanel(props: Props) {
               {upcoming && (
                 <tr className="num">
                   <td className="py-0.5 text-ink-3">R{upcoming.round}</td>
-                  <td className="py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-accent">
+                  <td className="py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-ink-2">
                     Next
                   </td>
                   <td className="truncate py-0.5">
@@ -252,8 +252,7 @@ export function TeamPanel(props: Props) {
       <div className="md:max-lg:col-span-2">
         <a
           href={`#/teams/${teamId}`}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-2 hover:underline"
-          data-keep-accent
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-2"
         >
           Full team page →
         </a>
