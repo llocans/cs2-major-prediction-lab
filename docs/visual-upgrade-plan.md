@@ -580,7 +580,7 @@ After the pick (step 2): delete `variants.ts`, `VariantSwitcher.tsx`, the losing
 and the rules into `docs/core/design.md` on a `core/*` branch (the frame rules above, the brand,
 Market odds' win and loss colours for money won or lost).
 
-## Review round 3, step 1c (2026-12-14): the header image
+## Review round 3, step 1c (2026-12-14): the header image (picked: c, one photo)
 
 Picked from step 1b and built in: brand A, Arena (the % sight mark, the arena photo with scan lines
 on the dark header, the footer and the site-wide banners) and hero line C, "Find the gap.". Brands B
@@ -605,3 +605,7 @@ Options (`?head=` before the `#`, or the corner switcher; `variants.ts`):
 The UI audit reads the see-through bar's text against the photo's dark ground through
 `data-ground` (`scripts/lib/ui-measure.ts`), the way a banner's text is read against its section's
 background colour. All four pass `npm run ui-audit`.
+
+Picked: c (user, 2026-12-14, "C without a doubt"). Built in with the switcher removed; option b's
+blurred lights stay as the header's own photo on pages without a top image. The rules are in
+`docs/core/design.md`, "Brand".

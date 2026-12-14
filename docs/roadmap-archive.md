@@ -5,6 +5,14 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: A2 review rounds 2 and 3 (`docs/visual-upgrade-plan.md`, "Review round 2" to
+  "Review round 3, step 1c"), picked by the user from options in the dev server: header B (tabs on
+  the bar, the one-unit wordmark), event name B (series over edition), home A (the season row, then
+  Live, Upcoming and Finished), grey grounds with the event's colour leading on its pages, the
+  Teams top-three metals, tinted heading strips, brand A "Arena" (the % sight mark, the arena photo
+  with scan lines), the hero line "Find the gap.", and the header sitting on the page's top image.
+  Real announced events and art for them. The rules are in `docs/core/design.md` ("Brand",
+  "Colours", "Images").
 - 2026-12-14: Rating set 0.4 history before 29 Nov, for the A2 Teams page's rating moves and graph
   (user, 2026-12-13). `scripts/replay-ratings.ts` replayed the 0.4 prior through the 54 Stage 1-2
   results its first saved point had applied at once: 47 new points from 2026-11-21, marked
