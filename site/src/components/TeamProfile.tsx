@@ -8,6 +8,7 @@ import {
   officialRatings,
   params,
   ratingHistory,
+  ratingsReplayedUntil,
   shortFromVrs,
   teamNotesById,
 } from '../lib/data.ts'
@@ -556,6 +557,8 @@ function RatingCard({ teamId }: { teamId: string }) {
           <p className="num mt-2 text-[11px] text-ink-3">
             One bar per match. Same scale for every team: a bar starts at {floor}, a full one would
             be {ceiling}.
+            {ratingsReplayedUntil &&
+              ` Before ${shortDate(ratingsReplayedUntil)}: replayed from saved results.`}
           </p>
         </>
       ) : (

@@ -3,7 +3,7 @@ import { Page, SectionHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { FormSquares, RankMove } from '../components/TeamMarks.tsx'
 import { TeamProfile } from '../components/TeamProfile.tsx'
-import { officialRatings, params } from '../lib/data.ts'
+import { officialRatings, params, ratingsReplayedUntil } from '../lib/data.ts'
 import { shortDate } from '../lib/format.ts'
 import { setQuery } from '../lib/router.ts'
 import {
@@ -142,6 +142,8 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
           line at the bottom is the team's latest event; a red dot means it is playing now. Ratings:
           model v{params.version}, updated {shortDate(officialRatings.asOf)}
           {movesSince && `; moves count from ${movesSince}, before the event`}.
+          {ratingsReplayedUntil &&
+            ` Ratings before ${shortDate(ratingsReplayedUntil)} are replayed from saved results.`}
         </p>
       </section>
 

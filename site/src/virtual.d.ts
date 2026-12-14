@@ -23,6 +23,8 @@ declare module 'virtual:event-highlights' {
 declare module 'virtual:team-data' {
   const data: {
     history: import('./lib/teams.ts').RatingSnapshot[]
+    /** Ratings before this time were replayed from saved results, not saved as they happened. */
+    replayedUntil?: string
     notes: Record<string, import('./lib/team-notes.ts').TeamNotes>
   }
   export default data

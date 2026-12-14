@@ -167,7 +167,11 @@ export const mapStats: ReadonlyMap<string, TeamMapStats> = new Map(
 /** The ratings of the latest model version, the ones the Teams page ranks by. */
 export const officialRatings = ratingsFor(params)
 /** Those ratings after every result, oldest first, and the facts from the team notes. */
-export const { history: ratingHistory, notes: teamNotesById } = teamData
+export const {
+  history: ratingHistory,
+  notes: teamNotesById,
+  replayedUntil: ratingsReplayedUntil,
+} = teamData
 
 /** Short name for a team as Valve's VRS tables write it, falling back to that name. */
 export function shortFromVrs(event: { teams: EventTeams } | undefined, vrsName: string): string {
