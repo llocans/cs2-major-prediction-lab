@@ -116,12 +116,19 @@ export function SectionTitle(props: { children: ReactNode; count?: number; aside
   )
 }
 
-export const AllEventsLink = ({ show }: { show?: 'upcoming' | 'finished' }) => (
+export const AllEventsLink = ({
+  show,
+  more,
+}: {
+  show?: 'upcoming' | 'finished'
+  /** Events in this list the column does not show: named in the link ("3 more →"). */
+  more?: number
+}) => (
   <a
     href={show ? `#/events?show=${show}` : '#/events'}
     className="inline-flex min-h-6 items-center text-sm text-ink-3 hover:text-ink max-lg:min-h-11"
   >
-    All events →
+    {more ? `${more} more →` : 'All events →'}
   </a>
 )
 
@@ -140,19 +147,22 @@ export function Empty({ children }: { children: ReactNode }) {
  * card names neither: each fact once on the page.
  */
 export function NothingLive({ next }: { next?: EventSummary }) {
+  const box =
+    'relative flex min-h-56 flex-1 flex-col justify-end overflow-hidden rounded-md bg-banner p-4 text-banner-ink'
+  const line = (
+    <p className="relative font-display text-2xl font-bold uppercase leading-tight">
+      {next ? `Nothing live until ${dayMonth(next.start)}` : 'Nothing live right now'}
+    </p>
+  )
+  if (!next) return <div className={box}>{line}</div>
+  // Its art is the next event's, so the card opens it (ui-reviewer, review round 6).
   return (
-    <div className="relative flex min-h-56 flex-1 flex-col justify-end overflow-hidden rounded-md bg-banner p-4 text-banner-ink">
-      {next && (
-        <>
-          <EventArt event={next} />
-          {/* Darker towards the bottom, where the line sits. */}
-          <div className="absolute inset-0 bg-linear-to-b from-banner/30 via-banner/45 to-banner/90" />
-        </>
-      )}
-      <p className="relative font-display text-2xl font-bold uppercase leading-tight">
-        {next ? `Nothing live until ${dayMonth(next.start)}` : 'Nothing live right now'}
-      </p>
-    </div>
+    <a href={eventHref(next.id, { tab: 'overview' })} className={`group ${box}`}>
+      <EventArt event={next} />
+      {/* Darker towards the bottom, where the line sits. */}
+      <div className="absolute inset-0 bg-linear-to-b from-banner/30 via-banner/45 to-banner/90" />
+      {line}
+    </a>
   )
 }
 

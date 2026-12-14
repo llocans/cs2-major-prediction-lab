@@ -723,3 +723,9 @@ value picks; screenshots at 1440).
   days overlapped; `placeTimelineLabels` (`site/src/lib/upcoming.ts`) moves a label to the other
   side, or joins it to the one before ("26–28 Mar, Playoffs starts · Last day"). A city-state reads
   once ("Singapore", `placeName`); a group legend's run of places reads "4th–8th: out".
+- After the `ui-reviewer` (once, home): the Finished column is as tall as its rows (one event left
+  a 181 px empty block); the value picks rows share the panel's height (a 48 px empty strip); the
+  record's numbers share one right edge inside the centred block; the "Value picks" heading at the
+  page's section size (24 px); Upcoming's link says how many more ("3 more →"); the Live card opens
+  the event whose art it shows. Seen and kept: the black header line barely shows over the home
+  photo (it is the user's pick; it shows over the light pages' edge).

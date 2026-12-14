@@ -27,7 +27,7 @@ export function allEventsPicks() {
  * What closes the home page: the running record of every value pick and the latest ones, read from
  * the left (user, review round 6, variant 1). One centred block, only as wide as what it holds (user,
  * review round 5: no empty run between the two halves): the record beside the picks from 1024 px,
- * above them below that. The record's numbers sit on its panel's axis.
+ * above them below that. The record is centred (user, round 6), its numbers on one right edge.
  */
 export function HomeValuePicks() {
   const { events, won, lost, units } = allEventsPicks()
@@ -51,7 +51,7 @@ export function HomeValuePicks() {
       <div className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h2
           id="value-picks"
-          className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]"
+          className="font-display text-2xl font-bold uppercase tracking-[0.02em]"
         >
           Value picks
         </h2>
@@ -72,9 +72,11 @@ export function HomeValuePicks() {
             {record.map((r) => (
               <li
                 key={r.label}
-                className="flex flex-col items-center lg:flex-row lg:items-baseline lg:justify-center lg:gap-x-2"
+                className="flex flex-col items-center lg:grid lg:grid-cols-[112px_64px] lg:items-baseline lg:justify-center lg:gap-x-2"
               >
-                <span className={`num font-display text-[40px] font-bold leading-none ${r.tone}`}>
+                <span
+                  className={`num font-display text-[40px] font-bold leading-none lg:text-right ${r.tone}`}
+                >
                   {r.value}
                 </span>
                 <span className="font-display text-sm font-bold uppercase tracking-[0.1em] text-ink-2">
@@ -91,11 +93,12 @@ export function HomeValuePicks() {
             Counted at odds without the bookmaker's margin; real odds pay a little less.
           </p>
         </div>
-        <div className="min-w-0">
+        <div className="flex min-w-0 flex-col">
           <p className="border-b border-rule bg-strip px-4 py-2 text-[13px] text-ink-2">
             Latest, {event.name}
           </p>
-          <ul className="-mb-px grid sm:grid-cols-[repeat(2,auto)]">
+          {/* The rows share the panel's height: no empty strip under the last (ui-reviewer). */}
+          <ul className="-mb-px grid flex-1 auto-rows-fr sm:grid-cols-[repeat(2,auto)]">
             {latest.map((pick) => (
               <li
                 key={`${pick.stageId}-${pick.round}-${pick.team}-${pick.opponent}`}

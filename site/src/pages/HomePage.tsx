@@ -47,7 +47,7 @@ export function HomePage() {
         <Empty>No events announced yet.</Empty>
       )}
       <span className="mt-auto pt-2">
-        <AllEventsLink show="upcoming" />
+        <AllEventsLink show="upcoming" more={Math.max(0, upcoming.length - UPCOMING_SHOWN)} />
       </span>
     </Column>
   )
@@ -57,7 +57,12 @@ export function HomePage() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {liveColumn}
         {upcomingColumn}
-        <Column title="Finished" count={finished.length} className="md:col-span-2 xl:col-span-1">
+        <Column
+          title="Finished"
+          count={finished.length}
+          // As tall as its rows: one finished event left an empty block under it (ui-reviewer).
+          className="self-start md:col-span-2 xl:col-span-1"
+        >
           {finished.length > 0 ? (
             finished.map((event) => <FinishedCard key={event.id} event={event} />)
           ) : (
