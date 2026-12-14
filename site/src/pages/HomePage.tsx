@@ -48,7 +48,7 @@ export function HomePage() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {liveColumn}
         {upcomingColumn}
-        <Column title="Finished" count={finished.length}>
+        <Column title="Finished" count={finished.length} className="md:col-span-2 xl:col-span-1">
           {finished.length > 0 ? (
             finished.map((event) => <FinishedCard key={event.id} event={event} />)
           ) : (
@@ -64,9 +64,17 @@ export function HomePage() {
 }
 
 /** One column of the board: a header strip (theme.css `--strip`), then its list. */
-function Column(props: { title: string; count?: number; live?: boolean; children: ReactNode }) {
+function Column(props: {
+  title: string
+  count?: number
+  live?: boolean
+  className?: string
+  children: ReactNode
+}) {
   return (
-    <section className="flex min-w-0 flex-col overflow-hidden rounded-md border border-rule bg-paper-2">
+    <section
+      className={`flex min-w-0 flex-col overflow-hidden rounded-md border border-rule bg-paper-2 ${props.className ?? ''}`}
+    >
       <h2 className="flex items-center gap-2.5 border-b border-rule bg-strip px-4 py-3 font-display text-xl font-bold uppercase tracking-[0.02em]">
         {props.title}
         {props.count !== undefined && <span className="num text-ink-3">{props.count}</span>}

@@ -3,6 +3,9 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 /** Pixels a press has to move before it counts as a drag rather than a click. */
 const SLOP = 5
 
+/** Pixels that must be out of view on a side before its arrow shows. */
+const HIDDEN = 16
+
 /**
  * A row that scrolls sideways without a visible scrollbar (home's season row): drag it with the
  * mouse or a finger, or use the arrow buttons that sit over its edges while there is more to see.
@@ -16,9 +19,10 @@ export function DragRow(props: { children: ReactNode; className?: string }) {
   const measure = useCallback(() => {
     const el = row.current
     if (!el) return
+    // A few pixels of edge padding out of view is not "more to see": no arrow for that.
     setEdges({
-      left: el.scrollLeft > 1,
-      right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+      left: el.scrollLeft > HIDDEN,
+      right: el.scrollLeft + el.clientWidth < el.scrollWidth - HIDDEN,
     })
   }, [])
 

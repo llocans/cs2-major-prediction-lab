@@ -47,7 +47,7 @@ export function HomeTop() {
                   aria-hidden="true"
                 />
               )}
-              <span>
+              <span className="text-balance">
                 {on.status === 'live'
                   ? `Live: ${on.name}`
                   : `Next: ${on.name}, ${countdown(on.start, visitorToday())}`}
@@ -78,7 +78,7 @@ export function HomeTop() {
 function Stat(props: { value: string; label: string; sub?: string }) {
   return (
     <div className="flex max-w-[230px] flex-col-reverse justify-end">
-      <dt className="mt-1.5 text-xs leading-snug text-banner-ink-3 lg:text-[13px]">
+      <dt className="mt-1.5 text-balance text-xs leading-snug text-banner-ink-3 lg:text-[13px]">
         <span className="block text-banner-ink-2">{props.label}</span>
         {props.sub && <span className="block">{props.sub}</span>}
       </dt>
