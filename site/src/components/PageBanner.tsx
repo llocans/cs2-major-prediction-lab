@@ -1,6 +1,8 @@
 /**
- * The banner of a site-wide page (canvas `Teams`, `TrackRecordB`, `Methodology`): the latest event's
- * art under the dark layer, the page's title and one line about it.
+ * The banner of a site-wide page (canvas `Teams`, `TrackRecordB`, `Methodology`; All events too):
+ * the brand's arena image (components/Brand.tsx) under the dark layer and scan lines,
+ * the page's title and one line about it. One fixed height on every such page, whatever the
+ * line's length, so moving between them never jumps.
  */
 export function PageBanner(props: {
   title: string
@@ -10,7 +12,7 @@ export function PageBanner(props: {
 }) {
   const { title, text, art, position } = props
   return (
-    <section className="relative overflow-hidden border-b border-rule-2 bg-banner text-banner-ink">
+    <section className="top-image page-banner relative overflow-hidden bg-banner text-banner-ink">
       {art && (
         <>
           <img
@@ -20,14 +22,16 @@ export function PageBanner(props: {
             style={{ objectPosition: position ?? '50% 50%' }}
           />
           <div className="banner-layer absolute inset-0" />
-          <div className="grain absolute inset-0" />
+          <div className="scan absolute inset-0" />
         </>
       )}
-      <div className="relative mx-auto w-full max-w-[1400px] px-4 pt-7 pb-6 sm:px-8 sm:pt-10 sm:pb-9">
+      <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-end px-4 pb-6 sm:px-8 sm:pb-8">
         <h1 className="font-display text-[44px] font-bold uppercase leading-[0.95] sm:text-[56px]">
           {title}
         </h1>
-        <p className="mt-3 max-w-prose text-sm text-banner-ink-3 sm:text-[15px]">{text}</p>
+        <p className="mt-3 line-clamp-3 max-w-[760px] text-sm text-banner-ink-3 sm:line-clamp-2 sm:text-[15px]">
+          {text}
+        </p>
       </div>
     </section>
   )

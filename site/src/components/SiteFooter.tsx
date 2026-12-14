@@ -1,4 +1,4 @@
-import { LogoMark } from './LogoMark.tsx'
+import { BrandBand, Wordmark } from './Brand.tsx'
 
 const LINKS = [
   { label: 'All events', href: '#/events' },
@@ -7,19 +7,24 @@ const LINKS = [
   { label: 'Methodology', href: '#/methodology' },
 ]
 
-/** The footer on every page (canvas `NavFooter`): sources and a column of links. */
+/**
+ * The footer on every page (canvas `NavFooter`): sources and a column of links, on the brand's dark
+ * frame with the arena's seats behind it (`components/Brand.tsx`).
+ */
 export function SiteFooter() {
   return (
-    <footer className="mt-12 border-t border-rule">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-start gap-x-16 gap-y-6 px-4 pt-7 pb-9 sm:px-8">
+    <footer className="brand-frame relative mt-12 overflow-hidden border-t border-rule bg-paper text-ink">
+      <BrandBand place="foot" />
+      <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-start gap-x-16 gap-y-6 px-4 pt-7 pb-9 sm:px-8">
         <div className="min-w-0 flex-[1_1_420px]">
-          <a href="#/" className="inline-flex min-h-11 items-center gap-2.5 lg:min-h-0">
-            <LogoMark />
-            <span className="font-display text-base font-bold uppercase tracking-[0.06em]">
-              CS2 Prediction Lab
-            </span>
+          <a
+            href="#/"
+            aria-label="CS2 Prediction Lab, home"
+            className="mb-3 inline-flex min-h-11 items-center lg:min-h-0"
+          >
+            <Wordmark compact />
           </a>
-          <p className="mt-3 max-w-[640px] text-[13px] leading-relaxed text-ink-3">
+          <p className="max-w-[640px] text-[13px] leading-relaxed text-ink-3">
             Predictions are model output, not advice. Data: Valve Regional Standings, Liquipedia
             (CC-BY-SA 3.0). Team logos are trademarks of their teams.
           </p>

@@ -114,6 +114,13 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(ok.failures).toEqual([])
   })
 
+  it('measures text on a declared ground (data-ground) against that ground', async () => {
+    const on = await run('<div data-ground="#131012"><p style="color:#ecebe6">on a photo</p></div>')
+    expect(on.failures).toEqual([])
+    const off = await run('<div><p style="color:#ecebe6">on the page</p></div>')
+    expect(off.failures[0]?.kind).toBe('contrast')
+  })
+
   it('warns about crowded small tap targets on mobile only', async () => {
     const body =
       '<button style="width:16px;height:16px;padding:0">a</button><button style="width:16px;height:16px;padding:0;margin-left:2px">b</button>'

@@ -152,12 +152,20 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
   )
 }
 
+/** Gold, silver and bronze for the top three's rank and top edge (theme.css). */
+const METAL: Record<number, { text: string; edge: string }> = {
+  1: { text: 'text-gold', edge: 'border-t-gold' },
+  2: { text: 'text-silver', edge: 'border-t-silver' },
+  3: { text: 'text-bronze', edge: 'border-t-bronze' },
+}
+
 /** One of the three best rated teams, large. */
 function TopCard({ row, query }: { row: TeamRow; query: URLSearchParams }) {
+  const metal = METAL[row.rank] ?? { text: 'text-ink-4', edge: 'border-t-ink-4' }
   return (
     <a
       href={teamHref(row.teamId, query)}
-      className="relative flex min-h-[220px] w-[280px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-lg border border-t-[3px] border-rule border-t-ink-4 bg-paper-2 p-[18px] hover:border-x-rule-2 hover:border-b-rule-2 md:w-auto md:min-h-[236px] md:p-[22px]"
+      className={`relative flex min-h-[220px] w-[280px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-lg border border-t-[3px] border-rule ${metal.edge} bg-paper-2 p-[18px] hover:border-x-rule-2 hover:border-b-rule-2 md:w-auto md:min-h-[236px] md:p-[22px]`}
     >
       <TeamLogo
         teamId={row.teamId}
@@ -166,7 +174,9 @@ function TopCard({ row, query }: { row: TeamRow; query: URLSearchParams }) {
       />
       <span className="relative flex items-start justify-between">
         <TeamLogo teamId={row.teamId} size="hero" />
-        <span className="num font-display text-[52px] font-bold leading-none text-ink-4 md:text-[64px]">
+        <span
+          className={`num font-display text-[52px] font-bold leading-none md:text-[64px] ${metal.text}`}
+        >
           #{row.rank}
         </span>
       </span>

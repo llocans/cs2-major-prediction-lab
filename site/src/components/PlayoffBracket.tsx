@@ -23,9 +23,8 @@ interface Props {
   picks?: Map<string, Pick>
   /** When a match is or was played, keyed by pair, in the visitor's time zone. */
   times?: Map<string, string>
+  /** The event's team name (design.md: full names in the playoff bracket, as in its table). */
   name: (teamId: string) => string
-  /** Short name for the bracket slots (design.md: short names in tight spots). */
-  short: (teamId: string) => string
   seedOf: (teamId: string) => number | undefined
   /** Absent: no what-ifs (e.g. before the seeds are known). */
   onPick?: (match: BracketMatch, winner: string) => void
@@ -230,7 +229,7 @@ function shownTeams(match: BracketMatch, all: readonly BracketMatch[]): Array<st
 function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
   const { row = ROW } = props
   const { match, matches, rounds, kinds, scores, pending, picks, times } = props
-  const { name, short, seedOf, onPick, slotsOnly } = props
+  const { name, seedOf, onPick, slotsOnly } = props
   const key = match.teamA && match.teamB ? pairKey(match.teamA, match.teamB) : ''
   const kind = kinds.get(key)
   const pick = kind === 'real' ? picks?.get(`${match.round}|${key}`) : undefined
@@ -302,7 +301,7 @@ function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
               ].join(' ')}
               title={team === undefined ? undefined : name(team)}
             >
-              {team === undefined ? 'TBD' : short(team)}
+              {team === undefined ? 'TBD' : name(team)}
             </span>
             {pick && pick.team === team && <PickMark pick={pick} />}
             {kind === 'real' ? (
@@ -320,9 +319,8 @@ function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
                     ? won
                       ? 'text-accent'
                       : 'text-ink-3'
-                    : p !== undefined && p < 0.5
-                      ? 'text-ink-3'
-                      : 'text-accent'
+                    : // Both sides' chances are the model's: orange, the underdog's too.
+                      'text-accent'
                 }`}
               >
                 {forced ? (won ? 'W*' : 'L') : p === undefined ? '…' : pct(p)}

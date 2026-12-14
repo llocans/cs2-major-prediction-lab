@@ -32,7 +32,7 @@ interface Props {
   onClose: () => void
   /** Say how to show another team (not in a sheet, which covers the bracket and table). */
   hint?: boolean
-  /** A finished stage: the rest of the panel is final, the rating is today's (labelled live). */
+  /** A finished stage: the rest of the panel is final, the rating is today's (labelled "Current rating"). */
   finished?: boolean
   /** On a finished stage: the team's odds before round 1 (frozen snapshot), shown with the outcome. */
   before?: Pick<TeamOutlook, 'p30' | 'pAdvance' | 'p03'>
@@ -97,7 +97,7 @@ export function TeamPanel(props: Props) {
         </h2>
         {rating && (
           <div className="num text-sm text-ink-2">
-            {finished ? 'Live rating' : 'Rating'} {Math.round(rating.rating)} ±{' '}
+            {finished ? 'Current rating' : 'Rating'} {Math.round(rating.rating)} ±{' '}
             {Math.round(rating.rd)}
             {rating.rd >= LITTLE_DATA_RD && <span className="text-ink-3"> · little data</span>}
           </div>

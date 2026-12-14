@@ -224,7 +224,6 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
         </BracketHeading>
         <PlayoffBracket
           matches={matches}
-          short={(id) => teamShortName(event, id)}
           rounds={rounds}
           kinds={kinds}
           scores={scores}
@@ -366,7 +365,6 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
           scores={new Map()}
           pending={new Map()}
           name={(slot) => `Seed ${slot}`}
-          short={(slot) => `Seed ${slot}`}
           seedOf={() => undefined}
           slotsOnly
         />

@@ -4,6 +4,7 @@ import { dateRange, dayMonth, daysUntil, plainBanner } from '../lib/event-list.t
 import type { EventSummary } from '../lib/event-summary.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
 import { visitorToday } from './EventCards.tsx'
+import { EventName } from './EventName.tsx'
 
 const BADGE = {
   // Filled badges get a border of their own colour, the same height as the outlined ones.
@@ -105,7 +106,7 @@ export function EventBanner(props: {
   return (
     <section
       aria-label={event.name}
-      className="relative overflow-hidden bg-banner text-banner-ink"
+      className="top-image relative overflow-hidden bg-banner text-banner-ink"
       style={{
         borderBottom: `2px solid ${line}`,
         backgroundColor: image ? undefined : plainBanner(event.look.colour),
@@ -120,6 +121,7 @@ export function EventBanner(props: {
             style={{ objectPosition: event.look.bannerPosition ?? '50% 50%' }}
           />
           <div className="banner-layer absolute inset-0" />
+          <div className="wash absolute inset-0" />
           <div className="grain absolute inset-0" />
         </>
       )}
@@ -133,9 +135,7 @@ export function EventBanner(props: {
           )}
           <span className="num text-[13px] text-banner-ink-2 lg:text-sm">{facts}</span>
         </div>
-        <Title className="font-display text-4xl font-bold uppercase leading-[0.95] lg:text-[56px]">
-          {event.name}
-        </Title>
+        <EventName event={event} size="banner" as={Title} />
         <Tabs config={config} announced={announced} eventId={event.id} view={view} />
       </div>
     </section>
@@ -197,11 +197,11 @@ function UpcomingBanner(props: {
       aria-label={event.name}
       className="relative bg-banner text-banner-ink"
       style={{
-        borderBottom: `2px solid ${image ? 'var(--color-banner-rule)' : event.look.colour}`,
+        borderBottom: `2px solid ${image ? 'var(--banner-line)' : event.look.colour}`,
       }}
     >
       <div
-        className="relative overflow-hidden"
+        className="top-image relative overflow-hidden"
         style={{
           backgroundColor: image ? undefined : plainBanner(event.look.colour),
         }}
@@ -215,6 +215,7 @@ function UpcomingBanner(props: {
               style={{ objectPosition: event.look.bannerPosition ?? '50% 50%' }}
             />
             <div className="upcoming-layer absolute inset-0" />
+            <div className="wash absolute inset-0" />
           </>
         )}
         <div
@@ -225,9 +226,7 @@ function UpcomingBanner(props: {
               <span className={`${badgeClass} ${BADGE.upcoming.className}`}>Upcoming</span>
               <span className="num text-[13px] text-banner-ink-2 lg:text-sm">{facts}</span>
             </div>
-            <Title className="font-display text-4xl font-bold uppercase leading-[0.95] lg:text-[56px]">
-              {event.name}
-            </Title>
+            <EventName event={event} size="banner" as={Title} />
             <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <span className="text-[13px] text-banner-ink-3">
                 {days > 1 ? 'Starts in' : 'Starts'}

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useLayoutEffect, useState } from 'react'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
+import { BRAND_ART } from './components/Brand.tsx'
 import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
-import { HomeHero } from './components/HomeHero.tsx'
+import { HomeTop } from './components/HomeHero.tsx'
 import { PageBanner } from './components/PageBanner.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { SiteHeader } from './components/SiteHeader.tsx'
@@ -15,10 +16,9 @@ import {
   loadEvent,
 } from './lib/data.ts'
 import { OpenEvent } from './lib/event-context.ts'
-import { heroEvent } from './lib/event-list.ts'
 import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
-import { displayName, latestStarted, teamRows } from './lib/team-list.ts'
+import { displayName, teamRows } from './lib/team-list.ts'
 import { AccuracyPage } from './pages/AccuracyPage.tsx'
 import { AllEventsPage } from './pages/AllEventsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -38,7 +38,6 @@ export function App() {
   const { route, query } = useLocation(currentEventId)
   const openEvent =
     route.page === 'event' ? eventSummaries.find((e) => e.id === route.eventId) : undefined
-  const hero = heroEvent(eventSummaries)
   const banner = route.page !== 'teams' || isListed(route.teamId) ? BANNERS[route.page] : undefined
   // A new page starts at the top and names itself in the tab; a what-if or a selected team (the
   // query) changes neither. A team panel is over the Teams list, so the list keeps its place.
@@ -50,32 +49,39 @@ export function App() {
   useEffect(() => {
     document.title = pageTitle(JSON.parse(page) as Route)
   }, [page])
+  // The header sits on the page's own top image when it has one (theme.css, "over"); else it shows
+  // its own crop of the brand image.
+  const over = route.page === 'home' || banner !== undefined || openEvent !== undefined
+  useLayoutEffect(() => {
+    document.documentElement.dataset.head = over ? 'over' : 'bar'
+  }, [over])
+  // An event's pages carry its colour: it leads there (theme.css, `data-event`).
+  const eventFrame = openEvent
+    ? { 'data-event': '', style: { '--event': openEvent.look.colour } as CSSProperties }
+    : {}
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader
         route={route}
         openEventId={openEvent?.id}
         switcherEventId={openEvent?.id ?? currentEventId}
+        over={over}
       />
-      {route.page === 'home' && hero && <HomeHero event={hero} />}
-      {banner && (
-        <PageBanner
-          {...banner}
-          art={latestStarted?.summary.look.banner}
-          position={latestStarted?.summary.look.bannerPosition}
-        />
-      )}
-      {route.page === 'event' && openEvent && (
-        <EventBanner
-          event={openEvent}
-          config={eventConfig(openEvent.id)}
-          announced={announced.get(openEvent.id)}
-          view={route.view}
-        />
-      )}
-      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
-        <Page route={route} query={query} />
-      </main>
+      {route.page === 'home' && <HomeTop />}
+      {banner && <PageBanner {...banner} art={BRAND_ART.file} position={BRAND_ART.banner} />}
+      <div className="flex flex-1 flex-col" {...eventFrame}>
+        {route.page === 'event' && openEvent && (
+          <EventBanner
+            event={openEvent}
+            config={eventConfig(openEvent.id)}
+            announced={announced.get(openEvent.id)}
+            view={route.view}
+          />
+        )}
+        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
+          <Page route={route} query={query} />
+        </main>
+      </div>
       <SiteFooter />
     </div>
   )
@@ -83,8 +89,12 @@ export function App() {
 
 const NotFound = NotFoundPage
 
-/** The site-wide pages with a banner over the latest event's art. */
+/** The site-wide pages with a banner over the site's image. */
 const BANNERS: Partial<Record<Route['page'], { title: string; text: string }>> = {
+  events: {
+    title: 'All events',
+    text: 'Every event we follow: on now, coming up and finished.',
+  },
   teams: {
     title: 'Teams',
     text: 'Every team the model rates. Ratings move after every match at any event we follow.',

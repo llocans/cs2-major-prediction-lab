@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "iem-krakow-2027",
+  "name": "IEM Kraków 2027",
+  "organizer": "ESL",
+  "start": "2027-01-27",
+  "end": "2027-02-07",
+  "timezone": "Europe/Warsaw",
+  "teamCount": 24,
+  "location": {
+    "city": "Kraków",
+    "country": "Poland",
+    "venue": "TAURON Arena Kraków",
+    "venueNote": "Playoffs"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1250000,
+  "look": {
+    "colour": "#5fa8e8",
+    "mark": "IEM Kraków",
+    "banner": "iem-krakow-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: Intel Extreme Masters/2027/Kraków (rev 3478798): infobox: city, country, venue (playoffs), prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2027/Kraków",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 2), a blue no other event uses; banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Play-In",
+      "type": "double-elimination",
+      "teams": 16,
+      "advance": 8,
+      "start": "2027-01-27",
+      "format": {
+        "default": "bo3"
+      }
+    },
+    {
+      "name": "Group stage",
+      "type": "groups",
+      "teams": 16,
+      "groups": 2,
+      "advance": 8,
+      "format": {
+        "default": "bo3"
+      },
+      "placements": [
+        {
+          "places": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "to": "Playoffs"
+        },
+        {
+          "places": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "note": "double elimination (GSL), 8 play-in teams join 8 invited teams"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 8,
+      "start": "2027-02-04",
+      "end": "2027-02-07",
+      "format": {
+        "default": "bo3",
+        "final": "bo5"
+      }
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "teams": [],
+  "qualifiers": [
+    {
+      "name": "VRS invites (ranking of 4 Jan)",
+      "slots": 20,
+      "start": "2027-01-04",
+      "end": "2027-01-04"
+    },
+    {
+      "name": "Wildcard invites",
+      "slots": 4
+    }
+  ],
+  "source": [
+    {
+      "name": "Liquipedia: Intel Extreme Masters/2027/Kraków (rev 3478798): format, playoff dates, map pool, invite slots (8 group stage, 12 play-in by VRS of 4 Jan 2027, 4 wildcards)",
+      "url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2027/Kraków",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

@@ -204,11 +204,11 @@ export function MethodologyPage() {
               icon={
                 <>
                   <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="4" className="fill-ink stroke-none" />
+                  <circle cx="12" cy="12" r="4" className="fill-current stroke-none" />
                 </>
               }
             >
-              <span className="text-accent">Orange</span> is a prediction, plain text a real result.
+              <span className="text-accent">Orange</span> is a prediction, plain text a real result.{' '}
               {phone ? 'Tap' : 'Click'} a prediction to try a what-if; it is never saved.
             </Good>
             <Good icon={<path d="M5 10h14v10H5zM8 10V7a4 4 0 0 1 8 0v3" />}>
@@ -242,7 +242,10 @@ export function MethodologyPage() {
           {VERSIONS.map(([version = '', text]) => {
             const current = versionName(inUse.version) === `v${version}`
             return (
-              <li key={version} className="flex flex-col border-t border-rule-2 pt-4">
+              <li
+                key={version}
+                className={`flex flex-col pt-4 ${current ? 'border-t-2 border-ink' : 'border-t border-rule-2'}`}
+              >
                 <p className="flex items-center gap-2.5">
                   <span
                     className={`num font-display text-[30px] font-bold leading-none ${current ? 'text-ink' : 'text-ink-3'}`}

@@ -29,6 +29,11 @@
   --color-win-soft: var(--win-soft);
   --color-loss-soft: var(--loss-soft);
   --color-transparent: transparent;
+  /* The frame: heading strips and the Teams page's top-three metals. Never data. */
+  --color-strip: var(--strip);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
   /* Event banners stay dark in both themes (design.md, "Themes"): fixed values, not per theme. */
   --color-banner: #131012;
   --color-banner-ink: #ecebe6;
@@ -74,6 +79,9 @@
   --loss-close: #b07068;
   --win-soft: #d8ddd5;
   --loss-soft: #e4d8d1;
+  --metal-gold: #7a5d0c;
+  --metal-silver: #59626d;
+  --metal-bronze: #8b5430;
 }
 
 /* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md.
@@ -101,6 +109,9 @@
   --loss-close: #8a4a44;
   --win-soft: #13241b;
   --loss-soft: #2a1715;
+  --metal-gold: #e3bb4f;
+  --metal-silver: #b9c2cc;
+  --metal-bronze: #c88d60;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -124,11 +135,159 @@
     --loss-close: #8a4a44;
     --win-soft: #13241b;
     --loss-soft: #2a1715;
+    --metal-gold: #e3bb4f;
+    --metal-silver: #b9c2cc;
+    --metal-bronze: #c88d60;
   }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
+}
+
+/*
+ * The site's frame (review round 3: palette C, grey grounds). The site itself has no brand colour:
+ * its character comes from the brand (components/Brand.tsx; "The brand" below).
+ * On an event's pages (`data-event`, with `--event` set on the event's frame) the event's own colour
+ * leads: its banner line and wash, its heading strips and the edition line of its name. Never data:
+ * Signal's orange, red, green and loss keep their meanings.
+ */
+:root {
+  --banner-line: transparent;
+  --wash: transparent;
+  --strip: var(--paper-3);
+  --gold: var(--metal-gold);
+  --silver: var(--metal-silver);
+  --bronze: var(--metal-bronze);
+}
+[data-event] {
+  --wash: var(--event);
+  --banner-line: var(--event);
+  --strip: color-mix(in srgb, var(--event) 8%, var(--paper-2));
+}
+
+/* The edition line of an event's name (EventName.tsx), in the event's colour. Banners and cards are
+   dark in both themes. */
+.edition {
+  color: var(--event, #b4b7bd);
+}
+
+/* The event's wash over its banner image, strongest at the right, away from the text. */
+.wash {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    color-mix(in srgb, var(--wash) 26%, transparent) 100%
+  );
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .wash {
+    background: linear-gradient(
+      180deg,
+      transparent 20%,
+      color-mix(in srgb, var(--wash) 24%, transparent) 100%
+    );
+  }
+}
+
+/*
+ * The brand (review round 3: brand A, "Arena"; components/Brand.tsx). The header and the footer
+ * (`.brand-frame`) sit on the dark arena photo in both themes, like a broadcast's bar: the dark
+ * tokens apply inside them.
+ */
+.brand-frame {
+  color-scheme: dark;
+  --paper: #0b0c0f;
+  --paper-2: #16171b;
+  --paper-3: #1d1f24;
+  --ink: #ecebe6;
+  --ink-2: #c9cbd0;
+  --ink-3: #a3a6ad;
+  --ink-4: #8b8f97;
+  --rule: #24272d;
+  --rule-2: #353941;
+  --live: #e5484d;
+  --live-ink: #131012;
+}
+/* The header's own photo: dark behind the name and the pages, the lights showing towards the right. */
+.band-layer-head {
+  background: linear-gradient(
+    90deg,
+    rgb(11 12 15 / 0.9) 0%,
+    rgb(11 12 15 / 0.78) 42%,
+    rgb(11 12 15 / 0.42) 72%,
+    rgb(11 12 15 / 0.72) 100%
+  );
+}
+/* The header's spotlights out of focus, so the bar shows light rather than steel. */
+.head-lights {
+  filter: blur(2px) saturate(0.7);
+  transform: scale(1.06);
+}
+.band-layer-foot {
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.6) 0%, rgb(11 12 15 / 0.92) 70%);
+}
+/* Broadcast scan lines over a photo (the texture of a PGL hero, a stage screen up close). */
+.scan {
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.34) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+/* The site-wide banners: one height on every such page. */
+.page-banner {
+  height: 184px;
+}
+@media (min-width: 640px) {
+  .page-banner {
+    height: 200px;
+  }
+}
+
+/*
+ * "over" (App.tsx): on a page with a top image (home, the site-wide banners, an event's banner)
+ * the bar has no photo of its own and sits on the top image, which runs up under it: one
+ * photo, no seam. A short dark fade keeps the bar's text readable. `--head-h` is the bar's height
+ * with its bottom line (SiteHeader.tsx: 60 px + 1 on a phone, 68 px + 1 from 1024 px).
+ */
+:root {
+  --head-h: 61px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --head-h: 69px;
+  }
+}
+:root[data-head="over"] .site-head {
+  /* Drawn from the border box, so the gradient does not start again in the bottom border's row. */
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.8) 0%, rgb(11 12 15 / 0) 100%) border-box;
+  border-bottom-color: transparent;
+}
+/* Over a photo the pages not open use ink-2: a spotlight can sit right behind them. */
+:root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]) {
+  color: var(--ink-2);
+}
+:root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]):hover {
+  color: var(--ink);
+}
+/* The pages run the bar's full height: their focus ring sits inside them, not cut off at the top. */
+.site-head nav[aria-label="Main"] a:focus-visible {
+  outline-offset: -2px;
+}
+:root[data-head="over"] .head-band {
+  display: none;
+}
+:root[data-head="over"] .top-image {
+  margin-top: calc(-1 * var(--head-h));
+  padding-top: var(--head-h);
+}
+:root[data-head="over"] .page-banner {
+  height: calc(184px + var(--head-h));
+}
+@media (min-width: 640px) {
+  :root[data-head="over"] .page-banner {
+    height: calc(200px + var(--head-h));
+  }
 }
 
 /* Team logos with a separate dark version (TeamLogo.tsx): show the one for the theme on screen. */

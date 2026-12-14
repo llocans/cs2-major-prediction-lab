@@ -1,5 +1,5 @@
 import { FinishedRow, teams, UpcomingCard } from '../components/EventCards.tsx'
-import { Page, PageHeader } from '../components/Page.tsx'
+import { Page } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { eventSummaries, highlights, lightEvent, teamName } from '../lib/data.ts'
 import { dateRange, groupEvents } from '../lib/event-list.ts'
@@ -37,10 +37,8 @@ export function AllEventsPage({ query }: { query: URLSearchParams }) {
   }
   return (
     <Page>
-      <PageHeader
-        title="All events"
-        subtitle="Every event we follow: on now, coming up and finished."
-      >
+      {/* The page's title is the banner above (App.tsx, BANNERS). */}
+      <div>
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {FILTERS.map((f) => (
             <button
@@ -57,7 +55,7 @@ export function AllEventsPage({ query }: { query: URLSearchParams }) {
             </button>
           ))}
         </div>
-      </PageHeader>
+      </div>
       {groups.length === 0 && (
         <p className="text-sm text-ink-3">
           No {LABEL[filter].toLowerCase()} events.{' '}

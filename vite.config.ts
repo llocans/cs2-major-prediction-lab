@@ -7,6 +7,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import {
   Benchmarks,
+  BookmakerOdds,
   EventConfig,
   EventResults,
   ModelParams,
@@ -141,6 +142,7 @@ function eventHighlightsModule(preview: { asOf?: string; fixtures: boolean }): P
               .map((file) => Snapshot.parse(read(join(snapshotDir, file))))
           : []
         const benchmarks = join(dir, 'benchmarks.json')
+        const odds = join(dir, 'bookmaker-odds.json')
         const config = EventConfig.parse(read(join(dir, 'config.json')))
         const results = EventResults.parse(read(join(dir, 'results.json')))
         return [
@@ -149,6 +151,7 @@ function eventHighlightsModule(preview: { asOf?: string; fixtures: boolean }): P
             results: { ...results, matches: resultsAsOf(config, results.matches, asOf) },
             snapshots: snapshotsAsOf(config, snapshots, asOf),
             benchmarks: existsSync(benchmarks) ? Benchmarks.parse(read(benchmarks)).entries : [],
+            odds: existsSync(odds) ? BookmakerOdds.parse(read(odds)).entries : [],
           }),
         ]
       })

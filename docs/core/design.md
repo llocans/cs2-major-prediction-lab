@@ -2,7 +2,7 @@
 
 Protected file. Change it only on a `core/*` branch with a PR.
 
-The A2 look (2026-12-13), measured from the mockups the user confirmed on the private design
+The A2 look (2026-12-13; brand and frame from review round 3, 2026-12-14), measured from the mockups the user confirmed on the private design
 canvas (2026-12-09 to 12-12). Pages, routes and the build order: `docs/visual-upgrade-plan.md`.
 
 ## Character
@@ -10,7 +10,8 @@ canvas (2026-12-09 to 12-12). Pages, routes and the build order: `docs/visual-up
 A dark broadcast look for a site that follows several CS2 events: event art behind the banners,
 condensed upper-case headings, big numbers, calm panels. Readable at a glance, with colour and
 visuals instead of long tables; never a generic template look. Dark is the reference look; the
-light theme follows it.
+light theme follows it. The site's own character comes from its brand (below): a drawn mark and an
+arena photo, never a brand colour.
 
 ## Hard rules
 
@@ -18,8 +19,11 @@ light theme follows it.
 - Each colour has one meaning (below). Data is never coloured by event or decoration.
 - Real results use ink, never the accent.
 - No glow, no emoji (plain text marks like ✓ ✗ are fine), no decorative shadows.
-- Gradients only in two places: the dark layer over event images, and the thin fades at the edge
-  of a box that scrolls sideways.
+- Gradients only as dark layers over photos (banners, the header's and the footer's photo, the short
+  fade under a see-through header) and the thin fades at the edge of a box that scrolls sideways.
+- No decoration that carries no meaning: no accent bars or ticks before headings, no coloured lines
+  along banners or the header, no shapes, no plain colour fills presented as branding (user,
+  2026-12-14: "classic AI slop").
 - Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
   round.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) and right-aligned in tables.
@@ -56,6 +60,13 @@ Anything that has none of these meanings is neutral.
   whole match, so a losing team is never green.
 - The Playoffs final stands out without colour of its own: a larger card, a neutral edge and a
   "Final" label.
+- Market odds keeps the win and loss colours for money: units won in the win colour, units lost
+  in the loss colour (a bet that came right or went wrong is a result).
+- Metals mean a top-three place and appear only on the Teams page's top three (the rank number and
+  the card's top edge): gold `#e3bb4f` / `#7a5d0c`, silver `#b9c2cc` / `#59626d`, bronze
+  `#c88d60` / `#8b5430` (dark / light).
+- The site has no brand colour: its frame (header, footer, site-wide banners, headings) is neutral.
+  A blue and a violet brand colour were tried in review round 3 and dropped (2026-12-14).
 
 ### Ground and ink
 
@@ -71,6 +82,14 @@ Anything that has none of these meanings is neutral.
 | `ink-3` | `#9a9da4` | `#4b4f56` | labels |
 | `ink-4` | `#80848c` | `#53575e` | muted text, "to play" outlines |
 
+Heading strips: a panel's heading sits on its own shade and its content on another (`strip`: the
+`paper-3` tone on site pages, the event colour mixed 8% into `paper-2` on an event's pages), e.g.
+the home board's column heads and the Swiss record groups' head strips. Text on a strip is ink,
+`ink-2` or `ink-3` only.
+
+The header and the footer stay dark in both themes (`.brand-frame`: `paper` `#0b0c0f`, `ink`
+`#ecebe6`, `ink-3` `#a3a6ad`, `rule` `#24272d`; Signal colours unchanged).
+
 The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang") and a darker
 "dim" one (user, 2026-12-11). Tokens live in `site/src/theme.css` (Tailwind classes such as
 `bg-paper-2`, `text-ink-4`, `bg-live`, `bg-upset`, `bg-loss-close`).
@@ -80,7 +99,9 @@ The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang
 Each event has one colour in its config (`look.colour`, e.g. BLAST Malta `#9b7bff`). It appears on
 event cards (top line and the large mark, `look.mark`, a short name; the full name is printed
 under it), as the line in the event switcher and on a plain banner (no art yet, with its bottom
-line before the event starts), and nowhere else. A live banner's line is the live red, a finished
+line before the event starts). On the event's own pages it leads: the edition line of its name
+("SINGAPORE 2026" under "PGL MAJOR"), a wash over the right of its banner art, the banner's bottom
+line before the event starts, and its heading strips. Nowhere else. A live banner's line is the live red, a finished
 one's the finished green. Never for data, never for text that must be read on its own, and never
 the live red itself.
 
@@ -88,8 +109,8 @@ the live red itself.
 
 - Both themes stay. They follow the system setting until the viewer picks one with the sun/moon
   button at the right end of the header (saved in the browser). Both use the same tokens.
-- Hero banners and the image band of event cards stay dark in both themes: the art is made for a
-  dark layer.
+- Hero banners, the image band of event cards, the header and the footer stay dark in both
+  themes: the art is made for a dark layer, and the header and footer are the broadcast's bar.
 - Team logos use their light versions on light pages and dark versions on dark pages.
 
 ## Type
@@ -102,15 +123,37 @@ the live red itself.
 
 ## Images
 
-- Untouched generated images behind heroes and event cards, under a dark gradient layer and a
-  grain texture. No filters (duotone, halftone, dither and scanlines were tried and dropped).
+- Untouched generated images behind heroes and event cards, under a dark gradient layer: event art
+  with a grain texture, the site's own photos (the home hero, the site-wide banners, the footer)
+  with fine horizontal scan lines, the texture of a stage screen up close. No other filters
+  (duotone, halftone and dither were tried and dropped).
 - No logos, text, Valve agents or maps in the art; prompt, seed and model kept in `docs/art.md`.
   Files: `site/public/art/<event-id>.webp`.
-- The home hero's operator image with layer and grain belongs to the home page only. An upcoming
+- The home hero's operator image belongs to the home page only. The arena image
+  (`site/public/art/brand-arena.webp`) is the brand's: the site-wide banners (All events, Teams,
+  Track record, Methodology), the footer, and the header on a page without a top image. An upcoming
   event's banner shows its photo across the whole banner in its own colours, with a short fade
   in the page colour behind the text only.
 - An event without art gets a plain banner in its event colour.
 - A faint, grey, oversized team logo may sit behind a team card (Teams page only).
+
+## Brand
+
+Picked in review round 3 (user, 2026-12-14), after a blue logo block and coloured lines were
+rejected as having nothing of its own.
+
+- The mark: a % sign whose upper ring is a gun sight (a ring with a crosshair gap inside it) and
+  whose lower dot is the hit: the odds, aimed (`SightMark` in `site/src/components/Brand.tsx`).
+  Drawn in the frame's ink, never filled with a colour, never on a coloured block.
+- The name is one unit: the mark, then "CS2" over "PREDICTION LAB" in Barlow Condensed 800.
+- The header sits on the page's own top image (the home hero, a site-wide banner, an event's
+  banner), which runs up under it behind a short dark fade: one photo per page, no seam, no line.
+  A page without a top image shows the arena's lights, out of focus, in the header itself.
+- The header text over a photo keeps 4.5:1 against the photo's dark ground; the element names that
+  ground in `data-ground` so `npm run ui-audit` can measure it.
+- The home hero line says what the site is: "Find the gap." over one line (the model's odds
+  against the bookmakers' on every match, value picks saved before each round, scored after).
+  Never "AI": the model is team ratings plus a Monte Carlo simulation.
 
 ## Real vs predicted
 

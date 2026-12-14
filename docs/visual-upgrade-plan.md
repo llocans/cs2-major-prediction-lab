@@ -440,3 +440,172 @@ Phone questions, decided on the iPhone simulator (the user left them to the buil
 - Team logos: fetched again at 240x160, so they are sharp on a phone.
 - Rating graph: only the first and last values are printed, with one axis label per stage; 19 bars
   cannot each carry a number.
+
+## Review round 2 (2026-12-14): options (picked in round 3: header B, event name B, home a mix of B and C)
+
+The user's second round on the branch preview. Built straight away (no options asked for):
+
+- One banner height (200 px, 184 px on a phone) on All events, Teams, Track record and
+  Methodology (`PageBanner`); All events got one. They show the operator image (`operator.webp`),
+  which also stays the home hero's; each event has its own art (`docs/art.md`).
+- Event art: Singapore's banner is now a Singapore scene, and the four announced events have art.
+- Real announced events from Liquipedia (`data/events/<id>/announced.json`): BLAST Bounty Winter
+  2027, PGL Bucharest 2027, IEM Kraków 2027, PGL Cluj-Napoca 2027.
+- The underdog's % is orange (a model number) in the playoff bracket, the overview and home; the
+  team panel says "Current rating" on a finished stage; the playoff bracket uses the event's team
+  names, as its table does; home's next matches are in kickoff order with times.
+
+Options, switched in the dev server (`variants.ts`; `?home=`, `?header=`, `?name=`
+before the `#`, or the switcher in the corner; a normal build shows the defaults and has no
+switcher). After the pick the losing options and the switcher are removed:
+
+- Home: A front page (the site in the hero, then Live, Upcoming, Finished stacked), B live desk
+  (the hero is what is on now or next, then the season in date order), C board (a short hero,
+  then three columns).
+- Header: A lockup with a thin live/next strip above, B the name in an ink block with tabs on the
+  bar, C masthead (a name row and a navigation row with the live/next line).
+- Event name: A the place big under a small series line, B the series over the place in grey,
+  C one line.
+- Still open for `docs/core/design.md` (`core/*` branch, with the pick): Market odds keeps win and
+  loss colours for money won or lost (not written there yet); the two-line event name if chosen.
+
+## Review round 3 (2026-12-14): colour, options waiting for the user's pick
+
+The user's notes on round 2: the site is bland ("black, a soldier and white text"); colour shows only
+in the brackets. Picked in round 2 and built in: header B (the name at the left, the pages as tabs on
+the bar), event name B (two lines). Home A, header A and C, name A and C and the home lead "live
+desk" hero are removed.
+
+Built straight away (no options asked for):
+
+- Event name: the series line big and white ("PGL MAJOR"), the edition under it smaller and in the
+  palette's colour ("SINGAPORE 2026"). Shown on event banners, the season tiles and the live card.
+- Teams: the top three's rank number and top edge in gold, silver and bronze.
+- Home: no title-odds bars; the live card shows only the title favourite in one line.
+
+Options, switched in the dev server (`variants.ts`; `?palette=`, `?logo=`, `?home=`,
+`?copy=` before the `#`, or the switcher in the corner):
+
+- Palette: A Cobalt, B Ultraviolet, C Event-led, x off (greyscale, to compare).
+- Logo: A one brand-coloured block (mark, "CS2" over "PREDICTION LAB"), B the same lockup with only
+  the mark and "CS2" in the brand colour.
+- Home: A the season row, then Live, Upcoming and Finished as three columns, then our record;
+  B the season row, then Live (with its next matches), Upcoming and our record.
+- Hero line: A "Called before the round.", B "No hindsight.", C "Every call on the record.", each
+  with one short line under it.
+
+### Palette rules (draft; into `docs/core/design.md` after the pick, on a `core/*` branch)
+
+Signal stays as it is: orange = the model, red = live, green = win and finished, the loss colours,
+ink = selected. The palette adds a brand layer for the site's own frame. It never colours data, a
+number, a team, a result or a selected thing.
+
+The brand colour goes in exactly these places, and nowhere else:
+
+1. The logo (the mark and "CS2"; in logo A the whole block).
+2. A 3 px line along the top of the header; the header ground is the page ground with 4% brand.
+3. A 4 px tick before every section heading and page title (home sections, board columns, Data,
+   Bracket, Final standings, …).
+4. Panel header strips: the board's column heads and the Swiss record groups' head strips, filled
+   with 9% brand on the panel (`--strip`). Text on a strip is ink, ink-2 or ink-3 only.
+5. Banners (home hero, Teams, Track record, Methodology, All events): a brand wash over the right
+   side of the dark layer (26%, away from the text) and a 2 px brand bottom line. Event banners
+   keep Signal's live red or finished green line.
+6. The edition line of an event's name, in the brand's light tint.
+7. Methodology's frame: the "In use now" edge and dot, the four steps' top edge, icons and numbers,
+   the Data tags, the current version's top line and "In use" chip.
+
+Metal colours (gold `#e3bb4f`, silver `#b9c2cc`, bronze `#c88d60`; light `#7a5d0c`, `#59626d`,
+`#8b5430`) mean a top-three place and appear only on the Teams page's top three (rank number and top
+edge). Later, if wanted: an event's final placements.
+
+Event colours (config `look.colour`) stay on the event's own cards, tiles, plain banners and the
+switcher line, as today.
+
+| | A Cobalt | B Ultraviolet | C Event-led |
+| --- | --- | --- | --- |
+| Brand, dark / light | `#4d8dff` / `#2453c7` | `#a08cff` / `#5b3fd1` | `#4d8dff` / `#2453c7` |
+| Grounds | blue-black (`#0b0e15`, panels `#121722`); light `#e3e6ec` | plum-black (`#0e0c13`, panels `#16131e`); light `#e6e2ea` | grey as today |
+| On an event's pages | the brand | the brand | the event's colour takes slots 3-6 (ticks, strips, wash, banner line, edition) |
+| Clash to fix if picked | IEM Kraków's event blue `#5fa8e8` sits close to the brand | BLAST Bounty's violet `#9b7bff` is nearly the brand: give BLAST another event colour | none: the brand is only on site pages, the logo and the header |
+
+Text contrast stays 4.5:1 on every ground, panel and strip in both themes (`npm run ui-audit`).
+
+Still for `docs/core/design.md` with the pick: Market odds keeps the win and loss colours for money
+won or lost.
+
+## Review round 3, step 1b (2026-12-14): the brand and the hero line
+
+Picked by the user from round 3 and built in: home A (the season row, then Live, Upcoming and
+Finished as three columns, then our record), palette C (grey grounds; on an event's pages the
+event's own colour leads: its banner line and wash, its heading strips and the edition line of its
+name), header B with the one-unit wordmark, event name B, the Teams top-three metals, and the
+tinted heading strips (a heading on its own shade, the content below on another). Palettes A, B
+and x, home B and the logo options are removed. The user called the blue logo fill and the blue
+lines on banners and section headings generic, so the site has no brand colour any more: no heading
+ticks, no blue header line, no brand wash or line on site banners; Methodology is back in ink.
+
+Options, switched in the dev server (`variants.ts`; `?brand=` and `?copy=` before the
+`#`, or the switcher in the corner). The brand shows in the header, the footer, the home hero and
+the site-wide banners (All events, Teams, Track record, Methodology); event pages keep their art.
+
+- Brand A, Arena: an empty arena under its lighting truss (`brand-arena.webp`) behind the header,
+  the footer and the site-wide banners, with broadcast scan lines over it (the texture of PGL's
+  hero). The header and the footer are dark in both themes, like a broadcast's bar. The mark: a %
+  whose upper ring is a sight (a ring with a crosshair gap) and whose lower dot is the hit: the odds,
+  aimed (`components/Brand.tsx`, `SightMark`).
+- Brand B, Sight: the same frame on an LED video wall's glow (`brand-led.webp`, mirrored so the
+  glow sits away from the text), the mark lit warm like the wall, and the name set huge in the
+  footer with the mark drawn in LED pixels (`PixelMark`).
+- Brand C, On the record: no photo; a printed paper grain on the page, the header and the footer,
+  and a stamped seal ("Saved before the round · scored after") around the mark in the hero and the
+  footer (`Seal`).
+- Hero line A: "Played 12,000 times before it's played once." (the run count read from
+  `params.sim.runs`), B: "Odds before the round. Receipts after.", C: "Find the gap.", each with
+  one line saying what the site is. Never "AI": the model is team ratings plus a Monte Carlo
+  simulation.
+
+What each brand took from real sites (looked at 2026-12-14): PGL's site sets the event name on a
+monochrome arena photo under fine scan lines, and its wordmark is drawn letters, not a font (A);
+BLAST.tv gives every event its own key art and lets the art carry the page, while the site's own
+frame stays plain (the event-led rule); ESL Pro Tour's pages lean on huge condensed type and big
+photo planes (B's footer); broadcast packages keep one constant dark bar on every show and put
+numbers on LED boards (A and B's frame, B's pixel mark). Liquipedia was behind a bot check in the
+built-in browser and HLTV and bo3.gg were not opened (Claude in Chrome only): not used.
+
+After the pick (step 2): delete `variants.ts`, `VariantSwitcher.tsx`, the losing brands' branches in
+`Brand.tsx`, `SiteFooter.tsx`, `HomeHero.tsx` (COPY), `PageBanner.tsx`, `HomeParts.tsx`
+(`OperatorBackdrop`'s scan) and theme.css (`[data-brand]` rules, `.scan`, `.led-glow`,
+`.print-grain`), the losing image and its row in `docs/art.md`; then the `ui-reviewer` agent once,
+and the rules into `docs/core/design.md` on a `core/*` branch (the frame rules above, the brand,
+Market odds' win and loss colours for money won or lost).
+
+## Review round 3, step 1c (2026-12-14): the header image (picked: c, one photo)
+
+Picked from step 1b and built in: brand A, Arena (the % sight mark, the arena photo with scan lines
+on the dark header, the footer and the site-wide banners) and hero line C, "Find the gap.". Brands B
+and C, the other hero lines and `brand-led.webp` are removed.
+
+The user found the header image "nice and subtle, but something not quite right". What was wrong,
+measured on screenshots: the bar showed only the steel lattice of the truss (the lit spotlights sit
+just below its crop), so at 68 px it read as scratches rather than light; scan lines on top of the
+lattice doubled the texture; and every page stacked two unrelated crops with a hard seam under the
+bar (the operator on home, the truss again on the site-wide banners, the event's art on its pages).
+
+Options (`?head=` before the `#`, or the corner switcher; `variants.ts`):
+
+- a: as in step 1b (for comparison).
+- b Lights: the bar shows the lit spotlights, out of focus, without scan lines.
+- c One photo (default): on a page with a top image (home, the site-wide banners, an event's
+  banner) the bar has no photo of its own and sits on that image, which runs up under it behind a
+  short dark fade: one photo per page, no seam; on an event's pages the event's art reaches the top.
+  Pages without a top image (not found) fall back to b.
+- d Plain: a dark bar without a photo; the arena stays in the banners and the footer.
+
+The UI audit reads the see-through bar's text against the photo's dark ground through
+`data-ground` (`scripts/lib/ui-measure.ts`), the way a banner's text is read against its section's
+background colour. All four pass `npm run ui-audit`.
+
+Picked: c (user, 2026-12-14, "C without a doubt"). Built in with the switcher removed; option b's
+blurred lights stay as the header's own photo on pages without a top image. The rules are in
+`docs/core/design.md`, "Brand".

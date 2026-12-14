@@ -7,6 +7,7 @@
  */
 import type {
   Benchmarks,
+  BookmakerOdds,
   EventConfig,
   EventResults,
   MatchFormat,
@@ -35,8 +36,17 @@ export interface EventHighlights {
     savedAt: string
     /** Title chances, highest first; empty when the snapshot has none for the whole field. */
     titleOdds: Array<{ teamId: string; p: number }>
-    /** Its matches without a result yet, with our chance for teamA. */
-    nextMatches: Array<{ teamA: string; teamB: string; format: MatchFormat; pA: number }>
+    /**
+     * Its matches without a result yet, with our chance for teamA and the kickoff when logged
+     * (`bookmaker-odds.json`, from Liquipedia), soonest first, unknown kickoffs last.
+     */
+    nextMatches: Array<{
+      teamA: string
+      teamB: string
+      format: MatchFormat
+      pA: number
+      startsAt?: string
+    }>
   }
 }
 
@@ -53,8 +63,9 @@ export function eventHighlights(event: {
   results: EventResults
   snapshots: readonly Snapshot[]
   benchmarks?: Benchmarks['entries']
+  odds?: BookmakerOdds['entries']
 }): EventHighlights {
-  const { config, results, snapshots, benchmarks = [] } = event
+  const { config, results, snapshots, benchmarks = [], odds = [] } = event
   const stages = config.stages.flatMap((stage): StageRecordSummary[] => {
     if (!snapshots.some((s) => s.stageId === stage.id)) return []
     const record = stageTrackRecord(stage.id, snapshots, results.matches, benchmarks)
@@ -74,8 +85,13 @@ export function eventHighlights(event: {
     (a, b) =>
       (order.get(a.stageId) ?? -1) - (order.get(b.stageId) ?? -1) || a.beforeRound - b.beforeRound,
   )[snapshots.length - 1]
-  const played = new Set(
-    results.matches.map((m) => `${m.stageId}|${m.round}|${[m.teamA, m.teamB].sort().join('|')}`),
+  const key = (stageId: string, round: number, a: string, b: string) =>
+    `${stageId}|${round}|${[a, b].sort().join('|')}`
+  const played = new Set(results.matches.map((m) => key(m.stageId, m.round, m.teamA, m.teamB)))
+  const kickoff = new Map(
+    odds.flatMap((o) =>
+      o.startsAt ? [[key(o.stageId, o.round, o.teamA, o.teamB), o.startsAt] as const] : [],
+    ),
   )
   const latest = last && {
     stageId: last.stageId,
@@ -89,11 +105,18 @@ export function eventHighlights(event: {
           ),
     ).sort((a, b) => b.p - a.p),
     nextMatches: last.matches
-      .filter(
-        (m) =>
-          !played.has(`${last.stageId}|${last.beforeRound}|${[m.teamA, m.teamB].sort().join('|')}`),
-      )
-      .map((m) => ({ teamA: m.teamA, teamB: m.teamB, format: m.format, pA: m.pA })),
+      .filter((m) => !played.has(key(last.stageId, last.beforeRound, m.teamA, m.teamB)))
+      .map((m) => {
+        const startsAt = kickoff.get(key(last.stageId, last.beforeRound, m.teamA, m.teamB))
+        return {
+          teamA: m.teamA,
+          teamB: m.teamB,
+          format: m.format,
+          pA: m.pA,
+          ...(startsAt && { startsAt }),
+        }
+      })
+      .sort((a, b) => (a.startsAt ?? '~').localeCompare(b.startsAt ?? '~')),
   }
   return {
     eventId: config.id,

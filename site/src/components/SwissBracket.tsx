@@ -209,7 +209,7 @@ function Group(props: {
       aria-label={`${record} group`}
     >
       <header
-        className="flex shrink-0 items-center gap-2 border-b border-rule px-2 font-display"
+        className="flex shrink-0 items-center gap-2 rounded-t-md border-b border-rule bg-strip px-2 font-display"
         style={{ height: LAYOUT.headerHeight }}
       >
         <span className="num text-base font-bold text-ink">{record}</span>

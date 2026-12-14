@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { eventSummaries } from '../lib/data.ts'
 import type { Route } from '../lib/router.ts'
+import { BrandBand, Wordmark } from './Brand.tsx'
 import { EventRows } from './EventRows.tsx'
-import { LogoMark } from './LogoMark.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
 export const MAIN_PAGES: Array<{ label: string; href: string; active: (r: Route) => boolean }> = [
   {
     label: 'Events',
     href: '#/events',
-    active: (r) => r.page === 'events' || r.page === 'event' || r.page === 'home',
+    active: (r) => r.page === 'events' || r.page === 'event',
   },
   { label: 'Teams', href: '#/teams', active: (r) => r.page === 'teams' },
   { label: 'Track record', href: '#/track-record', active: (r) => r.page === 'track-record' },
@@ -49,83 +49,109 @@ function useDismiss(
   }, [open, close, ref])
 }
 
-/** A link whose width does not change when it turns bold (the space for bold is kept). */
-function NavLabel({ label }: { label: string }) {
+function MenuButton(props: {
+  open: boolean
+  onOpen: () => void
+  button: React.Ref<HTMLButtonElement>
+}) {
   return (
-    <span className="inline-grid">
-      <span className="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">
-        {label}
-      </span>
-      <span className="col-start-1 row-start-1">{label}</span>
-    </span>
+    <button
+      ref={props.button}
+      type="button"
+      onClick={props.onOpen}
+      aria-label="Menu"
+      aria-expanded={props.open}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink lg:hidden"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
+        <path d="M2 4h14M2 9h14M2 14h14" />
+      </svg>
+    </button>
   )
 }
 
 /**
- * The header on every page (canvas `NavSwitcher`, `PhMenu`): logo, the four main pages, the event
- * switcher and the theme button; below 1024 px the logo, the theme button and a menu button.
+ * The header on every page (canvas `NavSwitcher`, `PhMenu`): the site's name, the four main pages,
+ * the event switcher and the theme button; below 1024 px the name, the theme button and a menu
+ * button. The name at the left, the pages as tabs on the bar (review round 2, header B).
  */
-export function SiteHeader(props: { route: Route; openEventId?: string; switcherEventId: string }) {
-  const { route, openEventId, switcherEventId } = props
+export function SiteHeader(props: {
+  route: Route
+  openEventId?: string
+  switcherEventId: string
+  /** On the page's top image (App.tsx): names the image's dark ground for the UI audit. */
+  over?: boolean
+}) {
+  const { route, openEventId, switcherEventId, over = false } = props
   const [menu, setMenu] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const closeMenu = useCallback(() => {
     setMenu(false)
     menuButton.current?.focus()
   }, [])
+  const home = (
+    <a
+      href="#/"
+      aria-label="CS2 Prediction Lab, home"
+      className="flex min-h-11 min-w-0 flex-1 items-center lg:min-h-0 lg:flex-none"
+    >
+      <span className="lg:hidden">
+        <Wordmark compact />
+      </span>
+      <span className="hidden lg:block">
+        <Wordmark />
+      </span>
+    </a>
+  )
+  const switcher = (
+    <div className="hidden lg:block">
+      <EventSwitcher openEventId={openEventId} buttonEventId={switcherEventId} />
+    </div>
+  )
+  const tail = (
+    <>
+      <ThemeToggle />
+      <MenuButton open={menu} onOpen={() => setMenu(true)} button={menuButton} />
+    </>
+  )
+  const phoneMenu = menu && (
+    <PhoneMenu route={route} openEventId={openEventId} onClose={closeMenu} />
+  )
   return (
-    <header className="relative z-30 border-b border-rule bg-paper">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:gap-6 lg:py-3.5">
-        <a
-          href="#/"
-          className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 lg:min-h-0 lg:flex-none"
-        >
-          <LogoMark />
-          <span className="whitespace-nowrap font-display text-lg font-bold uppercase tracking-[0.06em]">
-            CS2 Prediction Lab
-          </span>
-        </a>
-        <nav aria-label="Main" className="hidden gap-5 text-sm lg:flex">
+    <header
+      className="brand-frame site-head relative z-30 border-b border-b-rule bg-paper text-ink"
+      data-ground={over ? '#131012' : undefined}
+    >
+      <BrandBand place="head" />
+      <div className="relative mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:h-[68px] lg:items-stretch lg:gap-8 lg:py-0">
+        <div className="flex min-w-0 flex-1 items-center lg:flex-none">{home}</div>
+        <nav aria-label="Main" className="hidden items-stretch gap-7 lg:flex">
           {MAIN_PAGES.map((page) => (
             <a
               key={page.href}
               href={page.href}
               aria-current={page.active(route) ? 'page' : undefined}
-              className={
-                page.active(route) ? 'font-semibold text-ink' : 'text-ink-3 hover:text-ink'
-              }
+              className={`-mb-px flex items-center border-b-2 font-display text-[15px] font-semibold uppercase tracking-[0.08em] ${page.active(route) ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink'}`}
             >
-              <NavLabel label={page.label} />
+              {page.label}
             </a>
           ))}
         </nav>
         <div className="hidden flex-1 lg:block" />
-        <div className="hidden lg:block">
-          <EventSwitcher openEventId={openEventId} buttonEventId={switcherEventId} />
+        <div className="flex items-center gap-3 lg:gap-4">
+          {switcher}
+          {tail}
         </div>
-        <ThemeToggle />
-        <button
-          ref={menuButton}
-          type="button"
-          onClick={() => setMenu(true)}
-          aria-label="Menu"
-          aria-expanded={menu}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink lg:hidden"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          >
-            <path d="M2 4h14M2 9h14M2 14h14" />
-          </svg>
-        </button>
       </div>
-      {menu && <PhoneMenu route={route} openEventId={openEventId} onClose={closeMenu} />}
+      {phoneMenu}
     </header>
   )
 }
@@ -233,11 +259,12 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
       className="fixed inset-0 z-50 overflow-y-auto bg-paper lg:hidden"
     >
       <div className="flex items-center gap-3 border-b border-rule px-4 py-2 sm:px-8">
-        <a href="#/" className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5">
-          <LogoMark />
-          <span className="whitespace-nowrap font-display text-lg font-bold uppercase tracking-[0.06em]">
-            CS2 Prediction Lab
-          </span>
+        <a
+          href="#/"
+          aria-label="CS2 Prediction Lab, home"
+          className="flex min-h-11 min-w-0 flex-1 items-center"
+        >
+          <Wordmark compact />
         </a>
         <ThemeToggle />
         <button
