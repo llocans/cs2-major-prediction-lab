@@ -79,7 +79,7 @@ export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt, finished, lea
         >
           {status.label}
         </span>
-        <span className="text-ink-2">
+        <span className="max-w-prose text-ink-2">
           {lead && !done && `${lead} · `}
           {detail}
           {!done && status.followUp && (

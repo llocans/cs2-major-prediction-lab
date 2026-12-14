@@ -100,7 +100,11 @@ export function TrackEventRow(props: {
   )
 }
 
-/** The squares of a stage, grouped by round, with "favourite won / played" at the end. */
+/**
+ * The squares of a stage, grouped by round, with "favourite won / played" right after them (never in
+ * a column at the row's far end). Squares keep one size across stages: each row's width is its
+ * share of the widest stage, measured without the count's room (`COUNT_ROOM`).
+ */
 function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) {
   const groups = stage.rounds.map((round) => ({
     key: String(round.round),
@@ -112,10 +116,10 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
   const total = groups.reduce((n, g) => n + g.kinds.length, 0)
   const count = stage.scored > 0 ? `${stage.favouriteWon}/${stage.scored}` : 'TBA'
   return (
-    <span className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 md:grid-cols-[78px_minmax(0,1fr)_44px]">
+    <span className="grid grid-cols-1 items-center gap-x-3.5 gap-y-1 md:grid-cols-[78px_minmax(0,1fr)]">
       <span className="text-xs uppercase tracking-[0.05em] text-ink-3">{stage.stage.name}</span>
       <span
-        className="col-span-2 row-start-2 md:col-span-1 md:col-start-2 md:row-start-1"
+        className="flex items-center gap-2.5"
         role="img"
         aria-label={
           stage.scored > 0
@@ -123,7 +127,10 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
             : `${stage.stage.name}: no scored matches yet`
         }
       >
-        <span className="flex gap-[3px] md:gap-1.5" style={{ width: `${(total / widest) * 100}%` }}>
+        <span
+          className="flex shrink-0 gap-[3px] md:gap-1.5"
+          style={{ width: `calc((100% - ${COUNT_ROOM}px) * ${total / widest})` }}
+        >
           {groups.map((group) => (
             <span
               key={group.key}
@@ -140,13 +147,16 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
             </span>
           ))}
         </span>
-      </span>
-      <span className="num col-start-2 row-start-1 text-right text-xs text-ink-2 md:col-start-3">
-        {count}
+        <span className="num whitespace-nowrap text-xs text-ink-2" aria-hidden="true">
+          {count}
+        </span>
       </span>
     </span>
   )
 }
+
+/** Room for the count after the squares: its widest text ("22/33") and the gap before it. */
+const COUNT_ROOM = 48
 
 function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
   const { summary, data, accuracy } = event
@@ -237,7 +247,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
           </tbody>
         </table>
       </ScrollTable>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <p className="max-w-prose text-xs text-ink-4">
           Error = Brier, lower is better, coin flip 0.250.
         </p>

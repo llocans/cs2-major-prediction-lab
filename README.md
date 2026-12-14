@@ -128,7 +128,7 @@ Viewing the site and running simulations need no keys. Main commands:
 | `npm run check`                            | Typecheck, lint and tests                                            |
 | `npm run validate`                         | Validate every data file against its schema                          |
 | `npm run build`                            | Build the static site into `dist/`                                   |
-| `npm run ui-audit`                         | Measure every page in Chromium (`npx playwright install chromium` once) |
+| `npm run ui-audit`                         | Measure every page in Chromium: errors, overflow, contrast, empty gaps (`npx playwright install chromium` once) |
 | `npx vite --mode states`                   | See the states today's data cannot show (live, upcoming, backtest)   |
 | `node scripts/simulate.ts <event> <stage>` | Print the current odds for a stage or the playoffs                   |
 | `node scripts/readme-screenshots.ts`       | Refresh the screenshots above (`docs/images/`)                       |

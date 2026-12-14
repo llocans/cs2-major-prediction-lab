@@ -61,7 +61,7 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
               </p>
             </div>
           </div>
-          <p className="text-[13px] leading-relaxed text-ink-3">
+          <p className="max-w-prose text-[13px] leading-relaxed text-ink-3">
             {known.length === 0
               ? 'Teams are rated as they are announced.'
               : `${known.length - unrated.length} of the ${known.length} known teams are in our ratings.`}
@@ -73,7 +73,7 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
           </p>
         </section>
       </div>
-      <p className="text-xs leading-relaxed text-ink-4">
+      <p className="max-w-prose text-xs leading-relaxed text-ink-4">
         Source:{' '}
         {event.source.map((s, i) => (
           <span key={s.name}>
@@ -302,7 +302,7 @@ function Format({ event }: { event: AnnouncedEvent }) {
   const drawn = event.stages.some((s) => s.type === 'groups' || s.type === 'swiss')
   return (
     <section className="flex min-w-0 flex-[999_1_640px] flex-col gap-5 rounded-md border border-rule bg-paper-2 px-[22px] py-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]">
           Format
         </h2>
@@ -340,7 +340,7 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
       : undefined
   return (
     <div>
-      <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 className="font-display text-lg font-bold uppercase">
           {stage.name}{' '}
           {dates && (
@@ -349,7 +349,7 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
             </span>
           )}
         </h3>
-        <p className="text-xs text-ink-3">{stageSummary(stage)}</p>
+        <p className="max-w-prose text-xs text-ink-3">{stageSummary(stage)}</p>
       </div>
       {stage.type === 'groups' && stage.groups && places.length > 0 && (
         <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">

@@ -204,7 +204,7 @@ function PickExplainer({ rule, stageName }: { rule: MarketRule; stageName: strin
           </>
         )}
       </dl>
-      <p className="num text-xs text-ink-4">
+      <p className="num max-w-prose text-xs text-ink-4">
         {stageName} rule: +{edge} points over the market
         {rule.skipLittleData && '; matches with little data on a team are skipped'}.
       </p>
@@ -637,11 +637,13 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
       {slips.noSlip ? (
         <p className="mt-1 text-sm text-ink-3">No slip this round: {slips.noSlip}.</p>
       ) : (
-        <ul className="mt-1">
+        // One grid for all slips (each row a subgrid): the picks' column is as wide as the longest
+        // picks, so the numbers follow them closely and still line up from slip to slip.
+        <ul className="mt-1 sm:grid sm:grid-cols-[110px_minmax(0,max-content)_auto]">
           {slips.slips.map((slip) => (
             <li
               key={slipKey(slip)}
-              className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-rule py-3 text-sm sm:px-2"
+              className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-rule py-3 text-sm sm:col-span-3 sm:grid sm:grid-cols-subgrid sm:gap-x-6 sm:px-2"
             >
               <span className="w-full shrink-0 sm:w-[110px]" title={SLIP_TITLE[slip.kind]}>
                 <SlipKind slip={slip} />
@@ -657,7 +659,7 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
                 ))}
               </span>
               {/* One group, so the numbers wrap together and line up from slip to slip. */}
-              <span className="num grid w-full grid-cols-3 gap-x-3 whitespace-nowrap sm:ml-auto sm:flex sm:w-auto sm:gap-x-4">
+              <span className="num grid w-full grid-cols-3 gap-x-3 whitespace-nowrap sm:flex sm:w-auto sm:gap-x-4">
                 <span
                   className="text-ink-2 sm:w-[100px] sm:text-right"
                   title="The model's chance that every pick wins"

@@ -5,6 +5,15 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: Empty gaps measured, so they stop coming back in every review round. `npm run
+  ui-audit` fails when two neighbours in a row sit at least 96 px and 25% of a box 400 px or wider
+  apart, or a line runs over 85 characters, and boxes each one in red on a `-gaps.png` screenshot;
+  charts opt out with `data-chart`, an agreed gap with `data-spread="<reason>"`. The first run on
+  `feat/a2-site` found 747 failures (before boxes under 400 px, cards and table rows, were left
+  out): the Accuracy and Track record rows' counts up to 903 px from their squares, section notes
+  at the far right, list rows, the team panel, long notes. All fixed by grouping, to 0. The rule is in `docs/core/design.md` ("Space"); the `ui-reviewer`
+  agent and the `ui-review` skill check space first, with `design:design-critique` on full-page
+  screenshots for layout changes.
 - 2026-12-14: A2 review round 5 (`docs/visual-upgrade-plan.md`, "Review round 5"): the hero "AI vs
   MARKET", the header's bottom line back, round 4's leftovers, and value picks closing the home
   page (picked from options).

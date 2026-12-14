@@ -68,7 +68,7 @@ export function PageHeader(props: {
   return (
     <header className="flex flex-col gap-4">
       {aside ? (
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+        <div className="flex flex-wrap items-end gap-x-10 gap-y-3">
           {heading}
           {aside}
         </div>
@@ -81,13 +81,13 @@ export function PageHeader(props: {
 }
 
 /**
- * A section's heading row (A2): an upper-case condensed title, with a short note or link at the
- * right end that wraps under it on a phone.
+ * A section's heading row (A2): an upper-case condensed title, with a short note or link right
+ * after it (never at the far end of the row: docs/core/design.md, "Space"), under it on a phone.
  */
 export function SectionHeader(props: { title: ReactNode; aside?: ReactNode; id?: string }) {
   const { title, aside, id } = props
   return (
-    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <div className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
       <h2
         id={id}
         className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]"

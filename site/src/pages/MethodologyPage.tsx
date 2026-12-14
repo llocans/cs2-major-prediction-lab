@@ -109,7 +109,7 @@ export function MethodologyPage() {
               : 'Not used at an event yet.'}
           </p>
         </div>
-        <dl className="grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
+        <dl className="grid gap-x-16 gap-y-3.5 sm:grid-cols-[repeat(2,minmax(0,max-content))]">
           <Fact
             label="Ratings updated"
             value={
@@ -322,7 +322,7 @@ function Good({ icon, children }: { icon: ReactNode; children: ReactNode }) {
       >
         {icon}
       </svg>
-      <span>{children}</span>
+      <span className="max-w-prose">{children}</span>
     </li>
   )
 }

@@ -48,7 +48,8 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
             </p>
             <p className="num mt-1 text-balance text-xs text-ink-2">{bestVersion(versions)}</p>
           </div>
-          <ul className="flex flex-col gap-1">
+          {/* A chart: where a bar ends is its value (data-chart: the UI audit's gap check skips it). */}
+          <ul className="flex flex-col gap-1" data-chart>
             {[...versions]
               .sort((a, b) => a.version.localeCompare(b.version))
               .map((v) => {
@@ -92,6 +93,7 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
       <div
         className="grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 border-t border-rule pt-1"
         aria-hidden="true"
+        data-chart
       >
         <span />
         <span className="grid grid-cols-[34px_minmax(0,1fr)_40px] gap-2.5">

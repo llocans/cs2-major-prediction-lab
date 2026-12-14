@@ -38,7 +38,7 @@ export function NextMatchList({ event, matches }: { event: EventData; matches: N
             <li key={`${match.teamA}-${match.teamB}`} className="border-b border-rule">
               <a
                 href={href}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 px-2 py-3 hover:bg-paper-2 sm:grid-cols-[104px_minmax(0,1fr)_200px] sm:py-[13px]"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 px-2 py-3 hover:bg-paper-2 sm:grid-cols-[104px_minmax(0,22rem)_200px] sm:py-[13px]"
               >
                 <span className="num text-sm text-ink-2">
                   {match.startsAt ? kickoffLabel(match.startsAt, now) : 'Time TBA'}

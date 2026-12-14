@@ -149,7 +149,7 @@ function Market({ accuracy }: { accuracy: Accuracy }) {
           Coin flip 0.250
         </span>
       </div>
-      <p className="flex justify-between text-xs text-ink-4">
+      <p className="flex justify-between text-xs text-ink-4" data-chart>
         <span>better</span>
         <span>worse</span>
       </p>
@@ -209,11 +209,21 @@ function StageRow(props: {
           aria-controls={open ? id : undefined}
           data-stage={stage.stage.id}
           onClick={(e) => onToggle(e.currentTarget)}
-          className="grid w-full grid-cols-[minmax(0,1fr)_auto_14px] items-center gap-x-4 gap-y-2.5 px-3.5 py-3.5 text-left hover:bg-paper-3 focus-visible:-outline-offset-2 sm:px-[18px] md:grid-cols-[110px_minmax(0,1fr)_120px_20px] md:gap-x-5"
+          className="grid w-full grid-cols-1 items-center gap-x-5 gap-y-2.5 px-3.5 py-3.5 text-left hover:bg-paper-3 focus-visible:-outline-offset-2 sm:px-[18px] md:grid-cols-[130px_minmax(0,1fr)]"
         >
-          <span className="font-display text-xl font-bold uppercase">{stage.stage.name}</span>
+          {/* The opener's arrow before the name and the share right after the squares: the row's
+              parts sit together, never at its far ends (docs/core/design.md, "Space"). */}
+          <span className="flex items-center gap-2">
+            <span
+              className={`w-3 text-lg leading-none text-ink-4 ${open ? 'rotate-90' : ''}`}
+              aria-hidden="true"
+            >
+              ›
+            </span>
+            <span className="font-display text-xl font-bold uppercase">{stage.stage.name}</span>
+          </span>
           <span
-            className="col-span-3 row-start-2 flex flex-wrap gap-x-3 gap-y-2 md:col-span-1 md:col-start-2 md:row-start-1"
+            className="flex flex-wrap items-center gap-x-3 gap-y-2"
             role="img"
             aria-label={
               scored
@@ -228,21 +238,15 @@ function StageRow(props: {
                 ))}
               </span>
             ))}
-          </span>
-          <span className="num text-right md:col-start-3" aria-hidden="true">
-            <span className="font-display text-2xl font-bold leading-none">
-              {scored ? pct(favouriteWon / scored) : 'TBA'}
+            <span className="num ml-2 whitespace-nowrap">
+              <span className="font-display text-2xl font-bold leading-none">
+                {scored ? pct(favouriteWon / scored) : 'TBA'}
+              </span>
+              <span className="block text-xs text-ink-3">
+                {scored > 0 && `${favouriteWon} of ${scored}`}
+                {toPlay > 0 && `${scored ? ' · ' : ''}${toPlay} to play`}
+              </span>
             </span>
-            <span className="block text-xs text-ink-3">
-              {scored > 0 && `${favouriteWon} of ${scored}`}
-              {toPlay > 0 && `${scored ? ' · ' : ''}${toPlay} to play`}
-            </span>
-          </span>
-          <span
-            className={`text-lg text-ink-4 md:col-start-4 ${open ? 'rotate-90' : ''}`}
-            aria-hidden="true"
-          >
-            ›
           </span>
         </button>
       </h3>

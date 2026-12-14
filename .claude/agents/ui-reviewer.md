@@ -24,8 +24,9 @@ changed (`git diff origin/main...HEAD -- site engine`).
 ## Budget
 
 One pass, about 40 tool calls at most. Spend them where the eye is needed:
-- The audit already measures console errors, page scroll, cut-off text, scroll boxes, overlap and
-  contrast on every page, width and theme. Do not measure those again.
+- The audit already measures console errors, page scroll, cut-off text, scroll boxes, overlap,
+  contrast, empty gaps (two neighbours in a row 96 px and 25% of a box 400 px or wider apart) and
+  lines over 85 characters on every page, width and theme. Do not measure those again.
 - Batch: one `javascript_tool` call per page and width that returns all the numbers you need
   (alignment, gaps, sizes), not one call per element.
 - Overview screenshots at `scale` 0.5; `zoom` only into the blocks that changed.
@@ -36,7 +37,12 @@ One pass, about 40 tool calls at most. Spend them where the eye is needed:
 
 1. Read `docs/core/design.md` (the rules) and the changed components.
 2. Read `.ui-audit/report.md` if it exists (`npm run ui-audit` writes it): its failures are already
-   measured; do not repeat them, but read its warnings and say for each whether it matters.
+   measured; do not repeat them, but read its warnings and say for each whether it matters. Each
+   `data-spread` warning is a gap someone kept on purpose: say whether its reason holds.
+3. Open the changed pages' full-page screenshots at 1440 px (`.ui-audit/<page>-desktop-dark.png`)
+   first, before any zoom: the layout is judged on the whole page, not on blocks. The audit's gap
+   rule misses what it cannot see (a box under 400 px, space below a block, a block alone on a wide
+   row); that is your job (below, "Space").
 
 ## How to look
 
@@ -53,6 +59,15 @@ Check, and measure where you can:
   quantity shown differently in two places (bracket vs table vs panel vs other pages).
 - **Alignment:** headers over their numbers (right edges match), columns lining up between repeated
   tables, numbers aligned across cards.
+- **Space (the users' most repeated complaint, every review round):** for each section at 1440 and
+  1024 px, measure with one `javascript_tool` call the empty run between neighbours in a row (from
+  where one's text or picture ends to where the next begins, not their boxes) and inside each card
+  (the content's width against the card's). Report as a finding, with the px: parts of one thing
+  pushed to the two ends of a wide box; a value far from its label; a card or column much wider or
+  taller than what it holds (a big empty middle or bottom); equal-height cards where one is mostly
+  empty; content stretched across 1336 px that reads better grouped, centred or capped
+  (docs/core/design.md, "Space"). The fix is to group, cap the width or centre, never only to
+  shrink the gap.
 - **Spacing:** the 4 px grid, the same gap between the same kind of item, labels not running into
   each other, text not touching borders (padding under 4 px), empty areas that waste the first screen.
 - **Hierarchy and text:** one clear title, the main number seen first, short labels, the same label
@@ -74,4 +89,5 @@ When done, `resize_window` preset `desktop`.
 A numbered list of all findings (no cap), most important first, one or two lines each:
 `[bug | clear improvement | nit] page · viewport · theme · element: what is wrong (measured value) → fix`.
 Mark findings that change layout or wording with "(needs the user's choice)". Then a short "Checked,
-no issue" list naming each area and the measurement that cleared it.
+no issue" list naming each area and the measurement that cleared it; "Space" always gets a line
+with the widest gap you measured on each page.

@@ -85,7 +85,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
             </button>
           ))}
         </div>
-        <p className="num text-[13px] text-ink-3 lg:ml-auto">
+        <p className="num text-[13px] text-ink-3">
           Sorted by rating{movesSince && ` · moves since ${movesSince}`}
         </p>
       </div>
@@ -137,7 +137,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
             Show all {rows.length} teams
           </button>
         )}
-        <p className="mt-3.5 text-xs text-ink-3">
+        <p className="mt-3.5 max-w-prose text-xs text-ink-3">
           Squares: the last 5 matches at events we follow. Best and worst map are by rating. The
           line at the bottom is the team's latest event; a red dot means it is playing now. Ratings:
           model v{params.version}, updated {shortDate(officialRatings.asOf)}
@@ -234,10 +234,10 @@ function Card({ row, query }: { row: TeamRow; query: URLSearchParams }) {
           </span>
         </span>
       </span>
-      <span className="relative flex flex-wrap items-center justify-between gap-2">
+      <span className="relative flex flex-wrap items-center gap-x-4 gap-y-2">
         <FormSquares results={row.form} name={shortName} />
         {maps && (
-          <span className="flex flex-wrap gap-1 text-[11px] md:flex-col md:items-end md:text-xs">
+          <span className="flex flex-wrap gap-1 text-[11px] md:flex-col md:items-start md:text-xs">
             <span
               className="rounded-md bg-paper-3 px-1.5 py-px font-semibold text-ink"
               title="Best map"

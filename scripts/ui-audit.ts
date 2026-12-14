@@ -18,10 +18,15 @@
  *  - a table wider than the box it sits in (it runs under its neighbour)
  *  - text drawn over other text
  *  - text contrast under WCAG AA (4.5:1, or 3:1 for large text)
+ *  - empty gaps: two neighbours in a row at least 96 px and 25% of their box apart (charts, marked
+ *    `data-chart`, are left out; a deliberate gap is marked `data-spread="<reason>"`)
+ *  - lines of text over 85 characters
  * Warnings (listed in the report, not failing):
  *  - mobile tap targets under 24 px that sit closer than 24 px to another target (WCAG 2.5.8)
+ *  - each `data-spread` gap, with its reason, so every exception stays in view
  *
- * Writes `.ui-audit/report.md` and a full-page screenshot per page, width and theme, so a reviewer
+ * Writes `.ui-audit/report.md` and a full-page screenshot per page, width and theme (plus a
+ * `-gaps.png` copy with each empty gap and long line boxed in red, when there are any), so a reviewer
  * (the `ui-review` skill) can look at exactly what was measured. On a pass it stamps the site's
  * fingerprint in `.claude/state/` for the Stop hook.
  *
@@ -34,7 +39,7 @@ import { chromium, type Page } from 'playwright'
 import { loadEnv, preview } from 'vite'
 import { AUDIT_STAMP, siteFingerprint } from './lib/site-fingerprint.ts'
 import { siteRoutes } from './lib/site-routes.ts'
-import { measure } from './lib/ui-measure.ts'
+import { type Issue, measure } from './lib/ui-measure.ts'
 
 const root = join(import.meta.dirname, '..')
 const outDir = join(root, '.ui-audit')
@@ -118,13 +123,26 @@ for (const { route, base, tag } of pages) {
         await element.screenshot({ path: join(outDir, `${name}-block${block}.png`) })
       }
 
+      // Empty gaps and long lines drawn on the page, so the reviewer sees what was measured.
+      const marked = measured.failures.filter((i) => i.rect)
+      if (marked.length > 0) {
+        await page.evaluate(drawMarks, marked)
+        await page.screenshot({ path: join(outDir, `${name}-gaps.png`), fullPage: true })
+        await page.evaluate(() => {
+          for (const mark of document.querySelectorAll('[data-audit-mark]')) mark.remove()
+        })
+      }
+
       failureCount += measured.failures.length
       warningCount += measured.warnings.length
       const lines = [
         ...measured.failures.map((i) => `- FAIL ${i.kind}: ${i.detail}`),
         ...measured.warnings.map((i) => `- warn ${i.kind}: ${i.detail}`),
       ]
-      sections.push(`## ${label}\n\nScreenshot: \`${shot}\`\n\n${lines.join('\n') || '- clean'}\n`)
+      const gapsShot = marked.length > 0 ? ` · marked: \`${name}-gaps.png\`` : ''
+      sections.push(
+        `## ${label}\n\nScreenshot: \`${shot}\`${gapsShot}\n\n${lines.join('\n') || '- clean'}\n`,
+      )
       console.log(
         `${measured.failures.length ? 'FAIL' : 'ok  '} ${label}` +
           (measured.failures.length ? ` (${measured.failures.length})` : '') +
@@ -178,6 +196,18 @@ async function statesRoutes(statesBase: string): Promise<string[]> {
       throw new Error(`No preview-state page starts with ${needed}: check site/.env.states`)
   }
   return found
+}
+
+/** Runs in the page: a red box with its width over each marked issue (empty gaps, long lines). */
+function drawMarks(issues: Issue[]) {
+  for (const { rect, kind } of issues) {
+    if (!rect) continue
+    const mark = document.createElement('div')
+    mark.setAttribute('data-audit-mark', '')
+    mark.style.cssText = `position:absolute;left:${rect.x}px;top:${rect.y}px;width:${rect.width}px;height:${rect.height}px;z-index:2147483647;pointer-events:none;background:rgba(255,0,80,.35);outline:2px solid #ff0050;color:#fff;font:700 12px sans-serif;display:flex;align-items:center;justify-content:center`
+    mark.textContent = kind === 'spread' ? `${Math.round(rect.width)}px` : kind
+    document.body.appendChild(mark)
+  }
 }
 
 /** Waits until no "Simulating" text or grey "rough" numbers remain. False on timeout. */

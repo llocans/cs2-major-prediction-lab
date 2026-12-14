@@ -81,7 +81,7 @@ function Column(props: {
         {props.title}
         {props.count !== undefined && <span className="num text-ink-3">{props.count}</span>}
         {props.live && (props.count ?? 0) > 0 && (
-          <span className="ml-auto h-2 w-2 rounded-full bg-live" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-live" aria-hidden="true" />
         )}
       </h2>
       <div className="flex flex-1 flex-col px-4 py-3">{props.children}</div>
