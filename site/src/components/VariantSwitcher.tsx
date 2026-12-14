@@ -1,12 +1,17 @@
 import { useState } from 'react'
-import { type Axis, type Choice, OPTIONS, setVariant, useVariant } from '../lib/variants.ts'
+import { type Axis, OPTIONS, setVariant, useVariant } from '../lib/variants.ts'
 
-const LABEL: Record<Axis, string> = { home: 'Home', header: 'Header', name: 'Event name' }
+const LABEL: Record<Axis, string> = {
+  palette: 'Palette',
+  logo: 'Logo',
+  home: 'Home',
+  copy: 'Hero line',
+}
 
 function Row({ axis }: { axis: Axis }) {
   const current = useVariant(axis)
-  const choices = Object.keys(OPTIONS[axis]) as Choice[]
   const options: Record<string, string> = OPTIONS[axis]
+  const choices = Object.keys(options)
   return (
     <div className="border-t border-rule py-2.5 first:border-t-0">
       <div className="flex items-center justify-between gap-3">
@@ -33,7 +38,7 @@ function Row({ axis }: { axis: Axis }) {
 }
 
 /**
- * Preview only (dev server): switches the design options of the second review round
+ * Preview only (dev server): switches the design options of the third review round
  * (`lib/variants.ts`). A normal build never includes it.
  */
 export function VariantSwitcher() {
@@ -55,9 +60,9 @@ export function VariantSwitcher() {
       </button>
       {open && (
         <div>
-          <Row axis="home" />
-          <Row axis="header" />
-          <Row axis="name" />
+          {(Object.keys(OPTIONS) as Axis[]).map((axis) => (
+            <Row key={axis} axis={axis} />
+          ))}
         </div>
       )}
     </aside>

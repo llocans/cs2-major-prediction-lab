@@ -441,7 +441,7 @@ Phone questions, decided on the iPhone simulator (the user left them to the buil
 - Rating graph: only the first and last values are printed, with one axis label per stage; 19 bars
   cannot each carry a number.
 
-## Review round 2 (2026-12-14): options, waiting for the user's pick
+## Review round 2 (2026-12-14): options (picked in round 3: header B, event name B, home a mix of B and C)
 
 The user's second round on the branch preview. Built straight away (no options asked for):
 
@@ -468,3 +468,68 @@ switcher). After the pick the losing options and the switcher are removed:
   C one line.
 - Still open for `docs/core/design.md` (`core/*` branch, with the pick): Market odds keeps win and
   loss colours for money won or lost (not written there yet); the two-line event name if chosen.
+
+## Review round 3 (2026-12-14): colour, options waiting for the user's pick
+
+The user's notes on round 2: the site is bland ("black, a soldier and white text"); colour shows only
+in the brackets. Picked in round 2 and built in: header B (the name at the left, the pages as tabs on
+the bar), event name B (two lines). Home A, header A and C, name A and C and the home lead "live
+desk" hero are removed.
+
+Built straight away (no options asked for):
+
+- Event name: the series line big and white ("PGL MAJOR"), the edition under it smaller and in the
+  palette's colour ("SINGAPORE 2026"). Shown on event banners, the season tiles and the live card.
+- Teams: the top three's rank number and top edge in gold, silver and bronze.
+- Home: no title-odds bars; the live card shows only the title favourite in one line.
+
+Options, switched in the dev server (`site/src/lib/variants.ts`; `?palette=`, `?logo=`, `?home=`,
+`?copy=` before the `#`, or the switcher in the corner):
+
+- Palette: A Cobalt, B Ultraviolet, C Event-led, x off (greyscale, to compare).
+- Logo: A one brand-coloured block (mark, "CS2" over "PREDICTION LAB"), B the same lockup with only
+  the mark and "CS2" in the brand colour.
+- Home: A the season row, then Live, Upcoming and Finished as three columns, then our record;
+  B the season row, then Live (with its next matches), Upcoming and our record.
+- Hero line: A "Called before the round.", B "No hindsight.", C "Every call on the record.", each
+  with one short line under it.
+
+### Palette rules (draft; into `docs/core/design.md` after the pick, on a `core/*` branch)
+
+Signal stays as it is: orange = the model, red = live, green = win and finished, the loss colours,
+ink = selected. The palette adds a brand layer for the site's own frame. It never colours data, a
+number, a team, a result or a selected thing.
+
+The brand colour goes in exactly these places, and nowhere else:
+
+1. The logo (the mark and "CS2"; in logo A the whole block).
+2. A 3 px line along the top of the header; the header ground is the page ground with 4% brand.
+3. A 4 px tick before every section heading and page title (home sections, board columns, Data,
+   Bracket, Final standings, …).
+4. Panel header strips: the board's column heads and the Swiss record groups' head strips, filled
+   with 9% brand on the panel (`--strip`). Text on a strip is ink, ink-2 or ink-3 only.
+5. Banners (home hero, Teams, Track record, Methodology, All events): a brand wash over the right
+   side of the dark layer (26%, away from the text) and a 2 px brand bottom line. Event banners
+   keep Signal's live red or finished green line.
+6. The edition line of an event's name, in the brand's light tint.
+7. Methodology's frame: the "In use now" edge and dot, the four steps' top edge, icons and numbers,
+   the Data tags, the current version's top line and "In use" chip.
+
+Metal colours (gold `#e3bb4f`, silver `#b9c2cc`, bronze `#c88d60`; light `#7a5d0c`, `#59626d`,
+`#8b5430`) mean a top-three place and appear only on the Teams page's top three (rank number and top
+edge). Later, if wanted: an event's final placements.
+
+Event colours (config `look.colour`) stay on the event's own cards, tiles, plain banners and the
+switcher line, as today.
+
+| | A Cobalt | B Ultraviolet | C Event-led |
+| --- | --- | --- | --- |
+| Brand, dark / light | `#4d8dff` / `#2453c7` | `#a08cff` / `#5b3fd1` | `#4d8dff` / `#2453c7` |
+| Grounds | blue-black (`#0b0e15`, panels `#121722`); light `#e3e6ec` | plum-black (`#0e0c13`, panels `#16131e`); light `#e6e2ea` | grey as today |
+| On an event's pages | the brand | the brand | the event's colour takes slots 3-6 (ticks, strips, wash, banner line, edition) |
+| Clash to fix if picked | IEM Kraków's event blue `#5fa8e8` sits close to the brand | BLAST Bounty's violet `#9b7bff` is nearly the brand: give BLAST another event colour | none: the brand is only on site pages, the logo and the header |
+
+Text contrast stays 4.5:1 on every ground, panel and strip in both themes (`npm run ui-audit`).
+
+Still for `docs/core/design.md` with the pick: Market odds keeps the win and loss colours for money
+won or lost.

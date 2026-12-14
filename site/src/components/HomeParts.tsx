@@ -61,6 +61,7 @@ export function OperatorBackdrop() {
         style={{ objectPosition: SITE_ART.position }}
       />
       <div className="banner-layer absolute inset-0" />
+      <div className="wash absolute inset-0" />
       <div className="grain absolute inset-0" />
     </>
   )
@@ -94,7 +95,7 @@ export function EventArt({ event }: { event: EventSummary }) {
 export function SectionTitle(props: { children: ReactNode; count?: number; aside?: ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em]">
+      <h2 className="brand-tick font-display text-2xl font-bold uppercase tracking-[0.02em]">
         {props.children}
         {props.count !== undefined && <span className="num ml-2.5 text-ink-4">{props.count}</span>}
       </h2>
@@ -143,22 +144,23 @@ export function NothingLive({ next }: { next?: EventSummary }) {
   )
 }
 
-/** A live event as a wide card: its art, name and stage, and the title odds from its latest run. */
-export function LiveCard({ event, stack = false }: { event: EventSummary; stack?: boolean }) {
+/**
+ * A live event as a card: its art, name and stage, and the title favourite from the latest run in
+ * one line (no bars). The board's Live column.
+ */
+export function LiveCard({ event }: { event: EventSummary }) {
   const stage = liveStage(event)
-  const odds = highlights.get(event.id)?.latest?.titleOdds.slice(0, 4) ?? []
+  const leader = highlights.get(event.id)?.latest?.titleOdds[0]
   const light = lightEvent(event.id)
   return (
-    <div
-      className={`grid overflow-hidden rounded-md border border-rule bg-paper-2 ${stack ? '' : 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'}`}
-    >
+    <div className="overflow-hidden rounded-md border border-rule bg-paper-2">
       <a
         href={eventHref(event.id, stage?.view ?? { tab: 'overview' })}
-        className="relative flex min-h-48 flex-col justify-end bg-banner p-5 text-banner-ink"
+        className="relative flex min-h-44 flex-col justify-end bg-banner p-4 text-banner-ink"
         style={{ borderBottom: '2px solid var(--color-banner-live)' }}
       >
         <EventArt event={event} />
-        <span className="relative mb-3 flex items-center gap-2.5">
+        <span className="relative mb-auto flex items-center gap-2.5 pb-3">
           <span className="rounded-sm border border-banner-live bg-banner-live px-[7px] py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em] text-banner-on-status">
             Live
           </span>
@@ -168,49 +170,30 @@ export function LiveCard({ event, stack = false }: { event: EventSummary; stack?
         </span>
         <EventName event={event} size="card" as="h3" className="relative" />
         {stage && (
-          <span className="relative mt-3 text-sm font-semibold text-banner-ink">
+          <span className="relative mt-2.5 text-sm font-semibold text-banner-ink">
             {stage.label} →
           </span>
         )}
       </a>
-      <div className="p-5">
-        <p className="mb-1.5 text-[13px] text-ink-3">Title odds, the model's latest run</p>
-        {odds.length === 0 || !light ? (
-          <p className="text-sm text-ink-3">
-            Title odds show once every team is in the same stage.
-          </p>
-        ) : (
-          odds.map((team) => (
-            <div
-              key={team.teamId}
-              className="grid grid-cols-[24px_1fr_52px] items-center gap-3 border-b border-rule py-2 last:border-b-0"
-            >
-              <TeamLogo teamId={team.teamId} />
-              <div className="min-w-0">
-                <p className="mb-1 truncate text-sm">{teamName(light, team.teamId)}</p>
-                <div className="h-[3px] bg-rule-2">
-                  <div
-                    className="h-[3px] bg-accent"
-                    style={{ width: `${(100 * team.p) / (odds[0]?.p ?? 1)}%` }}
-                  />
-                </div>
-              </div>
-              <p className="num text-right font-display text-xl font-semibold text-accent">
-                {pct(team.p)}
-              </p>
-            </div>
-          ))
-        )}
-      </div>
+      {leader && light && (
+        <p className="flex items-center gap-2.5 px-4 py-3 text-sm">
+          <span className="text-ink-3">Title favourite</span>
+          <TeamLogo teamId={leader.teamId} />
+          <span className="min-w-0 truncate font-medium">{teamName(light, leader.teamId)}</span>
+          <span className="num ml-auto font-display text-xl font-semibold text-accent">
+            {pct(leader.p)}
+          </span>
+        </p>
+      )}
     </div>
   )
 }
 
 /**
- * The live event's matches still to play, soonest first, each with its kickoff in the visitor's
- * time zone (one label for the list) and both sides' chances from the latest saved run.
+ * The live event's matches still to play, soonest first: one row each with the kickoff in the
+ * visitor's time zone (one label for the list) and both sides' chances from the latest saved run.
  */
-export function NextMatches({ event, columns = true }: { event: EventSummary; columns?: boolean }) {
+export function NextMatches({ event, limit = 5 }: { event: EventSummary; limit?: number }) {
   const latest = highlights.get(event.id)?.latest
   const light = lightEvent(event.id)
   const stage = eventConfig(event.id)?.stages.find((s) => s.id === latest?.stageId)
@@ -220,52 +203,47 @@ export function NextMatches({ event, columns = true }: { event: EventSummary; co
     event.id,
     stage.type === 'swiss' ? { tab: 'stage', stageId: stage.id } : { tab: 'playoffs' },
   )
+  const shown = latest.nextMatches.slice(0, limit)
   return (
-    <section>
-      <SectionTitle
-        aside={
-          <span className="text-[13px] text-ink-3">
-            {stage.name} · times in your time zone ({zoneLabel(now)})
-          </span>
-        }
-      >
-        Next matches
-      </SectionTitle>
-      <div
-        className={`grid overflow-hidden border-t border-l border-rule ${columns ? 'grid-cols-[repeat(auto-fill,minmax(250px,1fr))]' : ''}`}
-      >
-        {latest.nextMatches.map((match) => {
-          const aFavoured = match.pA >= 0.5
-          return (
-            <a
-              key={`${match.teamA}-${match.teamB}`}
-              href={href}
-              className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 border-r border-b border-rule bg-paper px-[18px] py-3.5 hover:bg-paper-2"
-            >
-              <span className="num col-span-2 text-[13px] text-ink-3">
-                {match.startsAt ? kickoffLabel(match.startsAt, now) : 'Time TBA'}
-              </span>
-              <span className={aFavoured ? 'font-semibold' : ''}>
-                {teamShortName(light, match.teamA)}
-              </span>
-              <span
-                className={`num text-right font-display text-[19px] text-accent ${aFavoured ? 'font-bold' : 'font-medium'}`}
-              >
-                {pct(match.pA)}
-              </span>
-              <span className={aFavoured ? '' : 'font-semibold'}>
-                {teamShortName(light, match.teamB)}
-              </span>
-              <span
-                className={`num text-right font-display text-[19px] text-accent ${aFavoured ? 'font-medium' : 'font-bold'}`}
-              >
-                {pct(1 - match.pA)}
-              </span>
-            </a>
-          )
-        })}
-      </div>
-    </section>
+    <div className="mt-4">
+      <p className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-[13px]">
+        <span className="font-display text-[15px] font-bold uppercase tracking-[0.06em]">
+          Next matches
+        </span>
+        <span className="text-ink-3">times in your time zone ({zoneLabel(now)})</span>
+      </p>
+      {shown.map((match) => {
+        const aFavoured = match.pA >= 0.5
+        return (
+          <a
+            key={`${match.teamA}-${match.teamB}`}
+            href={href}
+            className="grid grid-cols-[84px_minmax(0,1fr)_auto_auto_minmax(0,1fr)] items-center gap-x-2 border-b border-rule py-2 text-sm last:border-b-0 hover:bg-paper-3"
+          >
+            <span className="num truncate text-xs text-ink-3">
+              {match.startsAt ? kickoffLabel(match.startsAt, now) : 'Time TBA'}
+            </span>
+            <span className={`truncate text-right ${aFavoured ? 'font-semibold' : ''}`}>
+              {teamShortName(light, match.teamA)}
+            </span>
+            <span className="num w-10 text-right font-display text-base font-semibold text-accent">
+              {pct(match.pA)}
+            </span>
+            <span className="num w-10 font-display text-base font-semibold text-accent">
+              {pct(1 - match.pA)}
+            </span>
+            <span className={`truncate ${aFavoured ? '' : 'font-semibold'}`}>
+              {teamShortName(light, match.teamB)}
+            </span>
+          </a>
+        )
+      })}
+      {latest.nextMatches.length > shown.length && (
+        <a href={href} className="mt-2 inline-flex min-h-6 text-[13px] text-ink-3 hover:text-ink">
+          {latest.nextMatches.length - shown.length} more in {stage.name} →
+        </a>
+      )}
+    </div>
   )
 }
 
@@ -274,7 +252,7 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="grid grid-cols-[72px_1fr_auto] items-center gap-3.5 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
+      className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
     >
       <span
         className="relative block h-12 overflow-hidden rounded-sm bg-banner"
@@ -283,12 +261,12 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
         <EventArt event={event} />
       </span>
       <span className="min-w-0">
-        <span className="block truncate font-medium">{event.name}</span>
-        <span className="num block truncate text-[13px] text-ink-3">
+        <span className="block font-medium leading-snug">{event.name}</span>
+        <span className="num block text-[13px] text-ink-3">
           {event.location.city} · {dateRange(event.start, event.end)} · {teams(event)}
         </span>
       </span>
-      <span className="num text-right text-[13px] text-ink-2">
+      <span className="num whitespace-nowrap text-right text-[13px] text-ink-2">
         {countdown(event.start, visitorToday())}
       </span>
     </a>
@@ -296,20 +274,17 @@ export function UpcomingRow({ event }: { event: EventSummary }) {
 }
 
 /** How often the model's favourite won at one event, in all and per stage. */
-export function OurRecord({ event }: { event: EventSummary }) {
+export function OurRecord({ event, bare = false }: { event: EventSummary; bare?: boolean }) {
   const record = highlights.get(event.id)
   if (!record || record.scored === 0) return null
+  const link = (
+    <a href="#/track-record" className="text-sm text-ink-3 hover:text-ink">
+      Track record →
+    </a>
+  )
   return (
-    <section>
-      <SectionTitle
-        aside={
-          <a href="#/track-record" className="text-sm text-ink-3 hover:text-ink">
-            Track record →
-          </a>
-        }
-      >
-        Our record
-      </SectionTitle>
+    <section className={bare ? 'flex flex-1 flex-col' : ''}>
+      {!bare && <SectionTitle aside={link}>Our record</SectionTitle>}
       <a
         href={eventHref(event.id, { tab: 'accuracy' })}
         className="flex items-baseline gap-3 border-b border-rule pt-1 pb-3.5 hover:bg-paper-2"
@@ -332,6 +307,7 @@ export function OurRecord({ event }: { event: EventSummary }) {
           </div>
         ))}
       </div>
+      {bare && <span className="mt-auto pt-3">{link}</span>}
     </section>
   )
 }
@@ -374,10 +350,8 @@ export function SeasonRail() {
         >
           {status.text}
         </span>
-        <span className="relative font-display text-[22px] font-extrabold uppercase leading-[0.95]">
-          {event.look.mark}
-        </span>
-        <span className="num relative mt-1 text-[13px] text-banner-ink-2">
+        <EventName event={event} size="tile" as="span" className="relative" />
+        <span className="num relative mt-1.5 text-[13px] text-banner-ink-2">
           {dateRange(event.start, event.end)} · {event.location.city}
         </span>
         {winner && (

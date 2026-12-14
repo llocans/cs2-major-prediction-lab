@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useLayoutEffect, useState } from 'react'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import { EventBanner, eventTabs, sameTab } from './components/EventBanner.tsx'
 import { HomeTop } from './components/HomeHero.tsx'
@@ -20,7 +20,7 @@ import { shortDate } from './lib/format.ts'
 import { type EventView, type Route, useLocation } from './lib/router.ts'
 import { SITE_ART } from './lib/site-art.ts'
 import { displayName, teamRows } from './lib/team-list.ts'
-import { SWITCHABLE } from './lib/variants.ts'
+import { SWITCHABLE, useVariant } from './lib/variants.ts'
 import { AccuracyPage } from './pages/AccuracyPage.tsx'
 import { AllEventsPage } from './pages/AllEventsPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -51,6 +51,14 @@ export function App() {
   useEffect(() => {
     document.title = pageTitle(JSON.parse(page) as Route)
   }, [page])
+  const palette = useVariant('palette')
+  useLayoutEffect(() => {
+    document.documentElement.dataset.palette = palette
+  }, [palette])
+  // An event's pages carry its colour, for the palette that lets the event lead (theme.css).
+  const eventFrame = openEvent
+    ? { 'data-event': '', style: { '--event': openEvent.look.colour } as CSSProperties }
+    : {}
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader
@@ -60,17 +68,19 @@ export function App() {
       />
       {route.page === 'home' && <HomeTop />}
       {banner && <PageBanner {...banner} art={SITE_ART.file} position={SITE_ART.position} />}
-      {route.page === 'event' && openEvent && (
-        <EventBanner
-          event={openEvent}
-          config={eventConfig(openEvent.id)}
-          announced={announced.get(openEvent.id)}
-          view={route.view}
-        />
-      )}
-      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
-        <Page route={route} query={query} />
-      </main>
+      <div className="flex flex-1 flex-col" {...eventFrame}>
+        {route.page === 'event' && openEvent && (
+          <EventBanner
+            event={openEvent}
+            config={eventConfig(openEvent.id)}
+            announced={announced.get(openEvent.id)}
+            view={route.view}
+          />
+        )}
+        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
+          <Page route={route} query={query} />
+        </main>
+      </div>
       <SiteFooter />
       {SWITCHABLE && <VariantSwitcher />}
     </div>

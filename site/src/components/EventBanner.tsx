@@ -121,6 +121,7 @@ export function EventBanner(props: {
             style={{ objectPosition: event.look.bannerPosition ?? '50% 50%' }}
           />
           <div className="banner-layer absolute inset-0" />
+          <div className="wash absolute inset-0" />
           <div className="grain absolute inset-0" />
         </>
       )}
@@ -196,7 +197,7 @@ function UpcomingBanner(props: {
       aria-label={event.name}
       className="relative bg-banner text-banner-ink"
       style={{
-        borderBottom: `2px solid ${image ? 'var(--color-banner-rule)' : event.look.colour}`,
+        borderBottom: `2px solid ${image ? 'var(--banner-line)' : event.look.colour}`,
       }}
     >
       <div
@@ -214,6 +215,7 @@ function UpcomingBanner(props: {
               style={{ objectPosition: event.look.bannerPosition ?? '50% 50%' }}
             />
             <div className="upcoming-layer absolute inset-0" />
+            <div className="wash absolute inset-0" />
           </>
         )}
         <div

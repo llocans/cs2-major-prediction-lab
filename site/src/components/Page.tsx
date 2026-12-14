@@ -60,7 +60,9 @@ export function PageHeader(props: {
           {kicker}
         </p>
       )}
-      <h1 className={`font-display font-bold ${TITLE[size ?? 'page']}`}>{title}</h1>
+      <h1 className={`font-display font-bold ${size ? 'brand-tick' : ''} ${TITLE[size ?? 'page']}`}>
+        {title}
+      </h1>
       {subtitle && <p className="num max-w-prose text-sm text-ink-2">{subtitle}</p>}
       {tag && <p className="text-xs uppercase tracking-wider text-ink-3">{tag}</p>}
     </div>
@@ -90,7 +92,7 @@ export function SectionHeader(props: { title: ReactNode; aside?: ReactNode; id?:
     <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <h2
         id={id}
-        className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]"
+        className="brand-tick font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]"
       >
         {title}
       </h2>

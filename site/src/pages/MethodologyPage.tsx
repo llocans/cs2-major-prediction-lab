@@ -93,11 +93,11 @@ export function MethodologyPage() {
 
       <section
         aria-label="In use now"
-        className="grid gap-6 rounded-md border border-l-[3px] border-rule border-l-ink-4 bg-paper-2 px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center md:gap-8"
+        className="grid gap-6 rounded-md border border-l-[3px] border-rule border-l-brand bg-paper-2 px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center md:gap-8"
       >
         <div>
           <p className="flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-ink-2">
-            <span className="size-2 rounded-full bg-ink-3" />
+            <span className="size-2 rounded-full bg-brand" />
             In use now
           </p>
           <p className="num mt-2.5 font-display text-[64px] font-bold leading-none text-ink">
@@ -147,12 +147,12 @@ export function MethodologyPage() {
         {STEPS.map(([title, text, icon], i) => (
           <li
             key={title}
-            className="flex flex-col gap-3 rounded-md border border-t-[3px] border-rule border-t-rule-2 bg-paper-2 px-5 py-[18px]"
+            className="flex flex-col gap-3 rounded-md border border-t-[3px] border-rule border-t-brand bg-paper-2 px-5 py-[18px]"
           >
             <span className="flex items-center justify-between">
               <svg
                 viewBox="0 0 24 24"
-                className="size-8 text-ink-2"
+                className="size-8 text-brand"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -163,7 +163,7 @@ export function MethodologyPage() {
                 {icon}
               </svg>
               <span
-                className="num font-display text-[30px] font-bold leading-none text-ink-4"
+                className="num font-display text-[30px] font-bold leading-none text-brand"
                 aria-hidden="true"
               >
                 {i + 1}
@@ -184,7 +184,7 @@ export function MethodologyPage() {
                 key={name}
                 className="flex flex-col gap-2 rounded-md border border-rule bg-paper-2 px-5 py-[18px]"
               >
-                <span className="font-display text-xs uppercase tracking-[0.14em] text-ink-3">
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                   {tag}
                 </span>
                 <span className="text-base font-semibold">{name}</span>
@@ -204,11 +204,11 @@ export function MethodologyPage() {
               icon={
                 <>
                   <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="4" className="fill-ink stroke-none" />
+                  <circle cx="12" cy="12" r="4" className="fill-current stroke-none" />
                 </>
               }
             >
-              <span className="text-accent">Orange</span> is a prediction, plain text a real result.
+              <span className="text-accent">Orange</span> is a prediction, plain text a real result.{' '}
               {phone ? 'Tap' : 'Click'} a prediction to try a what-if; it is never saved.
             </Good>
             <Good icon={<path d="M5 10h14v10H5zM8 10V7a4 4 0 0 1 8 0v3" />}>
@@ -242,7 +242,10 @@ export function MethodologyPage() {
           {VERSIONS.map(([version = '', text]) => {
             const current = versionName(inUse.version) === `v${version}`
             return (
-              <li key={version} className="flex flex-col border-t border-rule-2 pt-4">
+              <li
+                key={version}
+                className={`flex flex-col pt-4 ${current ? 'border-t-2 border-brand' : 'border-t border-rule-2'}`}
+              >
                 <p className="flex items-center gap-2.5">
                   <span
                     className={`num font-display text-[30px] font-bold leading-none ${current ? 'text-ink' : 'text-ink-3'}`}
@@ -250,7 +253,7 @@ export function MethodologyPage() {
                     v{version}
                   </span>
                   {current && (
-                    <span className="rounded-sm border border-ink-4 px-[7px] py-0.5 text-xs font-semibold text-ink">
+                    <span className="rounded-sm border border-brand px-[7px] py-0.5 text-xs font-semibold text-brand">
                       In use
                     </span>
                   )}
@@ -310,7 +313,7 @@ function Good({ icon, children }: { icon: ReactNode; children: ReactNode }) {
     <li className="flex items-start gap-3.5 border-t border-rule py-3.5">
       <svg
         viewBox="0 0 24 24"
-        className="size-6 shrink-0"
+        className="size-6 shrink-0 text-brand"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"

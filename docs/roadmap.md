@@ -11,8 +11,10 @@ Start here when the user asks what to do next. The A2 multi-event site is built 
 `docs/roadmap-archive.md`, Done 2026-12-14). Main still has the old look. Left, in this order:
 
 1. **The user's click-through notes.** The first round (colour scheme and the open questions) is
-   built (2026-12-14; plan, "Decided"). Next: click through the branch preview (port 5174) and name
-   further changes.
+   built (2026-12-14; plan, "Decided"). Rounds 2 and 3 (2026-12-14; plan, "Review round 3"): a brand
+   palette, the logo, the home mix and its hero line wait for the user's pick in the dev server
+   (`?palette=`, `?logo=`, `?home=`, `?copy=`); then build the pick, write the palette rules into
+   `docs/core/design.md` on a `core/*` branch, and click through again.
 2. **Make those changes,** each as a PR into `feat/a2-site`.
 3. **README text and screenshots** (and any wording about the look the changes rewrite), after the
    UI changes.

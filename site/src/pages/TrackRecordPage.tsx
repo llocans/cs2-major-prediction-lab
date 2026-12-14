@@ -114,7 +114,9 @@ function Card(props: { title: string; aside: string; children: React.ReactNode }
   return (
     <section className="rounded-md border border-rule bg-paper-2 px-5 py-[18px]">
       <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">{title}</h2>
+        <h2 className="brand-tick font-display text-[19px] font-bold uppercase tracking-[0.02em]">
+          {title}
+        </h2>
         <span className="text-xs text-ink-4">{aside}</span>
       </div>
       {children}
