@@ -50,13 +50,15 @@ Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.
   `#b3262b`, finished / win `#2a6248`, loss `#8f3328`. Every text colour keeps 4.5:1 on the ground,
   the cards and the raised boxes (measured). Banners and card image bands keep the dark look.
 - **Event colour.** Each event has one colour (e.g. BLAST Malta `#9b7bff`) for its card's top
-  line, its mark and its banner's bottom line when it is not live. Never for data.
+  line and mark; on the event's own pages it leads (name's edition line, banner wash, heading
+  strips). Never for data.
 - **Type.** Headings and big numbers: Barlow Condensed 600-800, upper case for headings. Text:
   IBM Plex Sans 400-600. Both SIL OFL, self-hosted (no Google Fonts call from the site). Numbers
   tabular.
-- **Images.** Untouched generated images behind heroes and event cards, under a dark gradient
-  layer and a grain texture. No filters (duotone, halftone, dither, scanlines were tried and
-  dropped). No logos, text, Valve agents or maps in the art (`docs/art.md`).
+- **Images and brand.** Untouched generated images under a dark gradient layer: event art with a
+  grain texture, the site's own photos with scan lines. No other filters. No logos, text, Valve
+  agents or maps in the art (`docs/art.md`). The brand (the % sight mark, the header on the page's
+  top image) is in `docs/core/design.md`, "Brand".
 - **Shapes.** Radius 2-6 px. No glow, no decorative shadows. Gradients only for the image layers
   and the thin fades that hint at sideways scrolling.
 - **Team logos** keep today's rules. A faint, grey, oversized logo may sit behind a team card
@@ -84,12 +86,10 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   are model output, not advice") plus a new column of links: All events, Teams, Track record,
   Methodology.
 - **Not found** (`NotFound`). "Page not found" with links to Home, All events and Teams.
-- **Home** (`ArenaImgOperator`, phone `PhHome`). Live event hero with the operator image: badge,
-  name, dates, "Open playoffs" (or the live stage), Pick'Em and Market odds links, title odds.
-  Next matches. Upcoming events as cards with a city banner, full event name, place, dates, team
-  count and a countdown. Finished events with winner. "Our record". The hero image is the operator
-  image with the dark layer and grain (user, 2026-12-11); that look belongs to the home hero and
-  is not put on every banner.
+- **Home** (`ArenaImgOperator`, phone `PhHome`; redrawn in review rounds 2 and 3). The operator
+  image hero with "Find the gap.", a button to what is on now or next and three site numbers;
+  the season's events as a row with "today" marked; three columns, Live (the title favourite and
+  next matches), Upcoming and Finished; then "Our record".
 - **All events** (`AllEvents`, new, `#/events`). Reached from "All events →" on the home page,
   in the switcher and in the footer. Filter buttons (All, Live, Upcoming, Finished, with counts);
   the live event as a wide card with its favourite to win; upcoming events as the home page's
@@ -352,20 +352,21 @@ goes live (user, 2026-12-13):
 
 For the day the user says to switch. Until then main keeps the old look.
 
+**Left for the switch:** the user's go (step 1), then steps 4 to 7, then 8 to 11.
+
 **Before**
 
-1. The user's UI changes from the preview are merged into `feat/a2-site` (the first round, "Decided"
-   below, is in).
-2. README, in a PR into `feat/a2-site`, after the UI changes. Left undone in phase 13 on purpose:
-   - screenshots in `docs/images/` (stage, market odds, track record) still show the old look:
-     `node scripts/readme-screenshots.ts`, and decide whether to add the home page;
-   - text: nothing is wrong today, but "What it does", the captions and the alt texts say nothing
-     about the home page, several events, upcoming events, Teams or the Accuracy tab.
-3. Also left for after the UI changes: any description of the look in this plan or elsewhere that
-   the changes rewrite (`docs/core/design.md` only on a `core/*` branch).
+1. The user's UI changes from the preview are merged into `feat/a2-site`. Review rounds 1-3 are
+   in (to PR 197); open until the user has clicked through the result and says to switch.
+2. **Done 2026-12-14.** README text and screenshots for the A2 site, the home page included.
+3. **Done 2026-12-14.** Descriptions of the look that the review rounds changed: this plan's "The
+   look" and "Home" now follow `docs/core/design.md`.
 4. Merge `origin/main` into `feat/a2-site` once more. An event set up on main since the branch was
    cut needs the new config fields (`npm run validate` says which). `npm run check`,
-   `npm run validate` and `npm run ui-audit` pass.
+   `npm run validate` and `npm run ui-audit` pass. (Last done 2026-12-14; again on the day.)
+
+Also done 2026-12-14: the live stage box's "Live" and "Next" labels keep 4.5:1, and the audit
+now measures the preview states too.
 
 **The switch**
 

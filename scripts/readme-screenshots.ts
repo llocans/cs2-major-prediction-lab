@@ -19,6 +19,7 @@ const outDir = join(root, 'docs', 'images')
 
 /** Route → file name. Event routes are found on the site, so a new event needs no change here. */
 const SHOTS: Array<{ route: string | ((nav: string[]) => string | undefined); file: string }> = [
+  { route: '#/', file: 'home.png' },
   // The first Swiss stage: finished first, so its bracket is full of results.
   { route: (nav) => nav.find((r) => /^#\/e\/[^/]+\/stage\//.test(r)), file: 'stage.png' },
   { route: (nav) => nav.find((r) => /^#\/e\/[^/]+\/market$/.test(r)), file: 'market-odds.png' },
@@ -60,7 +61,11 @@ for (const shot of SHOTS) {
   await page.evaluate(() => document.fonts.ready)
   // The "Problem" box says this computer has no recent sync stamp: true for a fresh checkout, not
   // something a README reader needs to see.
-  await page.addStyleTag({ content: '[role="alert"] { display: none !important; }' })
+  // Also no empty scrollbar gutter: headless Chromium draws no scrollbar into it.
+  await page.addStyleTag({
+    content:
+      '[role="alert"] { display: none !important; } html { scrollbar-gutter: auto !important; }',
+  })
   await page.screenshot({ path: join(outDir, shot.file) })
   console.log(`${route} → docs/images/${shot.file}`)
 }

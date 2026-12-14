@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: A2 pre-switch on `feat/a2-site`: README and its screenshots rewritten for the
+  multi-event site; the live stage box's "Live" (now the filled live badge) and "Next" labels keep
+  4.5:1; the UI audit reads `color-mix` colours, which it had skipped, and also measures the
+  preview states (event live, backtest, announced).
 - 2026-12-14: A2 review rounds 2 and 3 (`docs/visual-upgrade-plan.md`, "Review round 2" to
   "Review round 3, step 1c"), picked by the user from options in the dev server: header B (tabs on
   the bar, the one-unit wordmark), event name B (series over edition), home A (the season row, then
