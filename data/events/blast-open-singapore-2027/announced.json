@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "blast-open-singapore-2027",
+  "name": "BLAST Open Singapore 2027",
+  "organizer": "BLAST",
+  "start": "2027-03-19",
+  "end": "2027-03-28",
+  "timezone": "Asia/Singapore",
+  "teamCount": 16,
+  "location": {
+    "city": "Singapore",
+    "country": "Singapore"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1100000,
+  "look": {
+    "colour": "#c97ef0",
+    "mark": "BLAST Singapore",
+    "banner": "blast-open-singapore-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: BLAST/Open/2027/Spring (rev 3480191): infobox: country, prize pool, tiers, dates (city and venue not yet filled in)",
+      "url": "https://liquipedia.net/counterstrike/BLAST/Open/2027/Spring",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 6), a violet no other event uses (orange is the model's colour); banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Group stage",
+      "type": "groups",
+      "teams": 16,
+      "groups": 2,
+      "advance": 6,
+      "start": "2027-03-19",
+      "end": "2027-03-24",
+      "format": {
+        "default": "bo3"
+      },
+      "placements": [
+        {
+          "places": [
+            1
+          ],
+          "to": "Semifinals"
+        },
+        {
+          "places": [
+            2
+          ],
+          "to": "Quarterfinals (high seed)"
+        },
+        {
+          "places": [
+            3
+          ],
+          "to": "Quarterfinals (low seed)"
+        },
+        {
+          "places": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "note": "double elimination (GSL)"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 6,
+      "start": "2027-03-26",
+      "end": "2027-03-28",
+      "format": {
+        "default": "bo3",
+        "final": "bo5"
+      }
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "teams": [],
+  "qualifiers": [
+    {
+      "name": "VRS invites (ranking of 4 Jan)",
+      "slots": 12
+    },
+    {
+      "name": "European Qualifier",
+      "slots": 1
+    },
+    {
+      "name": "North American Qualifier",
+      "slots": 1
+    },
+    {
+      "name": "South American Qualifier",
+      "slots": 1
+    },
+    {
+      "name": "Asian Qualifier",
+      "slots": 1
+    }
+  ],
+  "source": [
+    {
+      "name": "Liquipedia: BLAST/Open/2027/Spring (rev 3480191): format, map pool, participant slots (12 VRS invites by the global ranking of 4 Jan 2027, 4 regional qualifiers)",
+      "url": "https://liquipedia.net/counterstrike/BLAST/Open/2027/Spring",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

@@ -10,7 +10,15 @@ import {
 } from '../../../data/schemas/index.ts'
 import fixtureJson from '../../fixtures/events/fixture-cup-2027/announced.json'
 import { latestEvent } from './team-history.ts'
-import { beforeItStarts, bracketRounds, groupPlaces, stageSummary, teamSlots } from './upcoming.ts'
+import {
+  beforeItStarts,
+  bracketRounds,
+  groupPlaces,
+  placeTimelineLabels,
+  stageSummary,
+  type TimelinePoint,
+  teamSlots,
+} from './upcoming.ts'
 
 // A fictional event (site/fixtures/): not real data.
 const fixture = AnnouncedEvent.parse(fixtureJson)
@@ -122,5 +130,50 @@ describe('latestEvent', () => {
       },
     }
     expect(latestEvent('furia', [live])).toMatchObject({ playingNow: true })
+  })
+})
+
+describe('placeTimelineLabels', () => {
+  const point = (at: number, label: string): TimelinePoint => ({
+    start: '2027-01-01',
+    label,
+    kind: 'stage',
+    at,
+  })
+
+  it('alternates above and below when there is room', () => {
+    const labels = placeTimelineLabels([point(0, 'a'), point(0.5, 'b'), point(1, 'c')], 800)
+    expect(labels.map((l) => l.lane)).toEqual(['above', 'below', 'above'])
+  })
+
+  it('moves a label to the other side when its own side is taken', () => {
+    // b and c are 40 px apart: c cannot go below b, so it goes above (a is far away).
+    const labels = placeTimelineLabels([point(0, 'a'), point(0.9, 'b'), point(0.95, 'c')], 800)
+    expect(labels.map((l) => [l.lane, l.points.map((p) => p.label).join()])).toEqual([
+      ['above', 'a'],
+      ['below', 'b'],
+      ['above', 'c'],
+    ])
+  })
+
+  it('joins a label to the one before it when neither side has room, and never overlaps', () => {
+    // BLAST Open Singapore 2027 at 1024 px: today, 19 Mar, 26 Mar, 28 Mar on about 800 px.
+    const points = [
+      point(0, 'Today'),
+      point(0.913, 'Group'),
+      point(0.981, 'Playoffs'),
+      point(1, 'Last'),
+    ]
+    const labels = placeTimelineLabels(points, 800)
+    expect(labels.map((l) => l.points.map((p) => p.label).join())).toEqual([
+      'Today',
+      'Group',
+      'Playoffs,Last',
+    ])
+    for (const lane of ['above', 'below'] as const) {
+      const xs = labels.filter((l) => l.lane === lane).map((l) => l.at * 800)
+      for (let i = 1; i < xs.length; i++)
+        expect((xs[i] ?? 0) - (xs[i - 1] ?? 0)).toBeGreaterThanOrEqual(160)
+    }
   })
 })

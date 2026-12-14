@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnnouncedEvent, EventConfig } from '../../../data/schemas/index.ts'
-import { dateRange, dayMonth, daysUntil, plainBanner } from '../lib/event-list.ts'
+import { dateRange, dayMonth, daysUntil, placeName, plainBanner } from '../lib/event-list.ts'
 import type { EventSummary } from '../lib/event-summary.ts'
 import { type EventView, eventHref } from '../lib/router.ts'
 import { visitorToday } from './EventCards.tsx'
@@ -95,10 +95,7 @@ export function EventBanner(props: {
   const line = event.status === 'live' ? 'var(--color-banner-live)' : 'var(--color-banner-finished)'
   const image = event.look.banner ? `art/${event.look.banner}` : undefined
   // The name already says the series and the edition: the line adds only where and when.
-  const facts = [
-    `${event.location.city}, ${event.location.country}`,
-    dateRange(event.start, event.end),
-  ].join(' · ')
+  const facts = [placeName(event.location), dateRange(event.start, event.end)].join(' · ')
   // The event name is the page title on the overview; elsewhere the page has its own.
   const Title = view.tab === 'overview' ? 'h1' : 'p'
   return (
@@ -178,7 +175,7 @@ function UpcomingBanner(props: {
   const facts = [
     event.organizer,
     event.tier.publisher ?? event.tier.liquipedia,
-    `${event.location.city}, ${event.location.country}`,
+    placeName(event.location),
     dateRange(event.start, event.end),
     event.teamCount > 0 ? `${event.teamCount} teams` : 'teams TBA',
     ...(event.prizePoolUsd !== undefined ? [`$${event.prizePoolUsd.toLocaleString('en-US')}`] : []),

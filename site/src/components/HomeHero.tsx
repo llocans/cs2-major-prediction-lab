@@ -1,7 +1,5 @@
-import { countdown } from '../lib/event-list.ts'
 import { pct } from '../lib/format.ts'
 import { eventHref } from '../lib/router.ts'
-import { visitorToday } from './EventCards.tsx'
 import { headline, homeEvents, liveStage, OperatorBackdrop } from './HomeParts.tsx'
 
 /**
@@ -47,10 +45,9 @@ export function HomeTop() {
                   aria-hidden="true"
                 />
               )}
+              {/* The name only: the countdown is on the event's season tile (review round 6). */}
               <span className="text-balance">
-                {on.status === 'live'
-                  ? `Live: ${on.name}`
-                  : `Next: ${on.name}, ${countdown(on.start, visitorToday())}`}
+                {on.status === 'live' ? `Live: ${on.name}` : `Next: ${on.name}`}
               </span>
               <span aria-hidden="true">→</span>
             </a>
@@ -58,12 +55,12 @@ export function HomeTop() {
         </div>
         <dl className="grid grid-cols-2 gap-x-10 gap-y-1 lg:gap-x-14">
           <Stat value={String(numbers.scored)} label="matches predicted" />
-          {/* Confident calls: favourites we gave 70% or more, and how many won (Track record's
+          {/* Confident calls: favourites the AI gave 70% or more, and how many won (Track record's
               calibration). The label names that group, so the share is not read as the hit rate of
               every favourite. In the win green: picks that came right. */}
           <Stat
             value={confident.matches > 0 ? pct(confident.won / confident.matches) : 'TBA'}
-            label="of our 70%+ favourites won"
+            label="of AI's 70%+ favourites won"
             tone={confident.matches > 0 ? 'win' : undefined}
             sub={
               confident.matches > 0

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import type { AnnouncedEvent, AnnouncedStage } from '../../../data/schemas/index.ts'
 import { visitorToday } from '../components/EventCards.tsx'
 import { Page, SectionHeader } from '../components/Page.tsx'
@@ -12,6 +12,7 @@ import {
   bracketRounds,
   groupPlaces,
   type PlaceOutcome,
+  placeTimelineLabels,
   stageSummary,
   type TeamSlot,
   teamSlots,
@@ -94,6 +95,14 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
   )
 }
 
+/** Places in a group's legend: "1st and 2nd", or a run of three or more as "4th–8th". */
+function placeRange(list: readonly number[]): string {
+  const run = list.length >= 3 && list.every((n, i) => i === 0 || n === (list[i - 1] ?? 0) + 1)
+  return run
+    ? `${ordinal(list[0] ?? 0)}–${ordinal(list.at(-1) ?? 0)}`
+    : list.map(ordinal).join(' and ')
+}
+
 const POINT = {
   today: 'border-ink text-ink',
   qualifier: 'border-ink-2 text-ink-2',
@@ -104,6 +113,17 @@ const POINT = {
 /** "Before it starts": today to the last day to scale (a list on a phone), unknown steps as chips. */
 function Timeline({ event }: { event: AnnouncedEvent }) {
   const { points, tba } = beforeItStarts(event, visitorToday())
+  // The line's width, so the labels can be placed in pixels; 900 px until it is measured.
+  const ref = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(900)
+  useEffect(() => {
+    const box = ref.current
+    if (!box) return
+    const observer = new ResizeObserver(() => setWidth(box.clientWidth || 900))
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [])
+  const labels = placeTimelineLabels(points, width)
   const date = (p: (typeof points)[number]) =>
     p.end ? dateRange(p.start, p.end) : dayMonth(p.start)
   return (
@@ -112,11 +132,11 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
         title="Before it starts"
         aside={<span className="hidden md:inline">To scale, today to the last day</span>}
       />
-      {/* Desktop: labels alternate above and below the line, so neighbours never meet. */}
-      <div className="relative mx-20 mt-2 hidden h-[132px] md:block">
+      {/* Desktop: labels above and below the line, never meeting (`placeTimelineLabels`). */}
+      <div ref={ref} className="relative mx-20 mt-2 hidden h-[132px] md:block">
         <div aria-hidden="true" className="absolute top-[64px] right-0 left-0 h-0.5 bg-rule-2" />
         <ol className="absolute inset-0">
-          {points.map((p, i) => (
+          {points.map((p) => (
             <li
               key={`${p.kind}-${p.start}`}
               className="absolute top-0 bottom-0 w-0"
@@ -125,20 +145,39 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
               <span
                 className={`absolute top-[58px] -left-[7px] size-3.5 rounded-full border-[3px] bg-paper ${POINT[p.kind]}`}
               />
-              <span
-                className={`absolute -left-20 w-40 text-center ${i % 2 === 0 ? 'bottom-[80px]' : 'top-[82px]'}`}
-              >
-                <span
-                  className={`num block font-display text-xl font-bold ${POINT[p.kind].split(' ')[1]}`}
-                >
-                  {date(p)}
-                </span>
-                <span className="block text-[13px] font-semibold">{p.label}</span>
-                {p.sub && <span className="block text-xs text-ink-3">{p.sub}</span>}
-              </span>
             </li>
           ))}
         </ol>
+        {labels.map((l) => {
+          const first = l.points[0]
+          const last = l.points.at(-1)
+          if (!first || !last) return null
+          const sub = l.points.flatMap((p) => (p.sub ? [p.sub] : [])).join(' · ')
+          return (
+            // A zero-width slot at the label's place, as for the dots: the label hangs from it.
+            <span
+              key={`${first.kind}-${first.start}`}
+              className="absolute top-0 bottom-0 w-0"
+              style={{ left: `${100 * l.at}%` }}
+            >
+              <span
+                className={`absolute -left-20 w-40 text-center ${l.lane === 'above' ? 'bottom-[80px]' : 'top-[82px]'}`}
+              >
+                <span
+                  className={`num block font-display text-xl font-bold ${POINT[first.kind].split(' ')[1]}`}
+                >
+                  {l.points.length > 1
+                    ? dateRange(first.start, last.end ?? last.start)
+                    : date(first)}
+                </span>
+                <span className="block text-[13px] font-semibold">
+                  {l.points.map((p) => p.label).join(' · ')}
+                </span>
+                {sub && <span className="block text-xs text-ink-3">{sub}</span>}
+              </span>
+            </span>
+          )
+        })}
       </div>
       <ol className="flex flex-col md:hidden">
         {points.map((p) => (
@@ -380,7 +419,7 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
                 className={`h-[3px] w-3 ${OUTCOME[p.to ? (i === 0 ? 'best' : 'on') : 'out']}`}
                 aria-hidden="true"
               />
-              {p.places.map(ordinal).join(' and ')}: {p.to ?? 'out'}
+              {placeRange(p.places)}: {p.to ?? 'out'}
             </span>
           ))}
         </p>

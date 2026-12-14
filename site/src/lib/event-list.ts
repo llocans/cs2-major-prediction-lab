@@ -27,6 +27,13 @@ const month = (iso: string) => MONTH.format(new Date(`${iso}T12:00:00Z`))
 export const dayMonth = (iso: string) => `${day(iso)} ${month(iso)}`
 
 /** "24 Nov – 13 Dec", "14–24 Jan" (one month), with the year only when the two differ. */
+/** "Kraków, Poland"; a city-state once: "Singapore", not "Singapore, Singapore". */
+export function placeName(location: { city: string; country: string }): string {
+  return location.city === location.country
+    ? location.city
+    : `${location.city}, ${location.country}`
+}
+
 export function dateRange(start: string, end: string): string {
   const year = (iso: string) => iso.slice(0, 4)
   if (year(start) !== year(end)) {

@@ -16,6 +16,12 @@ import { Page } from '../components/Page.tsx'
  * The home page under its hero (`HomeTop`): the season in date order, then a calm board of three
  * columns (Live, Upcoming, Finished), each with an honest empty state, and the value picks to close.
  */
+/**
+ * Upcoming rows on the board; the season row above shows every event, so the column stays short
+ * and the board's three columns keep one height (no empty run under Live and Finished).
+ */
+const UPCOMING_SHOWN = 3
+
 export function HomePage() {
   const { live, upcoming, finished } = homeEvents()
   const liveColumn = (
@@ -34,7 +40,9 @@ export function HomePage() {
   const upcomingColumn = (
     <Column title="Upcoming" count={upcoming.length}>
       {upcoming.length > 0 ? (
-        upcoming.map((event) => <UpcomingRow key={event.id} event={event} />)
+        upcoming
+          .slice(0, UPCOMING_SHOWN)
+          .map((event) => <UpcomingRow key={event.id} event={event} />)
       ) : (
         <Empty>No events announced yet.</Empty>
       )}

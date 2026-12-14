@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: A2 review round 6 (`docs/visual-upgrade-plan.md`, "Review round 6"): the hero photo no
+  longer zooms in on wide screens, a solid black header line, each fact once on home (countdown on
+  the season tile only), the Live card and value picks picked from options, two more real 2027
+  events, "AI's" in the hero stat, a cross-fade on the theme switch.
 - 2026-12-14: Empty gaps measured, so they stop coming back in every review round. `npm run
   ui-audit` fails when two neighbours in a row sit at least 96 px and 25% of a box 400 px or wider
   apart, or a line runs over 85 characters, and boxes each one in red on a `-gaps.png` screenshot;

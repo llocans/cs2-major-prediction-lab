@@ -20,6 +20,52 @@ export interface TimelinePoint {
 /** Bo label, e.g. "Bo3". */
 export const bo = (format: MatchFormat) => `Bo${format.slice(2)}`
 
+/** Points whose labels share one place on the timeline, above or below the line. */
+export interface TimelineLabel {
+  points: TimelinePoint[]
+  lane: 'above' | 'below'
+  /** Where the label's centre sits, 0 to 1: the middle of its points. */
+  at: number
+}
+
+/**
+ * Places the timeline's labels (each `labelPx` wide, centred on its point) above and below the line
+ * of `widthPx`: alternating, so neighbours sit on opposite sides; a label that would touch the last
+ * one on its side moves to the other side, and where neither side has room it joins the label before
+ * it ("26-28 Mar, Playoffs starts · Last day"). The labels never overlap (review round 6: three dates
+ * in nine days did).
+ */
+export function placeTimelineLabels(
+  points: readonly TimelinePoint[],
+  widthPx: number,
+  labelPx = 160,
+  gapPx = 8,
+): TimelineLabel[] {
+  const labels: TimelineLabel[] = []
+  const lastRight = { above: Number.NEGATIVE_INFINITY, below: Number.NEGATIVE_INFINITY }
+  const half = labelPx / 2
+  for (const point of points) {
+    const x = point.at * widthPx
+    const prev = labels.at(-1)
+    const preferred: TimelineLabel['lane'] = prev?.lane === 'above' ? 'below' : 'above'
+    const other: TimelineLabel['lane'] = preferred === 'above' ? 'below' : 'above'
+    const lane = [preferred, other].find((l) => x - half >= lastRight[l] + gapPx)
+    if (lane) {
+      labels.push({ points: [point], lane, at: point.at })
+      lastRight[lane] = x + half
+    } else if (prev) {
+      prev.points.push(point)
+      const first = prev.points[0]?.at ?? point.at
+      prev.at = (first + point.at) / 2
+      lastRight[prev.lane] = prev.at * widthPx + half
+    } else {
+      labels.push({ points: [point], lane: preferred, at: point.at })
+      lastRight[preferred] = x + half
+    }
+  }
+  return labels
+}
+
 /**
  * Today, the qualifiers with dates, each stage's first day and the event's last day, placed to
  * scale; steps before today are left out. `tba`: what is not announced yet.
