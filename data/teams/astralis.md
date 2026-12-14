@@ -58,7 +58,6 @@ VRS #14, 1572 points (2026-11-02) · Stage 2, seed 6 · Last updated 2026-11-27
 
 ## Context
 - Recent Majors: Cologne 2026 stage 2 1-3 [FX]
-- VRS region Europe; Singapore (UTC+8) is about 7 hours ahead of CET
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines
@@ -67,7 +66,7 @@ VRS #14, 1572 points (2026-11-02) · Stage 2, seed 6 · Last updated 2026-11-27
 - Storylines: 2026-11-27: Opinion: Strafe lists them only as an underdog [SF]
 
 ## Modifiers
-- `astralis-loan-anlelele-2026-11`: −15 until 2026-12-13 (loan player with no maps for the team) [HLTV-E] [PLEY]
+- none active; `astralis-loan-anlelele-2026-11` (−15, loan player with no maps for the team) expired 2026-12-13, removed 2026-12-14 [HLTV-E] [PLEY]
 
 ## Sources
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/6665/astralis?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)

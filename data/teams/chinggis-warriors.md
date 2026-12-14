@@ -53,7 +53,6 @@ VRS #55, 1272 points (2026-11-02) · Stage 1, seed 15 · Last updated 2026-11-21
 
 ## Context
 - Recent Majors: Austin 2025: Stage 1 1-3; Budapest 2025 per [IG] (roster has changed since, see Roster changes) [FX]
-- VRS region Asia; time difference depends on the team's base (not verified)
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines
