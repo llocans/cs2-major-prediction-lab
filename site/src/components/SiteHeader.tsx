@@ -127,7 +127,7 @@ export function SiteHeader(props: {
   )
   return (
     <header
-      className="brand-frame site-head relative z-30 border-b border-b-rule bg-paper text-ink"
+      className="brand-frame site-head relative z-30 border-b bg-paper text-ink"
       data-ground={over ? '#131012' : undefined}
     >
       <BrandBand place="head" />

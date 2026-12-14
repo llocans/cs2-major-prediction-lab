@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { HomeClosing } from '../components/HomeClosing.tsx'
 import {
   AllEventsLink,
   Empty,
@@ -10,6 +11,7 @@ import {
   UpcomingRow,
 } from '../components/HomeParts.tsx'
 import { Page } from '../components/Page.tsx'
+import { useVariant } from '../lib/variants.ts'
 
 /**
  * The home page under its hero (`HomeTop`): the season in date order, then a calm board of three
@@ -17,6 +19,7 @@ import { Page } from '../components/Page.tsx'
  */
 export function HomePage() {
   const { live, upcoming, finished } = homeEvents()
+  const end = useVariant()
   const liveColumn = (
     <Column title="Live" count={live.length} live>
       {live.length > 0 ? (
@@ -59,6 +62,7 @@ export function HomePage() {
           </span>
         </Column>
       </div>
+      <HomeClosing choice={end} />
     </Page>
   )
 }

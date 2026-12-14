@@ -58,7 +58,7 @@ export function ChampionBlock(props: {
             {champion}'s title chance, as the model saw it
           </p>
           <div className="flex gap-8">
-            {said.map(({ stage, p, favourite }) => (
+            {said.map(({ stage, p, rank }) => (
               <div key={stage.id}>
                 <p className="num font-display text-[32px] font-bold leading-none text-accent">
                   {pct(p, 1)}
@@ -67,7 +67,10 @@ export function ChampionBlock(props: {
                   <span className="whitespace-nowrap">
                     before {stage.type === 'swiss' ? stage.name : `the ${stage.name.toLowerCase()}`}
                   </span>
-                  {favourite && <span className="block">our top pick</span>}
+                  {/* A second line under every chance, so the captions read evenly. */}
+                  <span className="block whitespace-nowrap">
+                    {rank === 1 ? 'our top pick' : `our ${ordinal(rank)} pick`}
+                  </span>
                 </p>
               </div>
             ))}
@@ -78,6 +81,12 @@ export function ChampionBlock(props: {
   )
 }
 
+/** "2nd", "3rd", "11th". */
+function ordinal(n: number): string {
+  const tail = n % 100 >= 11 && n % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')
+  return `${n}${tail}`
+}
+
 /** Gold, silver and bronze for the podium's top three (design.md, "Colours", metals); 4th plain. */
 const METAL = [
   {
@@ -86,7 +95,7 @@ const METAL = [
   },
   {
     text: 'text-silver',
-    step: 'border-silver bg-[color-mix(in_srgb,var(--color-silver)_7%,var(--color-paper-2))]',
+    step: 'border-silver bg-[color-mix(in_srgb,var(--color-silver)_var(--silver-tint),var(--color-paper-2))]',
   },
   {
     text: 'text-bronze',

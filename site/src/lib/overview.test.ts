@@ -198,6 +198,6 @@ describe('oddsBeforeStages', () => {
   it("gives the champion's title chance before Stage 3 and the playoffs", () => {
     const said = oddsBeforeStages(config, snapshots, 'furia')
     expect(said.map((s) => s.stage.id)).toEqual(['stage-3', 'playoffs'])
-    expect(said[1]).toMatchObject({ p: 0.335, favourite: true })
+    expect(said[1]).toMatchObject({ p: 0.335, rank: 1 })
   })
 })
