@@ -2,7 +2,8 @@
 
 Protected file. Change it only on a `core/*` branch with a PR.
 
-The A2 look (2026-12-13; brand and frame from review round 3, 2026-12-14), measured from the mockups the user confirmed on the private design
+The A2 look (2026-12-13; brand and frame from review round 3, metals and the hero from round 4,
+2026-12-14), measured from the mockups the user confirmed on the private design
 canvas (2026-12-09 to 12-12). Pages, routes and the build order: `docs/visual-upgrade-plan.md`.
 
 ## Character
@@ -62,9 +63,12 @@ Anything that has none of these meanings is neutral.
   "Final" label.
 - Market odds keeps the win and loss colours for money: units won in the win colour, units lost
   in the loss colour (a bet that came right or went wrong is a result).
-- Metals mean a top-three place and appear only on the Teams page's top three (the rank number and
-  the card's top edge): gold `#e3bb4f` / `#7a5d0c`, silver `#b9c2cc` / `#59626d`, bronze
-  `#c88d60` / `#8b5430` (dark / light).
+- Metals mean a top-three place: gold `#e3bb4f` / `#7a5d0c`, silver `#b9c2cc` / `#59626d`, bronze
+  `#c88d60` / `#8b5430` (dark / light). They appear only on the Teams page's top three (the rank
+  number and the card's top edge), on a finished event's podium (each of the first three steps'
+  place and top edge, with a faint wash of its metal) and on its champion card (the gold top edge,
+  the "Champion" label and a faint gold wash; review round 4, 2026-12-14). Never on data, never as
+  a win colour.
 - The site has no brand colour: its frame (header, footer, site-wide banners, headings) is neutral.
   A blue and a violet brand colour were tried in review round 3 and dropped (2026-12-14).
 
@@ -151,9 +155,10 @@ rejected as having nothing of its own.
   A page without a top image shows the arena's lights, out of focus, in the header itself.
 - The header text over a photo keeps 4.5:1 against the photo's dark ground; the element names that
   ground in `data-ground` so `npm run ui-audit` can measure it.
-- The home hero line says what the site is: "Find the gap." over one line (the model's odds
-  against the bookmakers' on every match, value picks saved before each round, scored after).
-  Never "AI": the model is team ratings plus a Monte Carlo simulation.
+- The home hero says what the site is: the title "MODEL vs MARKET" ("Model" in the model's
+  orange, "vs" smaller, "Market" in ink) over two lines, "Our model's odds against the
+  bookmakers." and "Value picks saved before each round." (review round 4). Never "AI": the model
+  is team ratings plus a Monte Carlo simulation.
 
 ## Real vs predicted
 
@@ -187,7 +192,9 @@ rejected as having nothing of its own.
   cards and the team panel heading, in a fixed box so names line up. Never in running text, never
   instead of the name, never recoloured or dimmed (the faint logo behind a Teams card is the one
   exception).
-- No organiser logos (trademarks): an event is shown by its name, colour and art.
+- No organiser logos (trademarks) and no trophy images (none found with a usable licence, and a
+  trophy is itself a copyrighted design; checked 2026-12-14): an event is shown by its name, colour
+  and art.
 
 ## Phone
 
