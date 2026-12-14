@@ -7,7 +7,10 @@ import { pct } from '../lib/format.ts'
 import { eventHref } from '../lib/router.ts'
 
 const AllEventsLink = () => (
-  <a href="#/events" className="inline-flex min-h-6 items-center text-sm text-ink-3 hover:text-ink">
+  <a
+    href="#/events"
+    className="inline-flex min-h-6 items-center text-sm text-ink-3 hover:text-ink max-lg:min-h-11"
+  >
     All events →
   </a>
 )

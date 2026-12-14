@@ -125,8 +125,9 @@ function Card(props: { title: string; aside: string; children: React.ReactNode }
 function Headline({ totals }: { totals: TrackTotals }) {
   const { events, scored, favouriteWon, brier, market } = totals
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
       <Figure
+        wide
         label="Favourite won"
         value={
           scored ? (
@@ -157,7 +158,9 @@ function Headline({ totals }: { totals: TrackTotals }) {
           market ? (
             <>
               <span className="text-accent">{market.model.toFixed(3)}</span>{' '}
-              <span className="text-[28px] text-ink-3">vs {market.market.toFixed(3)}</span>
+              <span className="text-lg text-ink-3 md:text-[28px]">
+                vs {market.market.toFixed(3)}
+              </span>
             </>
           ) : (
             'TBA'
@@ -173,13 +176,23 @@ function Headline({ totals }: { totals: TrackTotals }) {
   )
 }
 
-function Figure(props: { label: string; value: React.ReactNode; note: string }) {
-  const { label, value, note } = props
+function Figure(props: {
+  label: string
+  value: React.ReactNode
+  note: string
+  /** The whole row on a phone. */
+  wide?: boolean
+}) {
+  const { label, value, note, wide } = props
   return (
-    <div className="rounded-md border border-rule bg-paper-2 px-5 py-[18px]">
+    <div
+      className={`rounded-md border border-rule bg-paper-2 px-3 py-3 md:px-5 md:py-[18px] ${wide ? 'max-md:col-span-2' : ''}`}
+    >
       <p className="text-xs uppercase tracking-[0.06em] text-ink-4">{label}</p>
-      <p className="num mt-2.5 font-display text-[56px] font-bold leading-none">{value}</p>
-      <p className="num mt-2 text-[13px] text-ink-3">{note}</p>
+      <p className="num mt-1.5 font-display text-[34px] font-bold leading-none md:mt-2.5 md:text-[56px]">
+        {value}
+      </p>
+      <p className="num mt-1.5 text-xs text-ink-3 md:mt-2 md:text-[13px]">{note}</p>
     </div>
   )
 }

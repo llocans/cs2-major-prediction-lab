@@ -69,6 +69,8 @@ export function TeamProfile(props: {
   useLayoutEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
+    // Focus the panel, not its first button: a touch screen would draw a ring around that one.
+    dialog?.focus()
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
@@ -90,6 +92,7 @@ export function TeamProfile(props: {
     // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard closes it with Esc (onCancel).
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={row.name}
       className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[920px] overflow-y-auto overscroll-contain bg-paper text-ink backdrop:bg-banner/75 md:border-l md:border-rule-2"
       onCancel={(e) => {
@@ -287,7 +290,10 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
         <h3 className="flex items-center gap-2.5 text-sm font-semibold">
           <StatusBadge status={event.status} />
-          <a href={eventHref(id, { tab: 'overview' })} className="hover:text-accent">
+          <a
+            href={eventHref(id, { tab: 'overview' })}
+            className="hover:text-accent max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-3"
+          >
             {event.config.name}
           </a>
         </h3>

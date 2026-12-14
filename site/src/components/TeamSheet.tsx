@@ -11,6 +11,8 @@ export function TeamSheet(props: { label: string; onClose: () => void; children:
   useEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
+    // Focus the panel, not its first button: a touch screen would draw a ring around that one.
+    dialog?.focus()
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
@@ -23,6 +25,7 @@ export function TeamSheet(props: { label: string; onClose: () => void; children:
     // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard closes it with Esc (onCancel).
     <dialog
       ref={ref}
+      tabIndex={-1}
       aria-label={label}
       className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border-t border-rule-2 bg-paper-2 px-4 pt-2 pb-6 text-ink backdrop:bg-banner/70"
       onCancel={(e) => {

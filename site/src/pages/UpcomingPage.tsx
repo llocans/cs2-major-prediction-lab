@@ -202,7 +202,7 @@ function Teams({ event, slots }: { event: AnnouncedEvent; slots: TeamSlot[] }) {
           />
         ))}
       </div>
-      <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4">
         {slots.map((slot, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: slots are in a fixed order.
           <li key={i} className="min-w-0">
@@ -217,10 +217,10 @@ function Teams({ event, slots }: { event: AnnouncedEvent; slots: TeamSlot[] }) {
 function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEvent>[1] }) {
   const { slot, history } = props
   const unknown = (title: string, sub: string) => (
-    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-dashed border-ink-4 p-3.5">
+    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-dashed border-ink-4 p-3 max-md:min-h-0 md:p-3.5">
       <div className="flex items-center gap-3">
         <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-dashed border-ink-4 font-display text-xl font-bold text-ink-4"
+          className="flex size-8 md:size-10 shrink-0 items-center justify-center rounded-full border border-dashed border-ink-4 font-display text-xl font-bold text-ink-4"
           aria-hidden="true"
         >
           ?
@@ -241,20 +241,20 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
   }
   const latest = slot.teamId ? latestEvent(slot.teamId, history) : undefined
   return (
-    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-rule bg-paper-2 p-3.5">
+    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-rule bg-paper-2 p-3 md:p-3.5">
       <div className="flex items-center gap-3">
         {slot.teamId && slot.rank !== undefined ? (
-          <TeamLogo teamId={slot.teamId} size="lg" />
+          <TeamLogo teamId={slot.teamId} size="card" />
         ) : (
           <span
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rule font-display text-xl font-bold text-ink-3"
+            className="flex size-8 md:size-10 shrink-0 items-center justify-center rounded-full bg-rule font-display text-xl font-bold text-ink-3"
             aria-hidden="true"
           >
             {slot.name.slice(0, 1).toUpperCase()}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <p className="text-base font-semibold leading-snug [overflow-wrap:anywhere]">
+          <p className="text-sm font-semibold leading-snug [overflow-wrap:anywhere] md:text-base">
             {slot.name}
           </p>
           <p className="num mt-0.5 text-xs text-ink-2">

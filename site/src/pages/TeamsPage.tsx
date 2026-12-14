@@ -65,7 +65,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
             placeholder="Find a team"
             value={search}
             onChange={(e) => set('q', e.target.value)}
-            className="min-h-10 min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-3"
+            className="min-h-10 min-w-0 flex-1 max-lg:min-h-11 bg-transparent text-ink outline-none placeholder:text-ink-3"
           />
         </label>
         <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
               type="button"
               aria-pressed={filter === f}
               onClick={() => set('show', f)}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm ${filter === f ? 'border-ink bg-ink font-semibold text-paper' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm max-lg:min-h-11 ${filter === f ? 'border-ink bg-ink font-semibold text-paper' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
             >
               {f === 'playing' && playing > 0 && (
                 <span className="h-[7px] w-[7px] rounded-full bg-live" aria-hidden="true" />

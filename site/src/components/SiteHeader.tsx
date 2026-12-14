@@ -76,7 +76,10 @@ export function SiteHeader(props: { route: Route; openEventId?: string; switcher
   return (
     <header className="relative z-30 border-b border-rule bg-paper">
       <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2 sm:px-8 lg:gap-6 lg:py-3.5">
-        <a href="#/" className="flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none">
+        <a
+          href="#/"
+          className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 lg:min-h-0 lg:flex-none"
+        >
           <LogoMark />
           <span className="whitespace-nowrap font-display text-lg font-bold uppercase tracking-[0.06em]">
             CS2 Prediction Lab
@@ -230,7 +233,7 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
       className="fixed inset-0 z-50 overflow-y-auto bg-paper lg:hidden"
     >
       <div className="flex items-center gap-3 border-b border-rule px-4 py-2 sm:px-8">
-        <a href="#/" className="flex min-w-0 flex-1 items-center gap-2.5">
+        <a href="#/" className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5">
           <LogoMark />
           <span className="whitespace-nowrap font-display text-lg font-bold uppercase tracking-[0.06em]">
             CS2 Prediction Lab

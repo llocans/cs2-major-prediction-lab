@@ -44,6 +44,8 @@ const WIDE = { column: 340, gap: 60 }
 /** A card: a header naming the match, then one row per team, with a line above each. */
 const HEADER = 30
 const ROW = 40
+/** A team row on a phone: the whole row is the what-if button. */
+const PHONE_ROW = 44
 const UNIT = HEADER + 2 * (ROW + 1) + 2
 const ROW_GAP = 20
 /** Always kept under the final, so the third-place match never moves when the note shows. */
@@ -170,7 +172,7 @@ function OneRound(props: Props) {
       <div className="flex flex-col gap-3">
         {shown.map((m) => (
           <div key={`${m.round}-${m.index}-${m.thirdPlace ? 'third' : ''}`}>
-            <MatchCard {...props} match={m} />
+            <MatchCard {...props} match={m} row={PHONE_ROW} />
             {!m.thirdPlace && m.round < rounds && (
               <p className="mt-1 text-xs text-ink-3">
                 Winner to{' '}
@@ -216,7 +218,8 @@ function shownTeams(match: BracketMatch, all: readonly BracketMatch[]): Array<st
  * One match: its name, format and time, then both teams with seed, logo and score or chance. A
  * team still to play is one button that forces its win.
  */
-function MatchCard(props: Props & { match: BracketMatch }) {
+function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
+  const { row = ROW } = props
   const { match, matches, rounds, kinds, scores, pending, picks, times } = props
   const { name, short, seedOf, onPick, slotsOnly } = props
   const key = match.teamA && match.teamB ? pairKey(match.teamA, match.teamB) : ''
@@ -317,7 +320,7 @@ function MatchCard(props: Props & { match: BracketMatch }) {
             key={index}
             type="button"
             className={className}
-            style={{ height: ROW + 1 }}
+            style={{ height: row + 1 }}
             onClick={() => open(match, team)}
             aria-pressed={forced && won}
             aria-label={
@@ -331,7 +334,7 @@ function MatchCard(props: Props & { match: BracketMatch }) {
           </button>
         ) : (
           // biome-ignore lint/suspicious/noArrayIndexKey: the two sides of a match.
-          <div key={index} className={className} style={{ height: ROW + 1 }}>
+          <div key={index} className={className} style={{ height: row + 1 }}>
             {content}
           </div>
         )

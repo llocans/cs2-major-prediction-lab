@@ -97,7 +97,7 @@ export function ModelRecord(props: {
             <Legend kind="open" text={openText} />
             <a
               href={eventHref(eventId, { tab: 'accuracy' })}
-              className="inline-block py-1 text-ink-3 hover:text-ink"
+              className="inline-block py-1 text-ink-3 hover:text-ink max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-2.5"
             >
               Accuracy →
             </a>

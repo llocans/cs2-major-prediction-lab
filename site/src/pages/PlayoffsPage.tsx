@@ -209,7 +209,9 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
               favourite won or lost
             </span>
           )}
-          {!finished && <span>click a team still to play for a what-if win</span>}
+          {!finished && (
+            <span>{phone ? 'tap' : 'click'} a team still to play for a what-if win</span>
+          )}
           {shownTimes && <span>times in your time zone ({zoneLabel(now)})</span>}
         </BracketHeading>
         <PlayoffBracket

@@ -228,7 +228,10 @@ export function MethodologyPage() {
         <SectionHeader
           title="Model versions"
           aside={
-            <a href="#/track-record" className="inline-block py-1 hover:text-ink">
+            <a
+              href="#/track-record"
+              className="inline-block py-1 hover:text-ink max-lg:inline-flex max-lg:min-h-11 max-lg:items-center"
+            >
               How each version scored: Track record →
             </a>
           }
