@@ -259,8 +259,20 @@
   }
 }
 :root[data-head="over"] .site-head {
-  background: linear-gradient(180deg, rgb(11 12 15 / 0.75) 0%, rgb(11 12 15 / 0) 100%);
+  /* Drawn from the border box, so the gradient does not start again in the bottom border's row. */
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.8) 0%, rgb(11 12 15 / 0) 100%) border-box;
   border-bottom-color: transparent;
+}
+/* Over a photo the pages not open use ink-2: a spotlight can sit right behind them. */
+:root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]) {
+  color: var(--ink-2);
+}
+:root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]):hover {
+  color: var(--ink);
+}
+/* The pages run the bar's full height: their focus ring sits inside them, not cut off at the top. */
+.site-head nav[aria-label="Main"] a:focus-visible {
+  outline-offset: -2px;
 }
 :root[data-head="over"] .head-band {
   display: none;

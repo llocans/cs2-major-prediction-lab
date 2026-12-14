@@ -19,6 +19,10 @@ Start here when the user asks what to do next. The A2 multi-event site is built 
 4. **The switch:** main gets `feat/a2-site` when the user decides; every step is in the plan,
    "Switch checklist".
 
+Open (ui-reviewer, 2026-12-14): on an announced event's page (BLAST Bounty Winter 2027 at 1440 px)
+the timeline's "South American qualifier" label runs through the dashed "Not announced yet" chips.
+Not caught by `npm run ui-audit` (the chips are not text boxes it compares).
+
 Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it lags the
 Playoffs page's live simulation by the matches played since (the page dates it and drops teams
 knocked out). Running the same simulation there would match the Playoffs page; worth it only if the

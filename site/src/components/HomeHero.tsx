@@ -63,7 +63,7 @@ export function HomeTop() {
               value: numbers.scored > 0 ? pct(numbers.won / numbers.scored) : 'TBA',
             },
           ].map((item) => (
-            <div key={item.label} className="flex flex-col-reverse">
+            <div key={item.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-xs text-banner-ink-3 lg:text-[13px]">{item.label}</dt>
               <dd className="num font-display text-4xl font-bold leading-none lg:text-[56px]">
                 {item.value}
