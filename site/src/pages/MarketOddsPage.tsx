@@ -9,6 +9,7 @@ import {
   type Tally,
 } from '../../../engine/market-picks.ts'
 import { roundCount } from '../../../engine/playoffs/bracket.ts'
+import { allEventsPicks } from '../components/HomeValuePicks.tsx'
 import { Page, PageHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
@@ -151,6 +152,7 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
                   record.rounds.map((r) => r.round),
                 )}
               />
+              <AllEventsLine />
               <div className="flex flex-col gap-5">
                 {[...record.rounds].reverse().map((round, i) => (
                   <RoundSection
@@ -283,6 +285,22 @@ function StageSummary(props: {
         }
       />
     </div>
+  )
+}
+
+/** Home's running record of every value pick, all events together, under the stage's own. */
+function AllEventsLine() {
+  const { won, lost, units } = allEventsPicks()
+  if (won + lost === 0) return null
+  return (
+    <p className="num -mt-3 text-[13px] text-ink-3">
+      All events: <span className="font-semibold text-win">{won} won</span> ·{' '}
+      <span className="font-semibold text-loss">{lost} lost</span> ·{' '}
+      <span className={`font-semibold ${units < 0 ? 'text-loss' : 'text-win'}`}>
+        {unitsText(units)} units
+      </span>
+      , 1 unit on every pick
+    </p>
   )
 }
 

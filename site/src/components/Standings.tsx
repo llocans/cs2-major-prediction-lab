@@ -34,9 +34,10 @@ export function ChampionBlock(props: {
   }
   const champion = teamName(event, final.winner)
   // Gold is the first place's metal (design.md, "Colours"). The card is only as wide as what it
-  // holds, so no gap opens between the name and the title chances on a wide screen.
+  // holds, so no gap opens between the name and the title chances on a wide screen, and centred:
+  // it stands alone in its row (design.md, "Space"; round 5's reviewer).
   return (
-    <section className="flex w-fit max-w-full flex-wrap items-center gap-x-10 gap-y-6 rounded-md border-t-[3px] border-gold bg-[color-mix(in_srgb,var(--color-gold)_7%,var(--color-paper-2))] px-5 py-5 lg:px-7 lg:py-6">
+    <section className="mx-auto flex w-fit max-w-full flex-wrap items-center gap-x-10 gap-y-6 rounded-md border-t-[3px] border-gold bg-[color-mix(in_srgb,var(--color-gold)_7%,var(--color-paper-2))] px-5 py-5 lg:px-7 lg:py-6">
       <div className="flex min-w-0 items-center gap-5 lg:gap-6">
         <TeamLogo teamId={final.winner} size="xl" />
         <div className="min-w-0">
