@@ -1,6 +1,6 @@
 /**
  * Stop hook. When this branch or session changed site code (site/, engine/, vite.config.ts) and the
- * UI audit has not passed for exactly that code, it runs `npm run ui-audit` itself (about 20 s, no
+ * UI audit has not passed for exactly that code, it runs `npm run ui-audit` itself (about 90 s, no
  * agent tokens). A pass stamps the code state and stays silent; a failure blocks with the failing
  * lines so they get fixed before the turn ends. After 3 failed runs in a row it reports instead of
  * blocking, so it can never loop. Skipped where Chromium is not installed (CI runs the audit anyway).
