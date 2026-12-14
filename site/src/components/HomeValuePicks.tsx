@@ -13,7 +13,11 @@ const SHOWN = 6
  * centred block, only as wide as what it holds (user, review round 5: no empty run between the two
  * halves): the record beside the picks from 1024 px, above them below that.
  */
-export function HomeValuePicks() {
+/**
+ * Every value pick's running record over all live and finished events (backtests left out): home's
+ * "All events" numbers, also shown on each event's Market odds page.
+ */
+export function allEventsPicks() {
   const { live, finished } = homeEvents()
   const events = [...live, ...finished].filter((e) => !e.backtest)
   const all = events.flatMap((e) => {
@@ -21,15 +25,19 @@ export function HomeValuePicks() {
     return h ? [h.picks] : []
   })
   const sum = (f: (p: (typeof all)[number]) => number) => all.reduce((n, p) => n + f(p), 0)
-  const units = sum((p) => p.units)
+  return { events, won: sum((p) => p.won), lost: sum((p) => p.lost), units: sum((p) => p.units) }
+}
+
+export function HomeValuePicks() {
+  const { events, won, lost, units } = allEventsPicks()
   // The newest event that has picks: a live one before a finished one.
   const event = events.find((e) => (highlights.get(e.id)?.picks.latest.length ?? 0) > 0)
   const light = event && lightEvent(event.id)
   if (!event || !light) return null
   const latest = highlights.get(event.id)?.picks.latest.slice(0, SHOWN) ?? []
   const record: Array<{ value: string; label: string; tone: string }> = [
-    { value: String(sum((p) => p.won)), label: 'won', tone: 'text-win' },
-    { value: String(sum((p) => p.lost)), label: 'lost', tone: 'text-loss' },
+    { value: String(won), label: 'won', tone: 'text-win' },
+    { value: String(lost), label: 'lost', tone: 'text-loss' },
     {
       value: `${units >= 0 ? '+' : '−'}${Math.abs(units).toFixed(1)}`,
       label: 'units',
