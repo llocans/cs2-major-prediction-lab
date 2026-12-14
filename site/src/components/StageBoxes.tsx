@@ -9,7 +9,8 @@ import { TeamLogo } from './TeamLogo.tsx'
 
 const STATE = {
   finished: { text: 'Finished', className: 'text-win' },
-  live: { text: 'Live', className: 'text-live' },
+  // Filled like every live badge: red text does not keep 4.5:1 on the box's live tint.
+  live: { text: 'Live', className: 'rounded-sm bg-live px-1.5 py-0.5 text-live-ink' },
   upcoming: { text: 'Upcoming', className: 'text-ink-3' },
 } as const
 
@@ -82,7 +83,9 @@ export function StageBoxes(props: { event: EventData; boxes: StageBox[]; next: N
 
 function StageContent(props: { event: EventData; box: StageBox; upNext?: NextMatch }) {
   const { event, box, upNext } = props
-  const label = (text: string) => <span className="mb-1.5 block text-xs text-ink-4">{text}</span>
+  // The live box is tinted, where `ink-4` falls under 4.5:1.
+  const tone = box.state === 'live' ? 'text-ink-3' : 'text-ink-4'
+  const label = (text: string) => <span className={`mb-1.5 block text-xs ${tone}`}>{text}</span>
   if (box.state === 'live') {
     if (!upNext) {
       return (

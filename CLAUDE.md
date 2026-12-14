@@ -34,7 +34,7 @@ future events too: formats live in config, never in code.
 - `npm run coverage`: the tests with a line and branch coverage report (`coverage/`, git-ignored)
 - `npm run ui-audit`: build the site and measure every page in Chromium (1440, 1024 and 375 px,
   light + dark): console errors, page scroll, cut-off text, overlaps, tables wider than their box,
-  contrast. Report and screenshots in
+  contrast, then the preview-state pages (an event live, a backtest). Report and screenshots in
   `.ui-audit/`. First time: `npx playwright install chromium`
 - `npm run dev` / `npm run build`: site. A branch to show the user before merging: check it out as
   a worktree at `../cs2-preview`; the `branch-preview` launch config serves it on port 5174

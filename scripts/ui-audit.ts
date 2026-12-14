@@ -5,6 +5,10 @@
  * `lib/site-routes.ts`) at desktop (1440x900), laptop (1024x768) and mobile (375x812) widths, in the
  * light and dark themes, waits for the simulation to finish and measures:
  *
+ * A second, shorter pass builds the preview states (`site/.env.states`: an event shown live, an
+ * announced event, a backtest) and measures the pages that differ there; today's data cannot show
+ * them.
+ *
  * Failures (exit code 1):
  *  - console errors and uncaught page errors
  *  - horizontal page scroll
@@ -21,13 +25,13 @@
  * (the `ui-review` skill) can look at exactly what was measured. On a pass it stamps the site's
  * fingerprint in `.claude/state/` for the Stop hook.
  *
- * Usage: node scripts/ui-audit.ts [--no-build]
+ * Usage: node scripts/ui-audit.ts [--no-build]  (the states build is always made)
  */
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { chromium, type Page } from 'playwright'
-import { preview } from 'vite'
+import { loadEnv, preview } from 'vite'
 import { AUDIT_STAMP, siteFingerprint } from './lib/site-fingerprint.ts'
 import { siteRoutes } from './lib/site-routes.ts'
 import { measure } from './lib/ui-measure.ts'
@@ -43,22 +47,27 @@ const VIEWPORTS = [
 ] as const
 const THEMES = ['light', 'dark'] as const
 
-if (!process.argv.includes('--no-build')) {
-  const build = spawnSync('npx', ['vite', 'build', '--logLevel', 'warn'], {
+// Relative to Vite's root, `site/`.
+const STATES_DIST = '../.ui-audit/states-dist'
+
+function build(...args: string[]) {
+  const run = spawnSync('npx', ['vite', 'build', '--logLevel', 'warn', ...args], {
     cwd: root,
     stdio: 'inherit',
   })
-  if (build.status !== 0) process.exit(build.status ?? 1)
+  if (run.status !== 0) process.exit(run.status ?? 1)
 }
+
+if (!process.argv.includes('--no-build')) build()
 
 rmSync(outDir, { recursive: true, force: true })
 mkdirSync(outDir, { recursive: true })
+build('--mode', 'states', '--outDir', STATES_DIST)
 
 // vite.config.ts sets `root: 'site'` relative to the working directory.
 process.chdir(root)
-const server = await preview({ preview: { port: 0, open: false }, logLevel: 'warn' })
-const base = server.resolvedUrls?.local[0]
-if (!base) throw new Error('Preview server did not start')
+const server = await serve({})
+const states = await serve({ mode: 'states', build: { outDir: STATES_DIST } })
 
 const browser = await chromium.launch()
 const page = await browser.newPage()
@@ -68,13 +77,20 @@ page.on('console', (msg) => {
 })
 page.on('pageerror', (error) => pageErrors.push(error.message))
 
-const routes = await siteRoutes(page, base)
+const pages = [
+  ...(await siteRoutes(page, server.base)).map((route) => ({ route, base: server.base, tag: '' })),
+  ...(await statesRoutes(states.base)).map((route) => ({
+    route,
+    base: states.base,
+    tag: 'states',
+  })),
+]
 
 const sections: string[] = []
 let failureCount = 0
 let warningCount = 0
 
-for (const route of routes) {
+for (const { route, base, tag } of pages) {
   for (const viewport of VIEWPORTS) {
     for (const theme of THEMES) {
       pageErrors = []
@@ -88,8 +104,9 @@ for (const route of routes) {
       if (!settled) measured.failures.push({ kind: 'simulation', detail: 'did not finish in 90 s' })
       for (const error of pageErrors) measured.failures.push({ kind: 'console', detail: error })
 
-      const label = `${route} · ${viewport.name} · ${theme}`
-      const name = `${route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'overview'}-${viewport.name}-${theme}`
+      const label = `${tag && `${tag} `}${route} · ${viewport.name} · ${theme}`
+      const slug = route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'overview'
+      const name = `${tag && `${tag}-`}${slug}-${viewport.name}-${theme}`
       const shot = `${name}.png`
       await page.screenshot({ path: join(outDir, shot), fullPage: true })
       // Each block of the page on its own, sharp enough for a reviewer to read small text.
@@ -118,9 +135,10 @@ for (const route of routes) {
 }
 
 await browser.close()
-await new Promise<void>((resolve) => server.httpServer.close(() => resolve()))
+await server.close()
+await states.close()
 
-const report = `# UI audit\n\n${failureCount} failures, ${warningCount} warnings across ${routes.length} pages x ${VIEWPORTS.length} widths x ${THEMES.length} themes.\n\n${sections.join('\n')}`
+const report = `# UI audit\n\n${failureCount} failures, ${warningCount} warnings across ${pages.length} pages x ${VIEWPORTS.length} widths x ${THEMES.length} themes.\n\n${sections.join('\n')}`
 writeFileSync(join(outDir, 'report.md'), report)
 console.log(`\n${failureCount} failures, ${warningCount} warnings. Report: .ui-audit/report.md`)
 
@@ -128,6 +146,39 @@ if (failureCount > 0) process.exit(1)
 const stamp = join(root, AUDIT_STAMP)
 mkdirSync(dirname(stamp), { recursive: true })
 writeFileSync(stamp, JSON.stringify({ fingerprint: siteFingerprint(root), at: new Date() }))
+
+async function serve(config: Parameters<typeof preview>[0]) {
+  const running = await preview({
+    ...config,
+    preview: { port: 0, open: false },
+    logLevel: 'warn',
+  })
+  const base = running.resolvedUrls?.local[0]
+  if (!base) throw new Error('Preview server did not start')
+  const close = () => new Promise<void>((resolve) => running.httpServer.close(() => resolve()))
+  return { base, close }
+}
+
+/**
+ * The states pages worth measuring, only those today's data does not already show: home, All
+ * events, Teams and Track record (with its opened rows) with an event live; the live event's overview, playoffs and Accuracy tab (its
+ * stage tabs hold the same finished stages as the real build); and each fixture event's overview,
+ * first stage, playoffs and Accuracy tab.
+ */
+async function statesRoutes(statesBase: string): Promise<string[]> {
+  const env = loadEnv('states', join(root, 'site'), 'VITE_PREVIEW_')
+  const live = env.VITE_PREVIEW_AS_OF?.split('/')[0]
+  const wanted = new RegExp(
+    `^#/(|events|teams|track-record([?]event=.+)?|e/${live}/(|playoffs|accuracy)|e/fixture-[^/]+/(|stage/stage-1|playoffs|accuracy))$`,
+  )
+  const found = (await siteRoutes(page, statesBase)).filter((route) => wanted.test(route))
+  // The filter must never quietly match nothing, e.g. after a renamed fixture or stage.
+  for (const needed of [`#/e/${live}/`, '#/e/fixture-']) {
+    if (!found.some((route) => route.startsWith(needed)))
+      throw new Error(`No preview-state page starts with ${needed}: check site/.env.states`)
+  }
+  return found
+}
 
 /** Waits until no "Simulating" text or grey "rough" numbers remain. False on timeout. */
 async function waitForSimulation(p: Page): Promise<boolean> {

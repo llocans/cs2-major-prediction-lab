@@ -114,6 +114,15 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(ok.failures).toEqual([])
   })
 
+  it('reads color-mix colours, as a background and as text', async () => {
+    const ground = await run(
+      '<div style="background:color-mix(in srgb, #000 90%, #fff)"><p style="color:#333">dim</p></div>',
+    )
+    expect(ground.failures[0]?.detail).toMatch(/^#333333 on #1a1a1a /)
+    const text = await run('<p style="color:color-mix(in srgb, #fff 90%, #000)">pale</p>')
+    expect(kinds(text)).toEqual(['contrast'])
+  })
+
   it('measures text on a declared ground (data-ground) against that ground', async () => {
     const on = await run('<div data-ground="#131012"><p style="color:#ecebe6">on a photo</p></div>')
     expect(on.failures).toEqual([])

@@ -53,7 +53,6 @@ VRS #16, 1560 points (2026-11-02) · Stage 1, seed 2 · Last updated 2026-11-21
 
 ## Context
 - Recent Majors: Cologne 2026: Stage 3, 0-3 [FX]
-- VRS region Europe; Singapore (UTC+8) is about 7 hours ahead of CET
 - Bo1 vs Bo3 split: not collected yet
 
 ## Strengths / weaknesses / storylines
