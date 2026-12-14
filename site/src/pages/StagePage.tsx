@@ -187,8 +187,8 @@ export function StagePage({ event, stage, query }: Props) {
     .flatMap((r) => r.groups.flatMap((g) => g.matches))
     .filter((m) => m.kind === 'override' && m.winner !== undefined)
     .map((m) => ({
-      winner: name(m.winner ?? ''),
-      loser: name(m.winner === m.teamA ? m.teamB : m.teamA),
+      winner: short(m.winner ?? ''),
+      loser: short(m.winner === m.teamA ? m.teamB : m.teamA),
     }))
   const reset = () => setQuery(writeWhatIf(query, { overrides: [] }))
   const lockedOn = locked && shortDate(locked.createdAt.slice(0, 10))

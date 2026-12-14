@@ -157,7 +157,8 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
   const forced = matches.flatMap((m) => {
     if (!m.teamA || !m.teamB || !m.winner) return []
     if (kinds.get(pairKey(m.teamA, m.teamB)) !== 'override') return []
-    return [{ winner: name(m.winner), loser: name(m.winner === m.teamA ? m.teamB : m.teamA) }]
+    const short = (id: string) => teamShortName(event, id)
+    return [{ winner: short(m.winner), loser: short(m.winner === m.teamA ? m.teamB : m.teamA) }]
   })
   const next = matches.find((m) => !m.thirdPlace && !decided.includes(m))
   const finalUnverified =

@@ -249,7 +249,7 @@ function Round(props: { event: EventData; round: AccuracyRound; more: boolean })
         <h3 className="font-display text-base font-bold uppercase">{round.label}</h3>
         <p className="num text-xs text-ink-3">
           {round.scored > 0 &&
-            `${round.favouriteWon} of ${round.scored} · ${error(round.brier ?? 0)}`}
+            `${round.favouriteWon} of ${round.scored} · error ${error(round.brier ?? 0)}`}
           {more && `${round.scored > 0 ? ' · ' : ''}saved ${shortDate(round.savedAt)}`}
         </p>
       </div>
@@ -276,11 +276,13 @@ function MatchCard(props: { event: EventData; match: AccuracyMatch; more: boolea
     upset && match.pWinner !== undefined ? `Upset: the winner had ${pct(match.pWinner)}.` : '',
   ]
     .filter(Boolean)
+    // Each part is its own sentence.
+    .map((part) => (part && /[.!?]$/.test(part) ? part : `${part}.`))
     .join(' ')
   // The card's last line: its tag, then format and error once "More detail" is on.
   const line = [
     match.tag,
-    more && match.format,
+    more && match.format.toUpperCase(),
     match.brier === undefined ? 'to play' : more && `error ${error(match.brier)}`,
   ]
     .filter(Boolean)

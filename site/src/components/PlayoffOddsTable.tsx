@@ -82,7 +82,7 @@ export function PlayoffOddsTable(props: Props) {
                   return (
                     <td
                       key={column?.label ?? index}
-                      className={`num px-2 py-2 text-right whitespace-nowrap max-sm:px-1 last:pr-0 ${value === undefined ? 'text-ink-3' : column?.strong ? `font-semibold ${settled ? 'text-ink' : 'text-accent'}` : 'text-ink-2'}`}
+                      className={`num px-2 py-2 text-right whitespace-nowrap max-sm:px-1 last:pr-0 ${value === undefined || value === 0 ? 'text-ink-3' : column?.strong ? `font-semibold ${settled || value === 1 ? 'text-ink' : 'text-accent'}` : 'text-ink-2'}`}
                     >
                       {column?.strong ? (
                         <span className="flex items-center justify-end gap-2.5">

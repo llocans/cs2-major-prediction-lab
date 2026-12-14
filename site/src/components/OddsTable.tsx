@@ -152,7 +152,7 @@ export function OddsTable(props: Props) {
                     return (
                       <td
                         key={column.key}
-                        className={`num py-2 text-right ${index === eventColumns.length - 1 ? 'pr-2 pl-2' : 'px-2'} ${value === undefined || out ? 'text-ink-3' : column.key === 'pTitle' ? 'text-accent' : 'text-ink-2'}`}
+                        className={`num py-2 text-right ${index === eventColumns.length - 1 ? 'pr-2 pl-2' : 'px-2'} ${value === undefined || value === 0 || out ? 'text-ink-3' : column.key === 'pTitle' && value < 1 ? 'text-accent' : 'text-ink-2'}`}
                       >
                         {value === undefined ? '–' : pct(value)}
                       </td>
@@ -189,7 +189,10 @@ function Odds(props: {
   const title = start === undefined ? undefined : `Before round 1: ${pct(start)}, now ${pct(value)}`
   return (
     <span className="inline-flex items-center justify-end gap-1.5" title={title}>
-      <span className={`${muted ? 'text-ink-3' : 'text-accent'} ${strong ? 'font-semibold' : ''}`}>
+      <span
+        // A certain 100% or 0% is a result, not a prediction: ink, never orange.
+        className={`${muted || value === 0 ? 'text-ink-3' : value === 1 ? 'text-ink' : 'text-accent'} ${strong ? 'font-semibold' : ''}`}
+      >
         {pct(value)}
       </span>
       {start !== undefined && (

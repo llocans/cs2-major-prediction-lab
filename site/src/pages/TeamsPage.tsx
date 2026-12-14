@@ -176,7 +176,7 @@ function TopCard({ row, query }: { row: TeamRow; query: URLSearchParams }) {
         </span>
         <span className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
           <span className="num text-ink-3">
-            Rating <b className="font-semibold text-accent">{Math.round(row.rating)}</b>
+            Rating <b className="font-semibold text-ink">{Math.round(row.rating)}</b>
           </span>
           <RankMove move={row.move} since={movesSince} />
           {row.vrsRank !== undefined && (
