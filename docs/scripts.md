@@ -83,6 +83,6 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   site, dark theme, 1440x900; re-run after a visible site change)
 - `art-webp.ts <image.png> <event-id> [--quality 0.72]` → `site/public/art/<event-id>.webp` (an
   event banner from the local image generator, compressed by Chromium; `docs/art.md`)
-- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (`CLAUDE.md`, "Commands")
+- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (opens folded extras, `[data-more]`, before measuring) (`CLAUDE.md`, "Commands")
 - `build-swiss-fixtures.ts` / `build-playoff-fixtures.ts` → replay fixtures of past Majors for the
   engine tests (`engine/swiss/fixtures/`, `engine/playoffs/fixtures/`) from Liquipedia (cached)

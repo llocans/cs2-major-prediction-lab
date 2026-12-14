@@ -10,13 +10,13 @@ Start here when the user asks what to do next. The A2 multi-event site is built 
 `feat/a2-site`; plan in `docs/visual-upgrade-plan.md`, how it was decided and built in
 `docs/roadmap-archive.md`, Done 2026-12-14). Main still has the old look. Left, in this order:
 
-1. **The user's review.** Click through the real site on the branch preview (port 5174) and name
-   the UI changes.
+1. **The user's click-through notes.** The first round (colour scheme and the open questions) is
+   built (2026-12-14; plan, "Decided"). Next: click through the branch preview (port 5174) and name
+   further changes.
 2. **Make those changes,** each as a PR into `feat/a2-site`.
-3. **Open questions** chosen while building unattended: the list at the end of the plan.
-4. **README text and screenshots** (and any wording about the look the changes rewrite), after the
+3. **README text and screenshots** (and any wording about the look the changes rewrite), after the
    UI changes.
-5. **The switch:** main gets `feat/a2-site` when the user decides; every step is in the plan,
+4. **The switch:** main gets `feat/a2-site` when the user decides; every step is in the plan,
    "Switch checklist".
 
 Idea (phase 6): the overview's "Who wins" reads the latest snapshot, so during a round it lags the
