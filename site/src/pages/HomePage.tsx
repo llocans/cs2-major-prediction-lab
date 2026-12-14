@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { HomeClosing } from '../components/HomeClosing.tsx'
 import {
   AllEventsLink,
   Empty,
@@ -10,16 +9,15 @@ import {
   SeasonRail,
   UpcomingRow,
 } from '../components/HomeParts.tsx'
+import { HomeValuePicks } from '../components/HomeValuePicks.tsx'
 import { Page } from '../components/Page.tsx'
-import { useVariant } from '../lib/variants.ts'
 
 /**
  * The home page under its hero (`HomeTop`): the season in date order, then a calm board of three
- * columns (Live, Upcoming, Finished), each with an honest empty state.
+ * columns (Live, Upcoming, Finished), each with an honest empty state, and the value picks to close.
  */
 export function HomePage() {
   const { live, upcoming, finished } = homeEvents()
-  const end = useVariant()
   const liveColumn = (
     <Column title="Live" count={live.length} live>
       {live.length > 0 ? (
@@ -62,7 +60,7 @@ export function HomePage() {
           </span>
         </Column>
       </div>
-      <HomeClosing choice={end} />
+      <HomeValuePicks />
     </Page>
   )
 }

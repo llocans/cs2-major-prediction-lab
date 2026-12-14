@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-14: A2 review round 5 (`docs/visual-upgrade-plan.md`, "Review round 5"): the hero "AI vs
+  MARKET", the header's bottom line back, round 4's leftovers, and value picks closing the home
+  page (picked from options).
 - 2026-12-14: A2 review round 4 (`docs/visual-upgrade-plan.md`, "Review round 4"), picked by the
   user from options in the dev server: the hero "MODEL vs MARKET" over two lines, "70% of our 70%+
   favourites won" next to the matches predicted, art thumbnails and the winner's logo on finished

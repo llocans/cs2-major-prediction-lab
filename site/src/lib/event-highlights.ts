@@ -160,7 +160,8 @@ export function eventHighlights(event: {
   // the Market odds page.
   const priced = displayOdds(odds, benchmarks)
   const picks = { won: 0, lost: 0, units: 0 }
-  const made: ValuePick[] = []
+  // One list per round, oldest round first.
+  const made: ValuePick[][] = []
   for (const stage of config.stages) {
     if (!stage.marketRule) continue
     const t = stageMarketPicks(stage.id, stage.marketRule, snapshots, priced, results.matches)
@@ -168,10 +169,12 @@ export function eventHighlights(event: {
     picks.lost += t.lost
     picks.units += t.units
     for (const { round, matches: inRound } of t.rounds) {
+      const ofRound: ValuePick[] = []
+      made.push(ofRound)
       for (const m of inRound) {
         if (!m.pick || m.marketA === undefined) continue
         const a = m.pick === m.teamA
-        made.push({
+        ofRound.push({
           stageId: stage.id,
           round,
           team: m.pick,
@@ -185,7 +188,8 @@ export function eventHighlights(event: {
   }
   return {
     eventId: config.id,
-    picks: { ...picks, latest: made.slice(-LATEST_PICKS).reverse() },
+    // Newest round first, each round in the snapshot's order (the final before 3rd place).
+    picks: { ...picks, latest: made.reverse().flat().slice(0, LATEST_PICKS) },
     stages,
     scored: stages.reduce((sum, s) => sum + s.scored, 0),
     favouriteWon: stages.reduce((sum, s) => sum + s.favouriteWon, 0),
