@@ -52,3 +52,16 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
 5. Re-check with the audit. Run the reviewer a second time only when the fixes changed layout, and
    then only on the affected routes, asking it to verify the listed fixes.
 6. Report in a few lines: fixed, waiting for the user's choice, skipped and why.
+
+## Variants (before a change, when the user has to pick)
+
+`#/lab` in the `site-states` build (port 5175) shows two to four versions of one section next to each
+other, in both themes and at 1440, 1024 or 375 px, with the site's real components. It is never in the
+normal build (`site/src/lib/lab-build.test.ts`).
+
+1. Give the real component one optional prop for what differs; its default is what the site shows.
+2. Add an entry to `site/src/lab/experiments.tsx`: `id`, `title`, `question`, `width` and the
+   variants, each `{ name, render: () => <Section layout={…} /> }`. A is always today's version.
+   Use frozen data (the finished Singapore event, `site/fixtures/`), never today's date.
+3. Send the user `#/lab/<id>` and a screenshot. `?width=375` and `?theme=light` narrow it down.
+4. After the pick: make it the default, then delete the entry and the prop.
