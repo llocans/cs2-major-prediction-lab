@@ -102,11 +102,15 @@ session. Each prompt runs one skill and pushes data straight to main (the cloud 
 
 | Task             | Skill                                                                   | When (UTC)                    | Model          |
 | ---------------- | ----------------------------------------------------------------------- | ----------------------------- | -------------- |
-| stage reviews    | `review-stage` (the playoffs one also looks back over the whole event)  | 18:00 on Nov 27, Dec 1, Dec 6, Dec 14 (playoffs) | Sonnet, high   |
 | cleanup          | `cleanup` (data tidy, plus a docs checkup written to `data/checkup.md`) | Sundays 18:30                 | Sonnet, low    |
 
-Retired: **research refresh** (`research-team`, news only, daily 21:00, Nov 22 - Dec 12; Sonnet, medium),
-disabled 2026-12-14 because the event is over (cloud trigger `trig_012SeLXjmgNkFbf4JdTa7yr9`).
+Retired with PGL Singapore 2026; the next event gets new dates (`new-event` skill, step 4):
+
+- **research refresh** (`research-team`, news only, daily 21:00, Nov 22 - Dec 12; Sonnet, medium):
+  disabled 2026-12-14 (cloud trigger `trig_012SeLXjmgNkFbf4JdTa7yr9`).
+- **stage reviews** (`review-stage`, 18:00 on Nov 27, Dec 1, Dec 6 and, for the playoffs and the whole
+  event, Dec 14; Sonnet, high): one-time runs, all done and disabled; the last review is commit
+  9565208.
 
 All run in the evening UTC, after the day's matches, so their pushes rarely meet a poller commit. When
 they do, the poller rebases and retries (above), and its next check starts from the newer main.
@@ -150,6 +154,8 @@ Repository settings (set 2026-12-01 with the user's yes; change them only with t
   2026-12-01): the poller picks up main at its next check.
 - **Ruleset "main: no force push or deletion"**, with no one allowed to bypass it. Ordinary pushes
   (the poller's rebased pushes, cloud tasks, the owner) are not affected.
+- **Security (on since 2026-12-22, with the user's yes).** Secret scanning, push protection and
+  Dependabot alerts. A push that contains a known kind of key is refused.
 - **No required checks yet.** A ruleset requiring `check` and `history` on pull requests also
   refuses every direct push without them, unless the pusher may bypass it. On a personal
   repository GitHub refuses GitHub Actions as a bypass actor (tested 2026-12-01: "must be part of
@@ -160,12 +166,26 @@ Repository settings (set 2026-12-01 with the user's yes; change them only with t
 
 ## 4. Hooks (`.claude/settings.json`)
 
+Which folder they look at (`.claude/hooks/checkout.ts`; tests in `.claude/hooks/hooks.test.ts`):
+
+- The edit hooks judge a file by the checkout it is in (its branch, its schemas), so files in another
+  worktree, such as `../cs2-preview`, are covered. They see only the Edit and Write tools: a change
+  made through Bash (`sed`, a script) passes. For snapshots and results the `guard` workflow catches
+  that; for `docs/core/` nothing does.
+- The Stop hooks and the session start look at the checkout the session's shell is in: normally its
+  own worktree, for the main chat the main folder (so it should not end a turn inside another
+  chat's worktree). (Until 2026-12-22 they looked at the main folder from every worktree, so
+  they checked nothing there.) Code a session edits in yet another worktree is not checked when the
+  turn ends: that folder may hold another chat's unfinished work. CI checks it on the pull request.
+- The hook scripts themselves run from the main folder, so a change to one takes effect once it is
+  merged and the main folder has pulled it.
+
 | Hook                    | Script                                                                                                                                     | Status |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| PreToolUse Edit\|Write  | `guard-edits.ts`: deny docs/core edits on main, deny edits to saved snapshots                                                              | active |
-| PostToolUse Edit\|Write | `validate-data.ts`: validate edited data files against their schema                                                                        | active |
+| PreToolUse Edit\|Write  | `guard-edits.ts`: deny docs/core edits on main and edits to saved snapshots, in every worktree of this repo                                                              | active |
+| PostToolUse Edit\|Write | `validate-data.ts`: validate edited data files against the schemas of their own checkout                                                                        | active |
 | Stop                    | `stop-check.ts`: `npm run check` only if code changed since the last pass; blocks on failure, reports after 3 attempts (built-in cap is 8); the Stop hooks keep one state file per session in the git-ignored .claude/state folder; this one deletes those older than a week | active |
-| Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (about 20 s, no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; skipped without Chromium | active |
+| Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; stopped after 300 s and then reported as a timeout, not as a UI failure; skipped without Chromium | active |
 | SessionStart            | `session-start.ts`: print the newest `data/events/<id>/status.md`, open findings in `data/checkup.md`, and the git state (warns when the folder has uncommitted changes, and lists worktrees and branches whose work is merged: remote branch gone, `scripts/lib/merged-branches.ts`); then the main chat's coordinator state (`coordinator.md` in .claude/state, git-ignored), so it can clear itself and carry on (`coordinator` skill)                                   | active |
 
 ## Headless fallback

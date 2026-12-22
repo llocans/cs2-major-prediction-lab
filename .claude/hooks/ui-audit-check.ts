@@ -1,30 +1,30 @@
 /**
  * Stop hook. When this branch or session changed site code (site/, engine/, vite.config.ts) and the
- * UI audit has not passed for exactly that code, it runs `npm run ui-audit` itself (about 20 s, no
- * agent tokens). A pass stamps the code state and stays silent; a failure blocks with the failing
+ * UI audit has not passed for exactly that code, it runs `npm run ui-audit` itself (no agent
+ * tokens). A pass stamps the code state and stays silent; a failure blocks with the failing
  * lines so they get fixed before the turn ends. After 3 failed runs in a row it reports instead of
- * blocking, so it can never loop. Skipped where Chromium is not installed (CI runs the audit anyway).
+ * blocking, so it can never loop. A run stopped at TIMEOUT_MS is reported as a timeout, never as a UI
+ * failure, and not tried again for the same code. Looks at the folder the session works in (its own
+ * worktree). Skipped where Chromium is not installed (CI runs the audit anyway).
  */
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { AUDIT_STAMP, siteChanged, siteFingerprint } from '../../scripts/lib/site-fingerprint.ts'
+import { type HookInput, sessionRoot } from './checkout.ts'
 
 const MAX_ATTEMPTS = 3
-
-interface HookInput {
-  session_id?: string
-  stop_hook_active?: boolean
-  cwd?: string
-}
+/** Well above a normal run; the hook's own limit in `.claude/settings.json` is higher still. */
+const TIMEOUT_MS = 300_000
 
 interface State {
   failed?: string
+  timedOut?: string
   attempts: number
 }
 
 const input = JSON.parse(readFileSync(0, 'utf8')) as HookInput
-const projectDir = process.env.CLAUDE_PROJECT_DIR ?? input.cwd
+const projectDir = sessionRoot(input)
 if (!projectDir) process.exit(0)
 
 try {
@@ -56,12 +56,24 @@ const state: State = existsSync(stateFile)
 
 // Already reported this exact failing state the maximum number of times.
 if (state.failed === fingerprint && state.attempts >= MAX_ATTEMPTS) process.exit(0)
+if (state.timedOut === fingerprint) process.exit(0)
 
+const startedAt = Date.now()
 const run = spawnSync('node', ['scripts/ui-audit.ts'], {
   cwd: projectDir,
   encoding: 'utf8',
-  timeout: 150_000,
+  timeout: TIMEOUT_MS,
 })
+if ((run.error as NodeJS.ErrnoException | undefined)?.code === 'ETIMEDOUT') {
+  mkdirSync(stateDir, { recursive: true })
+  writeFileSync(stateFile, JSON.stringify({ ...state, timedOut: fingerprint }))
+  process.stdout.write(
+    JSON.stringify({
+      systemMessage: `The UI audit was stopped after ${TIMEOUT_MS / 1000} s without a result. This is a timeout, not a UI failure. Run \`npm run ui-audit\` by hand, or let CI check the pull request.`,
+    }),
+  )
+  process.exit(0)
+}
 if (run.status === 0) {
   mkdirSync(stateDir, { recursive: true })
   writeFileSync(stateFile, JSON.stringify({ attempts: 0 }))
@@ -73,7 +85,9 @@ mkdirSync(stateDir, { recursive: true })
 writeFileSync(stateFile, JSON.stringify({ failed: fingerprint, attempts }))
 
 const reportFile = join(projectDir, '.ui-audit/report.md')
-const failures = existsSync(reportFile)
+// A report older than this run belongs to other code (the build or the script broke first).
+const fresh = existsSync(reportFile) && statSync(reportFile).mtimeMs >= startedAt
+const failures = fresh
   ? readFileSync(reportFile, 'utf8')
       .split('\n')
       .filter((line) => line.startsWith('## ') || line.startsWith('- FAIL'))

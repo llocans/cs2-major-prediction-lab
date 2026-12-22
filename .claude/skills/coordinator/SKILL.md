@@ -23,7 +23,8 @@ new decision. Sections, in this order:
   the user, done and unarchived).
 - **Waiting on the user**: each open question, worded as it was asked, and where it was asked
   (here or in a session).
-- **Next**: the order of work, the next step first.
+- **Next**: the order of work, the next step first. Open items only: when one finishes, move it to
+  Recently done in the same rewrite (never leave a "Done:" line here).
 - **Recently done**: the last few merges (PR numbers), so the next clear does not redo them.
 - **Notes**: anything else the next turn needs (ports, branches, things not to touch).
 
@@ -31,15 +32,26 @@ No live odds or results: `status.md` has those. No personal details.
 
 ## When to clear
 
-At the end of every turn, call `get_usage` (session "self"). When context is 40% or more:
+At the end of every turn, call `get_usage` (session "self"). When context is 40% or more, first look
+at whether something waits for the user's answer: a question, options to pick from, or a plan or
+proposal they have not answered. A clear would wipe it before they have read it. So then:
+
+- Rewrite the state file (the open question and what it is about under **Waiting on the user**), end
+  the answer with "Context at N%: state saved; I clear this chat once you have answered.", and do
+  not clear.
+- Clear at the end of the turn that handled the answer. Finished reports with nothing to decide do
+  not hold up a clear.
+
+With nothing waiting:
+
 
 1. Rewrite the state file so a fresh chat could carry on from it alone.
 2. Finish the answer to the user; end it with one line: "Context at N%: state saved, clearing
-   this chat." Any question to the user goes in the state file too.
+   this chat."
 3. Call `clear_session` with `session_id: "self"` as the turn's last call. The clear runs once the
    turn ends; the user asked for this standing (2026-12-14), and the app may still ask them.
 
-Auto-compact starts at 95%; 40% leaves room for a long turn. Never clear in the middle of a task
+Auto-compact starts at 95%; 40% leaves room for a long turn, or a few while an answer is awaited. Never clear in the middle of a task
 of this chat's own (an uncommitted change, a PR it is shipping): finish it first.
 
 ## After a clear
@@ -50,6 +62,40 @@ The session start printed the state. Read it, then:
   while this chat was clear: read its last events (`list_events`, small limit) and check its PR.
 - Answer the user's message as if nothing happened. Do not recap the state unless asked.
 - Keep the state file current from here on.
+
+## Briefs for sessions
+
+A session sees only its brief. Keep it short; point at files instead of retelling them:
+
+```
+Goal: <what is true afterwards, in one or two sentences, and why the user wants it>
+Files: <what to read first, what to change; the base branch, and the PR's target if not main>
+Constraints: <decisions already made, files other sessions are changing, what not to do>
+Done: <checks that pass, merged or left open, preview pulled, worktree clean>
+Report: <PR links, what changed, what was left out and why>
+```
+
+For UI work add to Report: the empty gaps measured before and after (px, page and width), and before
+and after screenshots of each changed page at 1440 and 375 px.
+
+## Plans get a fresh reviewer first
+
+A plan that spans several sessions or is hard to undo goes to one fresh read-only agent before the
+user sees it (user, 2026-12-22). One review, not a loop: apply what holds, then show the plan and say
+in a line what the review changed. Smaller plans skip it. Use the `Plan` agent type (it cannot edit
+files) with:
+
+```
+Review this plan for the CS2 prediction lab; you did not write it. Read only, change nothing.
+Plan: <path or text>. The user asked for: <their words>. Read CLAUDE.md and the files the plan names.
+1. Check each claim it rests on in the code, data or git history; name every one that is wrong.
+2. What is missing, in the wrong order, or breaks something else (saved snapshots, the poller,
+   sessions working at the same time)?
+3. What is not worth doing, or has a simpler way?
+4. Which steps are hard to undo, and is the user asked before each?
+Answer: APPROVE, APPROVE WITH CHANGES or RETHINK, then at most 10 points, most important first, each
+with its evidence (file:line, command output).
+```
 
 ## Keep the context small
 
