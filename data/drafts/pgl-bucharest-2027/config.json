@@ -204,10 +204,7 @@
       "liquipediaPage": "PGL/2027/Bucharest",
       "advanceTo": "playoffs",
       "model": {
-        "version": "0.5.0",
-        "alongside": [
-          "0.5.0-fresh"
-        ]
+        "version": "0.5.0"
       },
       "marketRule": {
         "minEdge": 0.05,
@@ -267,10 +264,7 @@
       "thirdPlaceDecider": true,
       "liquipediaPage": "PGL/2027/Bucharest",
       "model": {
-        "version": "0.5.0",
-        "alongside": [
-          "0.5.0-fresh"
-        ]
+        "version": "0.5.0"
       },
       "marketRule": {
         "minEdge": 0.05,

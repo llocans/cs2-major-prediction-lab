@@ -18,9 +18,10 @@ few), and stops for the user before the next.
 2. **PGL Bucharest (17 Jan 2027), the first event that is not a Major.**
    - Done (2026-12-22): PGL's rules checked against ours (`docs/rules.md`), match ids and rating sets kept
      apart per event, the three new teams and current rosters, January in the poller.
-   - The user picks how ratings start (the open carry-over PR), then: the real config, HLTV pages for
+   - Decided (user, 2026-12-22): teams carry on with their last Major ratings, model 0.5.0
+     (`docs/model.md`, "Starting the next event"); forfeits move no ratings.
+   - Next, after the switch: the real config from `data/drafts/pgl-bucharest-2027/`, HLTV pages for
      B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again.
-   - Question for the user: forfeits move no ratings now (`docs/model.md`, "Forfeits"). Keep it so?
    - On `feat/a2-site`, series scores are counted in the Stage and Playoffs pages and in the accuracy,
      event-summary and teams helpers: use `seriesScore` (`engine/market-picks.ts`) there, or a
      forfeit shows as 0-0.

@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: How ratings start at the next event (user: carry on). Model 0.5.0 starts each known team from
+  its last Major rating (`ratingStart.carryFrom`, `docs/model.md`); PGL Bucharest is drafted and
+  rehearsed with it (`scripts/rehearse-event.ts`). Not in use until the event is set up.
 - 2026-12-22: Forfeits. The poller and `log-result.ts` record a match or map won by forfeit and an
   overturned result, so a stage no longer stalls on one; they move no rating and are not scored
   (`docs/model.md`, "Forfeits"; shapes in `scripts/lib/forfeits.test.ts`).

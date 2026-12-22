@@ -72,7 +72,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `import-*-stats.ts` / `import-match-history.ts` (`research/`) refuse another data window than the files
   already there: finished events still read those
 - `rehearse-event.ts <event>` → dress rehearsal of a drafted event (`data/drafts/<event>/`) in a temp copy:
-  builds its ratings, validates, prints the odds of each rating start side by side, then runs both
+  builds its ratings, validates, prints the ratings and odds (side by side when a stage scores versions alongside), then runs both
   flow checks above on the event's own format
 - `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
   the Major's ratings stay as they are, result ids never clash, and team stats from another data

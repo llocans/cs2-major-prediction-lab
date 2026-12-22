@@ -1,7 +1,7 @@
 /**
  * Dress rehearsal of an event that is still a draft (data/drafts/<event-id>/), in a throwaway copy of
- * the repo: puts the draft in place, builds its ratings, validates, compares the odds each rating
- * start gives (the stage's model version and its alongside versions), then runs both end-to-end
+ * the repo: puts the draft in place, builds its ratings, validates, prints the ratings and
+ * odds of the stage's model version (next to its alongside versions, if any), then runs both end-to-end
  * poller checks on the event's own format. Writes nothing here; made-up results only.
  * Usage: node scripts/rehearse-event.ts <event-id>   (exit code 1 if any part fails)
  */
