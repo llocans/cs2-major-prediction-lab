@@ -164,8 +164,7 @@ poller saves every version's round 1 snapshot when that stage advances).
   cards with something in each corner (Teams top three, Methodology, a Swiss group's tag).
 - **First-time visitor review (2026-12-22): left over.** Its four main findings are built (archive).
   Noted, no options made yet: "Brier score" as the headline quality number; the Pick'Em tab leading
-  to an empty page; a finished Swiss stage's table is all 100% and 0%, as the playoffs' was; a slip's
-  chance below its match's (Low confidence picks count a cautious chance, `engine/bet-slips.ts`) with
+  to an empty page; a slip's chance below its match's (Low confidence picks count a cautious chance, `engine/bet-slips.ts`) with
   nothing saying so; ✗ on a 33% chance in the stage panel; ratings and VRS explained only on
   Methodology, which also says to click a prediction for a what-if without saying it needs an
   unplayed match.

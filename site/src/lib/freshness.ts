@@ -56,7 +56,7 @@ const dayMonth = (ms: number) =>
 
 /**
  * Plain-language status of the automatic result fetching for one stage. A finished stage is Final
- * whatever the poller does next: its results are in and its odds are locked.
+ * whatever the poller does next: its results are in.
  */
 export function freshness(
   now: number,
@@ -70,7 +70,7 @@ export function freshness(
     return {
       state: 'final',
       label: 'Final',
-      detail: 'Results are final and the odds are locked.',
+      detail: 'Results are final.',
     }
   }
   const live = inStageWindow(now, stage.start, stage.end)
@@ -137,10 +137,4 @@ export function freshness(
       checked +
       (lastResultAt ? ` · last new result ${formatAgo(minutesAgo(now, lastResultAt))}` : ''),
   }
-}
-
-/** The time rounded to the nearest quarter hour (17:02 → 17:00), for a calm label. */
-export function nearestQuarterHour(iso: string): string {
-  const quarter = 15 * 60_000
-  return new Date(Math.round(Date.parse(iso) / quarter) * quarter).toISOString()
 }

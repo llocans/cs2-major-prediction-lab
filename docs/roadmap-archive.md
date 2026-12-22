@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: A finished stage's table shows the AI's chances saved before its first match and how
+  each team finished, as the playoffs' does, instead of 100% and 0%. The odds locked at its end
+  (Playoffs, Title) are off the page.
 - 2026-12-22: Background levels, the user's pick B ("Steps"). Page, panel and box, each lighter than
   what it sits on, in both themes and on every page (`docs/core/design.md`, "Background levels"). The
   audit fails on a wrong level or a step too small to see, and now reads see-through and `oklab()`

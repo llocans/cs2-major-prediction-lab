@@ -6,6 +6,7 @@ import { type KnownMatch, swissBracket } from '../../../engine/swiss/bracket.ts'
 import { swissMatchFormat } from '../../../engine/swiss/format.ts'
 import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
 import { BracketHeading, ChanceKey } from '../components/BracketHeading.tsx'
+import { BEFORE_NOTE, ChancesTable, NOT_SAVED } from '../components/ChancesTable.tsx'
 import { FreshnessBar } from '../components/FreshnessBar.tsx'
 import { OddsTable } from '../components/OddsTable.tsx'
 import { Page, PageHeader, SectionHeader } from '../components/Page.tsx'
@@ -16,17 +17,16 @@ import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import {
   type EventData,
   shortFromVrs,
-  stageParams,
   stageRatings,
   syncStatus,
   teamName,
   teamShortName,
 } from '../lib/data.ts'
+import { finalOutlook, finishedRows, stageStart } from '../lib/finished-stage.ts'
 import { shortDate } from '../lib/format.ts'
-import { finalOutlook, lockedEventSnapshot, withLockedEventOdds } from '../lib/locked.ts'
 import { marketQuote, teamStageMatches } from '../lib/market.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
-import { eventHref, setQuery } from '../lib/router.ts'
+import { setQuery } from '../lib/router.ts'
 import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
 import { stagePicks } from '../lib/verdict.ts'
 import { currentDraw, modelRequest } from '../sim/requests.ts'
@@ -115,13 +115,9 @@ export function StagePage({ event, stage, query }: Props) {
     ...(simDraw ? { announced: simDraw.pairings } : {}),
     chain,
   }
-  // A finished stage with locked odds needs no simulation: its table comes from the real results
-  // and the snapshot saved when it ended.
-  const locked = lockedEventSnapshot(stage, stageParams(stage).version, [
-    ...event.snapshots,
-    ...event.alongsideSnapshots,
-  ])
-  const final = locked ? finalOutlook(seeds, realPlayed, rules) : undefined
+  // A finished stage needs no simulation: its table comes from the real results and the snapshot
+  // saved before its first match.
+  const final = finalOutlook(seeds, realPlayed, rules)
   const sim = useStageSimulation(bracketError || final ? undefined : request)
   const prediction = sim.prediction
 
@@ -134,8 +130,7 @@ export function StagePage({ event, stage, query }: Props) {
   const picks = stagePicks(event.snapshots, event.results.matches, stage.id)
 
   // Each team's odds before round 1, to show how far they have moved since.
-  const firstSnapshot = event.snapshots.find((s) => s.stageId === stage.id && s.beforeRound === 1)
-  const start = new Map((firstSnapshot?.teams ?? []).map((t) => [t.teamId, t]))
+  const start = stageStart(event.snapshots, stage)
 
   // No team is selected until the viewer picks one; picking the selected team again clears it.
   const selected = query.get('team') ?? ''
@@ -161,11 +156,7 @@ export function StagePage({ event, stage, query }: Props) {
           ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 50)
   }
-  // A finished stage shows Playoffs and Title as they stood when it ended (a frozen snapshot), so
-  // it stays a record instead of repeating the current stage's live odds.
-  const lockedNext = locked && event.config.stages.find((s) => s.id === locked.stageId)
-  const live = final ?? prediction?.teams
-  const teams = live && locked ? withLockedEventOdds(live, locked) : live
+  const teams = final ?? prediction?.teams
   const outlook = teams?.find((t) => t.teamId === selected)
   const next = prediction?.matches.find((m) => m.teamA === selected || m.teamB === selected)
   // Past the last round once the stage is finished.
@@ -185,16 +176,13 @@ export function StagePage({ event, stage, query }: Props) {
       loser: short(m.winner === m.teamA ? m.teamB : m.teamA),
     }))
   const reset = () => setQuery(writeWhatIf(query, { overrides: [] }))
-  const lockedOn = locked && shortDate(locked.createdAt.slice(0, 10))
-  const oddsNote = locked
-    ? `Locked ${lockedOn} · small numbers: change since round 1`
-    : [
-        currentRound !== undefined && currentRound <= 5 ? `Before round ${currentRound}` : '',
-        forced.length > 0 ? 'what-if odds' : `ratings of ${shortDate(stageRatings(stage).asOf)}`,
-        start.size > 0 ? 'small numbers: change since round 1' : '',
-      ]
-        .filter(Boolean)
-        .join(' · ')
+  const oddsNote = [
+    currentRound !== undefined && currentRound <= 5 ? `Before round ${currentRound}` : '',
+    forced.length > 0 ? 'what-if odds' : `ratings of ${shortDate(stageRatings(stage).asOf)}`,
+    start ? 'small numbers: change since round 1' : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
 
   const panel =
     selected === '' ? undefined : (
@@ -213,7 +201,7 @@ export function StagePage({ event, stage, query }: Props) {
         onClose={clearSelection}
         finished={final !== undefined}
         hint={!phone}
-        {...(final && start.get(selected) ? { before: start.get(selected) } : {})}
+        {...(final && start?.get(selected) ? { before: start.get(selected) } : {})}
       />
     )
 
@@ -229,7 +217,6 @@ export function StagePage({ event, stage, query }: Props) {
             ratingsAsOf={stageRatings(stage).asOf}
             finished={final !== undefined}
             lead={currentRound === undefined ? undefined : roundStatus(currentRound, real)}
-            {...(final && locked ? { lockedAt: locked.createdAt } : {})}
           />
         }
       >
@@ -277,30 +264,32 @@ export function StagePage({ event, stage, query }: Props) {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="min-w-0">
           <SectionHeader
-            title={locked ? `Odds when ${stage.name} ended` : 'Odds now'}
-            aside={
-              <>
-                {oddsNote}
-                {locked && lockedNext && (
-                  <>
-                    {' · live odds are on '}
-                    <a
-                      className="underline decoration-rule underline-offset-2 hover:text-ink"
-                      href={eventHref(
-                        event.config.id,
-                        lockedNext.type === 'swiss'
-                          ? { tab: 'stage', stageId: lockedNext.id }
-                          : { tab: 'playoffs' },
-                      )}
-                    >
-                      {lockedNext.name}
-                    </a>
-                  </>
-                )}
-              </>
-            }
+            title={final ? `AI's chances before ${stage.name}` : 'Odds now'}
+            aside={final ? start && BEFORE_NOTE : oddsNote}
           />
-          {teams ? (
+          {final ? (
+            start ? (
+              <ChancesTable
+                tagOnPhones
+                tagLabel="Finished"
+                columns={[
+                  { label: `${stage.winsToAdvance}-0`, title: 'Advances without a loss' },
+                  { label: `0-${stage.lossesToEliminate}`, title: 'Eliminated without a win' },
+                  { label: 'Advance', title: 'Advances from the stage', strong: true },
+                ]}
+                rows={finishedRows(final, start).map((t) => ({
+                  teamId: t.teamId,
+                  tag: t.finished,
+                  values: [t.p30, t.p03, t.pAdvance],
+                }))}
+                name={phone ? short : name}
+                selected={selected}
+                onSelect={select}
+              />
+            ) : (
+              <p className="text-sm text-ink-3">{NOT_SAVED}</p>
+            )
+          ) : teams ? (
             <OddsTable
               teams={teams}
               selected={selected}
@@ -308,10 +297,9 @@ export function StagePage({ event, stage, query }: Props) {
               short={short}
               start={start}
               onSelect={select}
-              unverifiedVeto={locked ? locked.unverifiedVeto : prediction?.event?.unverifiedVeto}
+              unverifiedVeto={prediction?.event?.unverifiedVeto}
               winsToAdvance={stage.winsToAdvance}
               lossesToEliminate={stage.lossesToEliminate}
-              locked={locked !== undefined}
             />
           ) : (
             <p className="text-sm text-ink-3">Simulating…</p>

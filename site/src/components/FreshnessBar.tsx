@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import type { SyncStatus } from '../../../data/schemas/sync.ts'
-import { freshness, nearestQuarterHour } from '../lib/freshness.ts'
+import { freshness } from '../lib/freshness.ts'
 
 interface Props {
   sync: SyncStatus | undefined
@@ -10,9 +10,7 @@ interface Props {
    * the last new result arrived (a rare full rebuild also moves it).
    */
   ratingsAsOf: string
-  /** Set on a finished stage: when its odds were locked. */
-  lockedAt?: string
-  /** Every match is played (a finished stage without locked odds, e.g. the playoffs). */
+  /** Every match is played. */
   finished?: boolean
   /** Where the stage is, said first ("Round 4 next"). */
   lead?: string | undefined
@@ -29,23 +27,12 @@ const STYLE = {
  * Are these numbers current? One word you can read at a glance (Live, Waiting, Final, Problem) and
  * one line; only a Problem gets a (red) box.
  */
-export function FreshnessBar({ sync, stage, ratingsAsOf, lockedAt, finished, lead }: Props) {
+export function FreshnessBar({ sync, stage, ratingsAsOf, finished, lead }: Props) {
   const now = useNow(30_000)
-  const done = finished === true || lockedAt !== undefined
+  const done = finished === true
   const status = freshness(now, sync, stage, done, ratingsAsOf)
   const style = STYLE[status.state]
-  const when = (iso: string) =>
-    new Date(iso).toLocaleString('en-GB', {
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-    })
-  const detail = lockedAt
-    ? `Results are final; odds locked ${when(nearestQuarterHour(lockedAt))}.`
-    : done
-      ? 'Results are final.'
-      : status.detail
+  const detail = done ? 'Results are final.' : status.detail
   const badge = status.state === 'final'
   if (status.state === 'live' && !done && sync) {
     return (

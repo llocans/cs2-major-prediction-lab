@@ -3,9 +3,9 @@ import { pointChange } from '../lib/playoff-start.ts'
 import { ScrollTable, STICKY } from './ScrollTable.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
-export interface PlayoffOddsRow {
+export interface ChancesRow {
   teamId: string
-  /** Seed in the playoffs, or the stage the team starts in (projected view). */
+  /** Seed, the stage the team starts in (projected view), or how it finished. */
   tag: string
   values: Array<number | undefined>
   /** Each value as frozen before the playoffs, for the small change number; absent until then. */
@@ -14,9 +14,13 @@ export interface PlayoffOddsRow {
   reason?: string
 }
 
+/** A finished stage's table: what the chances are, and what it says when none were saved. */
+export const BEFORE_NOTE = 'Saved before the first match, next to how each team finished'
+export const NOT_SAVED = 'No chances were saved before the first match.'
+
 interface Props {
   columns: Array<{ label: string; title: string; strong?: boolean }>
-  rows: PlayoffOddsRow[]
+  rows: ChancesRow[]
   tagLabel: string
   /** Keeps the tag column on a phone. */
   tagOnPhones?: boolean
@@ -27,11 +31,18 @@ interface Props {
   startLabel?: string
   /** Every match is played: the values are results, not predictions. */
   settled?: boolean
+  /** The stage pages: a click on a team opens its panel. */
+  selected?: string
+  onSelect?: (teamId: string) => void
 }
 
-/** A compact odds table: team, a tag column, then probability columns (rows pre-sorted). */
-export function PlayoffOddsTable(props: Props) {
+/**
+ * A compact odds table: team, a tag column, then probability columns (rows pre-sorted). The playoffs'
+ * odds, and every finished stage's chances from before it.
+ */
+export function ChancesTable(props: Props) {
   const { columns, rows, tagLabel, name, note, startLabel, settled = false } = props
+  const { selected, onSelect } = props
   const tagClass = props.tagOnPhones ? '' : 'max-sm:hidden'
   const changes = startLabel !== undefined && rows.some((row) => row.starts !== undefined)
   // The strong column's chances also as bars, on the scale of the best one.
@@ -70,14 +81,29 @@ export function PlayoffOddsTable(props: Props) {
             {rows.map((row) => (
               <tr
                 key={row.teamId}
-                className="bg-page [&>td]:border-b [&>td]:border-rule"
+                className={`bg-page [&>td]:border-b [&>td]:border-rule ${onSelect ? `cursor-pointer ${selected === row.teamId ? 'over-fill' : 'hover:over-hover'}` : ''}`}
+                onClick={onSelect && (() => onSelect(row.teamId))}
                 title={row.reason}
               >
                 <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>
                   <TeamLogo teamId={row.teamId} className="mr-2 align-middle" />
-                  {name(row.teamId)}
+                  {onSelect ? (
+                    <button
+                      type="button"
+                      aria-pressed={selected === row.teamId}
+                      className={selected === row.teamId ? 'font-semibold' : ''}
+                    >
+                      {name(row.teamId)}
+                    </button>
+                  ) : (
+                    name(row.teamId)
+                  )}
                 </td>
-                <td className={`num px-2 py-1.5 text-right text-ink-2 ${tagClass}`}>{row.tag}</td>
+                <td
+                  className={`num px-2 py-1.5 text-right whitespace-nowrap text-ink-2 ${tagClass}`}
+                >
+                  {row.tag}
+                </td>
                 {row.values.map((value, index) => {
                   const column = columns[index]
                   const start = row.starts?.[index]

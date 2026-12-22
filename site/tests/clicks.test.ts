@@ -182,6 +182,43 @@ describe.skipIf(!hasChromium).concurrent('a visitor', { timeout: 60_000 }, () =>
     await page.getByText('skip · forfeit').waitFor()
   })
 
+  it('shows on a finished stage what was said before it, and opens a team from it', async (test) => {
+    const page = await open(test, `${EVENT}stage/stage-3`)
+    await page.getByRole('heading', { name: "AI's chances before Stage 3" }).waitFor()
+    const table = page.getByRole('table')
+    // From snapshots/stage-3-r1.json (p30, p03, pAdvance) and the results.
+    const row = table.getByRole('row', { name: /MOUZ/ })
+    expect(await row.getByRole('cell').allTextContents()).toEqual([
+      'MOUZ',
+      expect.stringMatching(/^\d-\d (advanced|eliminated)$/),
+      '45%',
+      '1%',
+      '93%',
+    ])
+    await row.getByRole('button', { name: 'MOUZ' }).click()
+    await page.getByRole('complementary', { name: 'MOUZ details' }).waitFor()
+  })
+
+  it('says so when nothing was saved before a finished stage', async (test) => {
+    const event = '#/e/fixture-forfeits-2026/'
+    const page = await open(test, '#/')
+    // The round 1 snapshot taken away: read as round 2's.
+    await page.route(/fixture-forfeits-2026\/snapshots\/stage-1-r1\.json/, async (route) => {
+      const response = await route.fetch()
+      const body = (await response.text()).replace('beforeRound = 1', 'beforeRound = 2')
+      await route.fulfill({ response, body })
+    })
+    await page.goto(`${base}${event}stage/stage-1`)
+    await page.getByText('No chances were saved before the first match.').waitFor()
+    expect(await page.getByRole('table').count()).toBe(0)
+  })
+
+  it('keeps the live table on a stage still to finish', async (test) => {
+    const page = await open(test, '#/e/fixture-backtest-2026/stage/stage-1')
+    await page.getByRole('heading', { name: 'Odds now' }).waitFor()
+    await page.getByRole('columnheader', { name: 'Record' }).waitFor()
+  })
+
   // One full load each. `open` fails the test on a React warning or any other console error.
   it.for([
     '#/events',

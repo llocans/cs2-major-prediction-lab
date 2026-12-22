@@ -8,10 +8,10 @@ import type { EventChain } from '../../../engine/simulate-event.ts'
 import { currentRound } from '../../../engine/simulate-swiss.ts'
 import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
 import { BracketHeading, ChanceKey } from '../components/BracketHeading.tsx'
+import { BEFORE_NOTE, ChancesTable, NOT_SAVED } from '../components/ChancesTable.tsx'
 import { FreshnessBar } from '../components/FreshnessBar.tsx'
 import { Page, PageHeader, SectionHeader } from '../components/Page.tsx'
 import { type MatchKind, PlayoffBracket, pairKey } from '../components/PlayoffBracket.tsx'
-import { PlayoffOddsTable } from '../components/PlayoffOddsTable.tsx'
 import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import { type EventData, stageRatings, syncStatus, teamName, teamShortName } from '../lib/data.ts'
 import { kickoffLabel, playoffRoundName, shortDate, zoneLabel } from '../lib/format.ts'
@@ -249,11 +249,11 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
       </section>
       <section className="max-w-4xl">
         <SectionHeader
-          title={before ? "AI's chances before the playoffs" : 'Probabilities'}
-          aside={before ? 'Saved before the first match, next to how far each team went' : oddsNote}
+          title={finished ? "AI's chances before the playoffs" : 'Probabilities'}
+          aside={finished ? before && BEFORE_NOTE : oddsNote}
         />
         {before ? (
-          <PlayoffOddsTable
+          <ChancesTable
             tagOnPhones
             tagLabel="Finished"
             columns={columns}
@@ -266,8 +266,10 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
               }))}
             name={phone ? (id) => teamShortName(event, id) : name}
           />
+        ) : finished ? (
+          <p className="text-sm text-ink-3">{NOT_SAVED}</p>
         ) : prediction ? (
-          <PlayoffOddsTable
+          <ChancesTable
             tagLabel="Seed"
             columns={[
               ...columns,
@@ -275,9 +277,7 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
                 ? [{ label: '3rd', title: 'Wins the third-place match' }]
                 : []),
             ]}
-            settled={finished}
             rows={[...prediction.teams]
-              // Then by how far each went: once played, the order is the final standings.
               .sort(
                 (a, b) =>
                   b.pTitle - a.pTitle ||
@@ -295,7 +295,7 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
               }))}
             name={phone ? (id) => teamShortName(event, id) : name}
             {...(compare ? { startLabel: whatIfOn ? 'Real odds' : 'Before the playoffs' } : {})}
-            {...(note && !finished ? { note } : {})}
+            {...(note ? { note } : {})}
           />
         ) : (
           <p className="text-sm text-ink-3">Simulating…</p>
@@ -398,7 +398,7 @@ function ProjectedPlayoffs({ event, stage }: EventProps) {
         {!current ? (
           <p className="text-sm text-ink-3">No Swiss stage is running.</p>
         ) : eventOdds ? (
-          <PlayoffOddsTable
+          <ChancesTable
             tagLabel="Starts in"
             columns={[
               { label: 'Playoffs', title: 'Reaches the playoffs (whole-event simulation)' },

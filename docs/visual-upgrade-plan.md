@@ -131,7 +131,8 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   whole banner in its own colours, with a short fade in the page colour only behind the text and
   the tabs on a plain strip below (`UpBannerB`, chosen over a plain colour block, `UpBannerA`).
 - **Stage page** (`EvStage`, `PhStage`). Approved as is: Swiss bracket with win/loss arrows,
-  the locked odds table with changes, the team panel. Phone: one round at a time (round buttons),
+  the odds table with changes (once the stage is
+  over: the chances saved before it and how each team finished), the team panel. Phone: one round at a time (round buttons),
   "winners to / losers to" under each group, the table scrolls inside its box with the team
   column fixed, the team panel as a bottom sheet.
   While the stage is live (`EvStageLive`, Stage 3 before round 4): today's status line (Live,
