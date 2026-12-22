@@ -39,6 +39,10 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
    development build and fails on any React warning. A new kind of click gets a test there.
 4. Say in one line what you checked, with the audit's count of failures.
 
+Sizes: new and changed code uses the scale in docs/core/design.md ("Sizes");
+`site/src/lib/size-scale.test.ts` fails on any other text or spacing size and says how to shorten its
+list of old exceptions. Never add to that list to get a new value through.
+
 ## 3. Full
 
 1. Light steps 1-3.
