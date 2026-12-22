@@ -44,7 +44,9 @@ function color(theme: Theme, token: string): Rgb {
 }
 const mix = (top: Rgb, share: number, under: Rgb) =>
   top.map((v, i) => v * share + (under[i] ?? 0) * (1 - share)) as Rgb
-/** The share of its colour a fill lays over a level, as theme.css writes it. */
+/** The share a hover lays over a level: one per theme. */
+const hoverShare = (theme: Theme) => Number.parseFloat(themes[theme]['hover-share'] ?? '') / 100
+/** The share of its colour any other fill lays over a level, as theme.css writes it. */
 const share = (token: string) => {
   const percent = css.match(new RegExp(`--${token}: color-mix\\(in srgb, var\\(--\\w+\\) (\\d+)%`))
   if (!percent) throw new Error(`No share for --${token}`)
@@ -99,7 +101,7 @@ describe.each(['dark', 'light'] as const)('levels in the %s theme', (theme) => {
     for (const level of ['page', 'panel'] as const)
       for (const text of ['ink', 'ink-2', 'ink-3', 'ink-4', 'accent', 'win', 'loss'])
         expect(
-          contrast(at(text), mix(at('tone'), share('hover'), at(level))),
+          contrast(at(text), mix(at('tone'), hoverShare(theme), at(level))),
           `--${text} on a hovered --${level}`,
         ).toBeGreaterThanOrEqual(4.5)
     for (const level of levels)
@@ -108,6 +110,12 @@ describe.each(['dark', 'light'] as const)('levels in the %s theme', (theme) => {
           contrast(at(text), mix(at('tone'), share('fill'), at(level))),
           `--${text} on a fill on --${level}`,
         ).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('keeps a hovered panel apart from the page, and the hover itself visible', () => {
+    const hovered = lightness(mix(at('tone'), hoverShare(theme), at('panel')))
+    expect(hovered - lightness(at('page'))).toBeGreaterThanOrEqual(1.5)
+    expect(Math.abs(hovered - lightness(at('panel')))).toBeGreaterThanOrEqual(1.5)
   })
 
   it('keeps the what-if % readable on its own hover', () => {

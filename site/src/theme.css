@@ -87,6 +87,8 @@
   --metal-bronze: #8b5430;
   /* What the fills are made of: a warm dark (the light ink is bluish and would grey the cream). */
   --tone: #2e2510;
+  /* Less in light: 5% would take a hovered panel down to the page's shade. */
+  --hover-share: 3%;
   /* What a tinted panel mixes its colour into, so it ends up about as light as a plain panel. */
   --tint-ground: #fbf9f2;
 }
@@ -119,6 +121,7 @@
   --metal-silver: #b9c2cc;
   --metal-bronze: #c88d60;
   --tone: var(--ink);
+  --hover-share: 5%;
   --tint-ground: var(--panel);
 }
 
@@ -146,6 +149,7 @@
     --metal-silver: #b9c2cc;
     --metal-bronze: #c88d60;
     --tone: var(--ink);
+    --hover-share: 5%;
     --tint-ground: var(--panel);
   }
 }
@@ -172,7 +176,7 @@
    in dark, darker in light. Set again on `.brand-frame`, which has its own tone. */
 :root,
 .brand-frame {
-  --hover: color-mix(in srgb, var(--tone) 5%, transparent);
+  --hover: color-mix(in srgb, var(--tone) var(--hover-share), transparent);
   --fill: color-mix(in srgb, var(--tone) 8%, transparent);
   --strip: color-mix(in srgb, var(--tone) 6%, var(--panel));
   --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
@@ -226,6 +230,7 @@
   --page: #0b0c0f;
   --panel: #1b1c20;
   --tone: #ecebe6;
+  --hover-share: 5%;
   --ink: #ecebe6;
   --ink-2: #c9cbd0;
   --ink-3: #a3a6ad;
