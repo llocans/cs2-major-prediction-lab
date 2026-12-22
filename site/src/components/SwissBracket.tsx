@@ -207,6 +207,8 @@ function Group(props: {
           : undefined
       }
       aria-label={`${record} group`}
+      // As tall as the matches that will fill it, so the bracket never moves.
+      data-spread={group ? undefined : 'a group not drawn yet: its matches will fill it'}
     >
       <header
         className="flex shrink-0 items-center gap-2 rounded-t-md border-b border-rule bg-strip px-2 font-display"

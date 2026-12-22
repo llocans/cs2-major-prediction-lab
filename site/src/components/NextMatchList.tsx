@@ -56,7 +56,8 @@ export function NextMatchList({ event, matches }: { event: EventData; matches: N
                   </span>
                 </span>
                 <span className="col-span-2 sm:col-span-1">
-                  <span className="mb-1.5 flex items-center justify-between gap-2">
+                  {/* Each % at its own end of the bar under it. */}
+                  <span className="mb-1.5 flex items-center justify-between gap-2" data-chart>
                     <span
                       className="num font-display text-xl font-bold text-accent"
                       title={`${teamShortName(event, fav)} wins`}

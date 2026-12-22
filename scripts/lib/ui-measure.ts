@@ -14,6 +14,9 @@ export interface Issue {
     | 'contrast'
     | 'tap-target'
     | 'spread'
+    | 'spread-narrow'
+    | 'hollow'
+    | 'uneven'
     | 'long-line'
     | string
   detail: string
@@ -23,14 +26,25 @@ export interface Issue {
 
 /**
  * Two neighbours in a row may sit this far apart at most: a gap counts when it is at least
- * `SPREAD_MIN_PX` wide and at least `SPREAD_MIN_SHARE` of the box they sit in, in a box at least
- * `SPREAD_MIN_BOX` wide (narrower boxes are cards and table rows, where a number at the row's end
- * is a column: a bracket's score, a list's %). docs/core/design.md, "Space". Repeated inside
- * `measure`, which cannot see outside variables; a test keeps them equal.
+ * `SPREAD_MIN_PX` wide and at least `SPREAD_MIN_SHARE` of the box they sit in. In a box under
+ * `SPREAD_MIN_BOX` wide (a card, a list row) it does not count when the second part lines up with
+ * the same part of another row: that is a column (a bracket's scores, a list's %).
+ * docs/core/design.md, "Space". Repeated inside `measure`, which cannot see outside variables; a
+ * test keeps them equal.
+ *
+ * The same two limits go for empty height (measured on every page on 2026-12-22: real problems
+ * started at 103 px and 30%, ordinary padding ended at 74 px): a box taller than what it holds, or
+ * two parts of one box far above each other (`hollow`, a failure), and a block that ends far above
+ * the one beside it (`uneven`, its own limits below; a warning: often a side box that is simply
+ * short). A gap in a narrow box is a warning too (`spread-narrow`): today's are cards with something
+ * in each corner, which the user picked.
  */
 export const SPREAD_MIN_PX = 96
 export const SPREAD_MIN_SHARE = 0.25
 export const SPREAD_MIN_BOX = 400
+/** A block must end this far above its neighbour to be listed as `uneven`. */
+export const UNEVEN_MIN_PX = 160
+export const UNEVEN_MIN_SHARE = 0.33
 /** Longest readable line, in characters (docs/core/design.md, "Space"). */
 export const LINE_MAX_CHARS = 85
 
@@ -259,11 +273,13 @@ export function measure(mobile: boolean): Measured {
   // is drawn: text, pictures and painted boxes (a background, a frame, a shadow), never an empty
   // stretched box. Charts (`data-chart`), where a position is a value, are left out; any other
   // deliberate gap is marked `data-spread="<reason>"` on its box and listed as a warning.
-  // Repeats `SPREAD_MIN_PX`, `SPREAD_MIN_SHARE`, `SPREAD_MIN_BOX` and `LINE_MAX_CHARS` (a test
+  // Repeats `SPREAD_MIN_PX`, `SPREAD_MIN_SHARE`, `SPREAD_MIN_BOX`, `UNEVEN_…` and `LINE_MAX_CHARS` (a test
   // keeps them equal).
   const spreadMinPx = 96
   const spreadMinShare = 0.25
   const spreadMinBox = 400
+  const unevenMinPx = 160
+  const unevenMinShare = 0.33
   const lineMaxChars = 85
   const area = modal ?? document.querySelector('main')
   interface Ink {
@@ -313,8 +329,9 @@ export function measure(mobile: boolean): Measured {
     } else if (node instanceof Element && !node.classList.contains('sr-only')) {
       const rect = node.getBoundingClientRect()
       const shown = node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
-      if (shown && rect.width >= 1 && rect.height >= 1) {
-        if (painted(node)) box = fromRect(rect)
+      // A slot without a size of its own (a timeline's labels hang from one) still shows its children.
+      if (shown) {
+        if (rect.width >= 1 && rect.height >= 1 && painted(node)) box = fromRect(rect)
         else for (const child of node.childNodes) box = join(box, ink(child))
       }
     }
@@ -322,17 +339,118 @@ export function measure(mobile: boolean): Measured {
     return box
   }
   const classes = (el: Element) => (el.getAttribute('class') ?? '').slice(0, 70)
-  const spreads = new Map<string, { issue: Issue; gap: number; count: number }>()
+  type Found = Map<string, { issue: Issue; gap: number; count: number }>
+  const spreads: Found = new Map()
+  const narrows: Found = new Map()
+  const hollows: Found = new Map()
+  const unevens: Found = new Map()
   const allowed = new Map<string, number>()
-  for (const box of area ? [area, ...area.querySelectorAll('*')] : []) {
-    if (!visible(box) || box.closest('svg, [data-chart]')) continue
-    if (['TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR'].includes(box.tagName)) continue
-    const kids = [...box.childNodes].flatMap((node) => {
+  const name = (node: Node) =>
+    node instanceof Element ? describe(node) : `"${(node.textContent ?? '').trim().slice(0, 30)}"`
+  /** Keeps the widest of the gaps in boxes that look the same, unless the box allows them. */
+  const report = (found: Found, box: Element, gap: number, issue: Issue) => {
+    const reason = box.closest('[data-spread]')?.getAttribute('data-spread')
+    if (reason) {
+      allowed.set(reason, (allowed.get(reason) ?? 0) + 1)
+      return
+    }
+    const key = `${box.tagName} ${classes(box)}`
+    const known = found.get(key)
+    if (!known) found.set(key, { issue, gap, count: 1 })
+    else {
+      known.count++
+      if (gap > known.gap) Object.assign(known, { issue, gap })
+    }
+  }
+  const drawnKids = (box: Element) =>
+    [...box.childNodes].flatMap((node) => {
       const drawn = ink(node)
       return drawn ? [{ node, ink: drawn }] : []
     })
+  /** The part `end` of this row has a twin in another row of the same list: it is a column. */
+  const inColumn = (box: Element, end: Ink): boolean => {
+    const own = box.getBoundingClientRect()
+    const list = box.parentElement?.parentElement?.parentElement ?? box.parentElement
+    return [...(list?.querySelectorAll(box.tagName) ?? [])].some((other) => {
+      const rect = other.getBoundingClientRect()
+      const apart = rect.top >= own.bottom - 1 || rect.bottom <= own.top + 1
+      if (!apart || Math.abs(rect.left - own.left) > 2 || Math.abs(rect.right - own.right) > 2)
+        return false
+      const kids = drawnKids(other)
+      return kids.length > 1 && kids.some((k) => Math.abs(k.ink.r - end.r) <= 2)
+    })
+  }
+  /** Empty height: inside a box that is taller than what it holds, or beside a taller neighbour. */
+  const emptyHeight = (box: Element, kids: Array<{ node: Node; ink: Ink }>) => {
+    const rect = box.getBoundingClientRect()
+    const style = getComputedStyle(box)
+    const big = (gap: number) => gap >= spreadMinPx && gap >= spreadMinShare * rect.height
+    const inside = `in <${box.tagName.toLowerCase()} class="${classes(box)}">`
+    const say = (gap: number) =>
+      `${Math.round(gap)}px empty (${Math.round((gap / rect.height) * 100)}% of ${Math.round(rect.height)}px high)`
+    const over = (a: Ink, b: Ink) => Math.min(a.r, b.r) > Math.max(a.l, b.l)
+    const beside = (a: Ink, b: Ink) => a.r <= b.l + 1 || b.r <= a.l + 1
+
+    // Under everything in a painted box (a card stretched to its neighbour's height).
+    if (box !== area && painted(box)) {
+      const end = Math.max(...kids.map((k) => k.ink.b))
+      const gap = rect.bottom - Number.parseFloat(style.paddingBottom) - end
+      if (big(gap))
+        report(hollows, box, gap, {
+          kind: 'hollow',
+          detail: `${say(gap)} under everything in ${describe(box)}, class="${classes(box)}"`,
+          rect: { x: rect.left + scrollX, y: end + scrollY, width: rect.width, height: gap },
+        })
+    }
+    for (const a of kids) {
+      // Between two parts, one above the other, with nothing drawn between them.
+      for (const b of kids) {
+        const gap = b.ink.t - a.ink.b
+        if (a === b || !big(gap) || !over(a.ink, b.ink)) continue
+        const both = { ...a.ink, l: Math.min(a.ink.l, b.ink.l), r: Math.max(a.ink.r, b.ink.r) }
+        const between = kids.some(
+          (k) => k !== a && k !== b && k.ink.t < b.ink.t && k.ink.b > a.ink.b && over(k.ink, both),
+        )
+        if (between) continue
+        report(hollows, box, gap, {
+          kind: 'hollow',
+          detail: `${say(gap)} between ${name(a.node)} and ${name(b.node)} ${inside}`,
+          rect: { x: both.l + scrollX, y: a.ink.b + scrollY, width: both.r - both.l, height: gap },
+        })
+      }
+      // Under a block that ends far above the one beside it. A sticky one follows the reader.
+      if (a.ink.r - a.ink.l < spreadMinPx) continue
+      if (a.node instanceof Element && getComputedStyle(a.node).position === 'sticky') continue
+      const row = kids.filter(
+        (k) =>
+          k !== a &&
+          beside(k.ink, a.ink) &&
+          Math.min(k.ink.b, a.ink.b) - Math.max(k.ink.t, a.ink.t) > 0,
+      )
+      const end = Math.max(...row.map((k) => k.ink.b))
+      const gap = end - a.ink.b
+      if (row.length === 0 || gap < unevenMinPx || gap < unevenMinShare * rect.height) continue
+      if (kids.some((k) => k.ink.t >= a.ink.b - 1 && k.ink.t < end && over(k.ink, a.ink))) continue
+      report(unevens, box, gap, {
+        kind: 'uneven',
+        detail: `${say(gap)} under ${name(a.node)}, which ends above its neighbour ${inside}`,
+        rect: {
+          x: a.ink.l + scrollX,
+          y: a.ink.b + scrollY,
+          width: a.ink.r - a.ink.l,
+          height: gap,
+        },
+      })
+    }
+  }
+  for (const box of area ? [area, ...area.querySelectorAll('*')] : []) {
+    if (!visible(box) || box.closest('svg, [data-chart]')) continue
+    if (['TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR'].includes(box.tagName)) continue
+    const kids = drawnKids(box)
+    if (kids.length === 0) continue
+    emptyHeight(box, kids)
     const width = box.getBoundingClientRect().width
-    if (kids.length < 2 || width < spreadMinBox) continue
+    if (kids.length < 2) continue
     const sameRow = (a: Ink, b: Ink, share: number) =>
       Math.min(a.b, b.b) - Math.max(a.t, b.t) >= share * Math.min(a.b - a.t, b.b - b.t)
     let widest: { gap: number; a: (typeof kids)[number]; b: (typeof kids)[number] } | undefined
@@ -354,32 +472,28 @@ export function measure(mobile: boolean): Measured {
       }
     }
     if (!widest) continue
-    const reason = box.closest('[data-spread]')?.getAttribute('data-spread')
-    if (reason) {
-      allowed.set(reason, (allowed.get(reason) ?? 0) + 1)
-      continue
-    }
-    const name = (node: Node) =>
-      node instanceof Element ? describe(node) : `"${(node.textContent ?? '').trim().slice(0, 30)}"`
-    const key = `${box.tagName} ${classes(box)}`
-    const known = spreads.get(key)
+    const narrow = width < spreadMinBox
+    if (narrow && inColumn(box, widest.b.ink)) continue
     const top = Math.max(widest.a.ink.t, widest.b.ink.t)
     const height = Math.max(4, Math.min(widest.a.ink.b, widest.b.ink.b) - top)
-    const issue: Issue = {
-      kind: 'spread',
+    report(narrow ? narrows : spreads, box, widest.gap, {
+      kind: narrow ? 'spread-narrow' : 'spread',
       detail: `${Math.round(widest.gap)}px empty (${Math.round((widest.gap / width) * 100)}% of ${Math.round(width)}px) between ${name(widest.a.node)} and ${name(widest.b.node)} in <${box.tagName.toLowerCase()} class="${classes(box)}">`,
       rect: { x: widest.a.ink.r + scrollX, y: top + scrollY, width: widest.gap, height },
-    }
-    if (!known) spreads.set(key, { issue, gap: widest.gap, count: 1 })
-    else {
-      known.count++
-      if (widest.gap > known.gap) Object.assign(known, { issue, gap: widest.gap })
-    }
+    })
   }
-  for (const { issue, count } of spreads.values())
-    failures.push(
-      count > 1 ? { ...issue, detail: `${issue.detail} (${count} like it, widest shown)` } : issue,
-    )
+  const listAll = (found: Found, into: Issue[]) => {
+    for (const { issue, count } of found.values())
+      into.push(
+        count > 1
+          ? { ...issue, detail: `${issue.detail} (${count} like it, widest shown)` }
+          : issue,
+      )
+  }
+  listAll(spreads, failures)
+  listAll(hollows, failures)
+  listAll(narrows, warnings)
+  listAll(unevens, warnings)
   for (const [reason, count] of allowed)
     warnings.push({ kind: 'spread-allowed', detail: `${count}x data-spread="${reason}"` })
 

@@ -30,7 +30,10 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
    together, the box is capped or centred (docs/core/design.md, "Space"); never by a smaller
    threshold or by hiding the part. `data-chart` only on charts, where a position is a value;
    `data-spread="<reason>"` only for a gap the user agreed to (the report lists each one).
-   `<page>-<width>-<theme>-gaps.png` shows each failing gap boxed in red.
+   A box much taller than what it holds (`hollow`) is fixed by letting its rows share the height or
+   by ending the box where its content ends.
+   `<page>-<width>-<theme>-gaps.png` shows each failing gap boxed in red. Amber boxes are warnings
+   (`uneven`, `spread-narrow`): look at the ones your change caused.
 2. Look at the changed pages' full-page 1440 px screenshot (`.ui-audit/<page>-desktop-dark.png`)
    for the layout as a whole, then the 1-2 `-blockN.png` screenshots that show the change (desktop
    and mobile), not every page.

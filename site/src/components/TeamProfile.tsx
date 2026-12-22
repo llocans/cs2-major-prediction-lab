@@ -413,10 +413,12 @@ function StatusBadge({ status }: { status: Followed['status'] }) {
   )
 }
 
-function Card(props: { title: string; note?: ReactNode; children: ReactNode }) {
-  const { title, note, children } = props
+function Card(props: { title: string; note?: ReactNode; className?: string; children: ReactNode }) {
+  const { title, note, className = '', children } = props
   return (
-    <section className="rounded-md border border-rule bg-paper-2 p-3.5 md:px-5 md:py-4">
+    <section
+      className={`rounded-md border border-rule bg-paper-2 p-3.5 md:px-5 md:py-4 ${className}`}
+    >
       <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">{title}</h3>
         {note && <p className="num text-[11px] text-ink-3">{note}</p>}
@@ -437,8 +439,9 @@ function MapCard({ teamId }: { teamId: string }) {
   const width = (offset: number) =>
     (Math.min(Math.abs(offset), params.maps.maxOffset) / params.maps.maxOffset) * 50
   return (
-    <Card title="Map strength" note="rating vs its average · record">
-      <ul>
+    // The rows share the height of the two cards beside it: no empty block under the last.
+    <Card title="Map strength" note="rating vs its average · record" className="flex flex-col">
+      <ul className="grid flex-1 auto-rows-fr">
         {maps.map((m) => (
           <li
             key={m.map}

@@ -8,6 +8,9 @@ import type { TrackedEvent } from '../pages/TrackRecordPage.tsx'
 import { ScrollTable, STICKY } from './ScrollTable.tsx'
 import { SQUARE } from './SquareLegend.tsx'
 
+/** Live red, and ink on the hovered row: red on its lighter ground is under 4.5:1 in the dark theme. */
+const LIVE = 'text-live group-hover:text-ink'
+
 /** "Live · Playoffs", "Finished" or "Backtest · not run yet", with its colour. */
 function status({ summary, data, accuracy }: TrackedEvent): [string, string] {
   if (summary.backtest) {
@@ -17,7 +20,7 @@ function status({ summary, data, accuracy }: TrackedEvent): [string, string] {
   const current = stageBoxes(data.config, data.results.matches, eventToday(data.config)).find(
     (box) => box.state !== 'finished',
   )
-  return [current ? `Live · ${current.stage.name}` : 'Live', 'text-live']
+  return [current ? `Live · ${current.stage.name}` : 'Live', LIVE]
 }
 
 /**
@@ -49,7 +52,7 @@ export function TrackEventRow(props: {
           aria-controls={open ? id : undefined}
           data-event={summary.id}
           onClick={(e) => onToggle(e.currentTarget)}
-          className="grid w-full grid-cols-[minmax(0,1fr)_14px] items-center gap-x-4 gap-y-4 px-4 py-4 text-left hover:bg-paper-3 focus-visible:-outline-offset-2 sm:px-5 md:grid-cols-[220px_minmax(0,1fr)_16px] md:gap-x-8"
+          className="group grid w-full grid-cols-[minmax(0,1fr)_14px] items-center gap-x-4 gap-y-4 px-4 py-4 text-left hover:bg-paper-3 focus-visible:-outline-offset-2 sm:px-5 md:grid-cols-[220px_minmax(0,1fr)_16px] md:gap-x-8"
         >
           <span className="col-start-1 flex flex-col gap-2.5">
             <span className="flex flex-col gap-1">

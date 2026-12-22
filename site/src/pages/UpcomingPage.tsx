@@ -124,6 +124,11 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
     return () => observer.disconnect()
   }, [])
   const labels = placeTimelineLabels(points, width)
+  const subOf = (l: (typeof labels)[number]) =>
+    l.points.flatMap((p) => (p.sub ? [p.sub] : [])).join(' · ')
+  // A label under the line whose small text wraps (over about 30 characters in its 160 px) gets the
+  // room, so it never runs into the chips below.
+  const twoLines = labels.some((l) => l.lane === 'below' && subOf(l).length > 30)
   const date = (p: (typeof points)[number]) =>
     p.end ? dateRange(p.start, p.end) : dayMonth(p.start)
   return (
@@ -133,7 +138,11 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
         aside={<span className="hidden md:inline">To scale, today to the last day</span>}
       />
       {/* Desktop: labels above and below the line, never meeting (`placeTimelineLabels`). */}
-      <div ref={ref} className="relative mx-20 mt-2 hidden h-[132px] md:block">
+      <div
+        ref={ref}
+        data-chart
+        className={`relative mx-20 mt-2 hidden h-[132px] md:block ${twoLines ? 'mb-10' : ''}`}
+      >
         <div aria-hidden="true" className="absolute top-[64px] right-0 left-0 h-0.5 bg-rule-2" />
         <ol className="absolute inset-0">
           {points.map((p) => (
@@ -152,7 +161,7 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
           const first = l.points[0]
           const last = l.points.at(-1)
           if (!first || !last) return null
-          const sub = l.points.flatMap((p) => (p.sub ? [p.sub] : [])).join(' · ')
+          const sub = subOf(l)
           return (
             // A zero-width slot at the label's place, as for the dots: the label hangs from it.
             <span
