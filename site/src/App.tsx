@@ -78,7 +78,8 @@ export function App() {
             view={route.view}
           />
         )}
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 sm:px-8">
+        {/* A screen high while an event's files load, so the footer does not jump down the page. */}
+        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 empty:min-h-screen sm:px-8">
           <Page route={route} query={query} />
         </main>
       </div>
@@ -158,6 +159,8 @@ function Page({ route, query }: { route: Route; query: URLSearchParams }) {
           <NotFound />
         )
       }
+      // Shows none of the event's data while it is rebuilt, so it does not wait for its files.
+      if (route.view.tab === 'pickem' && !eventConfig(summary.id)?.backtest) return <PickemPage />
       return (
         <WithEvent eventId={route.eventId}>
           {(event) => <EventPage event={event} summary={summary} view={route.view} query={query} />}
@@ -213,8 +216,6 @@ function EventPage(props: {
   query: URLSearchParams
 }) {
   const { event, summary, view, query } = props
-  // A backtest has no picks and no saved bookmaker odds: no Pick'Em or Market odds tab.
-  if (event.config.backtest && (view.tab === 'pickem' || view.tab === 'market')) return <NotFound />
   switch (view.tab) {
     case 'overview':
       return <OverviewPage event={event} summary={summary} />
@@ -238,9 +239,11 @@ function EventPage(props: {
         return <PlaceholderPage title="Playoffs" description="This event has no playoff stage." />
       return <PlayoffsPage event={event} stage={stage} query={query} />
     }
+    // A backtest has no picks and no saved bookmaker odds: no Pick'Em or Market odds tab.
     case 'pickem':
-      return <PickemPage />
+      return event.config.backtest ? <NotFound /> : <PickemPage />
     case 'market':
+      if (event.config.backtest) return <NotFound />
       return <MarketOddsPage event={event} stageId={view.stageId} />
     case 'accuracy':
       return <AccuracyPage event={event} query={query} />
