@@ -1,24 +1,21 @@
 /**
- * PostToolUse (Edit|Write). Validates an edited file under data/ against its schema.
+ * PostToolUse (Edit|Write). Validates an edited file under data/ against its schema, with the schemas
+ * of the checkout the file is in (a branch in another worktree may have changed them).
  * Exit 2 sends the problems back to Claude so it fixes the file right away.
  */
 import { readFileSync } from 'node:fs'
-import { relative } from 'node:path'
-import { schemaForPath } from '../../data/schemas/index.ts'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { editedFile, type HookInput } from './checkout.ts'
 
-interface HookInput {
-  cwd?: string
-  tool_input?: { file_path?: string }
-}
-
-const input = JSON.parse(readFileSync(0, 'utf8')) as HookInput
-const filePath = input.tool_input?.file_path
-const projectDir = process.env.CLAUDE_PROJECT_DIR ?? input.cwd
-if (!filePath || !projectDir) process.exit(0)
-
-const relativePath = relative(projectDir, filePath).split('\\').join('/')
+const edited = editedFile(JSON.parse(readFileSync(0, 'utf8')) as HookInput)
+if (!edited) process.exit(0)
+const { root, relativePath, filePath } = edited
 if (!relativePath.startsWith('data/') || !relativePath.endsWith('.json')) process.exit(0)
 
+const { schemaForPath } = (await import(
+  pathToFileURL(join(root, 'data/schemas/index.ts')).href
+)) as typeof import('../../data/schemas/index.ts')
 const schema = schemaForPath(relativePath)
 if (!schema) {
   process.stderr.write(`${relativePath}: no schema registered in data/schemas/index.ts\n`)

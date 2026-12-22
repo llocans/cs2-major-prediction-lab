@@ -1,9 +1,8 @@
 ---
 name: cleanup
-description: Tidy the CS2 lab data (expired modifiers, stale facts, sources) and check that the docs, roadmap and routines still match the repo. Commits data fixes to main; writes doc and code problems to data/checkup.md.
+description: Tidy the CS2 lab data (expired modifiers, stale facts, sources) and check that the docs, roadmap and routines still match the repo. Commits data fixes to main; writes doc and code problems to data/checkup.md. Run only when the user asks for a cleanup or checkup, or a routine's prompt names it.
 model: sonnet
 effort: low
-disable-model-invocation: true
 allowed-tools: Read, Edit, Grep, Glob, Agent, Bash(npm run validate), Bash(npm run check), Bash(node scripts/check-docs.ts), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git status:*)
 ---
 

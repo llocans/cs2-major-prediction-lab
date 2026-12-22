@@ -18,8 +18,10 @@ import {
   parseBranches,
   parseWorktrees,
 } from '../../scripts/lib/merged-branches.ts'
+import { type HookInput, sessionRoot } from './checkout.ts'
 
-const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
+const input = JSON.parse(readFileSync(0, 'utf8')) as HookInput
+const projectDir = sessionRoot(input) ?? process.cwd()
 const files = globSync('data/events/*/status.md', { cwd: projectDir })
   .map((file) => ({ file, mtime: statSync(join(projectDir, file)).mtimeMs }))
   .sort((a, b) => b.mtime - a.mtime)

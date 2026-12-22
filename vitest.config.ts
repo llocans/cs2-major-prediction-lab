@@ -6,6 +6,7 @@ export default defineConfig({
       'engine/**/*.test.ts',
       'scripts/**/*.test.ts',
       'data/schemas/**/*.test.ts',
+      '.claude/hooks/**/*.test.ts',
       'site/src/lib/**/*.test.ts',
       'site/src/sim/**/*.test.ts',
     ],

@@ -6,7 +6,7 @@ public repo). A fresh chat builds from this file, one phase and one PR at a time
 the PGL Major final (Dec 13), on the `feat/a2-site` branch (see "Build phases"). Nothing here
 changes the live site until the user switches it over.
 
-Where the decisions came from: `docs/roadmap.md`, "Next up: visual upgrade" (batches 1-4, in
+Where the decisions came from: `docs/roadmap.md` until 2026-12-22, "Next up: visual upgrade" (batches 1-4, in
 detail). This file is the short version to build from; when the two disagree, ask the user.
 
 ## Scope
