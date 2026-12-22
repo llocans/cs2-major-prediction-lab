@@ -42,6 +42,7 @@ future events too: formats live in config, never in code.
   (next free port when taken)
 - States today's data cannot show (a live event, an announced event, a backtest):
   `npx vite --mode states` (launch config `site-states`, port 5175; `site/src/lib/preview.ts`)
+  Its `#/lab` page shows variants of a section to pick from (`ui-review` skill, "Variants")
 - Scripts run as `node scripts/<name>.ts` (Node runs TypeScript natively; use `.ts` import extensions).
   Each one, its arguments and what it writes: `docs/scripts.md` (read it before running one).
 
@@ -82,7 +83,8 @@ future events too: formats live in config, never in code.
     uncommitted changes.
 14. UI changes are checked by measurement, never only by eye. Every change to `site/` passes
     `npm run ui-audit` (free; the Stop hook runs it when site code changed, CI on every PR). It fails
-    on empty gaps: parts of one section sit together, never at the two ends of a wide box
+    on empty gaps: parts of one section sit together, never at the two ends of a wide box, and no
+    card is much taller than what it holds
     (`docs/core/design.md`, "Space"); fix by grouping, capping or centring, never by an exception
     the user has not agreed to (`data-spread`). Layout changes, new components and new pages also
     get the `ui-reviewer` agent once (fresh eyes, about 100k tokens) and `design:design-critique`

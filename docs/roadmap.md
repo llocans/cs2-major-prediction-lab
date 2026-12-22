@@ -25,12 +25,10 @@ few), and stops for the user before the next.
      `new-event` skill (`.claude/skills/new-event/SKILL.md`) has never been run: fix it on the way.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca
      (13 Feb). BLAST and IEM formats (groups, double elimination) are shown, not predicted.
-3. **UI quality,** alongside step 2 or after it. The audit also measures empty space below blocks, in
-   boxes under 400 px and in cards much taller than their content; one page with variants (A/B/C)
-   built from the real components on frozen data; a text and spacing scale for new and changed code;
-   approved screenshots of a few key pages ("Visual regression screenshots", below); 3-4 click tests
-   (what-if, menus, dialogs, theme); before and after pictures in every UI report; the design critique
-   or the `ui-reviewer`, not both.
+3. **UI quality,** alongside step 2 or after it. Built 2026-12-22 (archive): the variants page, click
+   tests, the text and spacing scale, the empty height check. Left: approved screenshots of a few key
+   pages ("Visual regression screenshots", below); before and after pictures in every UI report; the
+   design critique or the `ui-reviewer`, not both.
 4. **Later:** backtests on past Majors, then real tuning ("Model"); required checks with a deploy key
    and the Actions upgrades ("Repo and automation"); hosting ("Site").
 
@@ -159,16 +157,13 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
-- **Live red on a raised box.** Dark theme: the live red as text on `paper-3` (e.g. a live event's row
-  on Track record under the pointer) is 4.39:1, just under 4.5:1. The audit does not measure hover.
 - **Contrast check and `oklab(…)`.** The audit likely still skips `oklab(…)` colours, which Tailwind
   opacity classes such as `bg-banner/65` compute to (not confirmed in a browser).
-- **Empty space the audit does not see (2026-12-14).** It measures across a row only. Space below a
-  block (a card much taller than what it holds, e.g. home's Finished card next to a full Upcoming
-  one) and gaps inside boxes under 400 px are left to the `ui-reviewer` agent. Part of step 3.
-- **Timeline label over chips (ui-reviewer, 2026-12-14).** On an announced event's page (BLAST Bounty
-  Winter 2027 at 1440 px) the "South American qualifier" label runs through the dashed "Not announced
-  yet" chips. The audit does not catch it (the chips are not text boxes it compares).
+- **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
+  its `-gaps.png` pictures; each would change a layout the user picked: home's Finished card (one
+  row beside or under fuller cards; three variants on `#/lab`), the Predictions card on an announced
+  event's page, "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and
+  cards with something in each corner (Teams top three, Methodology, a Swiss group's tag).
 - **"Who wins" during a round (idea, phase 6).** The overview reads the latest snapshot, so during a
   round it lags the Playoffs page's live simulation by the matches played since (the page dates it
   and drops teams knocked out). Running the same simulation there would match; worth it only if the

@@ -5,6 +5,13 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: UI quality tools on `feat/a2-site`. A variants page (`#/lab`, preview-states build only)
+  shows versions of a section side by side; click tests of what-if, menus, team panel and theme in
+  the development build (`site/tests/`), failing on React warnings; a text and spacing scale
+  (`docs/core/design.md`, "Sizes") that new code must use, today's exceptions listed per file; the
+  audit measures empty height too. Fixed with it: the empty block in the team panel's Map strength
+  card, a timeline label running into the chips below it on an announced event's page, the Live
+  label's contrast on a hovered Track record row.
 - 2026-12-22: The UI audit measures six pages at once (as many as the machine has cores, at most
   six) and makes its two builds together: 43 s instead of 105 s on the Mac for 42 pages x 3 widths x
   2 themes. The report came out identical to the one-at-a-time run, also with four faults put in on
