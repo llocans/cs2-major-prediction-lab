@@ -34,11 +34,14 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
 2. Look at the changed pages' full-page 1440 px screenshot (`.ui-audit/<page>-desktop-dark.png`)
    for the layout as a whole, then the 1-2 `-blockN.png` screenshots that show the change (desktop
    and mobile), not every page.
-3. Say in one line what you checked, with the audit's count of failures.
+3. A change to something a visitor clicks (what-if, menus, dialogs, theme): run
+   `npx vitest run site/tests` (a few seconds; part of `npm run check`). It clicks through the
+   development build and fails on any React warning. A new kind of click gets a test there.
+4. Say in one line what you checked, with the audit's count of failures.
 
 ## 3. Full
 
-1. Light steps 1-2.
+1. Light steps 1-3.
 2. Layout: run `design:design-critique` on the changed pages' full-page screenshots at 1440 and
    375 px (dark), asking about hierarchy, grouping and empty space only (the audit covers the
    rest). Treat its findings like the reviewer's (step 4). Skip it if the plugin is not installed.

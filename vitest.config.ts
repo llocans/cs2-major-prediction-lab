@@ -9,6 +9,7 @@ export default defineConfig({
       '.claude/hooks/**/*.test.ts',
       'site/src/lib/**/*.test.ts',
       'site/src/sim/**/*.test.ts',
+      'site/tests/**/*.test.ts',
     ],
     environment: 'node',
     // `npm run coverage`: line and branch coverage of the code the tests exercise (report in
