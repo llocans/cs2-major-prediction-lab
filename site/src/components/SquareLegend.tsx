@@ -2,9 +2,9 @@ import type { Square } from '../lib/overview.ts'
 
 /** A match square's fill (design.md, "Brackets and squares"). */
 export const SQUARE: Record<Square, string> = {
-  won: 'bg-win',
-  close: 'bg-loss-close',
-  upset: 'bg-upset',
+  won: 'bg-win-mark',
+  close: 'square-close',
+  upset: 'square-upset',
   open: 'border-[1.5px] border-ink-4',
 }
 

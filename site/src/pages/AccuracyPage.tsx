@@ -133,7 +133,7 @@ function Market({ accuracy }: { accuracy: Accuracy }) {
         <span className="absolute inset-x-0 top-[27px] h-0.5 bg-rule-2" />
         <span className={`${mark} top-0 font-semibold text-accent`} style={{ left: at(model) }}>
           Model {model.toFixed(3)}
-          <span className="mx-auto mt-[5px] block size-3 rounded-full bg-accent" />
+          <span className="mx-auto mt-[5px] block size-3 rounded-full bg-accent-mark" />
         </span>
         {market && (
           <span className={`${mark} top-[23px] text-ink-2`} style={{ left: at(market.market) }}>

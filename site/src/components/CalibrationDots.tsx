@@ -39,7 +39,7 @@ export function CalibrationDots({ bins }: { bins: CalibrationBin[] }) {
                 }}
               />
               <span
-                className="absolute top-0.5 -ml-1.5 size-3 rounded-full bg-accent"
+                className="absolute top-0.5 -ml-1.5 size-3 rounded-full bg-accent-mark"
                 style={{ left: at(bin.predicted) }}
               />
               <span
@@ -63,7 +63,7 @@ export function CalibrationDots({ bins }: { bins: CalibrationBin[] }) {
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-3">
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-3 rounded-full bg-accent" /> what we said (average)
+          <span className="size-3 rounded-full bg-accent-mark" /> what we said (average)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="size-3 rounded-full border-[3px] border-ink" /> how often the favourite

@@ -81,7 +81,7 @@ export function Connectors({ slots, rounds }: { slots: Slot[]; rounds: BracketRo
             markerHeight="7"
             orient="auto-start-reverse"
           >
-            <path d="M0,0 L8,4 L0,8 z" fill={`var(--${kind})`} />
+            <path d="M0,0 L8,4 L0,8 z" fill={kind === 'win' ? 'var(--win-mark)' : 'var(--loss)'} />
           </marker>
         ))}
       </defs>
@@ -90,7 +90,7 @@ export function Connectors({ slots, rounds }: { slots: Slot[]; rounds: BracketRo
           key={d}
           d={d}
           fill="none"
-          stroke={win ? 'var(--win)' : 'var(--loss)'}
+          stroke={win ? 'var(--win-mark)' : 'var(--loss)'}
           strokeWidth={2}
           strokeDasharray={done ? undefined : '5 4'}
           strokeLinecap="round"

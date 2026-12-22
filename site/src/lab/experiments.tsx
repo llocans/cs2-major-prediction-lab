@@ -14,19 +14,6 @@ export interface Variant {
   render: () => ReactNode
 }
 
-/** A choice about the whole site: each variant is the real site, opened with its own `?…` option. */
-export interface SiteVariant {
-  name: string
-  /** The part of the address before the `#`, e.g. `light=B`. */
-  search: string
-}
-
-/** A real page to look at the site variants on. */
-export interface LabPage {
-  label: string
-  hash: string
-}
-
 export interface Experiment {
   /** In the address: `#/lab/<id>`. */
   id: string
@@ -35,38 +22,7 @@ export interface Experiment {
   question: string
   /** The width it opens at. */
   width: LabWidth
-  /** The theme it opens in, when the choice is about one theme. */
-  theme?: 'dark' | 'light'
-  variants:
-    | [Variant, Variant, Variant?, Variant?]
-    | [SiteVariant, SiteVariant, SiteVariant?, SiteVariant?]
-  /** The pages to pick from, for site variants. */
-  pages?: LabPage[]
+  variants: [Variant, Variant, Variant?, Variant?]
 }
 
-const SINGAPORE = '#/e/pgl-major-singapore-2026/'
-
-export const experiments: Experiment[] = [
-  {
-    id: 'light',
-    title: 'Light theme colours',
-    question: 'Which green, red and orange should the light theme use?',
-    width: 1440,
-    theme: 'light',
-    // The options themselves: light.css.
-    variants: [
-      { name: 'Today', search: 'light=A' },
-      { name: 'Deeper: stronger green, red and orange, no grey mixed in', search: 'light=B' },
-      { name: 'Brighter: B, with brighter bars, squares and arrows', search: 'light=C' },
-      { name: 'Chips: C, with each finished % on a tinted chip', search: 'light=D' },
-    ],
-    pages: [
-      { label: 'Stage 1', hash: `${SINGAPORE}stage/stage-1` },
-      { label: 'Playoffs', hash: `${SINGAPORE}playoffs` },
-      { label: 'Home', hash: '#/' },
-      { label: 'Accuracy', hash: `${SINGAPORE}accuracy?stage=stage-1` },
-      { label: 'Market odds', hash: `${SINGAPORE}market` },
-      { label: 'Teams', hash: '#/teams' },
-    ],
-  },
-]
+export const experiments: Experiment[] = []

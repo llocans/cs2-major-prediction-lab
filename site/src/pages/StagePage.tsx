@@ -234,8 +234,8 @@ export function StagePage({ event, stage, query }: Props) {
           {!final && <ChanceKey label="the model's chance to win" />}
           {picks.size > 0 && (
             <span>
-              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
-              favourite won or lost
+              <span className="font-semibold text-win">✓</span>{' '}
+              <span className="font-semibold text-loss">✗</span> the model's favourite won or lost
             </span>
           )}
         </BracketHeading>

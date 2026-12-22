@@ -68,7 +68,7 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
                     <span className="relative block h-[18px]">
                       {v.brier !== undefined && (
                         <span
-                          className={`absolute left-0 top-[3px] block h-3 rounded-sm ${official ? 'bg-accent' : 'bg-ink-4'}`}
+                          className={`absolute left-0 top-[3px] block h-3 rounded-sm ${official ? 'bg-accent-mark' : 'bg-ink-4'}`}
                           style={{ width: at(v.brier) }}
                         />
                       )}

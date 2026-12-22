@@ -305,7 +305,7 @@ function MatchRow(props: {
             <button
               type="button"
               className={[
-                'min-w-0 flex-1 self-stretch truncate text-left',
+                '-ml-1 min-w-0 flex-1 self-stretch truncate pl-1 text-left focus-visible:-outline-offset-2!',
                 won ? 'font-semibold text-ink' : lost ? 'text-ink-3' : 'text-ink',
               ].join(' ')}
               onClick={() => onSelect(team)}
@@ -316,7 +316,7 @@ function MatchRow(props: {
             {match.kind === 'real' && pick?.team === team && <PickMark pick={pick} />}
             {match.kind === 'real' ? (
               <span
-                className={`num min-w-4 text-right text-sm ${won ? 'font-semibold text-ink' : 'text-ink-3'}`}
+                className={`num min-w-4.5 text-right text-sm ${won ? 'font-semibold text-ink' : 'text-ink-3'}`}
                 title={marketText}
               >
                 {index === 0 ? scoreA : scoreB}

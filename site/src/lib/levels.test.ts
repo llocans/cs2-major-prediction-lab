@@ -6,66 +6,13 @@ import {
   LEVEL_STEP_LIGHT,
   LEVEL_STEP_TINT,
 } from '../../../scripts/lib/ui-measure.ts'
+import { color, contrast, hoverShare, lightness, mix, share, themes } from './theme-css.ts'
 
 /**
  * The background levels (docs/core/design.md, "Background levels"), checked on the tokens and in the
  * code; what sits on what on the drawn pages is checked by `npm run ui-audit` (kind `level`).
  */
 const site = join(import.meta.dirname, '../..')
-const css = readFileSync(join(site, 'src/theme.css'), 'utf8')
-
-type Rgb = [number, number, number]
-
-/** The tokens written in the rule of `selector` that sets the levels. */
-function block(selector: string): Record<string, string> {
-  const rules = css.split('\n}').filter((rule) => rule.includes('--page: #'))
-  const body = rules.find((rule) => rule.includes(`\n${selector} {`))
-  if (!body) throw new Error(`No rule ${selector} with the levels in theme.css`)
-  return Object.fromEntries(
-    [...body.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1] ?? '', m[2] ?? '']),
-  )
-}
-const light = block(':root')
-const themes = {
-  dark: { ...light, ...block(':root[data-theme="dark"]') },
-  light,
-  // The header, the footer and their menus, dark in both themes.
-  frame: { ...light, ...block('.brand-frame') },
-}
-type Theme = keyof typeof themes
-
-function color(theme: Theme, token: string): Rgb {
-  const value = themes[theme][token as keyof (typeof themes)[Theme]] as string | undefined
-  const name = value?.match(/^var\(--([a-z0-9-]+)\)$/)?.[1]
-  if (name) return color(theme, name)
-  const hex = value?.match(/^#([0-9a-f]{6})$/)?.[1]
-  if (!hex) throw new Error(`--${token} is not a plain colour in ${theme}: ${value}`)
-  return [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as Rgb
-}
-const mix = (top: Rgb, share: number, under: Rgb) =>
-  top.map((v, i) => v * share + (under[i] ?? 0) * (1 - share)) as Rgb
-/** The share a hover lays over a level: one per theme. */
-const hoverShare = (theme: Theme) => Number.parseFloat(themes[theme]['hover-share'] ?? '') / 100
-/** The share of its colour any other fill lays over a level, as theme.css writes it. */
-const share = (token: string) => {
-  const percent = css.match(new RegExp(`--${token}: color-mix\\(in srgb, var\\(--\\w+\\) (\\d+)%`))
-  if (!percent) throw new Error(`No share for --${token}`)
-  return Number(percent[1]) / 100
-}
-const luminance = (c: Rgb) => {
-  const [r = 0, g = 0, b = 0] = c.map((v) =>
-    v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4,
-  )
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-const lightness = (c: Rgb) => {
-  const y = luminance(c)
-  return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y
-}
-const contrast = (a: Rgb, b: Rgb) => {
-  const [hi = 0, lo = 0] = [luminance(a), luminance(b)].sort((x, y) => y - x)
-  return (hi + 0.05) / (lo + 0.05)
-}
 
 describe.each(['dark', 'light'] as const)('levels in the %s theme', (theme) => {
   const at = (token: string) => color(theme, token)
@@ -79,8 +26,13 @@ describe.each(['dark', 'light'] as const)('levels in the %s theme', (theme) => {
 
   it('keeps a tinted panel lighter than the page and near a plain panel', () => {
     const ground = at('tint-ground')
-    const metals = ['metal-gold', 'metal-silver', 'metal-bronze', 'live']
-    const tints = [at('win-soft'), at('loss-soft'), ...metals.map((m) => mix(at(m), 0.07, ground))]
+    const metals = ['metal-gold', 'metal-silver', 'metal-bronze']
+    const tints = [
+      at('win-soft'),
+      at('loss-soft'),
+      mix(at('live'), 0.06, ground),
+      ...metals.map((m) => mix(at(m), 0.07, ground)),
+    ]
     for (const tint of tints) {
       expect(lightness(tint) - lightness(at('page'))).toBeGreaterThanOrEqual(LEVEL_STEP_TINT)
       expect(Math.abs(lightness(tint) - lightness(at('panel')))).toBeLessThanOrEqual(6.5)

@@ -36,6 +36,7 @@ import {
   teamRoad,
 } from '../lib/teams.ts'
 import { chanceVerdict } from '../lib/verdict.ts'
+import { PickChip } from './PickMark.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 import { FormSquares, RankMove } from './TeamMarks.tsx'
 
@@ -285,7 +286,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
 
   return (
     <section
-      className={`flex flex-col gap-3.5 rounded-md border border-l-[3px] border-rule bg-panel p-3.5 md:px-5 md:py-4 ${playing ? 'border-l-live' : event.status === 'finished' ? 'border-l-win' : 'border-l-rule-2'}`}
+      className={`flex flex-col gap-3.5 rounded-md border border-l-[3px] border-rule bg-panel p-3.5 md:px-5 md:py-4 ${playing ? 'border-l-live' : event.status === 'finished' ? 'border-l-win-mark' : 'border-l-rule-2'}`}
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
         <h3 className="flex items-center gap-2.5 text-sm font-semibold">
@@ -347,13 +348,15 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
 
 function MatchCard({ match }: { match: RoadMatch }) {
   const { result } = match
-  const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-ink-4'
+  const edge = result ? (result.won ? 'border-t-win-mark' : 'border-t-loss') : 'border-t-ink-4'
   return (
     <li
-      className={`flex min-w-0 flex-col gap-1.5 rounded-md border border-t-2 border-rule bg-box px-2.5 py-2.5 ${edge}`}
+      className={`flex min-w-0 flex-col gap-1.5 rounded-md border border-t-2 border-rule bg-box px-2.5 py-2.5 max-sm:px-2 ${edge}`}
     >
-      <span className="flex items-baseline justify-between gap-2">
-        <span className="text-[11px] uppercase tracking-wide text-ink-3">{match.label}</span>
+      <span className="flex items-baseline justify-between gap-1">
+        <span className="text-[11px] uppercase tracking-wide text-ink-3 max-sm:tracking-normal">
+          {match.label}
+        </span>
         {match.p !== undefined && <Chance p={match.p} won={result?.won} />}
       </span>
       <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold">
@@ -375,26 +378,27 @@ function MatchCard({ match }: { match: RoadMatch }) {
 
 /**
  * Our chance before the match. Once played, marked as in the brackets only when we picked this
- * team: muted green ✓ if it won, muted red ✗ if it lost.
+ * team: green ✓ if it won, red ✗ if it lost.
  */
 function Chance({ p, won }: { p: number; won: boolean | undefined }) {
   const verdict = won === undefined ? undefined : chanceVerdict(p, won)
-  const colour =
-    won === undefined
-      ? 'text-accent'
-      : verdict === 'hit'
-        ? 'text-win-muted'
-        : verdict === 'miss'
-          ? 'text-loss-muted'
-          : 'text-ink-3'
+  const title = "The model's chance for this team before the match"
+  const size = 'font-display text-base font-bold leading-none'
+  if (verdict === undefined)
+    return (
+      <span
+        className={`num ${size} ${won === undefined ? 'text-accent' : 'text-ink-3'}`}
+        title={title}
+      >
+        {pct(p)}
+      </span>
+    )
   return (
-    <span
-      className={`num font-display text-base font-bold leading-none ${colour}`}
-      title="The model's chance for this team before the match"
-    >
+    // Pulled out by its own padding, so the card is as high and its text as far right as without it.
+    <PickChip won={verdict === 'hit'} className={`-my-px -mr-1 ${size}`} title={title}>
       {pct(p)}
-      {verdict && <span className="ml-0.5">{verdict === 'hit' ? '✓' : '✗'}</span>}
-    </span>
+      <span className="inline-block w-3.5 text-right">{verdict === 'hit' ? '✓' : '✗'}</span>
+    </PickChip>
   )
 }
 
@@ -452,7 +456,7 @@ function MapCard({ teamId }: { teamId: string }) {
               <span className="absolute -top-0.5 -bottom-0.5 left-1/2 w-px bg-rule-2" />
               {m.offset !== undefined && (
                 <span
-                  className={`absolute inset-y-0 rounded-sm bg-accent`}
+                  className={`absolute inset-y-0 rounded-sm bg-accent-mark`}
                   style={{
                     left: `${m.offset >= 0 ? 50 : 50 - width(m.offset)}%`,
                     width: `${width(m.offset)}%`,
@@ -553,7 +557,7 @@ function RatingCard({ teamId }: { teamId: string }) {
                   {group.points.map((point) => (
                     <span
                       key={point.matchId ?? 'start'}
-                      className="block min-w-0 flex-1 rounded-t-sm bg-accent"
+                      className="block min-w-0 flex-1 rounded-t-sm bg-accent-mark"
                       style={{ height: `${((point.rating - floor) / (ceiling - floor)) * 64}px` }}
                       title={`${Math.round(point.rating)}`}
                     />
@@ -647,7 +651,7 @@ function BeforeForm({ teamId }: { teamId: string }) {
           <li
             // biome-ignore lint/suspicious/noArrayIndexKey: the same opponent can appear twice on one day; the list never reorders.
             key={i}
-            className={`min-w-0 rounded-md border-t-[3px] bg-panel px-1 py-2 text-center ${s.result === 'W' ? 'border-t-win' : 'border-t-loss'}`}
+            className={`min-w-0 rounded-md border-t-[3px] bg-panel px-1 py-2 text-center ${s.result === 'W' ? 'border-t-win-mark' : 'border-t-loss'}`}
             title={`${shortDate(s.date)}: ${s.result === 'W' ? 'won' : 'lost'} against ${s.opponent}`}
           >
             <p

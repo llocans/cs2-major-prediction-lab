@@ -25,11 +25,15 @@
   --color-loss: var(--loss);
   --color-live: var(--live);
   --color-live-ink: var(--live-ink);
-  --color-upset: var(--loss);
   --color-loss-close: var(--loss-close);
-  /* Pick marks on finished matches: win/loss toned down towards ink-3, so a played bracket stays calm. */
-  --color-win-muted: color-mix(in srgb, var(--win) 70%, var(--ink-3));
-  --color-loss-muted: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
+  /* The brighter shades of things that are not text: bars, dots, squares, arrows, edges. */
+  --color-win-mark: var(--win-mark);
+  --color-accent-mark: var(--accent-mark);
+  /* The model's pick on a finished match (PickMark.tsx): its text and the chip it stands on. */
+  --color-pick-win: var(--pick-win);
+  --color-pick-loss: var(--pick-loss);
+  --color-pick-win-chip: var(--pick-win-chip);
+  --color-pick-loss-chip: var(--pick-loss-chip);
   --color-win-soft: var(--win-soft);
   --color-loss-soft: var(--loss-soft);
   --color-transparent: transparent;
@@ -75,12 +79,23 @@
   --ink-4: #53575e;
   --rule: #d4d2cb;
   --rule-2: #c2c0b9;
-  --accent: #a63808;
-  --win: #2a6248;
-  --loss: #8f3328;
-  --live: #b3262b;
+  --accent: #a54200;
+  --accent-mark: #d65a00;
+  --win: #006835;
+  --win-mark: #008d44;
+  --loss: #a70d2c;
+  --live: #cb0a0e;
   --live-ink: #ffffff;
-  --loss-close: #b07068;
+  --loss-close: #be6169;
+  --loss-close-fill: #ebb4b8;
+  --loss-close-edge: var(--loss);
+  /* Opaque, so a chip looks the same on a panel, a box and a selected row. */
+  --pick-win: var(--win);
+  --pick-loss: var(--loss);
+  --pick-win-chip: color-mix(in srgb, var(--win-mark) 20%, var(--box));
+  --pick-loss-chip: color-mix(in srgb, var(--loss) 18%, var(--box));
+  /* The small cross on an upset square. */
+  --upset-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1l-6 6' stroke='%23fbf9f2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   --win-soft: #dff1e3;
   --loss-soft: #fce8e2;
   --metal-gold: #7a5d0c;
@@ -97,8 +112,7 @@
   --tint-ground: #fbf9f2;
 }
 
-/* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md.
-   Upset squares are the loss colour at full strength (--color-upset), close losses its soft one. */
+/* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md. */
 
 /* Dark tokens: used when the viewer picks dark (ThemeToggle.tsx), or when the system is dark and the
    viewer has not picked a theme. Keep both blocks the same. */
@@ -114,11 +128,21 @@
   --rule: #343539;
   --rule-2: #414246;
   --accent: #ff7a3d;
+  --accent-mark: var(--accent);
   --win: #5fbf8a;
+  --win-mark: var(--win);
   --loss: #ed8778;
   --live: #ea5d62;
   --live-ink: #131012;
   --loss-close: #985750;
+  --loss-close-fill: var(--loss-close);
+  --loss-close-edge: transparent;
+  /* Toned down towards the grey text, with no chip: on dark they stand out enough. */
+  --pick-win: color-mix(in srgb, var(--win) 70%, var(--ink-3));
+  --pick-loss: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
+  --pick-win-chip: transparent;
+  --pick-loss-chip: transparent;
+  --upset-cross: none;
   --win-soft: #1c2d26;
   --loss-soft: #2f2121;
   --metal-gold: #e3bb4f;
@@ -144,11 +168,21 @@
     --rule: #343539;
     --rule-2: #414246;
     --accent: #ff7a3d;
+    --accent-mark: var(--accent);
     --win: #5fbf8a;
+    --win-mark: var(--win);
     --loss: #ed8778;
     --live: #ea5d62;
     --live-ink: #131012;
     --loss-close: #985750;
+    --loss-close-fill: var(--loss-close);
+    --loss-close-edge: transparent;
+    /* Toned down towards the grey text, with no chip: on dark they stand out enough. */
+    --pick-win: color-mix(in srgb, var(--win) 70%, var(--ink-3));
+    --pick-loss: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
+    --pick-win-chip: transparent;
+    --pick-loss-chip: transparent;
+    --upset-cross: none;
     --win-soft: #1c2d26;
     --loss-soft: #2f2121;
     --metal-gold: #e3bb4f;
@@ -207,6 +241,16 @@
 }
 @utility over-fill {
   background-image: linear-gradient(var(--fill), var(--fill));
+}
+
+/* The match squares for a lost favourite (SquareLegend.tsx): a close loss in the soft shade, an upset
+   in the full one with a cross. Shape as well as colour, for a viewer who cannot tell red from green. */
+@utility square-close {
+  background-color: var(--loss-close-fill);
+  box-shadow: inset 0 0 0 1.5px var(--loss-close-edge);
+}
+@utility square-upset {
+  background: var(--loss) var(--upset-cross) center / min(6px, 75%) no-repeat;
 }
 
 /* The edition line of an event's name (EventName.tsx), in the event's colour. Banners and cards are

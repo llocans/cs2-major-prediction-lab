@@ -5,9 +5,9 @@ import { eventHref } from '../lib/router.ts'
 import { SectionHeader } from './Page.tsx'
 
 const SQUARE: Record<Square, string> = {
-  won: 'bg-win',
-  close: 'bg-loss-close',
-  upset: 'bg-upset',
+  won: 'bg-win-mark',
+  close: 'square-close',
+  upset: 'square-upset',
   open: 'border border-ink-4',
 }
 

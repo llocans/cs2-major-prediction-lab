@@ -127,7 +127,7 @@ export function ChancesTable(props: Props) {
                           </span>
                           <span className="hidden h-1 flex-1 bg-track sm:block" aria-hidden="true">
                             <span
-                              className="block h-1 bg-accent"
+                              className="block h-1 bg-accent-mark"
                               style={{ width: `${best > 0 ? ((value ?? 0) / best) * 100 : 0}%` }}
                             />
                           </span>

@@ -9,9 +9,9 @@ import { CalibrationDots } from './CalibrationDots.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 const EDGE = {
-  won: 'border-l-win',
+  won: 'border-l-win-mark',
   close: 'border-l-loss-close',
-  upset: 'border-l-upset',
+  upset: 'border-l-loss',
   open: 'border-l-ink-4',
 }
 
@@ -162,7 +162,7 @@ function Versions({ versions, more }: { versions: VersionScore[]; more: boolean 
           </span>
           <span className="h-2 rounded-sm bg-track" aria-hidden="true">
             <span
-              className={`block h-full rounded-sm ${v.role === 'main' ? 'bg-accent' : 'bg-ink-4'}`}
+              className={`block h-full rounded-sm ${v.role === 'main' ? 'bg-accent-mark' : 'bg-ink-4'}`}
               style={{ width: `${((v.brier ?? 0) / scale) * 100}%` }}
             />
           </span>

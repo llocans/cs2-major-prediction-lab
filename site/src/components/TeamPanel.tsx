@@ -6,6 +6,7 @@ import { forms } from '../lib/data.ts'
 import { outcomeOpen, pct, shortDate } from '../lib/format.ts'
 import type { TeamMatchRow } from '../lib/market.ts'
 import { chanceVerdict } from '../lib/verdict.ts'
+import { PickChip } from './PickMark.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 interface Props {
@@ -140,7 +141,7 @@ export function TeamPanel(props: Props) {
                 <th className="w-8 pb-1 text-left font-normal">Rd</th>
                 <th className="w-11 pb-1 text-left font-normal" />
                 <th className="pb-1 text-left font-normal">Opponent</th>
-                <th className="w-16 pb-1 pr-4 text-right font-normal">Model</th>
+                <th className="w-16 pb-1 pr-5 text-right font-normal">Model</th>
                 <th
                   className="w-14 pb-1 text-right font-normal"
                   title="Betting odds without the bookmaker margin"
@@ -180,8 +181,8 @@ export function TeamPanel(props: Props) {
                     <span className="text-xs text-ink-3">{upcoming.format.toUpperCase()}</span>
                   </td>
                   <td className="py-0.5 text-right">
-                    <span className="font-semibold text-accent">{pct(upcoming.p)}</span>
-                    <span className="inline-block w-4" />
+                    <span className="pl-1 font-semibold text-accent">{pct(upcoming.p)}</span>
+                    <span className="mr-1 inline-block w-4" />
                   </td>
                   <td className="py-0.5 text-right text-ink-2">
                     <span
@@ -218,7 +219,7 @@ export function TeamPanel(props: Props) {
             className="num text-sm"
             title="Series won and lost in the 90 days before this date, from Valve's ranking tables"
           >
-            <span className="font-semibold text-win-muted">{form.summary.last90Days.won} W</span>
+            <span className="font-semibold text-win">{form.summary.last90Days.won} W</span>
             <span className="text-ink-3"> – </span>
             <span className="font-semibold text-loss">{form.summary.last90Days.lost} L</span>
           </p>
@@ -293,7 +294,7 @@ function Section(props: {
 
 /**
  * This team's chance before a played match. Coloured like the bracket only when the model picked
- * this team: muted green ✓ if it won, muted red ✗ if it lost.
+ * this team: green ✓ if it won, red ✗ if it lost.
  */
 function ModelChance({ p, won }: { p: number | undefined; won: boolean }) {
   if (p === undefined) return <span className="text-ink-3">–</span>
@@ -302,21 +303,17 @@ function ModelChance({ p, won }: { p: number | undefined; won: boolean }) {
   const mark = (text: string) => <span className="inline-block w-4 text-right">{text}</span>
   if (verdict === undefined)
     return (
-      <span className="text-ink-2">
+      // The chip's room, so its digits line up with the rows that have one.
+      <span className="px-1 text-ink-2">
         {pct(p)}
         {mark('')}
       </span>
     )
-  return verdict === 'hit' ? (
-    <span className="font-semibold text-win">
+  return (
+    <PickChip won={verdict === 'hit'} className="leading-4 font-semibold">
       {pct(p)}
-      {mark('✓')}
-    </span>
-  ) : (
-    <span className="font-semibold text-loss-muted">
-      {pct(p)}
-      {mark('✗')}
-    </span>
+      {mark(verdict === 'hit' ? '✓' : '✗')}
+    </PickChip>
   )
 }
 
