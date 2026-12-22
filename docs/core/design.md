@@ -106,7 +106,8 @@ The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang
 Picked by the user (2026-12-22) after "whatever is on top gets a bit lighter". Lightness is CIE L*,
 0 black to 100 white.
 
-1. Three levels, named by what they are. Page: the ground of a page, and of a team's own dialog. Panel:
+1. Three levels, named by what they are. Page: the ground of a page, of a team's own
+   dialog and of the phone's full-screen menu. Panel:
    what sits on the page (cards, bracket groups) or floats over it (a menu, a phone sheet, a note that
    opens, the what-if bar), never see-through. Box: what has its own edge inside a panel (a match in a
    bracket group or an opened stage, a step in a format).
@@ -117,21 +118,22 @@ Picked by the user (2026-12-22) after "whatever is on top gets a bit lighter". L
    dark themes (Material, Apple, Carbon); for light it is our choice, Carbon alternates two shades.
 4. Fills are not levels. They are a thin layer of the ink (in light a warm dark, so cream stays cream)
    over whatever they lie on, so they show on every level: lighter in dark, darker in light. Hover 5%
-   in dark, 3% in light (5% would take a panel to the page's shade); chips, bar tracks and a selected
-   row 8%; the what-if % hovers in 10% of the model's orange.
-5. A heading strip is its panel's own fill: 6%, or the event's colour at 8% on an event's pages, e.g.
+   in dark, 3% in light (5% would take a panel to the page's shade); chips and a selected row 8%;
+   the track of a bar 14%, so its full length shows; the what-if % hovers in 10% of the model's orange.
+5. A heading strip is its panel's own fill, 6% in dark and 10% in light (less would land on the page's
+   shade), or the event's colour at 8% on an event's pages, e.g.
    the home board's column heads and the Swiss record groups' heads. Text on it is ink, `ink-2` or
    `ink-3` only.
 6. A tinted panel (Advanced, Eliminated, the champion, the podium, a live stage) is a panel: at least
    2.5 L* lighter than the page and near a plain panel's lightness, its colour in its edge too.
-7. Lines are for edges and separators, never a fill; the 1-2 px gaps of a joined grid count as lines.
+7. Every box has a `rule` edge. Lines are for edges and separators, never a fill; the 1-2 px gaps of a joined grid count as lines.
 8. Text on chips, strips and selected rows is ink, `ink-2`, `ink-3` or a win or loss mark, not `ink-4`.
    "Live" as a word stands on the page or a panel; anywhere else it is the filled badge.
 9. The level belongs to the part, not the page: the same part has the same level everywhere and at
    every width.
 
-The class says the level: `bg-page`, `bg-panel`, `bg-box`; `bg-fill`, `hover:over-hover` and `over-fill`
-for what lies over one. Checked by `npm run ui-audit` on the drawn pages (kind `level`) and by
+The class says the level: `bg-page`, `bg-panel`, `bg-box`; `bg-fill`, `bg-track`,
+`hover:over-hover` and `over-fill` for what lies over one. Checked by `npm run ui-audit` on the drawn pages (kind `level`) and by
 `levels.test.ts` on the tokens and the class names.
 
 ### Event colour
