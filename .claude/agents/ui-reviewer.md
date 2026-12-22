@@ -25,7 +25,7 @@ changed (`git diff origin/main...HEAD -- site engine`).
 
 One pass, about 40 tool calls at most. Spend them where the eye is needed:
 - The audit already measures console errors, page scroll, cut-off text, scroll boxes, overlap,
-  contrast, empty gaps (two neighbours in a row 96 px and 25% of a box 400 px or wider apart), boxes
+  contrast, background levels, empty gaps (two neighbours in a row 96 px and 25% of a box 400 px or wider apart), boxes
   96 px and 25% taller than what they hold, and lines over 85 characters on every page, width and theme. Do not measure those again.
 - Batch: one `javascript_tool` call per page and width that returns all the numbers you need
   (alignment, gaps, sizes), not one call per element.

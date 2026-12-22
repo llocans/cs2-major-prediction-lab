@@ -18,7 +18,9 @@
  *  - content that sticks out of the page column without a scroll box of its own
  *  - a table wider than the box it sits in (it runs under its neighbour)
  *  - text drawn over other text
- *  - text contrast under WCAG AA (4.5:1, or 3:1 for large text)
+ *  - text contrast under WCAG AA (4.5:1, or 3:1 for large text), see-through layers counted as drawn
+ *  - background levels: page, panel or box in the wrong place, or too close to the one under it
+ *    (`docs/core/design.md`, "Background levels")
  *  - empty gaps: two neighbours in a row at least 96 px and 25% of their box apart (charts, marked
  *    `data-chart`, are left out; a deliberate gap is marked `data-spread="<reason>"`)
  *  - empty height: a box at least 96 px and 25% taller than what it holds, or two parts of one box

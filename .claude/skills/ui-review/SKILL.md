@@ -30,6 +30,8 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
    together, the box is capped or centred (docs/core/design.md, "Space"); never by a smaller
    threshold or by hiding the part. `data-chart` only on charts, where a position is a value;
    `data-spread="<reason>"` only for a gap the user agreed to (the report lists each one).
+   A wrong shade (`level`) is fixed by the class that names what the part is: `bg-page`, `bg-panel` on
+   the page, `bg-box` in a panel, `bg-fill` for chips and tracks, `hover:over-hover` for hover.
    A box much taller than what it holds (`hollow`) is fixed by letting its rows share the height or
    by ending the box where its content ends.
    `<page>-<width>-<theme>-gaps.png` shows each failing gap boxed in red. Amber boxes are warnings

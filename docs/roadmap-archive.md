@@ -5,6 +5,14 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Background levels, the user's pick B ("Steps"). Page, panel and box, each lighter than
+  what it sits on, in both themes and on every page (`docs/core/design.md`, "Background levels"). The
+  audit fails on a wrong level or a step too small to see, and now reads see-through and `oklab()`
+  colours, so text on a chip, a hovered row or a veil is measured as drawn.
+- 2026-12-22: Easier for newcomers, the user's picks from the first-time visitor review. Home's top
+  says what the site does, gives the hit rate over all matches and leads to how the AI did at the last
+  event; its value picks say what a pick is; finished playoffs show the chances from before them and
+  how far each team went; a wrong call has a ✗ and no line through its %.
 - 2026-12-22: Event pages load faster. An event's snapshots, odds and slips are one download instead
   of about 50, and the footer no longer jumps while they load: on a slowed-down phone the content
   shows after 1.8 s instead of 3.0 s.

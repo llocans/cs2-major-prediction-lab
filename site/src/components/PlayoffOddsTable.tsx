@@ -18,7 +18,7 @@ interface Props {
   columns: Array<{ label: string; title: string; strong?: boolean }>
   rows: PlayoffOddsRow[]
   tagLabel: string
-  /** Keeps the tag column on a phone (variants page, `site/src/lab/`). */
+  /** Keeps the tag column on a phone. */
   tagOnPhones?: boolean
   name: (teamId: string) => string
   /** Footnote, e.g. an unverified veto. Marks the strong column with a "*". */
@@ -53,8 +53,15 @@ export function PlayoffOddsTable(props: Props) {
                   className={`px-2 py-1.5 text-right font-semibold max-sm:px-1 ${changes ? 'pr-[42px] last:pr-[34px] max-sm:pr-[38px]' : 'last:pr-0'} ${column.strong ? 'sm:w-[34%] sm:text-left' : ''}`}
                   title={column.title}
                 >
-                  {column.label}
-                  {column.strong && note ? <span aria-hidden="true">*</span> : null}
+                  {/* Over the percentages, which end at 76 px, before their bars. */}
+                  <span
+                    className={
+                      column.strong && !changes ? 'sm:inline-block sm:w-[76px] sm:text-right' : ''
+                    }
+                  >
+                    {column.label}
+                    {column.strong && note ? <span aria-hidden="true">*</span> : null}
+                  </span>
                 </th>
               ))}
             </tr>
