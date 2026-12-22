@@ -98,7 +98,7 @@ function Column(props: {
 }) {
   return (
     <section
-      className={`flex min-w-0 flex-col overflow-hidden rounded-md border border-rule bg-paper-2 ${props.className ?? ''}`}
+      className={`flex min-w-0 flex-col overflow-hidden rounded-md border border-rule bg-panel ${props.className ?? ''}`}
     >
       <h2 className="flex items-center gap-2.5 border-b border-rule bg-strip px-4 py-3 font-display text-xl font-bold uppercase tracking-[0.02em]">
         {props.title}

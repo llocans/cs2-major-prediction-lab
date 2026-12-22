@@ -32,7 +32,7 @@ export function EventRows(props: {
                 key={event.id}
                 href={eventHref(event.id, { tab: 'overview' })}
                 aria-current={open ? 'page' : undefined}
-                className={`flex min-h-11 items-center gap-3 rounded-md py-2.5 ${pad} hover:bg-paper-3 ${open && inset ? 'bg-paper-3' : ''}`}
+                className={`flex min-h-11 items-center gap-3 rounded-md py-2.5 ${pad} hover:over-hover ${open && inset ? 'bg-fill' : ''}`}
               >
                 {event.status === 'live' ? (
                   <span

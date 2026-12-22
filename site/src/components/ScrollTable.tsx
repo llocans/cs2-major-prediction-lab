@@ -34,7 +34,7 @@ export function ScrollTable({ children }: { children: ReactNode }) {
           {children}
         </div>
         {state.more && (
-          <span className="scroll-fade-paper absolute inset-y-0 right-0 w-7" aria-hidden="true" />
+          <span className="scroll-fade-ground absolute inset-y-0 right-0 w-7" aria-hidden="true" />
         )}
       </div>
       {state.wide && (
@@ -45,4 +45,4 @@ export function ScrollTable({ children }: { children: ReactNode }) {
 }
 
 /** The first column of a `ScrollTable`; the row sets the background it inherits. */
-export const STICKY = 'sticky left-0 z-[1] bg-inherit'
+export const STICKY = 'sticky left-0 z-[1] [background:inherit]'

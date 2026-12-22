@@ -35,7 +35,7 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
       <Teams event={event} slots={slots} />
       <div className="flex flex-wrap items-stretch gap-5">
         <Format event={event} />
-        <section className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 rounded-md border border-rule bg-paper-2 px-[22px] py-5">
+        <section className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 rounded-md border border-rule bg-panel px-[22px] py-5">
           <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]">
             Predictions
           </h2>
@@ -51,22 +51,22 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
                   key={i}
                   className="grid grid-cols-[22px_1fr_44px] items-center gap-3 border-b border-rule py-2"
                 >
-                  <span className="size-[22px] rounded-full bg-rule" />
+                  <span className="size-[22px] rounded-full bg-fill" />
                   <span>
-                    <span className="mb-1.5 block h-2 w-3/5 rounded-sm bg-rule" />
-                    <span className="block h-[3px] bg-paper-3">
+                    <span className="mb-1.5 block h-2 w-3/5 rounded-sm bg-fill" />
+                    <span className="block h-[3px] bg-fill">
                       <span
-                        className="block h-[3px] bg-rule-2"
+                        className="block h-[3px] bg-fill"
                         style={{ width: `${88 * 0.78 ** i}%` }}
                       />
                     </span>
                   </span>
-                  <span className="h-3.5 rounded-sm bg-rule" />
+                  <span className="h-3.5 rounded-sm bg-fill" />
                 </div>
               ))}
             </div>
-            <div className="absolute inset-0 flex items-center justify-center bg-paper-2/55 p-4">
-              <p className="max-w-[260px] rounded-md border border-rule-2 bg-paper px-3.5 py-2.5 text-center text-sm">
+            <div className="absolute inset-0 flex items-center justify-center bg-panel/55 p-4">
+              <p className="max-w-[260px] rounded-md border border-rule-2 bg-box px-3.5 py-2.5 text-center text-sm">
                 Title odds appear once all {event.teamCount} teams and the draw are known
               </p>
             </div>
@@ -170,7 +170,7 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
               style={{ left: `${100 * p.at}%` }}
             >
               <span
-                className={`absolute top-[58px] -left-[7px] size-3.5 rounded-full border-[3px] bg-paper ${POINT[p.kind]}`}
+                className={`absolute top-[58px] -left-[7px] size-3.5 rounded-full border-[3px] bg-page ${POINT[p.kind]}`}
               />
             </li>
           ))}
@@ -214,7 +214,7 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
             className="relative grid grid-cols-[14px_1fr] gap-x-3 pb-4 last:pb-0"
           >
             <span
-              className={`mt-1 size-3.5 rounded-full border-[3px] bg-paper ${POINT[p.kind]}`}
+              className={`mt-1 size-3.5 rounded-full border-[3px] bg-page ${POINT[p.kind]}`}
               aria-hidden="true"
             />
             <span>
@@ -308,13 +308,13 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
   }
   const latest = slot.teamId ? latestEvent(slot.teamId, history) : undefined
   return (
-    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-rule bg-paper-2 p-3 md:p-3.5">
+    <div className="flex h-full min-h-[124px] flex-col gap-2.5 rounded-lg border border-rule bg-panel p-3 md:p-3.5">
       <div className="flex items-center gap-3">
         {slot.teamId && slot.rank !== undefined ? (
           <TeamLogo teamId={slot.teamId} size="card" />
         ) : (
           <span
-            className="flex size-8 md:size-10 shrink-0 items-center justify-center rounded-full bg-rule font-display text-xl font-bold text-ink-3"
+            className="flex size-8 md:size-10 shrink-0 items-center justify-center rounded-full bg-fill font-display text-xl font-bold text-ink-3"
             aria-hidden="true"
           >
             {slot.name.slice(0, 1).toUpperCase()}
@@ -334,7 +334,7 @@ function SlotCard(props: { slot: TeamSlot; history: Parameters<typeof latestEven
       <p className="text-xs text-ink-3">{slot.via}</p>
       <p className="mt-auto flex items-start gap-2 text-xs text-ink-2">
         <span
-          className={`mt-[5px] size-1.5 shrink-0 rounded-full ${latest?.playingNow ? 'bg-live' : 'bg-rule-2'}`}
+          className={`mt-[5px] size-1.5 shrink-0 rounded-full ${latest?.playingNow ? 'bg-live' : 'bg-ink-4'}`}
           aria-hidden="true"
         />
         <span>
@@ -368,7 +368,7 @@ const OUTCOME: Record<PlaceOutcome, string> = { best: 'bg-win', on: 'bg-ink-4', 
 function Format({ event }: { event: AnnouncedEvent }) {
   const drawn = event.stages.some((s) => s.type === 'groups' || s.type === 'swiss')
   return (
-    <section className="flex min-w-0 flex-[999_1_640px] flex-col gap-5 rounded-md border border-rule bg-paper-2 px-[22px] py-5">
+    <section className="flex min-w-0 flex-[999_1_640px] flex-col gap-5 rounded-md border border-rule bg-panel px-[22px] py-5">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]">
           Format
@@ -383,7 +383,7 @@ function Format({ event }: { event: AnnouncedEvent }) {
         <span className="mr-1.5 text-xs text-ink-3">Map pool</span>
         {event.mapPool ? (
           event.mapPool.map((m) => (
-            <span key={m.id} className="rounded-sm bg-paper-3 px-2.5 py-[3px] text-xs text-ink-2">
+            <span key={m.id} className="rounded-sm bg-fill px-2.5 py-[3px] text-xs text-ink-2">
               {m.name}
             </span>
           ))
@@ -421,7 +421,7 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
       {stage.type === 'groups' && stage.groups && places.length > 0 && (
         <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
           {Array.from({ length: stage.groups }, (_, g) => (
-            <div key={String.fromCharCode(65 + g)} className="rounded-md bg-paper-3 px-3 py-2.5">
+            <div key={String.fromCharCode(65 + g)} className="rounded-md bg-box px-3 py-2.5">
               <p className="mb-1.5 font-display text-base font-bold">
                 GROUP {String.fromCharCode(65 + g)}
               </p>
@@ -483,7 +483,7 @@ function Bracket({ stage }: { stage: AnnouncedStage }) {
               <span
                 // biome-ignore lint/suspicious/noArrayIndexKey: match slots in bracket order.
                 key={i}
-                className="flex h-[30px] items-center rounded-sm border-l-2 border-ink-4 bg-paper-3 px-2.5 text-xs text-ink-3"
+                className="flex h-[30px] items-center rounded-sm border-l-2 border-ink-4 bg-box px-2.5 text-xs text-ink-3"
               >
                 TBA
               </span>

@@ -6,9 +6,12 @@
  */
 @theme inline {
   --color-*: initial;
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-paper-3: var(--paper-3);
+  /* The background levels, each lighter than the one it sits on, and the fill laid over any of them
+     (design.md, "Background levels"). */
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-box: var(--box);
+  --color-fill: var(--fill);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
@@ -62,28 +65,30 @@
 }
 
 :root {
-  --paper: #e7e4dc;
-  --paper-2: #f0eee8;
-  --paper-3: #dcd8ce;
+  --page: #e7e4dc;
+  --panel: #f1efe8;
+  --box: #fbf9f2;
   --ink: #15171b;
   --ink-2: #2c3036;
   --ink-3: #4b4f56;
   --ink-4: #53575e;
-  --rule: #cdc9be;
-  --rule-2: #c3bfb3;
+  --rule: #d4d2cb;
+  --rule-2: #c2c0b9;
   --accent: #a63808;
-  --accent-soft: #dfcec0;
   --win: #2a6248;
   --loss: #8f3328;
   --live: #b3262b;
   --live-ink: #ffffff;
   --loss-close: #b07068;
-  --win-soft: #d8ddd5;
-  --loss-soft: #e4d8d1;
+  --win-soft: #dff1e3;
+  --loss-soft: #fce8e2;
   --metal-gold: #7a5d0c;
   --metal-silver: #3f5b78;
-  --silver-tint: 14%;
   --metal-bronze: #8b5430;
+  /* What the fills are made of: a warm dark (the light ink is bluish and would grey the cream). */
+  --tone: #2e2510;
+  /* What a tinted panel mixes its colour into, so it ends up about as light as a plain panel. */
+  --tint-ground: #fbf9f2;
 }
 
 /* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md.
@@ -93,55 +98,55 @@
    viewer has not picked a theme. Keep both blocks the same. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0e0f12;
-  --paper-2: #16171b;
-  --paper-3: #1a1b20;
+  --page: #0e0f12;
+  --panel: #1b1c20;
+  --box: #28292d;
   --ink: #ecebe6;
   --ink-2: #c9cbd0;
-  --ink-3: #9a9da4;
-  --ink-4: #80848c;
-  --rule: #22252a;
-  --rule-2: #2b2e34;
+  --ink-3: #a1a4ab;
+  --ink-4: #979ba3;
+  --rule: #343539;
+  --rule-2: #414246;
   --accent: #ff7a3d;
-  --accent-soft: #372119;
   --win: #5fbf8a;
-  --loss: #e87a6a;
-  --live: #e5484d;
+  --loss: #ed8778;
+  --live: #ea5d62;
   --live-ink: #131012;
-  --loss-close: #8a4a44;
-  --win-soft: #13241b;
-  --loss-soft: #2a1715;
+  --loss-close: #985750;
+  --win-soft: #1c2d26;
+  --loss-soft: #2f2121;
   --metal-gold: #e3bb4f;
   --metal-silver: #b9c2cc;
-  --silver-tint: 7%;
   --metal-bronze: #c88d60;
+  --tone: var(--ink);
+  --tint-ground: var(--panel);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0e0f12;
-    --paper-2: #16171b;
-    --paper-3: #1a1b20;
+    --page: #0e0f12;
+    --panel: #1b1c20;
+    --box: #28292d;
     --ink: #ecebe6;
     --ink-2: #c9cbd0;
-    --ink-3: #9a9da4;
-    --ink-4: #80848c;
-    --rule: #22252a;
-    --rule-2: #2b2e34;
+    --ink-3: #a1a4ab;
+    --ink-4: #979ba3;
+    --rule: #343539;
+    --rule-2: #414246;
     --accent: #ff7a3d;
-    --accent-soft: #372119;
     --win: #5fbf8a;
-    --loss: #e87a6a;
-    --live: #e5484d;
+    --loss: #ed8778;
+    --live: #ea5d62;
     --live-ink: #131012;
-    --loss-close: #8a4a44;
-    --win-soft: #13241b;
-    --loss-soft: #2a1715;
+    --loss-close: #985750;
+    --win-soft: #1c2d26;
+    --loss-soft: #2f2121;
     --metal-gold: #e3bb4f;
     --metal-silver: #b9c2cc;
-    --silver-tint: 7%;
     --metal-bronze: #c88d60;
+    --tone: var(--ink);
+    --tint-ground: var(--panel);
   }
 }
 
@@ -159,15 +164,31 @@
 :root {
   --banner-line: transparent;
   --wash: transparent;
-  --strip: var(--paper-3);
   --gold: var(--metal-gold);
   --silver: var(--metal-silver);
   --bronze: var(--metal-bronze);
 }
+/* The fills: a thin layer of the tone over whatever they lie on, so they show on every level: lighter
+   in dark, darker in light. Set again on `.brand-frame`, which has its own tone. */
+:root,
+.brand-frame {
+  --hover: color-mix(in srgb, var(--tone) 5%, transparent);
+  --fill: color-mix(in srgb, var(--tone) 8%, transparent);
+  --strip: color-mix(in srgb, var(--tone) 6%, var(--panel));
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+}
 [data-event] {
   --wash: var(--event);
   --banner-line: var(--event);
-  --strip: color-mix(in srgb, var(--event) 8%, var(--paper-2));
+  --strip: color-mix(in srgb, var(--event) 8%, color-mix(in srgb, var(--tone) 2%, var(--panel)));
+}
+/* Hover and the selected row lay their fill over the thing's own level (`hover:over-hover`,
+   `over-fill`), so a panel stays a panel and chips on it stay visible. */
+@utility over-hover {
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+@utility over-fill {
+  background-image: linear-gradient(var(--fill), var(--fill));
 }
 
 /* The edition line of an event's name (EventName.tsx), in the event's colour. Banners and cards are
@@ -202,16 +223,16 @@
  */
 .brand-frame {
   color-scheme: dark;
-  --paper: #0b0c0f;
-  --paper-2: #16171b;
-  --paper-3: #1d1f24;
+  --page: #0b0c0f;
+  --panel: #1b1c20;
+  --tone: #ecebe6;
   --ink: #ecebe6;
   --ink-2: #c9cbd0;
   --ink-3: #a3a6ad;
   --ink-4: #8b8f97;
-  --rule: #24272d;
-  --rule-2: #353941;
-  --live: #e5484d;
+  --rule: #343539;
+  --rule-2: #414246;
+  --live: #ea5d62;
   --live-ink: #131012;
 }
 /* The header's own photo: dark behind the name and the pages, the lights showing towards the right. */
@@ -347,7 +368,7 @@
 }
 
 html {
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -435,9 +456,12 @@ dialog:focus-visible {
   background: linear-gradient(270deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));
   pointer-events: none;
 }
-/* The same fade for a wide table that scrolls sideways on the page ground (ScrollTable.tsx). */
-.scroll-fade-paper {
-  background: linear-gradient(90deg, transparent, var(--paper));
+/* The same fade for a wide table that scrolls sideways (ScrollTable.tsx), into the level it is on. */
+.bg-panel {
+  --ground: var(--panel);
+}
+.scroll-fade-ground {
+  background: linear-gradient(90deg, transparent, var(--ground, var(--page)));
   pointer-events: none;
 }
 .no-scrollbar {

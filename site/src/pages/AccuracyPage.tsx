@@ -83,7 +83,7 @@ export function AccuracyPage({ event, query }: { event: EventData; query: URLSea
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-md border border-rule bg-paper-2 px-5 py-[18px]">
+    <section className="rounded-md border border-rule bg-panel px-5 py-[18px]">
       <h2 className="mb-1.5 font-display text-[19px] font-bold uppercase tracking-[0.02em]">
         {title}
       </h2>
@@ -201,7 +201,7 @@ function StageRow(props: {
     })
   }
   return (
-    <div className="bg-paper-2" data-stage-row>
+    <div className="bg-panel" data-stage-row>
       <h3>
         <button
           type="button"
@@ -209,7 +209,7 @@ function StageRow(props: {
           aria-controls={open ? id : undefined}
           data-stage={stage.stage.id}
           onClick={(e) => onToggle(e.currentTarget)}
-          className="grid w-full grid-cols-1 items-center gap-x-5 gap-y-2.5 px-3.5 py-3.5 text-left hover:bg-paper-3 focus-visible:-outline-offset-2 sm:px-[18px] md:grid-cols-[130px_minmax(0,1fr)]"
+          className="grid w-full grid-cols-1 items-center gap-x-5 gap-y-2.5 px-3.5 py-3.5 text-left hover:over-hover focus-visible:-outline-offset-2 sm:px-[18px] md:grid-cols-[130px_minmax(0,1fr)]"
         >
           {/* The opener's arrow before the name and the share right after the squares: the row's
               parts sit together, never at its far ends (docs/core/design.md, "Space"). */}
@@ -251,7 +251,7 @@ function StageRow(props: {
         </button>
       </h3>
       {open && (
-        <div id={id} className="border-t border-rule-2 bg-paper px-3 pb-6 pt-5 sm:px-[18px]">
+        <div id={id} className="border-t border-rule-2 px-3 pb-6 pt-5 sm:px-[18px]">
           <StageDetail event={event} stage={stage} />
           <button
             type="button"

@@ -36,7 +36,7 @@ export function WhatIfBar(props: {
     <section
       role="status"
       // Sticks to the top, so it and "Reset" stay in view from anywhere in the bracket.
-      className={`sticky top-2 z-30 flex items-center gap-x-5 rounded-md border border-accent bg-paper px-4 py-2 max-md:gap-x-3 max-md:px-3 ${HEIGHT}`}
+      className={`sticky top-2 z-30 flex items-center gap-x-5 rounded-md border border-accent bg-panel px-4 py-2 max-md:gap-x-3 max-md:px-3 ${HEIGHT}`}
     >
       <span
         className="shrink-0 font-display text-base font-bold uppercase tracking-wider text-accent"

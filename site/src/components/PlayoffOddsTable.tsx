@@ -42,7 +42,7 @@ export function PlayoffOddsTable(props: Props) {
       <ScrollTable>
         <table className="w-full min-w-[440px] max-sm:min-w-0 border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
+            <tr className="bg-page text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
               <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
               <th className={`px-2 py-1.5 text-right font-semibold ${tagClass}`}>{tagLabel}</th>
               {columns.map((column) => (
@@ -63,7 +63,7 @@ export function PlayoffOddsTable(props: Props) {
             {rows.map((row) => (
               <tr
                 key={row.teamId}
-                className="bg-paper [&>td]:border-b [&>td]:border-rule"
+                className="bg-page [&>td]:border-b [&>td]:border-rule"
                 title={row.reason}
               >
                 <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>
@@ -92,7 +92,7 @@ export function PlayoffOddsTable(props: Props) {
                           <span className="flex w-[76px] shrink-0 justify-end max-sm:w-auto">
                             {number}
                           </span>
-                          <span className="hidden h-1 flex-1 bg-rule-2 sm:block" aria-hidden="true">
+                          <span className="hidden h-1 flex-1 bg-fill sm:block" aria-hidden="true">
                             <span
                               className="block h-1 bg-accent"
                               style={{ width: `${best > 0 ? ((value ?? 0) / best) * 100 : 0}%` }}

@@ -48,7 +48,7 @@ export function StageDetail({ event, stage }: { event: EventData; stage: StageAc
         data-more
         aria-expanded={more}
         onClick={() => setMore((value) => !value)}
-        className="-my-2 min-h-11 w-fit rounded-md border border-rule-2 px-4 text-sm font-semibold hover:bg-paper-3"
+        className="-my-2 min-h-11 w-fit rounded-md border border-rule-2 px-4 text-sm font-semibold hover:over-hover"
       >
         {more ? 'Less detail' : 'More detail'}
       </button>
@@ -87,7 +87,7 @@ export function StageDetail({ event, stage }: { event: EventData; stage: StageAc
 function Card(props: { label: string; children: ReactNode; className?: string }) {
   return (
     <section
-      className={`flex flex-col gap-2 rounded-md border border-rule bg-paper-2 px-5 py-4 ${props.className ?? ''}`}
+      className={`flex flex-col gap-2 rounded-md border border-rule bg-box px-5 py-4 ${props.className ?? ''}`}
     >
       <h3 className="text-xs uppercase tracking-[0.06em] text-ink-3">{props.label}</h3>
       {props.children}
@@ -160,7 +160,7 @@ function Versions({ versions, more }: { versions: VersionScore[]; more: boolean 
           <span className={v.role === 'main' ? 'font-semibold text-accent' : 'text-ink-2'}>
             {shortVersion(v.version)}
           </span>
-          <span className="h-2 rounded-sm bg-rule" aria-hidden="true">
+          <span className="h-2 rounded-sm bg-fill" aria-hidden="true">
             <span
               className={`block h-full rounded-sm ${v.role === 'main' ? 'bg-accent' : 'bg-ink-4'}`}
               style={{ width: `${((v.brier ?? 0) / scale) * 100}%` }}
@@ -199,7 +199,7 @@ function Expected(props: { event: EventData; stage: StageAccuracy; more: boolean
     teams.map((team) => (
       <li
         key={team.teamId}
-        className="flex items-center gap-1.5 rounded-md border border-rule bg-paper-3 px-2 py-1 text-xs"
+        className="flex items-center gap-1.5 rounded-md border border-rule bg-fill px-2 py-1 text-xs"
         title={teamName(event, team.teamId)}
       >
         <TeamLogo teamId={team.teamId} />
@@ -314,7 +314,7 @@ function MatchCard(props: { event: EventData; match: AccuracyMatch; more: boolea
   }
   return (
     <article
-      className={`flex flex-col gap-1.5 rounded-md border border-l-[3px] border-rule bg-paper-2 px-2.5 py-2 ${EDGE[match.kind]}`}
+      className={`flex flex-col gap-1.5 rounded-md border border-l-[3px] border-rule bg-box px-2.5 py-2 ${EDGE[match.kind]}`}
       title={note || undefined}
     >
       {row(match.favourite, match.p, true, match.maps?.[0])}

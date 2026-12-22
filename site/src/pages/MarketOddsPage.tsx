@@ -125,7 +125,7 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
                 key={s.id}
                 href={eventHref(event.config.id, { tab: 'market', stageId: s.id })}
                 aria-current={s.id === record?.stageId ? 'page' : undefined}
-                className={`rounded-md px-3 py-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center ${s.id === record?.stageId ? 'bg-paper-3 font-semibold text-ink' : 'text-ink-2 hover:text-ink'}`}
+                className={`rounded-md px-3 py-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center ${s.id === record?.stageId ? 'bg-fill font-semibold text-ink' : 'text-ink-2 hover:text-ink'}`}
               >
                 {s.name}
               </a>
@@ -184,7 +184,7 @@ function PickExplainer({ rule, stageName }: { rule: MarketRule; stageName: strin
   return (
     <aside
       aria-labelledby="pick-explainer"
-      className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-md border border-rule bg-paper-2 px-5 py-[18px]"
+      className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-md border border-rule bg-panel px-5 py-[18px]"
     >
       <h2
         id="pick-explainer"
@@ -324,7 +324,7 @@ function ReturnText(props: { units: number; stakes: number; title: string }) {
 function Score(props: { label: string; value: ReactNode; title?: string; notes: ReactNode[] }) {
   const notes = props.notes.filter((n) => n !== false && n !== undefined && n !== '')
   return (
-    <div className="flex min-w-0 flex-col bg-paper-2 px-3 py-4 sm:px-5">
+    <div className="flex min-w-0 flex-col bg-panel px-3 py-4 sm:px-5">
       <span className="text-xs uppercase tracking-[0.06em] text-ink-4">{props.label}</span>
       <span
         className="num mt-2 font-display text-4xl font-bold leading-none sm:text-[44px]"
@@ -469,7 +469,7 @@ function MatchRows(props: {
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: the chevron button is the keyboard path; a row click is a mouse shortcut
     <tbody
-      className={`border-t border-rule ${rowToggle ? 'cursor-pointer hover:bg-paper-2' : ''}`}
+      className={`border-t border-rule ${rowToggle ? 'cursor-pointer hover:over-hover' : ''}`}
       title={match.reason}
       onClick={rowToggle ? toggle : undefined}
     >
@@ -569,7 +569,7 @@ function ReasonTag({ term }: { term: GapTerm }) {
   const pro = term.value > 0
   return (
     <span
-      className={`num inline-block whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs ${pro ? 'border-transparent bg-paper-3 text-ink' : 'border-rule text-ink-3'}`}
+      className={`num inline-block whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs ${pro ? 'border-transparent bg-fill text-ink' : 'border-rule text-ink-3'}`}
     >
       {pro ? WHY_FOR[term.part] : WHY_AGAINST[term.part]} {signedPoints(term.value)}
     </span>

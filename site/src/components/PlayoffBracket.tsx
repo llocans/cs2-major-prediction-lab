@@ -250,12 +250,12 @@ function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
     <div
       role="group"
       aria-label={matchName(match, rounds)}
-      className={`overflow-hidden rounded-md bg-paper-2 ${isFinal(match, rounds) ? 'border-2 border-ink-3' : 'border border-rule'}`}
+      className={`overflow-hidden rounded-md bg-panel ${isFinal(match, rounds) ? 'border-2 border-ink-3' : 'border border-rule'}`}
     >
       <p className="flex items-center gap-2 px-3 font-display" style={{ height: HEADER }}>
         {isFinal(match, rounds) ? (
           <span className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-ink-3">
-            <span className="rounded-sm bg-ink px-1.5 font-bold text-paper">Final</span>
+            <span className="rounded-sm bg-ink px-1.5 font-bold text-page">Final</span>
             {match.format}
           </span>
         ) : (

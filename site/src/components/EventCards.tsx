@@ -19,7 +19,7 @@ export function UpcomingCard({ event }: { event: EventSummary }) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="block overflow-hidden rounded-md bg-paper-2 hover:bg-paper-3"
+      className="block overflow-hidden rounded-md bg-panel hover:over-hover"
     >
       <div
         className="relative h-28 overflow-hidden bg-banner"
@@ -78,7 +78,7 @@ export function FinishedRow({ event }: { event: EventSummary }) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="grid grid-cols-[3px_1fr_auto] items-center gap-x-3.5 gap-y-1 border-b border-rule py-3.5 hover:bg-paper-2 sm:grid-cols-[3px_minmax(0,22rem)_10rem_13rem_auto]"
+      className="grid grid-cols-[3px_1fr_auto] items-center gap-x-3.5 gap-y-1 border-b border-rule py-3.5 hover:over-hover sm:grid-cols-[3px_minmax(0,22rem)_10rem_13rem_auto]"
     >
       <span
         className="h-[30px] w-[3px] self-start sm:self-center"

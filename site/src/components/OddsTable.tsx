@@ -58,7 +58,7 @@ export function OddsTable(props: Props) {
       <ScrollTable>
         <table className="w-full min-w-[540px] border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
+            <tr className="bg-page text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
               <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
               <th
                 className={`px-2 py-1.5 text-right font-semibold ${numberWidth}`}
@@ -102,7 +102,7 @@ export function OddsTable(props: Props) {
               return (
                 <tr
                   key={team.teamId}
-                  className={`cursor-pointer leading-5 [&>td]:border-b [&>td]:border-rule ${selected === team.teamId ? 'bg-paper-2' : 'bg-paper hover:bg-paper-2'}`}
+                  className={`cursor-pointer bg-page leading-5 [&>td]:border-b [&>td]:border-rule ${selected === team.teamId ? 'over-fill' : 'hover:over-hover'}`}
                   onClick={() => onSelect(team.teamId)}
                 >
                   <td className={`whitespace-nowrap py-2 pr-2 ${STICKY}`}>

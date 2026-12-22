@@ -15,7 +15,7 @@ export function FormSquares(props: {
         <span
           key={r.matchId}
           title={`${r.won ? 'Won' : 'Lost'} against ${name(r.opponent)}`}
-          className={`inline-flex items-center justify-center rounded-md font-bold leading-none text-paper ${box} ${r.won ? 'bg-win' : 'bg-loss'}`}
+          className={`inline-flex items-center justify-center rounded-md font-bold leading-none text-page ${box} ${r.won ? 'bg-win' : 'bg-loss'}`}
         >
           {r.won ? 'W' : 'L'}
         </span>
@@ -27,7 +27,7 @@ export function FormSquares(props: {
 /** Places moved in the ratings: an arrow up or down, a dash for none. */
 export function RankMove({ move, since }: { move: number | undefined; since?: string }) {
   if (move === undefined) return null
-  const style = move === 0 ? 'bg-paper-3 text-ink-3' : 'bg-paper-3 text-ink'
+  const style = move === 0 ? 'bg-fill text-ink-3' : 'bg-fill text-ink'
   const words = move === 0 ? 'Same place' : `${move > 0 ? 'Up' : 'Down'} ${Math.abs(move)} places`
   return (
     <span

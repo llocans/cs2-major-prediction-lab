@@ -13,7 +13,7 @@ const LINKS = [
  */
 export function SiteFooter() {
   return (
-    <footer className="brand-frame relative mt-12 overflow-hidden border-t border-rule bg-paper text-ink">
+    <footer className="brand-frame relative mt-12 overflow-hidden border-t border-rule bg-page text-ink">
       <BrandBand place="foot" />
       <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-start gap-x-16 gap-y-6 px-4 pt-7 pb-9 sm:px-8">
         <div className="min-w-0 flex-[1_1_420px]">

@@ -112,7 +112,7 @@ function Record({ events, query }: { events: TrackedEvent[]; query: URLSearchPar
 function Card(props: { title: string; aside: string; children: React.ReactNode }) {
   const { title, aside, children } = props
   return (
-    <section className="rounded-md border border-rule bg-paper-2 px-5 py-[18px]">
+    <section className="rounded-md border border-rule bg-panel px-5 py-[18px]">
       <div className="mb-1.5 flex flex-wrap items-baseline gap-x-4">
         <h2 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">{title}</h2>
         <span className="text-xs text-ink-4">{aside}</span>
@@ -186,7 +186,7 @@ function Figure(props: {
   const { label, value, note, wide } = props
   return (
     <div
-      className={`rounded-md border border-rule bg-paper-2 px-3 py-3 md:px-5 md:py-[18px] ${wide ? 'max-md:col-span-2' : ''}`}
+      className={`rounded-md border border-rule bg-panel px-3 py-3 md:px-5 md:py-[18px] ${wide ? 'max-md:col-span-2' : ''}`}
     >
       <p className="text-xs uppercase tracking-[0.06em] text-ink-4">{label}</p>
       <p className="num mt-1.5 font-display text-[34px] font-bold leading-none md:mt-2.5 md:text-[56px]">

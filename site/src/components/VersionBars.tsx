@@ -112,7 +112,7 @@ export function VersionBars({ events }: { events: TrackedEvent[] }) {
 function AxisBreak() {
   return (
     <svg
-      className="absolute left-1 top-[3px] h-3 w-2.5 text-paper-2"
+      className="absolute left-1 top-[3px] h-3 w-2.5 text-panel"
       viewBox="0 0 10 12"
       aria-hidden="true"
     >

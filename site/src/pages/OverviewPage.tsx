@@ -75,7 +75,7 @@ export function OverviewPage({ event, summary }: { event: EventData; summary: Ev
 
 function BacktestNotRun() {
   return (
-    <section className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-rule-2 bg-paper-2 p-4">
+    <section className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-rule-2 bg-panel p-4">
       <h2 className="font-display text-[22px] font-bold uppercase">Backtest not run yet</h2>
       <p className="min-w-0 max-w-prose flex-[1_1_480px] text-sm leading-relaxed text-ink-2">
         We will replay this event with the model as it stood before each match, scored on the real

@@ -127,7 +127,7 @@ export function SiteHeader(props: {
   )
   return (
     <header
-      className="brand-frame site-head relative z-30 border-b bg-paper text-ink"
+      className="brand-frame site-head relative z-30 border-b bg-page text-ink"
       data-ground={over ? '#131012' : undefined}
     >
       <BrandBand place="head" />
@@ -178,7 +178,7 @@ function EventSwitcher(props: { openEventId?: string; buttonEventId: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className={`flex min-h-11 max-w-[260px] items-center gap-2.5 rounded-sm border px-3.5 text-sm font-medium ${open ? 'border-ink bg-paper-3' : 'border-rule-2'}`}
+        className={`flex min-h-11 max-w-[260px] items-center gap-2.5 rounded-sm border px-3.5 text-sm font-medium ${open ? 'border-ink bg-fill' : 'border-rule-2'}`}
       >
         {shown?.status === 'live' && (
           <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-live" aria-hidden="true" />
@@ -199,7 +199,7 @@ function EventSwitcher(props: { openEventId?: string; buttonEventId: string }) {
       {open && (
         <div
           id={panelId}
-          className="absolute top-full right-0 z-40 mt-2 w-[420px] rounded-lg border border-rule-2 bg-paper-2 px-2 pt-1.5 pb-2.5"
+          className="absolute top-full right-0 z-40 mt-2 w-[420px] rounded-lg border border-rule-2 bg-panel px-2 pt-1.5 pb-2.5"
         >
           <EventRows events={eventSummaries} openEventId={openEventId} />
           <div className="mt-2 flex items-center justify-between border-t border-rule px-4 pt-3">
@@ -256,7 +256,7 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-0 z-50 overflow-y-auto bg-paper lg:hidden"
+      className="fixed inset-0 z-50 overflow-y-auto bg-page lg:hidden"
     >
       <div className="flex items-center gap-3 border-b border-rule px-4 py-2 sm:px-8">
         <a
@@ -271,7 +271,7 @@ function PhoneMenu(props: { route: Route; openEventId?: string; onClose: () => v
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-ink bg-paper-3 text-ink"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-ink bg-fill text-ink"
         >
           <svg
             width="18"
