@@ -5,6 +5,7 @@
   "organizer": "PGL",
   "timezone": "Asia/Singapore",
   "stageTagPrefix": "",
+  "matchIdPrefix": "",
   "mapPool": [
     {
       "id": "ancient",

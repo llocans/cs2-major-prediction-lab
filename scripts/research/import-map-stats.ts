@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { TeamMapStats } from '../../data/schemas/index.ts'
 import { repoPath, writeJson } from '../lib/files.ts'
+import { assertStatsWindow } from '../lib/stats-window.ts'
 
 const [input, from, to, filter] = process.argv.slice(2)
 if (!input || !from || !to || !filter) {
@@ -16,6 +17,7 @@ if (!input || !from || !to || !filter) {
   process.exit(1)
 }
 
+assertStatsWindow('data/teams/maps', from, to)
 const today = new Date().toISOString().slice(0, 10)
 for (const line of readFileSync(input, 'utf8').split('\n')) {
   const [teamId, hltvPath, ...pairs] = line.trim().split(/\s+/)

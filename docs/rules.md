@@ -118,3 +118,32 @@ when published and remove the flag.
 ## Map pool [V] [LP] [P]
 
 Active Duty: Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke (Cache replaced Overpass).
+
+## PGL Bucharest 2027 (17-24 Jan 2027)
+
+Checked 2026-12-22. No event config yet. Sources:
+
+- **[PR]** PGL, _PGL 2027 Counter-Strike Tournament Rulebook_, version 2026.11.1, linked as the rulebook
+  on Liquipedia's event page: docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I
+- **[PE]** PGL's event page, pglesports.com/cs2/pgl-bucharest-2027/
+- **[LB]** Liquipedia, _PGL/2027/Bucharest_ (rev 3482656, CC-BY-SA 3.0)
+
+Compared with `valve-major-2025`:
+
+| Rule | Bucharest | Against our config |
+| --- | --- | --- |
+| Swiss | 16 teams, 3 wins advance, 3 losses out, **all Bo3** ([PR] 9.2, [PE]) | same as Stage 3 |
+| Round 1 | 1v9 ... 8v16 by initial seed ([PR] 9.2) | same |
+| Later rounds | highest seed against lowest without a rematch; groups of six use a priority table ([PR] 9.2, Annex C) | same, all 15 table rows equal |
+| Mid-stage seed | record, then opponents' wins minus losses, then initial seed ([PR] 9.2) | same |
+| Playoffs | 1v8, 4v5, 2v7, 3v6; Bo3, third-place Bo3, Bo5 final ([PR] 9.2, [PE]) | same |
+| Veto Bo3 | A bans, B bans, A picks, B picks, B bans, A bans, decider; higher seed chooses A or B ([PR] 14.6) | same |
+| Veto Bo5 | A bans, B bans, A, B, A, B pick, decider; higher seed chooses A or B ([PR] 14.6) | same steps, and published, so not `unverified` for this event |
+| Map pool | Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke ([PR] 14.1, [LB]) | same; PGL may still update it |
+| Initial seeding | all 16 in one pool, by the VRS list named in PGL's "Additional Information" ([PR] 9.4) | which list: **not found published** |
+
+Group stage and playoffs are on the one event page [LB], in the Matchlist and Bracket templates our
+parser reads; it reads all 33 Swiss matches and the 8 playoff matches of PGL Bucharest 2026 and PGL
+Cluj-Napoca 2026, which have the same layout. The Bucharest 2027 slots are still empty. A match won by
+forfeit has no maps there (FaZe forfeited two at PGL Bucharest 2026), and our parser cannot log such a
+result yet.

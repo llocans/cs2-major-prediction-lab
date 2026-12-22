@@ -6,7 +6,9 @@
  *   node scripts/log-result.ts pgl-major-singapore-2026 stage-1 1 heroic imperial nuke:13-9 --source "HLTV|https://www.hltv.org/matches/2400494"
  * Scores are from teamA's side. The winner and format follow from the maps (1 map = Bo1, otherwise Bo3).
  */
-import { MatchResult } from '../data/schemas/index.ts'
+import { EventConfig, MatchResult } from '../data/schemas/index.ts'
+import { matchId, matchIdPrefix } from '../engine/match-id.ts'
+import { readJson, repoPath } from './lib/files.ts'
 import { logResults } from './lib/log-results.ts'
 
 const args = process.argv.slice(2)
@@ -33,8 +35,10 @@ const winsB = maps.length - winsA
 const format = maps.length === 1 ? 'bo1' : maps.length <= 3 ? 'bo3' : 'bo5'
 const [sourceName, sourceUrl] = sourceArg.split('|')
 
+const config = readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
+
 const result = MatchResult.parse({
-  id: `${stageId}-r${roundArg}-${[teamA, teamB].sort().join('-')}`,
+  id: matchId(matchIdPrefix(config), { stageId, round: Number(roundArg), teamA, teamB }),
   stageId,
   round: Number(roundArg),
   teamA,

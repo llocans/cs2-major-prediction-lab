@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "sets": {
+    "default": "pgl-major-singapore-2026",
+    "0.3": "pgl-major-singapore-2026",
+    "0.4": "pgl-major-singapore-2026"
+  }
+}

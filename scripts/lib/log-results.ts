@@ -14,6 +14,7 @@ import {
   type PlayoffStage,
   type Snapshot,
 } from '../../data/schemas/index.ts'
+import { matchId, matchIdPrefix } from '../../engine/match-id.ts'
 import { DEFAULT_RATING_SET, ratingSetOf } from '../../engine/model-version.ts'
 import { type BracketMatch, roundCount } from '../../engine/playoffs/bracket.ts'
 import { realBracket } from '../../engine/playoffs/simulate-playoffs.ts'
@@ -30,6 +31,7 @@ import { loadEventData, loadPlayoffContext, loadStageContext } from './event-con
 import { readJson, repoPath, writeJson } from './files.ts'
 import { splitSnapshotsQuietly } from './gap-parts.ts'
 import { loadEventRatingSets, loadParams, loadStageVersions } from './model-versions.ts'
+import { assertOwnRatingSets, loadRatingSetOwners } from './rating-set-owners.ts'
 import { loadRatings, ratingSetPaths, saveRatings } from './ratings-store.ts'
 import { savePlayoffSnapshot, saveRoundSnapshot, snapshotPath } from './snapshot.ts'
 import { writePlayoffStatus, writeStatus } from './status.ts'
@@ -77,6 +79,7 @@ export function logResults(
   }
   const seeds = new Set(seedList)
   const pool = new Set(event.config.mapPool.map((map) => map.id))
+  const idPrefix = matchIdPrefix(event.config)
 
   const logged: MatchResult[] = []
   const skipped: string[] = []
@@ -84,6 +87,9 @@ export function logResults(
   for (const match of [...incoming].sort((a, b) => a.round - b.round)) {
     const label = `${match.stageId} R${match.round} ${match.teamA} v ${match.teamB}`
     if (match.stageId !== stageId) throw new Error(`${label}: wrong stage (expected ${stageId})`)
+    if (!match.id.startsWith(idPrefix)) {
+      throw new Error(`${label}: id "${match.id}" does not start with "${idPrefix}"`)
+    }
     if (!seeds.has(match.teamA) || !seeds.has(match.teamB)) {
       throw new Error(`${label}: team not in ${stageId}`)
     }
@@ -125,6 +131,7 @@ export function logResults(
       stage,
       results.matches.filter((m) => m.stageId === stageId),
       logged,
+      idPrefix,
     )
     logged.splice(0, logged.length, ...placed.logged)
     held.push(...placed.held)
@@ -158,12 +165,19 @@ export function logResults(
   const sets = [...loadEventRatingSets(event.config, stageId)].sort(
     ([a], [b]) => Number(b === DEFAULT_RATING_SET) - Number(a === DEFAULT_RATING_SET),
   )
+  // Another event's ratings are never written, not even by a set only scored alongside. A set
+  // nobody owns yet has not been built: one only scored alongside is skipped below.
+  const owners = loadRatingSetOwners()
+  assertOwnRatingSets(
+    eventId,
+    sets.map(([set]) => set).filter((set) => owners[set] !== undefined || set === mainSet),
+  )
   // A missing ratings file: the stage's own set stops here (nothing written yet); a set only
   // scored alongside is skipped with a warning.
   for (const [set] of [...sets]) {
-    if (existsSync(ratingSetPaths(set).current)) continue
+    if (owners[set] !== undefined && existsSync(ratingSetPaths(set).current)) continue
     if (set === mainSet || set === DEFAULT_RATING_SET) loadRatings(set)
-    console.warn(`rating set ${set}: no current.json, skipped (run build-ratings.ts)`)
+    console.warn(`rating set ${set}: no current.json or owner, skipped (run build-ratings.ts)`)
     sets.splice(
       sets.findIndex(([s]) => s === set),
       1,
@@ -263,6 +277,8 @@ export function placeInBracket(
   stage: PlayoffStage,
   existing: readonly MatchResult[],
   incoming: readonly MatchResult[],
+  /** The event's match ID prefix (engine/match-id.ts). */
+  idPrefix: string,
 ): { logged: MatchResult[]; held: string[] } {
   let pending = [...incoming]
   const held: string[] = []
@@ -317,7 +333,13 @@ export function placeInBracket(
         ...match,
         round: slot.round,
         format: slot.format,
-        id: `${stage.id}-r${slot.round}-${[match.teamA, match.teamB].sort().join('-')}${slot.thirdPlace ? '-third' : ''}`,
+        id: matchId(idPrefix, {
+          stageId: stage.id,
+          round: slot.round,
+          teamA: match.teamA,
+          teamB: match.teamB,
+          thirdPlace: slot.thirdPlace,
+        }),
       }))
     return { logged, held }
   }

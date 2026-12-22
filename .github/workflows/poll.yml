@@ -12,10 +12,10 @@ name: poll
 
 on:
   schedule:
-    # Starters, Nov-Dec. Off the top of the hour, when GitHub drops the most runs. A starter exits in
+    # Starters, Nov-Jan (January: PGL Bucharest 2027). Off the top of the hour, when GitHub drops the most runs. A starter exits in
     # seconds when a chain is already running. The months must cover every event's window (a test in
     # scripts/lib/event-window.test.ts fails otherwise): add a new event's months here.
-    - cron: "7,27,47 * * 11,12 *"
+    - cron: "7,27,47 * * 1,11,12 *"
   workflow_dispatch:
     inputs:
       event:

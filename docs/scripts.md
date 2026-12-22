@@ -29,7 +29,8 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   price histories free), into git-ignored `.cache/closing-lines/lines.json` (OddsPapi's terms: no
   redistribution; margin-free probabilities only). Resumable; the tuning target for after the event
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
-  `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams)
+  `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams). A new set is given to this
+  event in `data/ratings/owners.json`; a set of another event is refused, also with `--force`
 - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
   into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
 - `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`
@@ -66,6 +67,11 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
   through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
   run in `npm run check`)
+- `import-*-stats.ts` / `import-match-history.ts` (`research/`) refuse another data window than the files
+  already there: finished events still read those
+- `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
+  the Major's ratings stay as they are, result ids never clash, and team stats from another data
+  window stop with an error (runs in `npm run check`)
 - `check-history.ts <base> [head]` → fails when a saved snapshot was edited, renamed or deleted, or a
   result removed, between two commits (no head: the working tree); `.github/workflows/guard.yml`
 - `merge-window.ts <event>` → "safe to merge a poller PR now?": live or about-to-start matches

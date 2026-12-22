@@ -39,7 +39,7 @@ const quarterFinals = [
 
 describe('placeInBracket', () => {
   it("gives each result its slot's round, format and id, in bracket order", () => {
-    const { logged, held } = placeInBracket(seeds, stage, [], [...quarterFinals].reverse())
+    const { logged, held } = placeInBracket(seeds, stage, [], [...quarterFinals].reverse(), '')
     expect(held).toEqual([])
     expect(logged.map((m) => `${m.id} r${m.round} ${m.format}`)).toEqual([
       'playoffs-r1-s1-s8 r1 bo3',
@@ -49,15 +49,27 @@ describe('placeInBracket', () => {
     ])
   })
 
+  it("starts the ids with the event's prefix", () => {
+    const [first] = placeInBracket(seeds, stage, [], quarterFinals, 'next-event/').logged
+    expect(first?.id).toBe('next-event/playoffs-r1-s1-s8')
+  })
+
   it('holds a final shown as finished at 2-0 (a Bo5 needs 3 maps)', () => {
-    const existing = placeInBracket(seeds, stage, [], quarterFinals).logged
-    const semis = placeInBracket(seeds, stage, existing, [result('s1', 's4'), result('s2', 's3')])
+    const existing = placeInBracket(seeds, stage, [], quarterFinals, '').logged
+    const semis = placeInBracket(
+      seeds,
+      stage,
+      existing,
+      [result('s1', 's4'), result('s2', 's3')],
+      '',
+    )
     expect(semis.logged.map((m) => m.round)).toEqual([2, 2])
     const final = placeInBracket(
       seeds,
       stage,
       [...existing, ...semis.logged],
       [result('s1', 's2'), result('s4', 's3')],
+      '',
     )
     expect(final.held).toEqual(['s1 v s2: 2 maps do not decide a bo5'])
     // The third-place match (Bo3) is logged; the final waits for its third map.
@@ -77,6 +89,7 @@ describe('placeInBracket', () => {
         result('s2', 's3'),
         result('s1', 's4'),
       ],
+      '',
     )
     expect(held).toEqual([
       's1 v s8: 1 maps do not decide a bo3',
@@ -91,7 +104,7 @@ describe('placeInBracket', () => {
   })
 
   it('rejects a pair no slot can hold, naming the expected first-round pairs', () => {
-    expect(() => placeInBracket(seeds, stage, [], [result('s1', 's2')])).toThrow(
+    expect(() => placeInBracket(seeds, stage, [], [result('s1', 's2')], '')).toThrow(
       /Expected first-round pairs from our seeding: s1 v s8, s4 v s5, s2 v s7, s3 v s6/,
     )
   })

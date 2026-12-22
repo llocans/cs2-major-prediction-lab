@@ -1,4 +1,5 @@
 import type { MatchResult } from '../../data/schemas/index.ts'
+import { matchId } from '../../engine/match-id.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { matchWinner, parseBracketMatches, parseSwissMatches, type WikiMatch } from './wikitext.ts'
 
@@ -12,6 +13,8 @@ export class UnknownMapError extends Error {
 
 export interface ConvertOptions {
   stageId: string
+  /** The event's match ID prefix (`matchIdPrefix`, engine/match-id.ts). */
+  idPrefix: string
   /** Liquipedia team name → our team ID. Throws for unknown teams. */
   resolveTeam: (liquipediaName: string) => string
   /** Liquipedia map name ("Dust II") → map ID ("dust2"). Throws `UnknownMapError` for a map outside the pool. */
@@ -99,8 +102,7 @@ export function readBracketPage(
     if (!match.finished || !winner) continue
     const teamA = options.resolveTeam(match.opponent1)
     const teamB = options.resolveTeam(match.opponent2)
-    const result = toResult(match, teamA, teamB, winner, options)
-    results.push(match.thirdPlace ? { ...result, id: `${result.id}-third` } : result)
+    results.push(toResult(match, teamA, teamB, winner, options, match.thirdPlace))
   }
   return { results, skipped }
 }
@@ -111,9 +113,16 @@ function toResult(
   teamB: string,
   winner: 1 | 2,
   options: ConvertOptions,
+  thirdPlace = false,
 ): MatchResult {
   return {
-    id: `${options.stageId}-r${match.round}-${[teamA, teamB].sort().join('-')}`,
+    id: matchId(options.idPrefix, {
+      stageId: options.stageId,
+      round: match.round,
+      teamA,
+      teamB,
+      thirdPlace,
+    }),
     stageId: options.stageId,
     round: match.round,
     teamA,
