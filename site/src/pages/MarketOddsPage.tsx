@@ -197,13 +197,13 @@ function PickExplainer({ rule, stageName }: { rule: MarketRule; stageName: strin
         It is picked for the price, so it is often the underdog. It is not a tip on who wins.
       </p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-[13px] text-ink-3">
-        <dt className="text-accent">Model</dt>
+        <dt className="font-semibold text-accent">Model</dt>
         <dd>our chance for each team</dd>
-        <dt className="text-ink-2">Market</dt>
+        <dt className="font-semibold text-ink-2">Market</dt>
         <dd>the market's chance, margin removed</dd>
         {rule.slips && (
           <>
-            <dt className="text-ink">Slips</dt>
+            <dt className="font-semibold text-ink">Slips</dt>
             <dd>picks combined into one bet; Safer holds the likely ones, Risky the long shots</dd>
           </>
         )}
@@ -313,7 +313,10 @@ function AllEventsLine() {
 function ReturnText(props: { units: number; stakes: number; title: string }) {
   const points = Math.round((props.units / props.stakes) * 100)
   return (
-    <span className={points < 0 ? 'text-loss' : points > 0 ? 'text-win' : ''} title={props.title}>
+    <span
+      className={`font-semibold ${points < 0 ? 'text-loss' : points > 0 ? 'text-win' : ''}`}
+      title={props.title}
+    >
       {points > 0 ? '+' : points < 0 ? '−' : ''}
       {Math.abs(points)}% return
     </span>
@@ -601,14 +604,14 @@ function PickCell({ match, name }: { match: MarketMatch; name: (id: string) => R
   if (match.pickWon === undefined) {
     return (
       <span>
-        <span className="text-accent">{name(match.pick)}</span>
+        <span className="font-semibold text-accent">{name(match.pick)}</span>
         {edge}
       </span>
     )
   }
   return (
     <span>
-      <span className={match.pickWon ? 'text-win' : 'text-loss line-through'}>
+      <span className={`font-semibold ${match.pickWon ? 'text-win' : 'text-loss line-through'}`}>
         {name(match.pick)}
         {match.pickWon ? '\u00a0✓' : '\u00a0✗'}
       </span>
@@ -674,7 +677,7 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
                 {slip.legs.map((leg, i) => (
                   <span key={leg.pick}>
                     {i > 0 && <span className="mx-1 text-ink-3">+</span>}
-                    <span className={legStyle(slip, i)}>{name(leg.pick)}</span>
+                    <span className={`font-semibold ${legStyle(slip, i)}`}>{name(leg.pick)}</span>
                   </span>
                 ))}
               </span>
@@ -733,7 +736,7 @@ function SlipResult({ slip }: { slip: SlipView }) {
   if (slip.outcome.status === 'pending') return <span className="text-ink-3">to play</span>
   if (slip.outcome.status === 'void') return <span className="text-ink-3">forfeit</span>
   return (
-    <span className={slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}>
+    <span className={`font-semibold ${slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}`}>
       {slip.outcome.status === 'won' ? 'won' : 'lost'}
       {slip.outcome.units !== undefined && ` ${unitsText(slip.outcome.units)}`}
     </span>

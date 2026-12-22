@@ -12,6 +12,8 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   what it sits on, in both themes and on every page (`docs/core/design.md`, "Background levels"). The
   audit fails on a wrong level or a step too small to see, and now reads see-through and `oklab()`
   colours, so text on a chip, a hovered row or a veil is measured as drawn.
+- 2026-12-22: Market odds: the coloured words (value picks, slips, "won +0.6", "+63% return") are
+  semi-bold like the coloured numbers elsewhere; at normal weight their green and red were hard to see.
 - 2026-12-22: Easier for newcomers, the user's picks from the first-time visitor review. Home's top
   says what the site does, gives the hit rate over all matches and leads to how the AI did at the last
   event; its value picks say what a pick is; finished playoffs show the chances from before them and
