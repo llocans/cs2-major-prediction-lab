@@ -611,7 +611,7 @@ function PickCell({ match, name }: { match: MarketMatch; name: (id: string) => R
   }
   return (
     <span>
-      <span className={`font-semibold ${match.pickWon ? 'text-win' : 'text-loss line-through'}`}>
+      <span className={`font-semibold ${match.pickWon ? 'text-win' : 'text-loss'}`}>
         {name(match.pick)}
         {match.pickWon ? '\u00a0✓' : '\u00a0✗'}
       </span>
@@ -677,7 +677,10 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
                 {slip.legs.map((leg, i) => (
                   <span key={leg.pick}>
                     {i > 0 && <span className="mx-1 text-ink-3">+</span>}
-                    <span className={`font-semibold ${legStyle(slip, i)}`}>{name(leg.pick)}</span>
+                    <span className={`font-semibold ${legStyle(slip, i)}`}>
+                      {name(leg.pick)}
+                      {legMark(slip, i)}
+                    </span>
                   </span>
                 ))}
               </span>
@@ -706,16 +709,19 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
 
 const slipKey = (slip: SlipView) => `${slip.kind}-${slip.legs.map((l) => l.pick).join('-')}`
 
-/** A leg's colour: accent while to play, then won or lost (crossed out). */
+/** A leg's colour: accent while to play, then won or lost, with ✓ or ✗ (`legMark`). */
 function legStyle(slip: SlipView, i: number): string {
   const winner = slip.winners[i]
   const pick = slip.legs[i]?.pick
   if (winner === VOID_LEG) return 'text-ink-3'
-  return winner === undefined
-    ? 'text-accent'
-    : winner === pick
-      ? 'text-win'
-      : 'text-loss line-through'
+  return winner === undefined ? 'text-accent' : winner === pick ? 'text-win' : 'text-loss'
+}
+
+/** A played leg's ✓ or ✗, so won and lost differ by more than colour. */
+function legMark(slip: SlipView, i: number): string {
+  const winner = slip.winners[i]
+  if (winner === undefined || winner === VOID_LEG) return ''
+  return winner === slip.legs[i]?.pick ? '\u00a0✓' : '\u00a0✗'
 }
 
 /** "SAFER" in small caps, with "one pick" when the slip has a single leg. */

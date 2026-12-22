@@ -18,6 +18,8 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   colours, so text on a chip, a hovered row or a veil is measured as drawn.
 - 2026-12-22: Market odds: the coloured words (value picks, slips, "won +0.6", "+63% return") are
   semi-bold like the coloured numbers elsewhere; at normal weight their green and red were hard to see.
+- 2026-12-22: Market odds: a lost pick has its ✗ and no line through it, as in the brackets; the picks in
+  a slip have ✓ or ✗ too.
 - 2026-12-22: Easier for newcomers, the user's picks from the first-time visitor review. Home's top
   says what the site does, gives the hit rate over all matches and leads to how the AI did at the last
   event; its value picks say what a pick is; finished playoffs show the chances from before them and
