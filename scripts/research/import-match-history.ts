@@ -20,6 +20,7 @@ import {
   TeamRegistry,
 } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
+import { assertStatsWindow } from '../lib/stats-window.ts'
 import { globalStandings, nameKey as key, vrsLookup } from '../lib/vrs.ts'
 
 const [input, from, to, vrsDate] = process.argv.slice(2)
@@ -33,6 +34,7 @@ if (!input || !isDate(from) || !isDate(to) || !/^\d{4}_\d{2}_\d{2}$/.test(vrsDat
 const windowFrom = from as string
 const windowTo = to as string
 const standingsDate = vrsDate as string
+assertStatsWindow('data/teams/matches', windowFrom, windowTo)
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
 const teamByName = new Map<string, string>()

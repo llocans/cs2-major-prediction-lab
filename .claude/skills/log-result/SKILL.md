@@ -1,9 +1,8 @@
 ---
 name: log-result
-description: Record a real CS2 match result for the current event, update ratings, re-simulate and save the next-round snapshot. Manual fallback when the Liquipedia poller is not running.
+description: Record a real CS2 match result for the current event, update ratings, re-simulate and save the next-round snapshot. Manual fallback when the Liquipedia poller is not running. Run only when the user asks to log or record a result.
 model: sonnet
 effort: medium
-disable-model-invocation: true
 allowed-tools: Bash(node scripts/log-result.ts:*), Bash(node scripts/poll-liquipedia.ts:*), Bash(npm run validate), Bash(git add:*), Bash(git commit:*), Read
 ---
 

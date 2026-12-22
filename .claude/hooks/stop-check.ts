@@ -3,7 +3,8 @@
  * `npm run check` (typecheck, lint, tests) before Claude finishes. On failure it blocks once per
  * attempt with the error tail; after
  * MAX_ATTEMPTS failed attempts in a row it stops blocking and reports instead, so it can never loop.
- * Data-only changes are left to the PostToolUse schema hook.
+ * Data-only changes are left to the PostToolUse schema hook. It checks the folder the session works in
+ * (its own worktree), not other worktrees the session may have edited: CI checks those on the PR.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -17,6 +18,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { join } from 'node:path'
+import { type HookInput, sessionRoot } from './checkout.ts'
 
 const MAX_ATTEMPTS = 3
 const CODE_PATHS = [
@@ -32,14 +34,8 @@ const CODE_PATHS = [
   'vitest.config.ts',
 ]
 
-interface HookInput {
-  session_id?: string
-  stop_hook_active?: boolean
-  cwd?: string
-}
-
 const input = JSON.parse(readFileSync(0, 'utf8')) as HookInput
-const projectDir = process.env.CLAUDE_PROJECT_DIR ?? input.cwd
+const projectDir = sessionRoot(input)
 if (!projectDir) process.exit(0)
 
 const git = (args: string[]) =>
@@ -93,7 +89,7 @@ function pruneOldState(): void {
 
 /**
  * True when there is code this session could have changed and not yet had checked: uncommitted or
- * untracked code, or local commits touching code that are not on the upstream branch. A data-only
+ * untracked code, or local commits touching code that are on no remote branch. A data-only
  * session (cloud research, reviews, the poller) has none, so it never runs the full check.
  */
 function hasUnpushedCodeChanges(): boolean {
@@ -101,12 +97,9 @@ function hasUnpushedCodeChanges(): boolean {
   if (git(['ls-files', '--others', '--exclude-standard', '--', ...CODE_PATHS]).trim() !== '') {
     return true
   }
-  try {
-    return git(['log', '--oneline', '@{upstream}..HEAD', '--', ...CODE_PATHS]).trim() !== ''
-  } catch {
-    // No upstream (new local branch): its commits count as unchecked code.
-    return git(['log', '--oneline', '-1', '--', ...CODE_PATHS]).trim() !== ''
-  }
+  return (
+    git(['log', '--oneline', '-1', 'HEAD', '--not', '--remotes', '--', ...CODE_PATHS]).trim() !== ''
+  )
 }
 
 if (!hasUnpushedCodeChanges()) process.exit(0)

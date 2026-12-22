@@ -3,7 +3,9 @@
  * plus the open findings of the last checkup (data/checkup.md, written by the cleanup skill), plus
  * the git state, with a warning when the folder already has uncommitted changes: several chats in one
  * folder overwrite each other's branch and files (CLAUDE.md, golden rule 13), and a list of worktrees
- * and branches whose work is already merged (`scripts/lib/merged-branches.ts`).
+ * and branches whose work is already merged (`scripts/lib/merged-branches.ts`), plus the main
+ * chat's coordinator state (`.claude/state/coordinator.md`, git-ignored; the `coordinator` skill), so
+ * the main chat can be cleared and carry on coordinating its sessions.
  * Output on stdout is added to Claude's context. Silent if there is nothing to show.
  */
 import { execFileSync } from 'node:child_process'
@@ -16,8 +18,10 @@ import {
   parseBranches,
   parseWorktrees,
 } from '../../scripts/lib/merged-branches.ts'
+import { type HookInput, sessionRoot } from './checkout.ts'
 
-const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
+const input = JSON.parse(readFileSync(0, 'utf8')) as HookInput
+const projectDir = sessionRoot(input) ?? process.cwd()
 const files = globSync('data/events/*/status.md', { cwd: projectDir })
   .map((file) => ({ file, mtime: statSync(join(projectDir, file)).mtimeMs }))
   .sort((a, b) => b.mtime - a.mtime)
@@ -36,6 +40,19 @@ if (existsSync(checkup)) {
       `\n\nOpen checkup findings (data/checkup.md). Raise them with the user; fixes go through a PR:\n\n${text.slice(0, 3000)}`,
     )
   }
+}
+
+// The main chat writes this before it clears itself (on /clear this hook runs again).
+// Always the main folder's file, wherever that chat's shell was when it cleared.
+const coordinator = join(
+  process.env.CLAUDE_PROJECT_DIR ?? projectDir,
+  '.claude/state/coordinator.md',
+)
+if (existsSync(coordinator)) {
+  const text = readFileSync(coordinator, 'utf8')
+  process.stdout.write(
+    `\n\nCoordinator state (.claude/state/coordinator.md, written by the main chat before it cleared). If you are the main chat in this folder (not a worktree, not a session it started), carry on from it with the coordinator skill; other chats ignore it:\n\n${text.slice(0, 8000)}`,
+  )
 }
 
 /** Git output, or undefined when git is unavailable here (then the state is simply not shown). */

@@ -358,8 +358,8 @@ For the day the user says to switch. Until then main keeps the old look.
 
 **Before**
 
-1. The user's UI changes from the preview are merged into `feat/a2-site`. Review rounds 1-3 are
-   in (to PR 197); open until the user has clicked through the result and says to switch.
+1. The user's UI changes from the preview are merged into `feat/a2-site`. Review rounds 1-6 are
+   in (to PR 210); open until the user has clicked through the result and says to switch.
 2. **Done 2026-12-14.** README text and screenshots for the A2 site, the home page included.
 3. **Done 2026-12-14.** Descriptions of the look that the review rounds changed: this plan's "The
    look" and "Home" now follow `docs/core/design.md`.
@@ -385,7 +385,7 @@ now measures the preview states too.
 8. On the Mac: pull main, `npm ci` (the fonts are new dependencies), remove the `../cs2-preview`
    worktree. The `branch-preview` launch config stays for later branches.
 9. Docs: `CLAUDE.md`'s line for this file ("built on `feat/a2-site`"), this plan's header and
-   "Build phases", and the roadmap ("Next up" to the archive).
+   "Build phases", and the roadmap ("Order of work", step 1, to the archive).
 10. Cloud routines (read 2026-12-14): no prompt names a page or route, so none has to change. The
     weekly cleanup prompt names a README section "Current limitations" that does not exist (true
     before A2 too); fix it with the user's yes.

@@ -10,6 +10,8 @@
  * - Named set: data/ratings/sets/<set>/prior.json is the pre-event build (kept; missing teams are
  *   added, --force rebuilds it), and current.json is that prior with every logged result applied in
  *   order, so a set started mid-event holds the same results as the default set.
+ * Each set belongs to one event (data/ratings/owners.json): a new set is given to this event, and
+ * another event's set is never written, also with --force.
  */
 import { existsSync } from 'node:fs'
 import {
@@ -37,6 +39,7 @@ import { mapStrengthFromSample, unplayedMapStrength } from '../engine/ratings/ma
 import { priorRating } from '../engine/ratings/prior.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { loadEventRatingSets, loadParams } from './lib/model-versions.ts'
+import { claimRatingSets } from './lib/rating-set-owners.ts'
 import {
   loadPrior,
   loadRatings,
@@ -69,6 +72,10 @@ const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers)
 const targets = version
   ? new Map([[ratingSetOf(loadParams(version)), loadParams(version)]])
   : loadEventRatingSets(config)
+claimRatingSets(eventId, targets.keys(), (set) => {
+  const { current, prior } = ratingSetPaths(set)
+  return existsSync(current) || (prior !== undefined && existsSync(prior))
+})
 for (const [set, params] of targets) buildSet(set, params)
 
 function buildSet(set: string, params: ModelParams): void {

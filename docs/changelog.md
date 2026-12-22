@@ -3,6 +3,8 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-20 18:40 UTC · weekly cleanup · no stale marks or expired modifiers; refreshed data/checkup.md (1 finding)
+- 2026-12-14 18:00 UTC · playoffs review · scored playoffs (Brier 0.220 vs market 0.242), wrote lessons and the whole-event section in accuracy.md; no parameter change
 - 2026-12-14 13:12 UTC · checkup fixes · removed 3 expired modifiers (9z, astralis, legacy) and the stale "VRS region" time-zone line from 32 team files
 - 2026-12-14 08:05 UTC · replay-ratings · rating set 0.4: 47 replayed history points before its first saved one (prior + 54 Stage 1-2 results, from 2026-11-21); saved points unchanged
 - 2026-12-13 18:47 UTC · weekly cleanup · marked 1 stale lineup claim (m80), refreshed data/checkup.md

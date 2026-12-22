@@ -33,6 +33,7 @@
     }
   ],
   "stageTagPrefix": "",
+  "matchIdPrefix": "",
   "mapPool": [
     {
       "id": "ancient",

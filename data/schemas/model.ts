@@ -48,6 +48,13 @@ export const Ratings = z.object({
 })
 export type Ratings = z.infer<typeof Ratings>
 
+/** data/ratings/owners.json: rating set name -> the one event that may write it. */
+export const RatingSetOwners = z.object({
+  schemaVersion: z.literal(1),
+  sets: z.record(z.string().min(1), z.string().min(1)),
+})
+export type RatingSetOwners = z.infer<typeof RatingSetOwners>
+
 /** data/model/params.json */
 export const ModelParams = z.object({
   schemaVersion: z.literal(1),

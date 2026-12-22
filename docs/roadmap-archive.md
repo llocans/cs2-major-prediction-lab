@@ -5,6 +5,22 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Setup review, step 1: the hooks look at the right folder. In sessions started in a
+  worktree every hook looked at the main folder: the Stop hooks checked nothing there, and saved
+  snapshots could be edited in another worktree. The edit hooks now judge a file by its own checkout
+  and the Stop hooks by the session's (`.claude/hooks/checkout.ts`, with tests); an audit that runs
+  out of time is reported as a timeout, not as a UI failure. The research, results, review, cleanup
+  and new-event skills start when the user asks in plain words; the `coordinator` skill never clears
+  the chat while an answer is awaited, and has a brief template and a plan-review prompt; the
+  `reviewer` agent diffs against the PR's real base. The roadmap was reordered.
+- 2026-12-22: Closed with the event (roadmap): the playoff stage by date (the poller picked it and
+  logged all 8 results, Dec 10-13), and the cold-start penalty decided for v0.3 (it scored worse in the
+  tests and was left out, `docs/model.md`).
+- 2026-12-14: LPDB access dropped (user, 2026-12-14): the API page offers an Enterprise plan at
+  custom pricing; backtests on past Majors use free data instead (`docs/sources.md`).
+- 2026-12-14: The main chat no longer compacts (user, 2026-12-14). It keeps its state in
+  `coordinator.md` (.claude/state, git-ignored), checks its context after each turn and clears
+  itself at 40%; the session start prints the state again (`coordinator` skill).
 - 2026-12-14: A2 review round 6 (`docs/visual-upgrade-plan.md`, "Review round 6"): the hero photo no
   longer zooms in on wide screens, a solid black header line, each fact once on home (countdown on
   the season tile only), the Live card and value picks picked from options, two more real 2027
@@ -44,7 +60,7 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   results its first saved point had applied at once: 47 new points from 2026-11-21, marked
   `replay`; all 47 saved points and `current.json` reproduced exactly first.
 - 2026-12-14: A2 visual upgrade, phases 0-13 built on `feat/a2-site` (not yet on main; what is left
-  is in the roadmap, "Next up"). Phase 13, the wrap-up: skills, agents and docs name the new routes
+  is in the roadmap, "Order of work"). Phase 13, the wrap-up: skills, agents and docs name the new routes
   and pages, and the plan has a "Switch checklist"; README text and screenshots wait for the user's
   UI changes. The record of how it was decided and built, as it stood in the roadmap:
 
@@ -261,6 +277,19 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   picks by reason, and `score-stage.ts` adds a "value picks by reason" table for `review-stage`.
   The poller splits each new snapshot; `log-odds.ts` splits before building slips. Step 3 (a pick
   rule by reason) stays open in `docs/roadmap.md`.
+- 2026-12-02: Two ideas from a review of cs2pickems.com (user; a friend's Pick'Em simulator that fits
+  ratings to Pinnacle closing prices) built and tested; neither earned a version (branch
+  `feat/model-v0.5-day-form`, engine options off by default):
+  - **Day form per series: no.** One form draw shared by all maps of a series flattens a Bo3
+    favourite (65% per map: 71.8% independent, 68.0% at 0.75 logit, their fitted value). Replayed
+    over all 68 Major matches, v0.4.0 is already flatter than Pinnacle's closing line (mean
+    |p − 0.5| 2.6 pp below the market's; Bo3s 3.5 pp), and every size made it worse on results and
+    against the market (Brier 0.2251 → 0.2255-0.2272; divergence from the market 0.0128 →
+    0.0129-0.0147). Their ratings are fitted with day form built in; ours are not, so adding it on
+    top only flattens more. Revisit only inside a joint refit (next item). The history series
+    backtest favours any flattening (the model scores worse than 50/50 there), so it cannot judge this.
+  - **Strength draws per batch: no evidence.** Match odds unchanged by design; advance odds move by
+    at most 1.4 pp. Pre-round team odds of Stages 1-2 (32 teams) scored within noise either way.
 - 2026-12-02: Market odds automatic again. OddsPapi had re-listed PGL Singapore under tournament
   400014 (74 fixtures, Pinnacle price history for every match); our config pointed at 51216, which
   holds only 8 cancelled round 1 fixtures, so since 2026-11-24 closing lines were read from
@@ -547,6 +576,16 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   teams checked". Now one search per team still in the event or entering the next stage, follow-up
   only on leads, an honest "N of N" count, and storylines from previews the night before Stage 2
   and Stage 3. `biome.json` migrated (`preset`); the setup prompt is marked as historical.
+- 2026-11-24: Other free odds sources checked, none usable. Closing lines now come from
+  OddsPapi (archive, 2026-12-02). For the record:
+  [Kalshi](https://kalshi-public-docs.s3.amazonaws.com/Kalshi-Developer-Agreement.pdf) has a market
+  for every game of this Major and a public API, but its Developer Agreement (v1.1, §3) limits the
+  API to a member's own trading and forbids storing, sharing or benchmarking with its data;
+  [OddiWire](https://oddiwire.com/docs.html) (free 100 calls/day) is one odds supplier's prices, drops
+  a match once it finishes, and its terms do not say whether the prices may be shown; the
+  [mwasoft CS2 API](https://www.producthunt.com/products/cs2-real-time-odds-api-by-mwasoft) gives its
+  own model's odds, not a market. CSGOEmpire (the Market odds page) cannot be automated either:
+  its terms forbid bots and scripts.
 - 2026-11-24: Match confidence is low whenever a team has little tier-1 data (GOSH vs Chinggis said
   medium while the Market odds page skipped it for little data).
 - 2026-11-21: Stage 1 ready: Swiss engine with Valve pairing, ratings from VRS and map stats, 32 team

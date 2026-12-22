@@ -101,6 +101,7 @@ future events too: formats live in config, never in code.
 | `cleanup`       | Remove expired modifiers, mark stale facts, check sources                                   |
 | `ui-review`     | After a UI change: audit always; `ui-reviewer` agent only for layout/new components        |
 | `new-event`     | Set up the next event: config and teams from sources, research, ratings, poller, snapshot  |
+| `coordinator`   | Main chat only: state file, clearing itself at 40% context, session briefs, plan reviews    |
 
 ## Subagents (`.claude/agents/`)
 
@@ -109,5 +110,7 @@ future events too: formats live in config, never in code.
 
 ## Models
 
-Engine, ratings, debugging: Opus high. UI, scripts, schemas: Sonnet medium. Research: Sonnet medium.
-Reviewer subagent: Sonnet high. Mechanical checks: Haiku low. Avoid xhigh/max/Fable on Pro.
+The user is on the Max plan. Sessions run on Opus, whatever the work (engine, scripts, UI, docs): high
+effort for the engine, ratings, debugging and plans, medium for small or mechanical changes. The
+named subagents and the skills that set a model keep it (Sonnet for research and reviews, Haiku for
+the `checker`). Go above Opus high (xhigh, max, Fable) only when the user asks.

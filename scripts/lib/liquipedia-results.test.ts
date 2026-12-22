@@ -33,6 +33,7 @@ function loadCologne(): StagePageData {
       >,
     )[0]?.revisions[0]?.slots.main['*'] ?? ''
   return readStagePage(text, {
+    idPrefix: '',
     stageId: 'stage-1',
     resolveTeam: (name) => name.replaceAll(' ', '-'),
     resolveMap: (name) => {
@@ -75,6 +76,7 @@ describe('readStagePage (upcoming matches)', () => {
 |{{Match|opponent1={{TeamOpponent|}}|opponent2={{TeamOpponent|}}|finished=}}
 }}`
     const page = readStagePage(text, {
+      idPrefix: '',
       stageId: 'stage-1',
       resolveTeam: (name) => name,
       resolveMap: (name) => name,

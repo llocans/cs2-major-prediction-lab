@@ -3,6 +3,7 @@
  * end-to-end checks run exactly the poller's code on made-up pages.
  */
 import type { EventConfig, MatchResult, TeamRegistry } from '../../data/schemas/index.ts'
+import { matchIdPrefix } from '../../engine/match-id.ts'
 import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
 import { type AdvanceOutcome, advanceStage } from './advance.ts'
@@ -23,6 +24,7 @@ export function convertOptions(
   const mapByName = new Map(config.mapPool.map((map) => [map.name.toLowerCase(), map.id]))
   return {
     stageId,
+    idPrefix: matchIdPrefix(config),
     resolveTeam: (name) => {
       const id = teamByLiquipedia.get(name.toLowerCase())
       if (!id)

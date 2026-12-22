@@ -6,7 +6,7 @@ import { AnnouncedEvent } from './event-details.ts'
 import { EventTeams } from './event-teams.ts'
 import { EventGapParts } from './gap-parts.ts'
 import { TeamMatchHistory } from './match-history.ts'
-import { ModelParams, Modifiers, Ratings } from './model.ts'
+import { ModelParams, Modifiers, RatingSetOwners, Ratings } from './model.ts'
 import { EventResults } from './results.ts'
 import { EventSlips } from './slips.ts'
 import { Benchmarks, Snapshot } from './snapshot.ts'
@@ -49,6 +49,7 @@ const routes: Array<[RegExp, ZodType]> = [
   [/^data\/teams\/matches\/[^/]+\.json$/, TeamMatchHistory],
   [/^data\/ratings\/(current|history\/[^/]+)\.json$/, Ratings],
   [/^data\/ratings\/sets\/[^/]+\/(prior|current|history\/[^/]+)\.json$/, Ratings],
+  [/^data\/ratings\/owners\.json$/, RatingSetOwners],
   [/^data\/model\/(params|archive\/[^/]+)\.json$/, ModelParams],
   [/^data\/model\/modifiers\.json$/, Modifiers],
 ]

@@ -1,9 +1,8 @@
 ---
 name: new-event
-description: Set up a new CS2 event (the next Major) end to end - config and teams from sources, team research by script, ratings, the poller's months, the first snapshot, docs and routines. Use when the user asks to add, prepare or set up a new event.
+description: Set up a new CS2 event (the next Major) end to end - config and teams from sources, team research by script, ratings, the poller's months, the first snapshot, docs and routines. Run only when the user asks to add, prepare or set up an event, never on your own initiative.
 model: sonnet
 effort: high
-disable-model-invocation: true
 ---
 
 # new-event
@@ -73,8 +72,8 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
 ## 4. Docs and routines (one PR)
 
 - `CLAUDE.md`: the "Current event" line. `README.md`: anything event-specific it says.
-  `docs/roadmap.md`: the event's limitations, a section for the event; move the last event's open items to "After
-  the event" or to Done in `docs/roadmap-archive.md`.
+  `docs/roadmap.md`: the event's limitations, a section for the event; move the last event's open
+  items to the topic they belong to, or to Done in `docs/roadmap-archive.md`.
 - Cloud routines (`docs/automation.md`, section 2): their prompts carry date windows of the last event.
   Show the user the new dates and update the routines with the `schedule` skill only on their yes.
 - Market odds: `log-odds` reads CSGOEmpire by hand; nothing to set up.

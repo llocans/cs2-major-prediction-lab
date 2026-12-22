@@ -75,8 +75,10 @@ reads it.
   the poller skips the content fetch when the revid is unchanged.
 - Content is CC-BY-SA 3.0: keep the source on every record; credit Liquipedia on the public site.
   Team logos are not: they are the teams' trademarks, shown only next to the team's name (README).
-- LPDB API (structured data) needs approval and a key. Not applied for yet; reconsider when building
-  backtests on past Majors.
+- LPDB API (structured data): not used (decided 2026-12-14). Access is by approved request
+  (liquipedia.net/api-terms-of-use); what the user saw offered on liquipedia.net/api was an
+  Enterprise plan at custom pricing, against our free-services rule. The backtests it was meant
+  for use free data instead (`docs/roadmap.md`, "Backtests on past Majors").
 
 ## Rules
 

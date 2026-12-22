@@ -1,9 +1,8 @@
 ---
 name: research-team
-description: Research one CS2 team (or all teams of a stage) and update its sourced data and notes, including roster news and judgment modifiers. Writes data and commits to main.
+description: Research one CS2 team (or all teams of a stage) and update its sourced data and notes, including roster news and judgment modifiers. Writes data and commits to main. Run only when the user asks for research on a team or stage, or a routine's prompt or the new-event skill names it.
 model: sonnet
 effort: medium
-disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, WebSearch, WebFetch, Bash(node --env-file-if-exists=.env scripts/research/*), Bash(node scripts/research/*), Bash(npm run validate), Bash(git add:*), Bash(git commit:*), Bash(git push:*)
 ---
 
