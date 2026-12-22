@@ -11,9 +11,9 @@ quick fixes to hooks, skills and docs, is done: archive). Each step is its own s
 few), and stops for the user before the next.
 
 1. **The switch to the new site.** The A2 multi-event site is built (phases 0-13, review rounds 1-6) on
-   the long-running branch `feat/a2-site` (preview on port 5174); main still has the old look. The user takes a last look at
-   review round 6, then main gets the branch, only on the user's go. Every step is in
-   `docs/visual-upgrade-plan.md`, "Switch checklist"; how it was decided and built is in
+   the long-running branch `feat/a2-site` (preview on port 5174); main still has the old look. The
+   user takes a last look at review round 6, then main gets the branch, only on the user's go. Every
+   step is in `docs/visual-upgrade-plan.md`, "Switch checklist"; how it was decided and built is in
    `docs/roadmap-archive.md` (Done 2026-12-14). After it: small PRs to main, no long-running branches.
 2. **PGL Bucharest (17 Jan 2027), the first event that is not a Major.**
    - Ratings carry over from Singapore: a new rating set, the event in match IDs, tests that the
