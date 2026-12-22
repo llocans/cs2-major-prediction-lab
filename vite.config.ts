@@ -223,6 +223,15 @@ function teamDataModule(): Plugin {
   }
 }
 
+/** The chunk of an event's files that load with its pages (`loadEvent` in `site/src/lib/data.ts`). */
+const eventChunk = (id: string): string | null => {
+  const event =
+    /[\\/]events[\\/]([^\\/]+)[\\/](?:snapshots[\\/].+|benchmarks|bookmaker-odds|slips|gap-parts)\.json$/.exec(
+      id,
+    )
+  return event ? `event-${event[1]}` : null
+}
+
 export default defineConfig(({ mode }) => {
   // Preview states (site/src/lib/preview.ts), e.g. `vite --mode states` reads site/.env.states.
   const env = loadEnv(mode, fileURLToPath(new URL('./site', import.meta.url)), 'VITE_PREVIEW_')
@@ -242,7 +251,16 @@ export default defineConfig(({ mode }) => {
         fixtures: env.VITE_PREVIEW_FIXTURES === '1',
       }),
     ],
-    build: { outDir: '../dist', emptyOutDir: true },
+    build: {
+      outDir: '../dist',
+      emptyOutDir: true,
+      // An event's page needs all its heavy files at once: one file to fetch, not sixty.
+      rolldownOptions: {
+        output: {
+          codeSplitting: { groups: [{ name: eventChunk, includeDependenciesRecursively: false }] },
+        },
+      },
+    },
     server: { port: 5173, fs: { allow: ['..'] } },
     worker: { format: 'es' },
   }
