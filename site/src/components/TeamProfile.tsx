@@ -351,10 +351,12 @@ function MatchCard({ match }: { match: RoadMatch }) {
   const edge = result ? (result.won ? 'border-t-win-mark' : 'border-t-loss') : 'border-t-ink-4'
   return (
     <li
-      className={`flex min-w-0 flex-col gap-1.5 rounded-md border border-t-2 border-rule bg-box px-2.5 py-2.5 ${edge}`}
+      className={`flex min-w-0 flex-col gap-1.5 rounded-md border border-t-2 border-rule bg-box px-2.5 py-2.5 max-sm:px-2 ${edge}`}
     >
-      <span className="flex items-baseline justify-between gap-2">
-        <span className="text-[11px] uppercase tracking-wide text-ink-3">{match.label}</span>
+      <span className="flex items-baseline justify-between gap-1">
+        <span className="text-[11px] uppercase tracking-wide text-ink-3 max-sm:tracking-normal">
+          {match.label}
+        </span>
         {match.p !== undefined && <Chance p={match.p} won={result?.won} />}
       </span>
       <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold">
@@ -395,7 +397,7 @@ function Chance({ p, won }: { p: number; won: boolean | undefined }) {
     // Pulled out by its own padding, so the card is as high and its text as far right as without it.
     <PickChip won={verdict === 'hit'} className={`-my-px -mr-1 ${size}`} title={title}>
       {pct(p)}
-      <span className="inline-block w-4 text-right">{verdict === 'hit' ? '✓' : '✗'}</span>
+      <span className="inline-block w-3.5 text-right">{verdict === 'hit' ? '✓' : '✗'}</span>
     </PickChip>
   )
 }

@@ -16,7 +16,7 @@ export function PickChip(props: {
   const colour = props.won ? 'bg-pick-win-chip text-pick-win' : 'bg-pick-loss-chip text-pick-loss'
   return (
     <span
-      className={`num inline-block rounded-sm px-1 py-px ${colour} ${props.className ?? ''}`}
+      className={`num inline-block whitespace-nowrap rounded-sm px-1 py-px ${colour} ${props.className ?? ''}`}
       title={props.title}
     >
       {props.children}
