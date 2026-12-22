@@ -16,6 +16,7 @@ import {
   type SwissStage,
   TeamRegistry,
 } from '../data/schemas/index.ts'
+import { matchIdPrefix } from '../engine/match-id.ts'
 import { playSwissRounds } from '../engine/simulate-swiss.ts'
 import { swissMatchFormat } from '../engine/swiss/format.ts'
 import { pairRound } from '../engine/swiss/pairing.ts'
@@ -154,6 +155,7 @@ const page = (slots: Slot[]) =>
 const teamIds = liquipediaTeamIds(registry)
 const convert: ConvertOptions = {
   stageId: playoffs.id,
+  idPrefix: matchIdPrefix(config),
   resolveTeam: (name) => {
     const id = teamIds.get(name.toLowerCase())
     if (!id) throw new Error(`unknown team ${name}`)

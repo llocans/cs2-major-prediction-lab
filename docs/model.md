@@ -305,6 +305,14 @@ stage runs on.
   `replay-stage.ts` and the site read the ratings of the version they show. A replay of a version
   in another set than the snapshot's uses that set's history for its alongside snapshot, else the
   set's prior with every result logged before the round.
+- **One event per rating set.** An event's pages keep reading its ratings after it ends, so
+  `data/ratings/owners.json` names the one event that may write each set. `build-ratings.ts` gives a
+  new set to the event it builds; it and the results pipeline refuse a set of another event before
+  writing anything, and `npm run validate` reports it. So the next event needs a model version with
+  its own `ratingSet`. A set remembers applied results by match id, so ids start with the event id
+  (`engine/match-id.ts`; PGL Singapore sets `matchIdPrefix: ""` and keeps its old ids).
+  `scripts/finished-major.test.ts` fails when the finished Major's ratings, result ids or rebuilt
+  playoff predictions change.
 - **Replayed history.** A named set started mid-event saves its first history point with every
   result so far applied at once, so it has no points for earlier results. `replay-ratings.ts
   <event> --model <version>` fills them in once: the prior, dated at the default set's last

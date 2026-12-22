@@ -122,6 +122,11 @@ export const EventConfig = z.object({
    * `stage1-start` and `stage2-start` were set before prefixes existed.
    */
   stageTagPrefix: z.string().optional(),
+  /**
+   * What starts every match ID of the event (`engine/match-id.ts`). Absent: `<event id>/`, so two
+   * events' results never share an ID. PGL Singapore 2026 sets "": its IDs came before prefixes.
+   */
+  matchIdPrefix: z.string().optional(),
   mapPool: z.array(z.object({ id: MapId, name: z.string() })).length(7),
   mapPoolSource: z.array(Source).min(1),
   veto: z.object({

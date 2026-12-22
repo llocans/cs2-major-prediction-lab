@@ -67,6 +67,7 @@ describe('parseBracketMatches', () => {
 describe('readBracketPage', () => {
   const source = { name: 'test', retrievedAt: '2026-12-10' }
   const { results, skipped } = readBracketPage(text, {
+    idPrefix: '',
     stageId: 'playoffs',
     resolveTeam: (name) => name,
     resolveMap: (name) => name.toLowerCase().replace(' ', ''),
@@ -90,6 +91,7 @@ describe('readBracketPage', () => {
 
   it('logs the result without a decider whose name is not a pool map', () => {
     const lenient = readBracketPage(text, {
+      idPrefix: '',
       stageId: 'playoffs',
       resolveTeam: (name) => name,
       resolveMap: (name) => {
@@ -105,6 +107,7 @@ describe('readBracketPage', () => {
   it('lets any other map lookup failure through (a bug, not an unknown map)', () => {
     const broken = () =>
       readBracketPage(text, {
+        idPrefix: '',
         stageId: 'playoffs',
         resolveTeam: (name) => name,
         resolveMap: (name) => {
@@ -127,6 +130,7 @@ describe('readBracketPage', () => {
 }}
 }}`
     const read = readBracketPage(page, {
+      idPrefix: '',
       stageId: 'playoffs',
       resolveTeam: (name) => name,
       resolveMap: (name) => name.toLowerCase(),

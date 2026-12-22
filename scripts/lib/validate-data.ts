@@ -12,8 +12,10 @@ import {
   TeamRegistry,
   teamLogoPaths,
 } from '../../data/schemas/index.ts'
+import { matchIdPrefix } from '../../engine/match-id.ts'
 import { DataError, readJson, repoPath, repoRoot, toRepoRelative } from './files.ts'
 import { loadEventRatingSets } from './model-versions.ts'
+import { loadRatingSetOwners, ownerProblem } from './rating-set-owners.ts'
 import { ratingSetPaths } from './ratings-store.ts'
 
 /** Validates every data file and cross-file references. Returns the problems found (empty = valid). */
@@ -62,11 +64,35 @@ export function validateAllData(): { checked: number; problems: string[] } {
     }
   }
 
+  try {
+    problems.push(...checkMatchIds())
+  } catch (error) {
+    if (!(error instanceof DataError)) throw error
+    problems.push(error.message)
+  }
+
   return { checked, problems }
 }
 
+/** Every result carries its event's match ID prefix, and no ID is used twice, in any event. */
+function checkMatchIds(): string[] {
+  const problems: string[] = []
+  const seen = new Map<string, string>()
+  for (const file of globSync('data/events/*/results.json', { cwd: repoRoot }).sort()) {
+    const configFile = repoPath(dirname(file), 'config.json')
+    const prefix = matchIdPrefix(readJson(configFile, EventConfig))
+    for (const { id } of readJson(repoPath(file), EventResults).matches) {
+      if (!id.startsWith(prefix)) problems.push(`${file}: ${id} does not start with "${prefix}"`)
+      const other = seen.get(id)
+      if (other) problems.push(`${file}: ${id} is already a result in ${other}`)
+      seen.set(id, file)
+    }
+  }
+  return problems
+}
+
 /**
- * Every rating set the event's model versions use has its ratings, and a named set has applied only
+ * Every rating set the event's model versions use belongs to it and has its ratings, and a named set has applied only
  * results that exist (scripts/lib/ratings-store.ts). Model config errors are reported, not thrown.
  */
 function checkRatingSets(configFile: string): string[] {
@@ -80,7 +106,13 @@ function checkRatingSets(configFile: string): string[] {
   } catch (error) {
     return [`${configFile}: ${String(error)}`]
   }
+  const owners = loadRatingSetOwners()
   for (const set of sets.keys()) {
+    const problem = ownerProblem(owners, set, config.id)
+    if (problem) {
+      problems.push(`${configFile}: ${problem}`)
+      continue
+    }
     const paths = ratingSetPaths(set)
     if (!existsSync(paths.current)) {
       problems.push(`${configFile}: rating set ${set} has no ${toRepoRelative(paths.current)}`)
