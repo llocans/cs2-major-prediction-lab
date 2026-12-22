@@ -42,7 +42,7 @@ function sameRepoRoot(dir: string, projectDir: string): string | undefined {
   return found && found.commonDir === checkoutOf(projectDir)?.commonDir ? found.root : undefined
 }
 
-/** The folder the session works in: its own worktree, else the project folder. */
+/** The folder the session works in: the checkout its shell is in, else the project folder. */
 export function sessionRoot(input: HookInput): string | undefined {
   const projectDir = process.env.CLAUDE_PROJECT_DIR ?? input.cwd
   if (!projectDir || !input.cwd) return projectDir
@@ -67,7 +67,7 @@ export function editedFile(input: HookInput): EditedFile | undefined {
   let existing = filePath
   while (!existsSync(existing)) existing = dirname(existing)
   const realPath = join(realpathSync.native(existing), relative(existing, filePath))
-  const dir = existing === filePath ? dirname(filePath) : existing
+  const dir = existing === filePath ? dirname(realPath) : existing
   // Without git, fall back to the project folder.
   const root =
     sameRepoRoot(dir, projectDir) ??

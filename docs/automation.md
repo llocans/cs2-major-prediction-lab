@@ -154,6 +154,8 @@ Repository settings (set 2026-12-01 with the user's yes; change them only with t
   2026-12-01): the poller picks up main at its next check.
 - **Ruleset "main: no force push or deletion"**, with no one allowed to bypass it. Ordinary pushes
   (the poller's rebased pushes, cloud tasks, the owner) are not affected.
+- **Security (on since 2026-12-22, with the user's yes).** Secret scanning, push protection and
+  Dependabot alerts. A push that contains a known kind of key is refused.
 - **No required checks yet.** A ruleset requiring `check` and `history` on pull requests also
   refuses every direct push without them, unless the pusher may bypass it. On a personal
   repository GitHub refuses GitHub Actions as a bypass actor (tested 2026-12-01: "must be part of
@@ -170,8 +172,9 @@ Which folder they look at (`.claude/hooks/checkout.ts`; tests in `.claude/hooks/
   worktree, such as `../cs2-preview`, are covered. They see only the Edit and Write tools: a change
   made through Bash (`sed`, a script) passes. For snapshots and results the `guard` workflow catches
   that; for `docs/core/` nothing does.
-- The Stop hooks and the session start look at the folder the session works in: its own worktree,
-  else the main folder. (Until 2026-12-22 they looked at the main folder from every worktree, so
+- The Stop hooks and the session start look at the checkout the session's shell is in: normally its
+  own worktree, for the main chat the main folder (so it should not end a turn inside another
+  chat's worktree). (Until 2026-12-22 they looked at the main folder from every worktree, so
   they checked nothing there.) Code a session edits in yet another worktree is not checked when the
   turn ends: that folder may hold another chat's unfinished work. CI checks it on the pull request.
 - The hook scripts themselves run from the main folder, so a change to one takes effect once it is

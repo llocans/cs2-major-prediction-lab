@@ -214,8 +214,8 @@ poller saves every version's round 1 snapshot when that stage advances).
   `npx playwright install --with-deps chromium` fails (font packages missing), so the check job
   in `.github/workflows/check.yml` runs on `ubuntu-24.04`. Move it back once a Playwright release
   supports 26.04 (and before GitHub retires 24.04).
-- **Security settings and dependency updates (2026-12-22).** Secret scanning, push protection and
-  Dependabot are off; all are free on a public repo. Turning them on needs the user's yes.
+- **Dependency updates (2026-12-22).** Due now that the event is over. Dependabot alerts are on
+  (`docs/automation.md`, "Repository settings"); its update pull requests are not set up.
 - **`scripts/lib/log-results.ts` in unit tests.** 16% of its lines run in unit tests (the bracket
   placement); the rest runs only in the end-to-end flow checks, which start a subprocess in a copy
   of the repo that the coverage report does not count. Covering more needs its file access passed

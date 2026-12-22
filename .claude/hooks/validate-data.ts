@@ -13,9 +13,16 @@ if (!edited) process.exit(0)
 const { root, relativePath, filePath } = edited
 if (!relativePath.startsWith('data/') || !relativePath.endsWith('.json')) process.exit(0)
 
-const { schemaForPath } = (await import(
-  pathToFileURL(join(root, 'data/schemas/index.ts')).href
-)) as typeof import('../../data/schemas/index.ts')
+const schemas = pathToFileURL(join(root, 'data/schemas/index.ts')).href
+const { schemaForPath } = await (
+  import(schemas) as Promise<typeof import('../../data/schemas/index.ts')>
+).catch((error: unknown) => {
+  // Usually a new worktree without node_modules: say so instead of passing the file unchecked.
+  process.stderr.write(
+    `${relativePath}: not validated, the schemas in ${root} do not load (${String(error)}). Run npm ci there, then npm run validate.\n`,
+  )
+  process.exit(2)
+})
 const schema = schemaForPath(relativePath)
 if (!schema) {
   process.stderr.write(`${relativePath}: no schema registered in data/schemas/index.ts\n`)

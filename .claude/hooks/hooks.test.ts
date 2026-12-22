@@ -96,11 +96,39 @@ describe('validate-data', () => {
     write(worktree, 'data/schemas/index.ts', schemas('data/new.json'))
     write(main, 'data/new.json')
     write(worktree, 'data/new.json')
-    const status = (root: string) =>
-      run('validate-data.ts', { cwd: main, tool_input: { file_path: join(root, 'data/new.json') } })
-        .status
-    expect(status(worktree)).toBe(0)
-    expect(status(main)).toBe(2)
+    write(worktree, 'data/old.json')
+    const status = (root: string, path: string) =>
+      run('validate-data.ts', { cwd: main, tool_input: { file_path: join(root, path) } }).status
+    expect(status(worktree, 'data/new.json')).toBe(0)
+    expect(status(worktree, 'data/old.json')).toBe(2)
+    expect(status(main, 'data/new.json')).toBe(2)
+  })
+
+  it('says so when the schemas do not load', () => {
+    write(worktree, 'data/schemas/index.ts', "import 'not-installed'")
+    const result = run('validate-data.ts', {
+      cwd: main,
+      tool_input: { file_path: join(worktree, 'data/new.json') },
+    })
+    expect(result.status).toBe(2)
+    expect(result.stderr).toContain('not validated')
+  })
+})
+
+describe('stop-check', () => {
+  it("checks unpushed code in the session's worktree, and nothing once it is pushed", () => {
+    const remote = join(base, 'remote.git')
+    git(base, 'init', '--bare', remote)
+    git(main, 'remote', 'add', 'origin', remote)
+    const site = join(base, 'site-work')
+    git(main, 'worktree', 'add', '-b', 'feat/y', site)
+    write(site, 'package.json', JSON.stringify({ scripts: { check: 'exit 1' } }))
+    git(site, 'add', 'package.json')
+    git(site, 'commit', '-m', 'code')
+    const stop = (cwd: string) => run('stop-check.ts', { cwd, session_id: 't' }).stdout
+    expect(stop(site)).toContain('"decision":"block"')
+    git(site, 'push', 'origin', 'feat/y')
+    expect(stop(site)).toBe('')
   })
 })
 

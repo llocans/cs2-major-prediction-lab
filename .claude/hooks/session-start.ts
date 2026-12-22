@@ -43,7 +43,11 @@ if (existsSync(checkup)) {
 }
 
 // The main chat writes this before it clears itself (on /clear this hook runs again).
-const coordinator = join(projectDir, '.claude/state/coordinator.md')
+// Always the main folder's file, wherever that chat's shell was when it cleared.
+const coordinator = join(
+  process.env.CLAUDE_PROJECT_DIR ?? projectDir,
+  '.claude/state/coordinator.md',
+)
 if (existsSync(coordinator)) {
   const text = readFileSync(coordinator, 'utf8')
   process.stdout.write(
