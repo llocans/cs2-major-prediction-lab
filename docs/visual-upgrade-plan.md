@@ -92,7 +92,7 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   draggable row with "today" marked; three columns, Live (the title favourite, or the next event's
   art with "Nothing live until 14 Jan"), Upcoming (the next three) and Finished (art, name, dates,
   place; the winner's logo), from 768 to 1279 px Live and Finished stacked beside a longer Upcoming
-  (the next five; user's pick, 2026-12-22); the value picks to close.
+  (user's pick, 2026-12-22; with two events live, Live beside Upcoming and Finished); the value picks to close.
 - **All events** (`AllEvents`, new, `#/events`). Reached from "All events →" on the home page,
   in the switcher and in the footer. Filter buttons (All, Live, Upcoming, Finished, with counts);
   the live event as a wide card with its favourite to win; upcoming events as the home page's
