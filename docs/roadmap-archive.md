@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Two of the user's picks on empty space. Home from 768 to 1279 px: Live and Finished
+  stacked beside a longer Upcoming (variant C on `#/lab`). An announced event's page: the
+  Predictions card is as high as Format beside it (up to 346 px were empty under it).
 - 2026-12-22: Forfeits on the new site (`feat/a2-site`). Every score comes from `seriesScore` and
   `scoreFor` (`engine/market-picks.ts`), so a forfeit reads W-FF in both brackets, a team's panel,
   Market odds and the champion card. It decides who goes on, and is left out of the squares, counts,

@@ -164,9 +164,8 @@ poller saves every version's round 1 snapshot when that stage advances).
 - **Contrast check and `oklab(…)`.** The audit likely still skips `oklab(…)` colours, which Tailwind
   opacity classes such as `bg-banner/65` compute to (not confirmed in a browser).
 - **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
-  its `-gaps.png` pictures; each would change a layout the user picked: home's Finished card (one
-  row beside or under fuller cards; three variants on `#/lab`), the Predictions card on an announced
-  event's page, "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and
+  its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
+  home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and
   cards with something in each corner (Teams top three, Methodology, a Swiss group's tag).
 - **"Who wins" during a round (idea, phase 6).** The overview reads the latest snapshot, so during a
   round it lags the Playoffs page's live simulation by the matches played since (the page dates it

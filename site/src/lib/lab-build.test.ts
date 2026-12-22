@@ -38,5 +38,9 @@ describe('the variants page', () => {
     expect(site).not.toMatch(/data-levels|Background options/)
     // Nor the fictional events of site/fixtures/.
     expect(site).not.toContain('fixture-forfeits')
+    // An event's heavy files are one download, not one per snapshot (vite.config.ts, `eventChunk`).
+    const files = readdirSync(join(dir, 'site', 'assets'))
+    expect(files.filter((file) => file.startsWith('event-pgl-major'))).toHaveLength(1)
+    expect(files.filter((file) => /^(stage-\d|playoffs)-r\d/.test(file))).toEqual([])
   })
 })

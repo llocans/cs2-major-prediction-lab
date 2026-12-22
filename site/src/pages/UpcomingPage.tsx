@@ -35,27 +35,36 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
       <Teams event={event} slots={slots} />
       <div className="flex flex-wrap items-stretch gap-5">
         <Format event={event} />
-        <section className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 self-start rounded-md border border-rule bg-paper-2 px-[22px] py-5">
+        <section className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 rounded-md border border-rule bg-paper-2 px-[22px] py-5">
           <h2 className="font-display text-2xl font-bold uppercase tracking-[0.02em] lg:text-[26px]">
             Predictions
           </h2>
-          <div className="relative">
-            {[88, 64, 52, 40, 31, 22].map((width) => (
-              <div
-                key={width}
-                className="grid grid-cols-[22px_1fr_44px] items-center gap-3 border-b border-rule py-2"
-                aria-hidden="true"
-              >
-                <span className="size-[22px] rounded-full bg-rule" />
-                <span>
-                  <span className="mb-1.5 block h-2 w-3/5 rounded-sm bg-rule" />
-                  <span className="block h-[3px] bg-paper-3">
-                    <span className="block h-[3px] bg-rule-2" style={{ width: `${width}%` }} />
+          {/* Four rows high, or as high as Format beside it leaves: a row per team, fading out below. */}
+          <div className="relative min-h-[172px] flex-1">
+            <div
+              className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
+              aria-hidden="true"
+            >
+              {Array.from({ length: event.teamCount }, (_, i) => (
+                <div
+                  // biome-ignore lint/suspicious/noArrayIndexKey: empty rows in a fixed order.
+                  key={i}
+                  className="grid grid-cols-[22px_1fr_44px] items-center gap-3 border-b border-rule py-2"
+                >
+                  <span className="size-[22px] rounded-full bg-rule" />
+                  <span>
+                    <span className="mb-1.5 block h-2 w-3/5 rounded-sm bg-rule" />
+                    <span className="block h-[3px] bg-paper-3">
+                      <span
+                        className="block h-[3px] bg-rule-2"
+                        style={{ width: `${88 * 0.78 ** i}%` }}
+                      />
+                    </span>
                   </span>
-                </span>
-                <span className="h-3.5 rounded-sm bg-rule" />
-              </div>
-            ))}
+                  <span className="h-3.5 rounded-sm bg-rule" />
+                </div>
+              ))}
+            </div>
             <div className="absolute inset-0 flex items-center justify-center bg-paper-2/55 p-4">
               <p className="max-w-[260px] rounded-md border border-rule-2 bg-paper px-3.5 py-2.5 text-center text-sm">
                 Title odds appear once all {event.teamCount} teams and the draw are known

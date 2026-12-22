@@ -166,7 +166,7 @@ describe('simulateEvent', () => {
 
   it('is deterministic for a seed', () => {
     expect(simulateEvent(input, chain)).toEqual(result)
-  }, 60_000) // a second whole-event simulation: slower machines (cloud runners) need more than 5 s
+  }, 60_000) // a full run again: slower machines (cloud runners) need more than 5 s
 
   it('names the unverified veto procedures it used', () => {
     expect(result.unverifiedVeto).toEqual(['bo5'])
