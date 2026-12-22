@@ -48,11 +48,11 @@ Anything that has none of these meanings is neutral.
 
 | Meaning | Dark | Light ("soft") | Where, and nowhere else |
 | --- | --- | --- | --- |
-| Orange: the model | `#ff7a3d` | `#a63808` | predicted %, the model's bars, its pick marks on unplayed matches, the what-if outline and bar, the model's marks and lines in charts |
-| Red: live | `#ea5d62` | `#b3262b` | on now: badge, dot, banner line. Never a match square, never a loss |
-| Green: win | `#5fbf8a` | `#2a6248` | wins, a pick that came right (also their share, the home hero's), finished stages and events |
-| Loss | `#ed8778` | `#8f3328` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square |
-| Loss, soft | `#985750` | `#b07068` | match squares only: the favourite lost a close one |
+| Orange: the model | `#ff7a3d` | `#a54200`; bars and dots `#d65a00` | predicted %, the model's bars, its pick marks on unplayed matches, the what-if outline and bar, the model's marks and lines in charts |
+| Red: live | `#ea5d62` | `#cb0a0e` | on now: badge, dot, banner line. Never a match square, never a loss |
+| Green: win | `#5fbf8a` | `#006835`; squares, arrows and edges `#008d44` | wins, a pick that came right (also their share, the home hero's), finished stages and events |
+| Loss | `#ed8778` | `#a70d2c` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square, with a small ✗ |
+| Loss, soft | `#985750` | `#be6169`; as a square `#ebb4b8` with a full-strength edge | match squares and their match's edge only: the favourite lost a close one |
 | Ink (`ink`) | `#ecebe6` | `#15171b` | selected or active (tabs: an ink underline; a selected item) and keyboard focus |
 
 - Neutral (greyscale) is everything else: upcoming badges (outlined), links, the Pick'Em tape and
@@ -62,11 +62,15 @@ Anything that has none of these meanings is neutral.
   happened".
 - A selected or active thing is never orange.
 - Text on a filled live badge is the page ground (`#131012` on the dark boards).
-- The soft loss stays quiet (3:1 on the page and on a panel) and clearly apart from the full loss colour.
-- The model's pick on a finished match keeps muted marks: the favourite's pre-match % on its row,
-  the win colour with ✓ if it won, the loss colour with ✗ if it lost (no line through the %: a
-  newcomer read that as a cancelled match; user, 2026-12-22), both mixed 70% with the muted ink so a played bracket stays calm. The colour sits only on the pick, never on the
-  whole match, so a losing team is never green.
+- The soft loss stays quiet (3:1 on the page and on a panel, in a light square by its edge) and clearly
+  apart from the full loss colour.
+- The model's pick on a finished match: the favourite's pre-match % on its row, in the win colour with ✓
+  if it won, in the loss colour with ✗ if it lost (no line through the %: a newcomer read that as a
+  cancelled match; user, 2026-12-22). The colour sits only on the pick, never on the whole match, so a
+  losing team is never green. In light it stands on a chip (user, 2026-12-22: the old marks blended in),
+  its own colour over the box shade, 20% green or 18% red, the same on every level. In dark there is no
+  chip, only its room, so nothing moves between the themes, and the colours are mixed 70% with the muted
+  ink so a played bracket stays calm. Chips under each other are equally wide and line up.
 - The Playoffs final stands out without colour of its own: a larger card, a neutral edge and a
   "Final" label.
 - Market odds keeps the win and loss colours for money: units won in the win colour, units lost
@@ -79,6 +83,32 @@ Anything that has none of these meanings is neutral.
   a win colour.
 - The site has no brand colour: its frame (header, footer, site-wide banners, headings) is neutral.
   A blue and a violet brand colour were tried in review round 3 and dropped (2026-12-14).
+
+### Telling the colours apart
+
+Added 2026-12-22: the first light theme passed the contrast check, yet its green and red read as grey and
+as each other from afar. The limits are our own numbers, none of the guides read gives one: they sit just
+under what the dark theme measured, which the user finds easy to read. Colourfulness is OKLCH chroma
+(0 is grey), distance is OKLab.
+
+| Limit, both themes | At least |
+| --- | --- |
+| Win, loss, model, live and a finished pick's two colours: colourful | 0.085 |
+| Win to loss, also as finished picks | 0.155 apart |
+| A finished pick to grey text (`ink-3`) | 0.085 apart |
+| Loss to model | 0.06 apart |
+| Loss to live | 0.075 apart |
+| Live to model | 0.085 apart |
+| Match squares to each other, as red-blind and green-blind viewers see them | 0.08 apart |
+
+- In light no status colour is mixed with grey.
+- Text uses the deep shade (4.5:1). Bars, dots, squares, arrows and edges may use a brighter one (3:1).
+- Never colour alone: ✓ and ✗ stay on every pick, and an upset square has its ✗ in both themes. Dark
+  breaks one limit: a won and an upset square are 0.034 apart to a green-blind viewer. There the ✗ does
+  the work; the limit is not lowered for it.
+- Coloured words under 20 px are at least semi-bold (600): thin strokes lose their colour in light.
+
+Checked by `colours.test.ts` on the tokens; the old light colours break eight of the limits.
 
 ### Ground and ink
 
@@ -262,7 +292,7 @@ rejected as having nothing of its own.
   each a box); the Advanced and Eliminated boxes are panels tinted with the win and
   loss colours.
 - Match squares (Accuracy, Track record, a team's last 5): one square per match, filled win, close
-  loss or upset; a match still to play is an empty box with an `ink-4` outline. Gaps between rounds;
+  loss (in light pale with an edge) or upset (with a small ✗); a match still to play is an empty box with an `ink-4` outline. Gaps between rounds;
   the bracket size comes from the config.
 
 ## Team names and logos
