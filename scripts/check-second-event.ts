@@ -24,7 +24,7 @@ import { loadPlayoffContext, loadStageContext } from './lib/event-context.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
 import { readStagePage } from './lib/liquipedia-results.ts'
 import { logResults } from './lib/log-results.ts'
-import { latestParams } from './lib/model-versions.ts'
+import { loadParams } from './lib/model-versions.ts'
 import { convertOptions } from './lib/poll-stage.ts'
 import { enterTempCopy } from './lib/temp-copy.ts'
 import { validateAllData } from './lib/validate-data.ts'
@@ -33,6 +33,8 @@ enterTempCopy(import.meta.filename, [], 'cs2-second-event-')
 
 const FINISHED = 'pgl-major-singapore-2026'
 const SECOND = 'made-up-event-2027'
+/** The finished event's own version, whatever params.json has moved on to. */
+const FINISHED_VERSION = '0.4.0'
 const OWN = '99.0.0'
 
 let failures = 0
@@ -126,11 +128,11 @@ const noResults = { schemaVersion: 1 as const, eventId: SECOND, matches: [] }
 writeJson(`${secondDir}/results.json`, EventResults, noResults)
 
 // 1. Ratings: the finished event's model versions belong to it, whatever the options.
-const latest = latestParams()
-writeSecond(latest.version)
+const played = loadParams(FINISHED_VERSION)
+writeSecond(played.version)
 for (const [label, ...options] of [
-  [`version ${latest.version}`],
-  [`version ${latest.version}, --force`, '--force'],
+  [`version ${played.version}`],
+  [`version ${played.version}, --force`, '--force'],
   ['version 0.2.0 (default set), --model', '--model', '0.2.0'],
 ] as const) {
   const run = build(...options)
@@ -156,7 +158,7 @@ const pageText = `{{Matchlist|id=r1|matchsection=Round 1\n${playedR1
 const source = { name: 'made-up stage page', retrievedAt: '2027-01-17' }
 const secondResults = (config: EventConfig) =>
   readStagePage(pageText, convertOptions(config, registry, stage1Id, source)).results
-const incoming = secondResults(writeSecond(latest.version))
+const incoming = secondResults(writeSecond(played.version))
 const finishedIds = new Set(finishedResults.map((m) => m.id))
 check(incoming.length === 8, 'the second event has 8 made-up round 1 results')
 const clashes = incoming.filter((m) => finishedIds.has(m.id))
@@ -165,7 +167,7 @@ check(
   `no result id repeats one of the finished event's${clashes[0] ? ` (${clashes.length} of 8 do, e.g. ${clashes[0].id})` : ''}`,
 )
 const carried = readJson(repoPath('data/ratings/sets/0.4/current.json'), Ratings)
-const after = catchUpRatings(carried, incoming, latest, [], '2027-01-17T12:00:00.000Z')
+const after = catchUpRatings(carried, incoming, played, [], '2027-01-17T12:00:00.000Z')
 const applied = (after.applied?.length ?? 0) - (carried.applied?.length ?? 0)
 check(applied === 8, `ratings that carry over apply all 8 new results (applied ${applied})`)
 
@@ -181,7 +183,7 @@ check(validateAllData().problems.length > 0, 'validation reports the shared rati
 
 // The right way: a model version with its own rating set.
 writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
-  ...latest,
+  ...played,
   version: OWN,
   ratingSet: 'made-up',
 })
@@ -199,6 +201,13 @@ const changedByOwn = damaged()
 check(changedByOwn.length === 0, `the finished event's files are unchanged ${changedByOwn}`)
 const { problems } = validateAllData()
 check(problems.length === 0, `both events validate ${problems.join('; ')}`)
+
+writeJson(`${secondDir}/config.json`, EventConfig, { ...ownConfig, matchIdPrefix: '' })
+check(
+  validateAllData().problems.some((problem) => problem.includes('match ID prefix')),
+  "validation reports a match id prefix copied from the finished event's config",
+)
+writeSecond(OWN)
 
 // 3. Another data window: one file per team, so newer stats for a team replace the finished
 //    event's. Until files are kept per window, that must stop with an error, never mix silently.

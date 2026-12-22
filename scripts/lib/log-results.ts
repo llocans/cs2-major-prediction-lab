@@ -31,7 +31,7 @@ import { loadEventData, loadPlayoffContext, loadStageContext } from './event-con
 import { readJson, repoPath, writeJson } from './files.ts'
 import { splitSnapshotsQuietly } from './gap-parts.ts'
 import { loadEventRatingSets, loadParams, loadStageVersions } from './model-versions.ts'
-import { assertOwnRatingSets } from './rating-set-owners.ts'
+import { assertOwnRatingSets, loadRatingSetOwners } from './rating-set-owners.ts'
 import { loadRatings, ratingSetPaths, saveRatings } from './ratings-store.ts'
 import { savePlayoffSnapshot, saveRoundSnapshot, snapshotPath } from './snapshot.ts'
 import { writePlayoffStatus, writeStatus } from './status.ts'
@@ -165,17 +165,19 @@ export function logResults(
   const sets = [...loadEventRatingSets(event.config, stageId)].sort(
     ([a], [b]) => Number(b === DEFAULT_RATING_SET) - Number(a === DEFAULT_RATING_SET),
   )
-  // Another event's ratings are never written, not even by a set only scored alongside.
+  // Another event's ratings are never written, not even by a set only scored alongside. A set
+  // nobody owns yet has not been built: one only scored alongside is skipped below.
+  const owners = loadRatingSetOwners()
   assertOwnRatingSets(
     eventId,
-    sets.map(([set]) => set),
+    sets.map(([set]) => set).filter((set) => owners[set] !== undefined || set === mainSet),
   )
   // A missing ratings file: the stage's own set stops here (nothing written yet); a set only
   // scored alongside is skipped with a warning.
   for (const [set] of [...sets]) {
-    if (existsSync(ratingSetPaths(set).current)) continue
+    if (owners[set] !== undefined && existsSync(ratingSetPaths(set).current)) continue
     if (set === mainSet || set === DEFAULT_RATING_SET) loadRatings(set)
-    console.warn(`rating set ${set}: no current.json, skipped (run build-ratings.ts)`)
+    console.warn(`rating set ${set}: no current.json or owner, skipped (run build-ratings.ts)`)
     sets.splice(
       sets.findIndex(([s]) => s === set),
       1,

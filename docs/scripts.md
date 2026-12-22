@@ -67,6 +67,8 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
   through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
   run in `npm run check`)
+- `import-*-stats.ts` / `import-match-history.ts` (`research/`) refuse another data window than the files
+  already there: finished events still read those
 - `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
   the Major's ratings stay as they are, result ids never clash, and team stats from another data
   window stop with an error (runs in `npm run check`)

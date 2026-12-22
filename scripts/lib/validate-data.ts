@@ -74,9 +74,23 @@ export function validateAllData(): { checked: number; problems: string[] } {
   return { checked, problems }
 }
 
-/** Every result carries its event's match ID prefix, and no ID is used twice, in any event. */
+/**
+ * No two events share a match ID prefix (a config copied from PGL Singapore must drop its ""),
+ * every result carries its event's, and no ID is used twice, in any event.
+ */
 function checkMatchIds(): string[] {
   const problems: string[] = []
+  const prefixes = new Map<string, string>()
+  for (const file of globSync('data/events/*/config.json', { cwd: repoRoot }).sort()) {
+    const prefix = matchIdPrefix(readJson(repoPath(file), EventConfig))
+    const other = prefixes.get(prefix)
+    if (other) {
+      problems.push(
+        `${file}: match ID prefix "${prefix}" is also ${other}'s (leave matchIdPrefix out)`,
+      )
+    }
+    prefixes.set(prefix, file)
+  }
   const seen = new Map<string, string>()
   for (const file of globSync('data/events/*/results.json', { cwd: repoRoot }).sort()) {
     const configFile = repoPath(dirname(file), 'config.json')

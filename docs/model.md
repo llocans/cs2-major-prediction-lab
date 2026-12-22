@@ -311,6 +311,8 @@ stage runs on.
   writing anything, and `npm run validate` reports it. So the next event needs a model version with
   its own `ratingSet`. A set remembers applied results by match id, so ids start with the event id
   (`engine/match-id.ts`; PGL Singapore sets `matchIdPrefix: ""` and keeps its old ids).
+  The stats importers refuse another data window than the
+  files already there (`scripts/lib/stats-window.ts`): finished events still read those.
   `scripts/finished-major.test.ts` fails when the finished Major's ratings, result ids or rebuilt
   playoff predictions change.
 - **Replayed history.** A named set started mid-event saves its first history point with every
