@@ -350,7 +350,7 @@ function MatchCard({ match }: { match: RoadMatch }) {
   const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-ink-4'
   return (
     <li
-      className={`flex min-w-0 flex-col gap-1.5 rounded-md border-t-2 bg-box px-2.5 py-2.5 ${edge}`}
+      className={`flex min-w-0 flex-col gap-1.5 rounded-md border border-t-2 border-rule bg-box px-2.5 py-2.5 ${edge}`}
     >
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-[11px] uppercase tracking-wide text-ink-3">{match.label}</span>
@@ -448,7 +448,7 @@ function MapCard({ teamId }: { teamId: string }) {
             className="grid grid-cols-[62px_minmax(0,1fr)_36px_42px] items-center gap-2.5 py-1.5"
           >
             <span className="text-[13px] font-medium">{m.name}</span>
-            <span className="relative block h-3 rounded-sm bg-fill" aria-hidden="true">
+            <span className="relative block h-3 rounded-sm bg-track" aria-hidden="true">
               <span className="absolute -top-0.5 -bottom-0.5 left-1/2 w-px bg-rule-2" />
               {m.offset !== undefined && (
                 <span
@@ -601,7 +601,7 @@ function LineupCard({ teamId }: { teamId: string }) {
             className="grid grid-cols-[92px_minmax(0,1fr)_34px] items-center gap-2.5 py-1"
           >
             <span className="text-[13px] font-medium">{p.player}</span>
-            <span className="block h-1.5 rounded-sm bg-fill" aria-hidden="true">
+            <span className="block h-1.5 rounded-sm bg-track" aria-hidden="true">
               <span
                 className={`block h-1.5 rounded-sm ${p.rating >= 1 ? 'bg-ink-2' : 'bg-ink-4'}`}
                 style={{ width: `${width(p.rating)}%` }}

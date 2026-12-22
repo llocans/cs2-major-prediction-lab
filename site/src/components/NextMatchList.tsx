@@ -74,7 +74,7 @@ export function NextMatchList({ event, matches }: { event: EventData; matches: N
                       {pct(1 - p)}
                     </span>
                   </span>
-                  <span className="block h-1 bg-fill">
+                  <span className="block h-1 bg-track">
                     <span className="block h-1 bg-accent" style={{ width: `${100 * p}%` }} />
                   </span>
                 </span>

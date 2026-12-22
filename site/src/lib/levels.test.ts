@@ -118,6 +118,13 @@ describe.each(['dark', 'light'] as const)('levels in the %s theme', (theme) => {
     expect(Math.abs(hovered - lightness(at('panel')))).toBeGreaterThanOrEqual(1.5)
   })
 
+  it('keeps a heading strip apart from the page and its panel', () => {
+    const percent = Number.parseFloat(themes[theme]['strip-share'] ?? '') / 100
+    const strip = lightness(mix(at('tone'), percent, at('panel')))
+    for (const level of ['page', 'panel'] as const)
+      expect(Math.abs(strip - lightness(at(level)))).toBeGreaterThanOrEqual(2.5)
+  })
+
   it('keeps the what-if % readable on its own hover', () => {
     for (const level of ['panel', 'box'] as const) {
       const hover = mix(at('accent'), share('accent-soft'), at(level))

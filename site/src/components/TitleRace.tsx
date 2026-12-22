@@ -97,7 +97,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
               >
                 {pct(step.p)}
               </p>
-              <div className="mt-1.5 h-1 bg-fill">
+              <div className="mt-1.5 h-1 bg-track">
                 <div className="h-1 bg-accent" style={{ width: `${100 * step.p}%` }} />
               </div>
             </div>
@@ -151,7 +151,7 @@ function Tile({ event, teams }: { event: EventData; teams: TitleContender[] }) {
       : teams.map((t) => teamShortName(event, t.teamId)).join(' · ')
   const next = teams.flatMap((t) => (t.next ? [t.next] : []))
   return (
-    <div className="flex min-w-0 flex-col gap-1.5 rounded-md bg-box p-2.5">
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-md border border-rule bg-box p-2.5">
       <div className="flex flex-wrap gap-1.5">
         {teams.slice(0, 6).map((t) => (
           <TeamLogo key={t.teamId} teamId={t.teamId} />

@@ -99,7 +99,7 @@ export function PlayoffOddsTable(props: Props) {
                           <span className="flex w-[76px] shrink-0 justify-end max-sm:w-auto">
                             {number}
                           </span>
-                          <span className="hidden h-1 flex-1 bg-fill sm:block" aria-hidden="true">
+                          <span className="hidden h-1 flex-1 bg-track sm:block" aria-hidden="true">
                             <span
                               className="block h-1 bg-accent"
                               style={{ width: `${best > 0 ? ((value ?? 0) / best) * 100 : 0}%` }}

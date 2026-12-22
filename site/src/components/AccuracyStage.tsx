@@ -160,7 +160,7 @@ function Versions({ versions, more }: { versions: VersionScore[]; more: boolean 
           <span className={v.role === 'main' ? 'font-semibold text-accent' : 'text-ink-2'}>
             {shortVersion(v.version)}
           </span>
-          <span className="h-2 rounded-sm bg-fill" aria-hidden="true">
+          <span className="h-2 rounded-sm bg-track" aria-hidden="true">
             <span
               className={`block h-full rounded-sm ${v.role === 'main' ? 'bg-accent' : 'bg-ink-4'}`}
               style={{ width: `${((v.brier ?? 0) / scale) * 100}%` }}

@@ -421,7 +421,10 @@ function FormatStage({ stage }: { stage: AnnouncedStage }) {
       {stage.type === 'groups' && stage.groups && places.length > 0 && (
         <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
           {Array.from({ length: stage.groups }, (_, g) => (
-            <div key={String.fromCharCode(65 + g)} className="rounded-md bg-box px-3 py-2.5">
+            <div
+              key={String.fromCharCode(65 + g)}
+              className="rounded-md border border-rule bg-box px-3 py-2.5"
+            >
               <p className="mb-1.5 font-display text-base font-bold">
                 GROUP {String.fromCharCode(65 + g)}
               </p>
@@ -483,7 +486,7 @@ function Bracket({ stage }: { stage: AnnouncedStage }) {
               <span
                 // biome-ignore lint/suspicious/noArrayIndexKey: match slots in bracket order.
                 key={i}
-                className="flex h-[30px] items-center rounded-sm border-l-2 border-ink-4 bg-box px-2.5 text-xs text-ink-3"
+                className="flex h-[30px] items-center rounded-sm border border-l-2 border-rule border-l-ink-4 bg-box px-2.5 text-xs text-ink-3"
               >
                 TBA
               </span>

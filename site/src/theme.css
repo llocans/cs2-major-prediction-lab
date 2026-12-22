@@ -12,6 +12,7 @@
   --color-panel: var(--panel);
   --color-box: var(--box);
   --color-fill: var(--fill);
+  --color-track: var(--track);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
@@ -89,6 +90,9 @@
   --tone: #2e2510;
   /* Less in light: 5% would take a hovered panel down to the page's shade. */
   --hover-share: 3%;
+  /* More in light: 6% would leave a heading strip in the page's shade. */
+  --strip-share: 10%;
+  --event-strip-share: 6%;
   /* What a tinted panel mixes its colour into, so it ends up about as light as a plain panel. */
   --tint-ground: #fbf9f2;
 }
@@ -122,6 +126,8 @@
   --metal-bronze: #c88d60;
   --tone: var(--ink);
   --hover-share: 5%;
+  --strip-share: 6%;
+  --event-strip-share: 2%;
   --tint-ground: var(--panel);
 }
 
@@ -150,6 +156,8 @@
     --metal-bronze: #c88d60;
     --tone: var(--ink);
     --hover-share: 5%;
+    --strip-share: 6%;
+    --event-strip-share: 2%;
     --tint-ground: var(--panel);
   }
 }
@@ -178,13 +186,19 @@
 .brand-frame {
   --hover: color-mix(in srgb, var(--tone) var(--hover-share), transparent);
   --fill: color-mix(in srgb, var(--tone) 8%, transparent);
-  --strip: color-mix(in srgb, var(--tone) 6%, var(--panel));
+  /* What is left of a bar: stronger than a chip, so its full length shows. */
+  --track: color-mix(in srgb, var(--tone) 14%, transparent);
+  --strip: color-mix(in srgb, var(--tone) var(--strip-share), var(--panel));
   --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 [data-event] {
   --wash: var(--event);
   --banner-line: var(--event);
-  --strip: color-mix(in srgb, var(--event) 8%, color-mix(in srgb, var(--tone) 2%, var(--panel)));
+  --strip: color-mix(
+    in srgb,
+    var(--event) 8%,
+    color-mix(in srgb, var(--tone) var(--event-strip-share), var(--panel))
+  );
 }
 /* Hover and the selected row lay their fill over the thing's own level (`hover:over-hover`,
    `over-fill`), so a panel stays a panel and chips on it stay visible. */
@@ -231,6 +245,8 @@
   --panel: #1b1c20;
   --tone: #ecebe6;
   --hover-share: 5%;
+  --strip-share: 6%;
+  --event-strip-share: 2%;
   --ink: #ecebe6;
   --ink-2: #c9cbd0;
   --ink-3: #a3a6ad;
