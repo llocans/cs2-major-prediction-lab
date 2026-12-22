@@ -188,6 +188,7 @@ writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
   ...played,
   version: OWN,
   ratingSet: 'made-up',
+  ratingStart: { carryFrom: '0.4' },
 })
 const ownConfig = writeSecond(OWN)
 const ownBuild = build()
@@ -196,6 +197,12 @@ const ownError = errorOf(() => {
   const outcome = logResults(SECOND, stage1Id, secondResults(ownConfig), 'check')
   check(outcome.logged.length === 8, 'its 8 results are logged')
 })
+const prior = readJson(repoPath('data/ratings/sets/made-up/prior.json'), Ratings).teams
+const known = Object.keys(prior).filter((id) => carried.teams[id])
+check(
+  known.length > 0 && known.every((id) => prior[id]?.rating === carried.teams[id]?.rating),
+  `${known.length} teams start from their last rating (ratingStart.carryFrom)`,
+)
 check(ownError === undefined, `logging on its own ratings works ${ownError ?? ''}`)
 const own = readJson(repoPath('data/ratings/sets/made-up/current.json'), Ratings)
 check(own.applied?.length === 8, 'its own rating set applied all 8')
@@ -238,6 +245,12 @@ const historyTeam = teams.participants.find(
 const historyPath = repoPath('data/teams/matches', `${historyTeam}.json`)
 const history = readJson(historyPath, TeamMatchHistory)
 writeJson(historyPath, TeamMatchHistory, { ...history, window: newer, maps: [] })
+// A carried rating reads no history, so this one starts every team from the prior.
+writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
+  ...played,
+  version: OWN,
+  ratingSet: 'made-up',
+})
 const windowBuild = build('--force')
 check(
   windowBuild.status !== 0 && windowBuild.stderr.includes('uses match histories from'),

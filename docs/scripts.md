@@ -45,7 +45,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   git history for when each result was logged. Done for set 0.4 on 2026-12-14
 - `replay-stage.ts <event> <stage> [version ...]` → replays a stage's saved rounds with each model
   version and scores them (Brier, hits, map guesses); used before releasing a version (`docs/model.md`)
-- `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan]` → predicts each map (or with
+- `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan] [--start-from <YYYY_MM_DD>]` → predicts each map (or with
   `--series` each whole series, with the veto) between history teams from the data before it and
   scores rating-build variants (`docs/model.md`, "Rating build")
 - `log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> ... --source "<name>|<url>"`
@@ -73,7 +73,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   already there: finished events still read those
 - `rehearse-event.ts <event>` → dress rehearsal of a drafted event (`data/drafts/<event>/`) in a temp copy:
   builds its ratings, validates, prints the odds of each rating start side by side, then runs both
-  flow checks below on the event's own format
+  flow checks above on the event's own format
 - `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
   the Major's ratings stay as they are, result ids never clash, and team stats from another data
   window stop with an error (runs in `npm run check`)

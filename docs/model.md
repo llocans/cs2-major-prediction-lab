@@ -327,11 +327,12 @@ stage runs on.
   from its last rating in that set (rating, uncertainty, map offsets); a team it never rated gets the
   prior. Two candidates wait in `data/model/archive/` for PGL Bucharest 2027, equal in every other
   parameter to v0.4.0: `0.5.0` carries over from the Major (set 0.4), `0.5.0-fresh` starts every team
-  from the newest VRS list with the map data of 2026-08-21 to 2026-11-21. The draft
+  from the newest VRS list with the map data of 2026-08-21 to 2026-11-21. In both, B8, BBL and
+  Betclic Apogee get the VRS prior only until their HLTV pages are read. The draft
   (`data/drafts/pgl-bucharest-2027/config.json`) runs 0.5.0 with the fresh start scored alongside;
   swapping the two names swaps the choice. Once one is official and its ratings are built, it
   becomes `params.json`.
-  Evidence (2026-12-22, `backtest.ts` method, 98 series from 2026-10-06, veto habits off): results
+  Evidence (2026-12-22, `backtest.ts --series --from 2026-10-06 --start-from 2026_09_07`, 98 series from 2026-10-06, veto habits off): results
   carried on from the 7 Sep VRS list against the newest list plus results since, same step for both:
   Brier 0.278 against 0.300 (difference -0.022, 95% range -0.047 to +0.001); on the last 30 series
   level. The fresh candidate has no results after its VRS list, so the nearer row for it is the
