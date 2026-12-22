@@ -21,7 +21,8 @@ few), and stops for the user before the next.
    - Decided (user, 2026-12-22): teams carry on with their last Major ratings, model 0.5.0
      (`docs/model.md`, "Starting the next event"); forfeits move no ratings.
    - Next, after the switch: the real config from `data/drafts/pgl-bucharest-2027/`, HLTV pages for
-     B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again.
+     B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again, and a sourced modifier
+     for lineup changes the carried ratings miss (Falcons benched two players on 2026-12-09).
    - On `feat/a2-site`, series scores are counted in the Stage and Playoffs pages and in the accuracy,
      event-summary and teams helpers: use `seriesScore` (`engine/market-picks.ts`) there, or a
      forfeit shows as 0-0.

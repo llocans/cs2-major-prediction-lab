@@ -230,6 +230,9 @@ if (args.includes('--grid')) {
 const startFrom = option('--start-from')
 if (startFrom) {
   if (!lookups.has(startFrom)) throw new Error(`No VRS standings of ${startFrom}`)
+  if (startFrom.replaceAll('_', '-') >= testFrom) {
+    throw new Error(`--start-from ${startFrom} must be before the first test day (${testFrom})`)
+  }
   const { formK: _, ...noForm } = { ...neutral, ...base.ratingBuild }
   variants.length = 0
   variants.push({ name: 'newest list only', params: { ...base, ratingBuild: noForm } })

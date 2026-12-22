@@ -16,6 +16,7 @@ import {
   ModelParams,
   Ratings,
   TeamMatchHistory,
+  type TeamRating,
   TeamRegistry,
   TeamVetoStats,
 } from '../data/schemas/index.ts'
@@ -197,10 +198,13 @@ const ownError = errorOf(() => {
   const outcome = logResults(SECOND, stage1Id, secondResults(ownConfig), 'check')
   check(outcome.logged.length === 8, 'its 8 results are logged')
 })
-const prior = readJson(repoPath('data/ratings/sets/made-up/prior.json'), Ratings).teams
+const priorPath = repoPath('data/ratings/sets/made-up/prior.json')
+const prior = readJson(priorPath, Ratings).teams
+/** What a carried team keeps: everything but the sources, which gain a line. */
+const kept = (team: TeamRating | undefined) => JSON.stringify([team?.rating, team?.rd, team?.maps])
 const known = Object.keys(prior).filter((id) => carried.teams[id])
 check(
-  known.length > 0 && known.every((id) => prior[id]?.rating === carried.teams[id]?.rating),
+  known.length > 0 && known.every((id) => kept(prior[id]) === kept(carried.teams[id])),
   `${known.length} teams start from their last rating (ratingStart.carryFrom)`,
 )
 check(ownError === undefined, `logging on its own ratings works ${ownError ?? ''}`)
@@ -210,6 +214,22 @@ const changedByOwn = damaged()
 check(changedByOwn.length === 0, `the finished event's files are unchanged ${changedByOwn}`)
 const { problems } = validateAllData()
 check(problems.length === 0, `both events validate ${problems.join('; ')}`)
+
+// Building again once results exist: a missing team is carried over too, and --force gives the same.
+const builtPrior = readJson(priorPath, Ratings)
+const { [known[0] ?? '']: _missing, ...others } = builtPrior.teams
+writeJson(priorPath, Ratings, { ...builtPrior, teams: others })
+for (const args of [[], ['--force']]) {
+  const again = build(...args)
+  const teams = readJson(priorPath, Ratings).teams
+  const now = readJson(repoPath('data/ratings/sets/made-up/current.json'), Ratings)
+  check(
+    again.status === 0 &&
+      known.every((id) => kept(teams[id]) === kept(carried.teams[id])) &&
+      now.applied?.length === 8,
+    `building again${args[0] ? ` with ${args[0]}` : ' with a team missing'} keeps the carried ratings and the 8 results`,
+  )
+}
 
 writeJson(`${secondDir}/config.json`, EventConfig, { ...ownConfig, matchIdPrefix: '' })
 check(

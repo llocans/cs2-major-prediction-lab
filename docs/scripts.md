@@ -31,7 +31,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   price histories free), into git-ignored `.cache/closing-lines/lines.json` (OddsPapi's terms: no
   redistribution; margin-free probabilities only). Resumable; the tuning target for after the event
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
-  `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams). A new set is given to this
+  `data/ratings/sets/<set>/`; VRS prior + map stats, or the last rating of the set in `ratingStart.carryFrom`; once results exist it only adds missing teams). A new set is given to this
   event in `data/ratings/owners.json`; a set of another event is refused, also with `--force`
 - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
   into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
