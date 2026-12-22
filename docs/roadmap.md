@@ -165,8 +165,6 @@ poller saves every version's round 1 snapshot when that stage advances).
 - **Keyboard ring on opened rows.** The rows of Track record and Accuracy ask for a ring inside the row,
   but the site-wide ring rule in `site/src/theme.css` wins, so it is drawn outside (`TrackEvent.tsx`,
   `AccuracyPage.tsx`).
-- **Lost picks on Market odds still have a line through them.** The brackets dropped it on 2026-12-22
-  because it read as a cancelled match.
 - **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
   its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
   home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and
