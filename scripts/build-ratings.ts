@@ -28,6 +28,7 @@ import {
   TeamRegistry,
 } from '../data/schemas/index.ts'
 import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
+import { carriedRating } from '../engine/ratings/carry-over.ts'
 import { catchUpRatings } from '../engine/ratings/catch-up.ts'
 import {
   coldStartPenalty,
@@ -97,9 +98,14 @@ function buildSet(set: string, params: ModelParams): void {
         : `${eventId} has ${results.length} result(s): keeping current ratings, adding missing teams only`,
     )
   }
+  const carryFrom = params.ratingStart?.carryFrom
+  if (carryFrom === set) throw new Error(`Rating set ${set} cannot carry over from itself`)
+  const source = carryFrom ? { set: carryFrom, ratings: loadRatings(carryFrom) } : undefined
   for (const participant of eventTeams.participants) {
     if (teams[participant.teamId]) continue
-    teams[participant.teamId] = teamPrior(participant, params)
+    teams[participant.teamId] =
+      (source && carriedRating(source.ratings, source.set, participant.teamId)) ??
+      teamPrior(participant, params)
   }
 
   const asOf = new Date().toISOString()
@@ -108,7 +114,7 @@ function buildSet(set: string, params: ModelParams): void {
     asOf,
     reason: existing
       ? `added missing teams for ${eventId} (VRS prior); existing ratings kept`
-      : `prior for ${eventId} (VRS + cold-start rule + ${params.ratingBuild ? 'match histories' : 'map stats'} where available)`,
+      : `prior for ${eventId} (${carryFrom ? `carried over from rating set ${carryFrom}; new teams: ` : ''}VRS + cold-start rule + ${params.ratingBuild ? 'match histories' : 'map stats'} where available)`,
     teams,
   }
   if (named) {

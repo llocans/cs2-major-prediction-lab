@@ -323,6 +323,21 @@ stage runs on.
   files already there (`scripts/lib/stats-window.ts`): finished events still read those.
   `scripts/finished-major.test.ts` fails when the finished Major's ratings, result ids or rebuilt
   playoff predictions change.
+- **Starting the next event (candidates, not in use).** With `ratingStart.carryFrom`, each team starts
+  from its last rating in that set (rating, uncertainty, map offsets); a team it never rated gets the
+  prior. Two candidates wait in `data/model/archive/` for PGL Bucharest 2027, equal in every other
+  parameter to v0.4.0: `0.5.0` carries over from the Major (set 0.4), `0.5.0-fresh` starts every team
+  from the newest VRS list with the map data of 2026-08-21 to 2026-11-21. The draft
+  (`data/drafts/pgl-bucharest-2027/config.json`) runs 0.5.0 with the fresh start scored alongside;
+  swapping the two names swaps the choice. Once one is official and its ratings are built, it
+  becomes `params.json`.
+  Evidence (2026-12-22, `backtest.ts` method, 98 series from 2026-10-06, veto habits off): results
+  carried on from the 7 Sep VRS list against the newest list plus results since, same step for both:
+  Brier 0.278 against 0.300 (difference -0.022, 95% range -0.047 to +0.001); on the last 30 series
+  level. The fresh candidate has no results after its VRS list, so the nearer row for it is the
+  newest list alone: 0.313. Carrying over between two events could not be tested: we have one event.
+  So: not worse, not proven better. Known gap: a carried rating does not know about a lineup change
+  (Falcons benched two players on 2026-12-09); that goes through a sourced modifier.
 - **Replayed history.** A named set started mid-event saves its first history point with every
   result so far applied at once, so it has no points for earlier results. `replay-ratings.ts
   <event> --model <version>` fills them in once: the prior, dated at the default set's last

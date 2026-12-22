@@ -22,7 +22,7 @@ import {
   type SwissStage,
   TeamRegistry,
 } from '../data/schemas/index.ts'
-import { DEFAULT_RATING_SET } from '../engine/model-version.ts'
+import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
 import { playSwissRounds } from '../engine/simulate-swiss.ts'
 import { swissMatchFormat } from '../engine/swiss/format.ts'
 import { pairRound } from '../engine/swiss/pairing.ts'
@@ -32,7 +32,7 @@ import type { Pairing, SwissMatch } from '../engine/swiss/types.ts'
 import { advanceStage, isSwissStageFinished, isSwissStageSeeded } from './lib/advance.ts'
 import { storedDraw } from './lib/draw-store.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
-import { loadEventRatingSets } from './lib/model-versions.ts'
+import { loadEventRatingSets, loadStageVersions } from './lib/model-versions.ts'
 import { applySwissPage, convertOptions } from './lib/poll-stage.ts'
 import { loadPrior, loadRatings, ratingsHistoryPath } from './lib/ratings-store.ts'
 import { enterTempCopy, resetEventProgress } from './lib/temp-copy.ts'
@@ -67,12 +67,13 @@ for (const file of globSync('data/model/archive/*.json', { cwd: repoPath() })) {
   writeJson(repoPath(file), ModelParams, { ...archived, sim: { ...archived.sim, runs: 300 } })
 }
 const dir = repoPath('data/events', eventId)
-// Stage 2 also scores a made-up older version alongside its own, as a real stage after an upgrade.
+// One stage (the second Swiss stage, or the only one) also scores a made-up older version alongside its own, as a real stage after an upgrade.
 // It rates teams differently (another update step), so it has its own rating set, built here the
 // way a real one is and updated by the poller next to the default set.
 const ALONGSIDE = 'flow-alongside'
+const { ratingStart: _start, ...freshParams } = params
 writeJson(repoPath('data/model/archive', `${ALONGSIDE}.json`), ModelParams, {
-  ...params,
+  ...freshParams,
   ratingSet: ALONGSIDE,
   update: { ...params.update, k: params.update.k + 6 },
   version: ALONGSIDE,
@@ -80,10 +81,20 @@ writeJson(repoPath('data/model/archive', `${ALONGSIDE}.json`), ModelParams, {
   veto: { temperature: params.veto.temperature * 2 },
 })
 const configOnDisk = readJson(`${dir}/config.json`, EventConfig)
+const swissIds = configOnDisk.stages.filter((s) => s.type === 'swiss').map((s) => s.id)
+const UPGRADED = swissIds[1] ?? swissIds[0] ?? ''
 writeJson(`${dir}/config.json`, EventConfig, {
   ...configOnDisk,
   stages: configOnDisk.stages.map((s) =>
-    s.id === 'stage-2' ? { ...s, model: { version: params.version, alongside: [ALONGSIDE] } } : s,
+    s.id === UPGRADED
+      ? {
+          ...s,
+          model: {
+            version: s.model?.version ?? params.version,
+            alongside: [...(s.model?.alongside ?? []), ALONGSIDE],
+          },
+        }
+      : s,
   ),
 })
 step('build the alongside rating set', () => {
@@ -100,7 +111,9 @@ const teamsNow = () => readJson(`${dir}/teams.json`, EventTeams).participants
 const stageResults = (stageId: string) =>
   readJson(`${dir}/results.json`, EventResults).matches.filter((m) => m.stageId === stageId)
 const swissStages = config.stages.filter((s): s is SwissStage => s.type === 'swiss')
-const ratingsBefore = readFileSync(repoPath('data/ratings/current.json'), 'utf8')
+/** The rating set the upgraded stage itself runs on. */
+const mainSet = ratingSetOf(loadStageVersions(config, UPGRADED).main)
+const ratingsBefore = JSON.stringify(loadRatings(mainSet).teams)
 
 const pairKey = (p: Pairing) => [p.teamA, p.teamB].sort().join(' v ')
 const samePairs = (a: readonly Pairing[], b: readonly Pairing[]) =>
@@ -334,7 +347,7 @@ for (const [index, stage] of swissStages.entries()) {
     `${label}: the forfeited match is a result without maps, won by ${given[0]?.winner}`,
   )
   check(isSwissStageFinished(eventId, stage.id), `${label}: finished`)
-  if (stage.id === 'stage-2') {
+  if (stage.id === UPGRADED) {
     const alongsideMissing = [1, 2, 3, 4, 5].filter(
       (r) => !existsSync(`${dir}/snapshots/alongside/${ALONGSIDE}/${stage.id}-r${r}.json`),
     )
@@ -375,7 +388,7 @@ for (const [index, stage] of swissStages.entries()) {
     existsSync(`${dir}/snapshots/${nextStage.id}-r1.json`),
     `${nextStage.name}: first-round snapshot saved on advance`,
   )
-  if (nextStage.id === 'stage-2') {
+  if (nextStage.id === UPGRADED) {
     const alongside = `${dir}/snapshots/alongside/${ALONGSIDE}/${nextStage.id}-r1.json`
     check(
       existsSync(alongside) && readJson(alongside, Snapshot).modelVersion === ALONGSIDE,
@@ -396,7 +409,7 @@ for (const [index, stage] of swissStages.entries()) {
 }
 
 check(
-  readFileSync(repoPath('data/ratings/current.json'), 'utf8') !== ratingsBefore,
+  JSON.stringify(loadRatings(mainSet).teams) !== ratingsBefore,
   'ratings updated from the results',
 )
 const allLogged = readJson(`${dir}/results.json`, EventResults).matches
@@ -407,11 +420,11 @@ check(
 )
 check(
   JSON.stringify(setRatings.teams) !== JSON.stringify(loadPrior(ALONGSIDE).teams) &&
-    JSON.stringify(setRatings.teams) !== JSON.stringify(loadRatings().teams),
-  'alongside rating set moved from its prior and differs from the default set',
+    JSON.stringify(setRatings.teams) !== JSON.stringify(loadRatings(mainSet).teams),
+  "alongside rating set moved from its prior and differs from the stage's own set",
 )
 const alongsideSnapshot = readJson(
-  `${dir}/snapshots/alongside/${ALONGSIDE}/stage-2-r5.json`,
+  `${dir}/snapshots/alongside/${ALONGSIDE}/${UPGRADED}-r5.json`,
   Snapshot,
 )
 check(
@@ -428,7 +441,7 @@ for (const [set] of loadEventRatingSets(readJson(`${dir}/config.json`, EventConf
   )
 }
 for (const stage of swissStages) {
-  for (const version of stage.id === 'stage-2' ? [ALONGSIDE] : (stage.model?.alongside ?? [])) {
+  for (const version of stage.model?.alongside ?? []) {
     check(
       existsSync(`${dir}/snapshots/alongside/${version}/${stage.id}-r1.json`),
       `${stage.name}: round 1 snapshot of ${version} (scored alongside)`,

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "nemiga",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 12,
+    "points": 1626
+  },
+  "roster": [
+    "KaiR0N-",
+    "khaN",
+    "robo",
+    "syph0",
+    "Xant3r"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 32,
+      "lost": 10
+    },
+    "vsTop30": {
+      "won": 13,
+      "lost": 10
+    },
+    "tier1Series": 33
+  },
+  "recent": [
+    {
+      "date": "2026-12-01",
+      "opponent": "MIBR",
+      "opponentRank": 21,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-30",
+      "opponent": "1win",
+      "opponentRank": 13,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "100 Thieves",
+      "opponentRank": 18,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "Lynn Vision",
+      "opponentRank": 44,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-27",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentRank": 14,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-31",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-30",
+      "opponent": "Vitality",
+      "opponentRank": 3,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "FUT",
+      "opponentRank": 10,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "The MongolZ",
+      "opponentRank": 9,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "DENDELE",
+      "opponentRank": 34,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-26",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-25",
+      "opponent": "BETBOOM",
+      "opponentRank": 4,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "Legacy",
+      "opponentRank": 16,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-10",
+      "opponent": "Iberian Soul",
+      "opponentRank": 54,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-09",
+      "opponent": "Gothic",
+      "opponentRank": 224,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-08",
+      "opponent": "Lunacy",
+      "opponentRank": 115,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "Astralis",
+      "opponentRank": 17,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "Luminosity",
+      "opponentRank": 30,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-02",
+      "opponent": "Alliance",
+      "opponentRank": 49,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-01",
+      "opponent": "FaZe",
+      "opponentRank": 31,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0012--nemiga--kair0n--khan-robo-syph0-xant3r.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0012--nemiga--kair0n--khan-robo-syph0-xant3r.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

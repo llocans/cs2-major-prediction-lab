@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "falcons",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 8,
+    "points": 1740
+  },
+  "roster": [
+    "karrigan",
+    "kyousuke",
+    "m0NESY",
+    "NiKo",
+    "TeSeS"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 9,
+      "lost": 8
+    },
+    "vsTop30": {
+      "won": 16,
+      "lost": 13
+    },
+    "tier1Series": 33
+  },
+  "recent": [
+    {
+      "date": "2026-11-14",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-13",
+      "opponent": "G2",
+      "opponentRank": 11,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-11",
+      "opponent": "Legacy",
+      "opponentRank": 16,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-10",
+      "opponent": "Vitality",
+      "opponentRank": 3,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-04",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-03",
+      "opponent": "HEROIC",
+      "opponentRank": 24,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-03",
+      "opponent": "FaZe",
+      "opponentRank": 31,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-02",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-18",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "BETBOOM",
+      "opponentRank": 4,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentRank": 14,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-09",
+      "opponent": "Spirit",
+      "opponentRank": 5,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-06",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "Vitality",
+      "opponentRank": 3,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "TYLOO",
+      "opponentRank": 60,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-05",
+      "opponent": "Spirit",
+      "opponentRank": 5,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-04",
+      "opponent": "G2",
+      "opponentRank": 11,
+      "result": "W"
+    },
+    {
+      "date": "2026-08-31",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0008--falcons--karrigan-kyousuke-m0nesy-niko-teses.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0008--falcons--karrigan-kyousuke-m0nesy-niko-teses.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

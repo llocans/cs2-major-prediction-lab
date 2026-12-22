@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "betboom",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 4,
+    "points": 1846
+  },
+  "roster": [
+    "Boombl4",
+    "d1Ledez",
+    "Magnojez",
+    "S1ren",
+    "zorte"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 14,
+      "lost": 10
+    },
+    "vsTop30": {
+      "won": 18,
+      "lost": 13
+    },
+    "tier1Series": 36
+  },
+  "recent": [
+    {
+      "date": "2026-11-07",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-07",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-06",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-04",
+      "opponent": "Liquid",
+      "opponentRank": 19,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-03",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-02",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-02",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-26",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-25",
+      "opponent": "Nemiga",
+      "opponentRank": 12,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "Spirit",
+      "opponentRank": 5,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-18",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-16",
+      "opponent": "Legacy",
+      "opponentRank": 16,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "PARIVISION",
+      "opponentRank": 15,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-06",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "M80",
+      "opponentRank": 28,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0004--betboom--boombl4-d1ledez-magnojez-s1ren-zorte.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0004--betboom--boombl4-d1ledez-magnojez-s1ren-zorte.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

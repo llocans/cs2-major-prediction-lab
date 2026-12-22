@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "eventId": "pgl-bucharest-2027",
+  "participants": [
+    {
+      "teamId": "mouz",
+      "displayName": "MOUZ",
+      "entryStage": "group-stage",
+      "stageSeed": 1,
+      "vrsPoints": 1959
+    },
+    {
+      "teamId": "furia",
+      "displayName": "FURIA",
+      "entryStage": "group-stage",
+      "stageSeed": 2,
+      "vrsPoints": 1938
+    },
+    {
+      "teamId": "vitality",
+      "displayName": "Team Vitality",
+      "entryStage": "group-stage",
+      "stageSeed": 3,
+      "vrsPoints": 1863
+    },
+    {
+      "teamId": "betboom",
+      "displayName": "BetBoom Team",
+      "entryStage": "group-stage",
+      "stageSeed": 4,
+      "vrsPoints": 1846
+    },
+    {
+      "teamId": "spirit",
+      "displayName": "Team Spirit",
+      "entryStage": "group-stage",
+      "stageSeed": 5,
+      "vrsPoints": 1845
+    },
+    {
+      "teamId": "aurora",
+      "displayName": "Aurora Gaming",
+      "entryStage": "group-stage",
+      "stageSeed": 6,
+      "vrsPoints": 1790
+    },
+    {
+      "teamId": "falcons",
+      "displayName": "Team Falcons",
+      "entryStage": "group-stage",
+      "stageSeed": 7,
+      "vrsPoints": 1740
+    },
+    {
+      "teamId": "fut",
+      "displayName": "FUT Esports",
+      "entryStage": "group-stage",
+      "stageSeed": 8,
+      "vrsPoints": 1678
+    },
+    {
+      "teamId": "g2",
+      "displayName": "G2 Esports",
+      "entryStage": "group-stage",
+      "stageSeed": 9,
+      "vrsPoints": 1643
+    },
+    {
+      "teamId": "nemiga",
+      "displayName": "Nemiga Gaming",
+      "entryStage": "group-stage",
+      "stageSeed": 10,
+      "vrsPoints": 1626
+    },
+    {
+      "teamId": "legacy",
+      "displayName": "Legacy",
+      "entryStage": "group-stage",
+      "stageSeed": 11,
+      "vrsPoints": 1557
+    },
+    {
+      "teamId": "astralis",
+      "displayName": "Astralis",
+      "entryStage": "group-stage",
+      "stageSeed": 12,
+      "vrsPoints": 1554
+    },
+    {
+      "teamId": "mibr",
+      "displayName": "MIBR",
+      "entryStage": "group-stage",
+      "stageSeed": 13,
+      "vrsPoints": 1488
+    },
+    {
+      "teamId": "b8",
+      "displayName": "B8",
+      "entryStage": "group-stage",
+      "stageSeed": 14,
+      "vrsPoints": 1453
+    },
+    {
+      "teamId": "bbl",
+      "displayName": "BBL Esports",
+      "entryStage": "group-stage",
+      "stageSeed": 15,
+      "vrsPoints": 1310
+    },
+    {
+      "teamId": "betclic-apogee",
+      "displayName": "Betclic Apogee Esports",
+      "entryStage": "group-stage",
+      "stageSeed": 16,
+      "vrsPoints": 1255
+    }
+  ],
+  "source": [
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+      "retrievedAt": "2026-12-22",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Valve VRS global standings 2026-12-07; PLACEHOLDER seeds: PGL has not published which list seeds the event",
+      "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/standings_global_2026_12_07.md",
+      "retrievedAt": "2026-12-22"
+    }
+  ]
+}
