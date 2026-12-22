@@ -36,8 +36,8 @@ arena photo, never a brand colour.
 - Radius 2-6 px (`sm` 2, `md` 4, `lg` 6); round only for dots and the team logos' box when drawn
   round.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) and right-aligned in tables.
-- Every text colour keeps 4.5:1 against the ground, the panels and the raised boxes, in both themes
-  (measured by `npm run ui-audit`).
+- Every text colour keeps 4.5:1 on every background level and on a hovered page row or panel, in both
+  themes (measured by `npm run ui-audit` and `levels.test.ts`; "Background levels", below).
 - Mockup markers are not part of the site: no yellow "New" tags, no "[placeholder]" brackets. A
   real unknown reads "TBA".
 
@@ -49,10 +49,10 @@ Anything that has none of these meanings is neutral.
 | Meaning | Dark | Light ("soft") | Where, and nowhere else |
 | --- | --- | --- | --- |
 | Orange: the model | `#ff7a3d` | `#a63808` | predicted %, the model's bars, its pick marks on unplayed matches, the what-if outline and bar, the model's marks and lines in charts |
-| Red: live | `#e5484d` | `#b3262b` | on now: badge, dot, banner line. Never a match square, never a loss |
+| Red: live | `#ea5d62` | `#b3262b` | on now: badge, dot, banner line. Never a match square, never a loss |
 | Green: win | `#5fbf8a` | `#2a6248` | wins, a pick that came right (also their share, the home hero's), finished stages and events |
-| Loss | `#e87a6a` | `#8f3328` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square |
-| Loss, soft | `#8a4a44` | `#b07068` | match squares only: the favourite lost a close one |
+| Loss | `#ed8778` | `#8f3328` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square |
+| Loss, soft | `#985750` | `#b07068` | match squares only: the favourite lost a close one |
 | Ink (`ink`) | `#ecebe6` | `#15171b` | selected or active (tabs: an ink underline; a selected item) and keyboard focus |
 
 - Neutral (greyscale) is everything else: upcoming badges (outlined), links, the Pick'Em tape and
@@ -62,7 +62,7 @@ Anything that has none of these meanings is neutral.
   happened".
 - A selected or active thing is never orange.
 - Text on a filled live badge is the page ground (`#131012` on the dark boards).
-- The soft loss stays quiet (3:1 on the ground) and clearly apart from the full loss colour.
+- The soft loss stays quiet (3:1 on the page and on a panel) and clearly apart from the full loss colour.
 - The model's pick on a finished match keeps muted marks: the favourite's pre-match % on its row,
   the win colour with ✓ if it won, the loss colour with ✗ if it lost (no line through the %: a
   newcomer read that as a cancelled match; user, 2026-12-22), both mixed 70% with the muted ink so a played bracket stays calm. The colour sits only on the pick, never on the
@@ -84,27 +84,56 @@ Anything that has none of these meanings is neutral.
 
 | Token | Dark | Light ("soft") | Use |
 | --- | --- | --- | --- |
-| `paper` | `#0e0f12` | `#e7e4dc` | page ground |
-| `paper-2` | `#16171b` | `#f0eee8` | panels and cards |
-| `paper-3` | `#1a1b20` | `#dcd8ce` | raised boxes inside a panel, bar tracks |
-| `rule` | `#22252a` | `#cdc9be` | lines inside panels |
-| `rule-2` | `#2b2e34` | `#c3bfb3` | panel borders, outlined buttons and badges |
+| `page` | `#0e0f12` | `#e7e4dc` | the page |
+| `panel` | `#1b1c20` | `#f1efe8` | on the page: cards, bracket groups |
+| `box` | `#28292d` | `#fbf9f2` | in a panel: matches, steps |
+| `rule` | `#343539` | `#d4d2cb` | lines around and inside panels and boxes |
+| `rule-2` | `#414246` | `#c2c0b9` | outlined buttons, fields and badges |
 | `ink` | `#ecebe6` | `#15171b` | text, real results |
 | `ink-2` | `#c9cbd0` | `#2c3036` | secondary text |
-| `ink-3` | `#9a9da4` | `#4b4f56` | labels |
-| `ink-4` | `#80848c` | `#53575e` | muted text, "to play" outlines |
+| `ink-3` | `#a1a4ab` | `#4b4f56` | labels |
+| `ink-4` | `#979ba3` | `#53575e` | muted text, "to play" outlines |
 
-Heading strips: a panel's heading sits on its own shade and its content on another (`strip`: the
-`paper-3` tone on site pages, the event colour mixed 8% into `paper-2` on an event's pages), e.g.
-the home board's column heads and the Swiss record groups' head strips. Text on a strip is ink,
-`ink-2` or `ink-3` only.
-
-The header and the footer stay dark in both themes (`.brand-frame`: `paper` `#0b0c0f`, `ink`
-`#ecebe6`, `ink-3` `#a3a6ad`, `rule` `#24272d`; Signal colours unchanged).
+The header and the footer stay dark in both themes (`.brand-frame`: `page` `#0b0c0f`, `panel`
+`#1b1c20` for its menus, `ink` `#ecebe6`, `ink-3` `#a3a6ad`; lines and live as in the dark theme).
 
 The light theme was chosen over a brighter tone (today's `#f5f4ef`, "a flashbang") and a darker
 "dim" one (user, 2026-12-11). Tokens live in `site/src/theme.css` (Tailwind classes such as
-`bg-paper-2`, `text-ink-4`, `bg-live`, `bg-upset`, `bg-loss-close`).
+`bg-panel`, `text-ink-4`, `bg-live`, `bg-upset`, `bg-loss-close`).
+
+### Background levels
+
+Picked by the user (2026-12-22) after "whatever is on top gets a bit lighter". Lightness is CIE L*,
+0 black to 100 white.
+
+1. Three levels, named by what they are. Page: the ground of a page, of a team's own dialog and of the
+   phone's full-screen menu. Panel: what sits on the page (cards, bracket groups) or floats over it (a
+   menu, a phone sheet, a note that opens, the what-if bar), never see-through. Box: what has its own
+   edge inside a panel (a match in a bracket group or an opened stage, a step in a format).
+2. One order: a panel only on the page, a box only in a panel, the page's shade never inside either.
+   What would be a box in a box is a fill or a line. An opened row's detail stays in its panel's shade.
+3. On top is lighter, in both themes: at least 5.5 L* in dark and 3.4 L* in light between neighbours.
+   These numbers are our own: none of the guides read gives one. Lighter-on-top is the common rule for
+   dark themes (Material, Apple, Carbon); for light it is our choice, Carbon alternates two shades.
+4. Fills are not levels. They are a thin layer of the ink (in light a warm dark, so cream stays cream)
+   over whatever they lie on, so they show on every level: lighter in dark, darker in light. Hover 5%
+   in dark, 3% in light (5% would take a panel to the page's shade); chips and a selected row 8%;
+   the track of a bar 14%, so its full length shows; the what-if % hovers in 10% of the model's orange.
+5. A heading strip is its panel's own fill, 6% in dark and 10% in light (less would land on the page's
+   shade), or the event's colour at 8% on an event's pages, e.g. the home board's column heads and the
+   Swiss record groups' heads. Text on it is ink, `ink-2` or `ink-3` only.
+6. A tinted panel (Advanced, Eliminated, the champion, the podium, a live stage) is a panel: at least
+   2.5 L* lighter than the page and near a plain panel's lightness, its colour in its edge too.
+7. Every box has a `rule` edge. Lines are for edges and separators, never a fill; the 1-2 px gaps of a
+   joined grid count as lines.
+8. Text on chips, strips and selected rows is ink, `ink-2`, `ink-3` or a win or loss mark, not `ink-4`.
+   "Live" as a word stands on the page or a panel; anywhere else it is the filled badge.
+9. The level belongs to the part, not the page: the same part has the same level everywhere and at
+   every width.
+
+The class says the level: `bg-page`, `bg-panel`, `bg-box`; `bg-fill`, `bg-track`, `hover:over-hover`
+and `over-fill` for what lies over one. Checked by `npm run ui-audit` on the drawn pages (kind `level`)
+and by `levels.test.ts` on the tokens and the class names.
 
 ### Event colour
 
@@ -229,9 +258,9 @@ rejected as having nothing of its own.
   `loss` pointing down-right (where its losers go), same length and angle everywhere. Each starts
   where its tip lands beside its target box; it points the way and does not reach the box. Solid
   once the group is played, dashed while it is still predicted.
-- Each Swiss record group is one `paper-2` panel (a header strip with record, format and tag, then
-  the match rows); the Advanced and Eliminated boxes are filled with the win and loss colours
-  mixed into the panel.
+- Each Swiss record group is one panel (a header strip with record, format and tag, then the matches,
+  each a box); the Advanced and Eliminated boxes are panels tinted with the win and
+  loss colours.
 - Match squares (Accuracy, Track record, a team's last 5): one square per match, filled win, close
   loss or upset; a match still to play is an empty box with an `ink-4` outline. Gaps between rounds;
   the bracket size comes from the config.
