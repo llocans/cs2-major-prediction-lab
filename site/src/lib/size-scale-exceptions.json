@@ -85,7 +85,7 @@
   "components/PlayoffBracket.tsx": {
     "text-[11px]": 1
   },
-  "components/PlayoffOddsTable.tsx": {
+  "components/ChancesTable.tsx": {
     "pr-[42px]": 1,
     "pr-[34px]": 1,
     "pr-[38px]": 1

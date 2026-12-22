@@ -16,8 +16,6 @@ interface Props {
   onSelect: (teamId: string) => void
   /** Formats whose veto is assumed, not verified, in the playoff and title odds (e.g. ["bo5"]). */
   unverifiedVeto?: readonly string[]
-  /** The odds are a finished stage's locked ones (words the footnote). */
-  locked?: boolean
   /** The stage's rules, to mark teams that are through (bold) or out (grey). */
   winsToAdvance: number
   lossesToEliminate: number
@@ -47,7 +45,7 @@ const shortNames = '@min-[620px]:hidden'
 
 export function OddsTable(props: Props) {
   const { teams, selected, name, short, start, onSelect, unverifiedVeto = [] } = props
-  const { winsToAdvance, lossesToEliminate, locked = false } = props
+  const { winsToAdvance, lossesToEliminate } = props
   const sorted = [...teams].sort((a, b) => b.pAdvance - a.pAdvance || b.p30 - a.p30)
   const assumed = unverifiedVeto.length > 0
   const titleNote = assumed
@@ -167,7 +165,7 @@ export function OddsTable(props: Props) {
       {assumed && (
         <p className="mt-2 max-w-prose text-xs text-ink-3">
           * The final is {unverifiedVeto.join('/').toUpperCase()}; its ban/pick order is not
-          published{locked ? ' when these odds were locked' : ' yet'}, so title odds assume one.
+          published yet, so title odds assume one.
         </p>
       )}
     </div>
