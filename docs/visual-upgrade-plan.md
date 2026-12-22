@@ -220,6 +220,8 @@ Hash routes stay (any static host, no rewrites).
   `site/src/lib/preview.ts`: `vite --mode states` (`site/.env.states`, launch config
   `site-states`, port 5175) shows PGL Singapore as it stood before the quarterfinals and the
   fictional events in `site/fixtures/events/`; a normal build never includes them.
+  The same build has the variants page, `#/lab` (`site/src/lab/`): versions of one section side by
+  side, to pick from (the `ui-review` skill, "Variants").
 - **Built in phase 7 (2026-12-13):** the Stage and Playoffs pages. Shared: `PageHeader` with the
   status at the right end (`FreshnessBar`: red "Live" with the round, outlined "Final" badge),
   `BracketHeading`, `WhatIfBar` (both pages), `ScrollTable` (wide tables scroll with the team

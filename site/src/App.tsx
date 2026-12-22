@@ -181,7 +181,10 @@ function Page({ route, query }: { route: Route; query: URLSearchParams }) {
 }
 
 /** Loads an event's heavy files (once per event) and renders the page with it. */
-function WithEvent(props: { eventId: string; children: (event: EventData) => React.ReactNode }) {
+export function WithEvent(props: {
+  eventId: string
+  children: (event: EventData) => React.ReactNode
+}) {
   const { eventId, children } = props
   const [state, setState] = useState<{ id: string; event?: EventData; error?: string }>({
     id: eventId,
