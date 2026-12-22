@@ -5,6 +5,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Event pages load faster. An event's snapshots, odds and slips are one download instead
+  of about 50, and the footer no longer jumps while they load: on a slowed-down phone the content
+  shows after 1.8 s instead of 3.0 s.
 - 2026-12-22: Two of the user's picks on empty space. Home from 768 to 1279 px: Live and Finished
   stacked beside a longer Upcoming (variant C on `#/lab`). An announced event's page: the
   Predictions card is as high as Format beside it (up to 346 px were empty under it).

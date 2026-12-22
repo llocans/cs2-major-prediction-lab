@@ -28,8 +28,9 @@ export function allEventsPicks() {
  * the left (user, review round 6, variant 1). One centred block, only as wide as what it holds (user,
  * review round 5: no empty run between the two halves): the record beside the picks from 1024 px,
  * above them below that. The record is centred (user, round 6), its numbers on one right edge.
+ * `explain` and `named` are for the variants page (`site/src/lab/`).
  */
-export function HomeValuePicks() {
+export function HomeValuePicks(props: { explain?: string; named?: boolean }) {
   const { events, won, lost, units } = allEventsPicks()
   // The newest event that has picks: a live one before a finished one.
   const event = events.find((e) => (highlights.get(e.id)?.picks.latest.length ?? 0) > 0)
@@ -62,6 +63,7 @@ export function HomeValuePicks() {
           Market odds →
         </a>
       </div>
+      {props.explain && <p className="mb-4 max-w-prose text-sm text-ink-2">{props.explain}</p>}
       <div className="overflow-hidden rounded-md border border-rule bg-paper-2 lg:flex">
         <div className="border-b border-rule px-5 py-4 lg:w-[250px] lg:border-r lg:border-b-0">
           <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-3">
@@ -108,6 +110,7 @@ export function HomeValuePicks() {
                 <TeamLogo teamId={pick.team} />
                 <span className="w-[160px] min-w-0">
                   <span className="block truncate text-sm">
+                    {props.named && 'Pick: '}
                     <b className="font-semibold">{teamName(light, pick.team)}</b>{' '}
                     <span className="text-ink-3">vs {teamName(light, pick.opponent)}</span>
                   </span>

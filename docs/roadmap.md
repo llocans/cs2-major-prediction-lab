@@ -164,6 +164,15 @@ poller saves every version's round 1 snapshot when that stage advances).
   its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
   home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and
   cards with something in each corner (Teams top three, Methodology, a Swiss group's tag).
+- **First-time visitor review (2026-12-22), the user's choice.** A fresh agent used the site knowing
+  CS2 but not our model. Four options wait on `#/lab` (`site-states`), most helpful first: value picks
+  explained on home; a finished Playoffs table showing the chances from before it; home's top (hit
+  rate over all matches, a way to the last event); wrong calls without a line through the %. Noted,
+  no options made yet: "Brier score" as the headline quality number; the Pick'Em tab leading to an
+  empty page; a finished stage's table with the same 100%/0% problem; a slip's chance below its
+  match's (Low confidence picks count a cautious chance, `engine/bet-slips.ts`) with nothing saying
+  so; ✗ on a 33% chance in the stage panel; ratings and VRS explained only on Methodology, which also
+  says to click a prediction for a what-if without saying it needs an unplayed match.
 - **"Who wins" during a round (idea, phase 6).** The overview reads the latest snapshot, so during a
   round it lags the Playoffs page's live simulation by the matches played since (the page dates it
   and drops teams knocked out). Running the same simulation there would match; worth it only if the

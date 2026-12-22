@@ -18,6 +18,8 @@ interface Props {
   columns: Array<{ label: string; title: string; strong?: boolean }>
   rows: PlayoffOddsRow[]
   tagLabel: string
+  /** Keeps the tag column on a phone (variants page, `site/src/lab/`). */
+  tagOnPhones?: boolean
   name: (teamId: string) => string
   /** Footnote, e.g. an unverified veto. Marks the strong column with a "*". */
   note?: string
@@ -30,6 +32,7 @@ interface Props {
 /** A compact odds table: team, a tag column, then probability columns (rows pre-sorted). */
 export function PlayoffOddsTable(props: Props) {
   const { columns, rows, tagLabel, name, note, startLabel, settled = false } = props
+  const tagClass = props.tagOnPhones ? '' : 'max-sm:hidden'
   const changes = startLabel !== undefined && rows.some((row) => row.starts !== undefined)
   // The strong column's chances also as bars, on the scale of the best one.
   const strong = columns.findIndex((c) => c.strong)
@@ -41,7 +44,7 @@ export function PlayoffOddsTable(props: Props) {
           <thead>
             <tr className="bg-paper text-left [&>th]:border-b [&>th]:border-ink font-display text-xs uppercase tracking-wider text-ink-2">
               <th className={`py-1.5 pr-2 font-semibold ${STICKY}`}>Team</th>
-              <th className="px-2 py-1.5 text-right font-semibold max-sm:hidden">{tagLabel}</th>
+              <th className={`px-2 py-1.5 text-right font-semibold ${tagClass}`}>{tagLabel}</th>
               {columns.map((column) => (
                 <th
                   key={column.label}
@@ -67,7 +70,7 @@ export function PlayoffOddsTable(props: Props) {
                   <TeamLogo teamId={row.teamId} className="mr-2 align-middle" />
                   {name(row.teamId)}
                 </td>
-                <td className="num px-2 py-1.5 text-right text-ink-2 max-sm:hidden">{row.tag}</td>
+                <td className={`num px-2 py-1.5 text-right text-ink-2 ${tagClass}`}>{row.tag}</td>
                 {row.values.map((value, index) => {
                   const column = columns[index]
                   const start = row.starts?.[index]

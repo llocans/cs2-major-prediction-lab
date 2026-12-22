@@ -1,3 +1,4 @@
+import type { EventSummary } from '../lib/event-summary.ts'
 import { pct } from '../lib/format.ts'
 import { eventHref } from '../lib/router.ts'
 import { headline, homeEvents, liveStage, OperatorBackdrop } from './HomeParts.tsx'
@@ -11,11 +12,25 @@ const MODEL_WORD = 'AI'
 /** What the site is, in two lines under the title (user, review round 5). */
 const LINES = ["AI model's odds against the bookmakers.", 'Value picks before each game.']
 
+/** Other words and links for the variants page (`site/src/lab/`); the site uses none of them. */
+export interface HeroChanges {
+  lines?: string[]
+  /** The hit rate over every match in place of the match count. */
+  overall?: boolean
+  /** With nothing live, how the last event went: as the button, or as a link beside it. */
+  last?: 'button' | 'link'
+  events?: ReturnType<typeof homeEvents>
+  numbers?: ReturnType<typeof headline>
+}
+
 /** The site as the home page's lead: what it does, what is on, the numbers. */
-export function HomeTop() {
-  const { live, upcoming } = homeEvents()
-  const numbers = headline()
-  const on = live[0] ?? upcoming[0]
+export function HomeTop({ lines = LINES, overall, last, ...data }: HeroChanges) {
+  const { live, upcoming, finished } = data.events ?? homeEvents()
+  const numbers = data.numbers ?? headline()
+  const next = live[0] ?? upcoming[0]
+  const done = live[0] ? undefined : finished.find((e) => e.champion)
+  const on = last === 'button' && done ? done : next
+  const beside = on === next ? last && done : next
   const stage = live[0] && liveStage(live[0])
   const confident = numbers.confident
   return (
@@ -31,8 +46,11 @@ export function HomeTop() {
             <span className="text-[0.6em]">vs</span> Market
           </h1>
           <p className="mt-4 max-w-[640px] text-base text-banner-ink-2 lg:text-[17px]">
-            <span className="block">{LINES[0]}</span>
-            <span className="block">{LINES[1]}</span>
+            {lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </p>
           {on && (
             <a
@@ -46,15 +64,29 @@ export function HomeTop() {
                 />
               )}
               {/* The name only: the countdown is on the event's season tile (review round 6). */}
-              <span className="text-balance">
-                {on.status === 'live' ? `Live: ${on.name}` : `Next: ${on.name}`}
-              </span>
+              <span className="text-balance">{heroLabel(on)}</span>
               <span aria-hidden="true">→</span>
+            </a>
+          )}
+          {last && beside && (
+            <a
+              href={eventHref(beside.id, { tab: 'overview' })}
+              className="ml-5 inline-flex min-h-11 items-center text-sm text-banner-ink-2 underline underline-offset-4 max-sm:ml-0 max-sm:flex"
+            >
+              {heroLabel(beside)}
             </a>
           )}
         </div>
         <dl className="grid grid-cols-2 gap-x-10 gap-y-1 lg:gap-x-14">
-          <Stat value={String(numbers.scored)} label="matches predicted" />
+          {overall ? (
+            <Stat
+              value={pct(numbers.favouriteWon / numbers.scored)}
+              label="of all matches called right"
+              sub={`${numbers.favouriteWon} of ${numbers.scored}; guessing gets about 50%`}
+            />
+          ) : (
+            <Stat value={String(numbers.scored)} label="matches predicted" />
+          )}
           {/* Confident calls: favourites the AI gave 70% or more, and how many won (Track record's
               calibration). The label names that group, so the share is not read as the hit rate of
               every favourite. In the win green: picks that came right. */}
@@ -73,6 +105,13 @@ export function HomeTop() {
     </section>
   )
 }
+
+const heroLabel = (event: EventSummary) =>
+  event.status === 'live'
+    ? `Live: ${event.name}`
+    : event.status === 'finished'
+      ? `How AI did at ${event.name}`
+      : `Next: ${event.name}`
 
 function Stat(props: { value: string; label: string; sub?: string; tone?: 'win' }) {
   return (

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import type { PlayoffStage, SwissStage } from '../../../data/schemas/event-config.ts'
 import type { PlayoffTeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { buildEventChain } from '../../../engine/event-chain.ts'
@@ -27,6 +27,8 @@ interface Props {
   event: EventData
   stage: PlayoffStage
   query: URLSearchParams
+  /** Another key for the picks' marks, for the variants page (`site/src/lab/`). */
+  pickKey?: ReactNode
 }
 
 const unverifiedNote = (formats: readonly string[]) =>
@@ -34,11 +36,11 @@ const unverifiedNote = (formats: readonly string[]) =>
     ? `The final is ${formats.join('/').toUpperCase()} (confirmed). Its map ban/pick order is not published yet, so title odds use an assumed order.`
     : undefined
 
-export function PlayoffsPage({ event, stage, query }: Props) {
+export function PlayoffsPage({ event, stage, query, pickKey }: Props) {
   const seeds = stageSeeds(event.teams.participants, stage.id)
   const seeded = seeds.length === stage.bracket.length * 2
   return seeded ? (
-    <SeededPlayoffs event={event} stage={stage} seeds={seeds} query={query} />
+    <SeededPlayoffs event={event} stage={stage} seeds={seeds} query={query} pickKey={pickKey} />
   ) : (
     <ProjectedPlayoffs event={event} stage={stage} />
   )
@@ -76,8 +78,8 @@ function Header(props: {
 }
 
 /** The bracket with real results, what-ifs and odds, once the seeds are known. */
-function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchParams }) {
-  const { event, stage, seeds, query } = props
+function SeededPlayoffs(props: Props & { seeds: string[] }) {
+  const { event, stage, seeds, query, pickKey } = props
   const whatIf = readWhatIf(query)
   const phone = useMediaQuery(PHONE)
   const name = (id: string) => teamName(event, id)
@@ -215,8 +217,12 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
           {!finished && <ChanceKey label="the model's chance to win" />}
           {picks.size > 0 && (
             <span>
-              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
-              favourite won or lost
+              {pickKey ?? (
+                <>
+                  <span className="text-win">✓</span> <span className="text-loss">✗</span> the
+                  model's favourite won or lost
+                </>
+              )}
             </span>
           )}
           {shownTimes && <span>times in your time zone ({zoneLabel(now)})</span>}

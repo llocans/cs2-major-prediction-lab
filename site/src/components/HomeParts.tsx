@@ -47,6 +47,7 @@ export function headline() {
   const sum = (f: (h: (typeof lights)[number]) => number) => lights.reduce((n, h) => n + f(h), 0)
   return {
     scored: sum((h) => h.scored),
+    favouriteWon: sum((h) => h.favouriteWon),
     confident: {
       matches: sum((h) => h.confident.matches),
       won: sum((h) => h.confident.won),
