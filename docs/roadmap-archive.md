@@ -5,6 +5,8 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-23: The switch: the A2 multi-event site replaced the old one on main, on the user's go. The old
+  site is the tag `pre-a2`. `feat/a2-site` is gone from the workflows.
 - 2026-12-22: Dark theme: an upset's match square has the small ✗ too. With green blindness its red and
   the green of a win are nearly the same shade (0.034 apart in OKLab, our limit is 0.08).
 - 2026-12-22: Light theme colours, the user's pick D ("Chips"). A deeper green, red and orange with no

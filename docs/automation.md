@@ -121,12 +121,12 @@ Each prompt keeps its guardrails (date window, "already done", stage complete).
 
 `.github/workflows/check.yml` runs `npm run check`, `npm run validate`, `npm run build` and the UI audit
 (`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark, empty gaps
-included, up to six pages at once; report and screenshots uploaded as the `ui-audit` artifact) on every pull request to main or to the A2 build
-branch `feat/a2-site` (free: public repository). The poller's data commits go straight to main and
+included, up to six pages at once; report and screenshots uploaded as the `ui-audit` artifact) on every pull request to main
+(free: public repository). The poller's data commits go straight to main and
 are validated by the poller itself.
 
-`.github/workflows/guard.yml` checks the record honest scoring rests on, on every pull request (to
-main or `feat/a2-site`) and every push to main (a person or a cloud task): no saved snapshot edited, renamed or deleted, no
+`.github/workflows/guard.yml` checks the record honest scoring rests on, on every pull request to
+main and every push to main (a person or a cloud task): no saved snapshot edited, renamed or deleted, no
 result removed from `results.json` (`scripts/check-history.ts`, `scripts/lib/history-guard.ts`;
 results may change in place, e.g. a decider map added). The poller's own pushes start no workflows
 (GitHub's token), so the poller runs the same guard before each commit, and `npm run validate` runs

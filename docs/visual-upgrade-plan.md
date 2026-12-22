@@ -1,10 +1,12 @@
 # Visual upgrade: handoff plan
 
+**Finished: the new site replaced the old one on main (tag `pre-a2` is the old site).** Kept for how
+it was decided and built; the current rules are in `docs/core/design.md`.
+
 The build plan for the multi-event site in the "A2" look. Written 2026-12-11 from four batches of
 mockups the user confirmed on a private design canvas (the user has the link; it is not in this
 public repo). A fresh chat builds from this file, one phase and one PR at a time, starting after
-the PGL Major final (Dec 13), on the `feat/a2-site` branch (see "Build phases"). Nothing here
-changes the live site until the user switches it over.
+the PGL Major final (Dec 13), on the `feat/a2-site` branch (see "Build phases").
 
 Where the decisions came from: `docs/roadmap-archive.md`, Done 2026-12-14 (mockup batches 1-4, in
 detail). This file is the short version to build from; when the two disagree, ask the user.
@@ -311,7 +313,7 @@ Hash routes stay (any static host, no rewrites).
 
 ## Build phases
 
-A2 is built on one long-running branch, so the user can click through the real new site before it
+Finished; new work goes in small PRs to main. A2 was built on one long-running branch, so the user can click through the real new site before it
 goes live (user, 2026-12-13):
 
 - **The branch.** `feat/a2-site`, cut from `origin/main` after the Major final.
@@ -360,9 +362,7 @@ goes live (user, 2026-12-13):
 
 ## Switch checklist
 
-For the day the user says to switch. Until then main keeps the old look.
-
-**Left for the switch:** the user's go (step 1), then steps 4 to 7, then 8 to 11.
+Steps 1 to 7 and 9 are done with the pull request that merged the site into main; 8 and 10 follow it.
 
 **Before**
 

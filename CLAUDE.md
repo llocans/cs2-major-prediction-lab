@@ -16,12 +16,13 @@ future events too: formats live in config, never in code.
 | `docs/scripts.md`    | Every script: arguments, what it reads and writes                                                 |
 | `docs/changelog.md`  | One line per automatic change                                                                     |
 | `docs/roadmap.md`    | What is open, and ideas for later; finished work in `docs/roadmap-archive.md`                     |
-| `docs/visual-upgrade-plan.md` | Build plan for the A2 multi-event site: look, pages, routes, phases; built on `feat/a2-site` |
+| `docs/visual-upgrade-plan.md` | Build plan for the A2 multi-event site: look, pages, routes, phases; how it was built and decided |
 | `docs/art.md`        | Event art: local image generation (mflux on the Mac), model, licences, command, rules             |
 | `data/schemas/`      | Zod schemas; `index.ts` maps file paths to schemas                                                |
 | `data/teams/`        | `registry.json` (IDs, aliases, dated rosters) + `<team-id>.md` research notes                     |
 | `data/model/`        | `params.json` (latest weights), `archive/` (older versions in use), `modifiers.json` (judgment)   |
 | `data/ratings/`      | `current.json` + `history/` (default rating set); `sets/<set>/` for versions that rate differently |
+| `data/drafts/<id>/`  | The next event's config, teams and form while it is prepared; not shown on the site               |
 | `data/events/<id>/`  | config (or `announced.json` before the field is known), teams, results (real only), draw, benchmarks, slips, gap parts + snapshots (never edited), accuracy, status |
 | `engine/`            | Pure TS: Swiss pairing, playoffs, veto, ratings, simulation, scoring. No I/O                      |
 | `scripts/`           | I/O: validate, fetch, log results, snapshot, simulate                                             |
