@@ -44,6 +44,12 @@ describe('stageVersions', () => {
       update: { ...params.update, k: 30 },
     })
     expect(() => assertSharedRatingRules(v2, otherK)).toThrow(/rating rules differ/)
+    const otherStart = ModelParams.parse({
+      ...params,
+      version: '3.0.0',
+      ratingStart: { carryFrom: 'earlier' },
+    })
+    expect(() => assertSharedRatingRules(v2, otherStart)).toThrow(/rating rules differ/)
   })
 })
 

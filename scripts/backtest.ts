@@ -7,8 +7,11 @@
  * Writes nothing; downloads VRS standings once into .cache/vrs (`gh api`).
  *
  * Usage: node scripts/backtest.ts [--from YYYY-MM-DD] [--model <version>] [--series] [--grid] [--scan]
+ *        [--start-from YYYY_MM_DD]
  * --series scores whole series with the veto (see `scoreSeries`) instead of single maps; --v04
  * runs the v0.4 candidates (round margins, form since the VRS date, VRS slope) instead of the defaults.
+ * --start-from YYYY_MM_DD compares ways to start an event's ratings instead: carried on from that VRS
+ * list with every result since, against the newest list before each match (docs/model.md).
  * (default: maps from 2026-09-21, so each has a month of history; variants built on params.json,
  * or on <version>; --grid adds a small grid over the recency, online and lineup weights; --scan
  * tries other values of two existing weights, the VRS slope and the map shrinkage, for diagnosis)
@@ -109,6 +112,8 @@ interface Variant {
   params: ModelParams
   /** No map offsets at all: rating gap only. */
   flat?: boolean
+  /** Start from this VRS list (YYYY_MM_DD) and carry on from there, not from the newest list. */
+  startFrom?: string
 }
 const neutral: RatingBuild = {
   window: { from: '2026-08-21', to: '2026-11-21' },
@@ -222,16 +227,34 @@ if (args.includes('--grid')) {
   }
 }
 
+const startFrom = option('--start-from')
+if (startFrom) {
+  if (!lookups.has(startFrom)) throw new Error(`No VRS standings of ${startFrom}`)
+  if (startFrom.replaceAll('_', '-') >= testFrom) {
+    throw new Error(`--start-from ${startFrom} must be before the first test day (${testFrom})`)
+  }
+  const { formK: _, ...noForm } = { ...neutral, ...base.ratingBuild }
+  variants.length = 0
+  variants.push({ name: 'newest list only', params: { ...base, ratingBuild: noForm } })
+  for (const formK of [16, 24]) {
+    const params = { ...base, ratingBuild: { ...noForm, formK } }
+    variants.push({ name: `newest list + results since, k ${formK}`, params })
+    variants.push({ name: `carried on from ${startFrom}, k ${formK}`, params, startFrom })
+  }
+}
+
 /** A team's rating on `day` for a variant: VRS prior plus map offsets from the 90 days before. */
 function teamRating(teamId: string, day: string, variant: Variant): TeamRating | undefined {
-  const vrs = pointsOf(day, team(teamId)?.vrsName ?? team(teamId)?.name ?? teamId, teamId)
+  const names = [team(teamId)?.vrsName ?? team(teamId)?.name ?? teamId, team(teamId)?.name]
+  const start = variant.startFrom ?? standingsDateBefore(day)
+  const vrs = lookups.get(start)?.(...names)
   if (!vrs) return undefined
   const prior = priorRating({ vrsPoints: vrs.points, tier1Series: 1e9 }, variant.params)
   const sources = [{ name: 'backtest', retrievedAt: day }]
   const asOf = new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10)
   const known = knownBefore(teamId, day)
   // Form since the standings the prior came from, up to the day before.
-  const since = standingsDateBefore(day).replaceAll('_', '-')
+  const since = start.replaceAll('_', '-')
   const form = formDelta(known, { vrsPoints: vrs.points }, since, asOf, variant.params)
   const rating = prior.rating + form
   if (variant.flat) return { rating, rd: prior.rd, maps: {}, sources }

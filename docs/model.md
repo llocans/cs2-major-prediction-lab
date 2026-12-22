@@ -127,7 +127,8 @@ form, NAVI (IEM Beijing winners) rose 40 points and The MongolZ 33; PARIVISION f
 Uncertainty therefore pulls predictions toward 50% (cold-start teams, new maps).
 
 ### Teams joining later stages
-Invited teams of Stages 2 and 3 get the same VRS prior. Once an event has results,
+Invited teams of Stages 2 and 3 get the same VRS prior (or their carried rating, "Starting the next
+event"). Once an event has results,
 `scripts/build-ratings.ts` only adds teams missing from `current.json` and keeps every existing rating
 (`--force` rebuilds everything from the prior). It does this for every rating set the event uses
 ("Model versions"); a named set adds missing teams to its `prior.json` and re-applies the results.
@@ -174,7 +175,7 @@ against what was actually predicted (modifiers themselves are never changed by r
 counts for the standings, the pairing and the bracket, but moves no rating, not even for maps finished
 before it was called off, and is left out of every score of our predictions, value picks and slips. When
 only a map was given away (`forfeitedMaps`), the match counts as usual and the maps really played move
-the ratings. Our choice (2026-12-22), as no source settles it for map ratings: PGL's rulebook only says who
+the ratings. Decided by the user (2026-12-22), as no source settles it for map ratings: PGL's rulebook only says who
 gets the win, and Valve's published ranking code treats forfeited matches like others in its win/loss
 rating (its model folder, commit 5b54394), a rating without maps.
 
@@ -288,7 +289,7 @@ margins, rating set `0.4`), with v0.2.0, v0.3.0 (rating set `0.3`) and v0.1.0 sc
 stage runs on.
 
 - `data/model/params.json` is the latest version; `data/model/archive/<version>.json` keeps every
-  older version a stage still runs on or scores alongside. The event config names them per stage:
+  older version a stage still runs on or scores alongside, and a new version waiting for its event. The event config names them per stage:
   `"model": { "version": "0.2.0", "alongside": ["0.1.0"] }` (no `model`: the latest).
 - The poller, `simulate.ts` and the site's in-browser simulation all use the stage's own version.
   An alongside version gets its own pre-round snapshots in
@@ -323,6 +324,25 @@ stage runs on.
   files already there (`scripts/lib/stats-window.ts`): finished events still read those.
   `scripts/finished-major.test.ts` fails when the finished Major's ratings, result ids or rebuilt
   playoff predictions change.
+- **Starting the next event: carry on (decided by the user, 2026-12-22).** With `ratingStart.carryFrom`,
+  each team starts from its last rating in that set (rating, uncertainty, map offsets); a team it never
+  rated gets the prior. `0.5.0` (`data/model/archive/`) does this for PGL Bucharest 2027 from the Major's
+  final ratings (set 0.4), and equals v0.4.0 in every other parameter. B8, BBL and Betclic Apogee are
+  new: they get the VRS prior only until their HLTV pages are read. Nothing runs on it until the event
+  is set up from its draft (`data/drafts/pgl-bucharest-2027/`); once its ratings are built, it becomes
+  `params.json`.
+  `carryFrom` names one set: the version for the event after this one must name this event's set (0.5).
+  The other way was a fresh start: every team from the newest VRS list. Evidence (2026-12-22,
+  `backtest.ts --series --from 2026-10-06 --start-from 2026_09_07`, 98 series, veto habits off, same
+  step for both): Brier 0.278 carried on from the 7 Sep VRS list, 0.300 from the newest list plus results
+  since (difference -0.022, 95% range -0.047 to +0.001, so it could be luck; level on the last 30
+  series), 0.313 from the newest list alone, the nearest to a real fresh start
+  (range and last-30 figures worked out separately, the script does not print them). All three are worse
+  than always saying 50% (0.250), so the test says little about how good either start is. Carrying over between
+  two events could not be tested: we have one event. So: not worse, not proven better, and chosen for
+  low risk. Known gap: a carried rating does not know about a lineup change (Falcons benched two
+  players on 2026-12-09); that needs a sourced
+  modifier before the event (none exists yet).
 - **Replayed history.** A named set started mid-event saves its first history point with every
   result so far applied at once, so it has no points for earlier results. `replay-ratings.ts
   <event> --model <version>` fills them in once: the prior, dated at the default set's last

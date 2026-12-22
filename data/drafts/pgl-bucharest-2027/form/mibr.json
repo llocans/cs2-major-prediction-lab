@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "mibr",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 21,
+    "points": 1488
+  },
+  "roster": [
+    "insani",
+    "LNZ",
+    "nqz",
+    "tomaszin",
+    "venomzera"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 13,
+      "lost": 11
+    },
+    "vsTop30": {
+      "won": 6,
+      "lost": 15
+    },
+    "tier1Series": 33
+  },
+  "recent": [
+    {
+      "date": "2026-12-01",
+      "opponent": "Nemiga",
+      "opponentRank": 12,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-29",
+      "opponent": "Liquid",
+      "opponentRank": 19,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentRank": 14,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "Imperial",
+      "opponentRank": 36,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "100 Thieves",
+      "opponentRank": 18,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-30",
+      "opponent": "Eternal Fire",
+      "opponentRank": 26,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "fnatic",
+      "opponentRank": 22,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "Inner Circle",
+      "opponentRank": 45,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "Eternal Fire",
+      "opponentRank": 26,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentRank": 14,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "100 Thieves",
+      "opponentRank": 18,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-16",
+      "opponent": "Astralis",
+      "opponentRank": 17,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "BC.Game",
+      "opponentRank": 53,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "Envy",
+      "opponentRank": 37,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "BC.Game",
+      "opponentRank": 53,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-19",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-19",
+      "opponent": "NRG",
+      "opponentRank": 56,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-18",
+      "opponent": "magic",
+      "opponentRank": 32,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-17",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-12",
+      "opponent": "Legacy",
+      "opponentRank": 16,
+      "result": "L"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0021--mibr--insani-lnz-nqz-tomaszin-venomzera.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0021--mibr--insani-lnz-nqz-tomaszin-venomzera.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

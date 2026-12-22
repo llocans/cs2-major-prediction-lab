@@ -31,7 +31,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   price histories free), into git-ignored `.cache/closing-lines/lines.json` (OddsPapi's terms: no
   redistribution; margin-free probabilities only). Resumable; the tuning target for after the event
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
-  `data/ratings/sets/<set>/`; VRS prior + map stats; once results exist it only adds missing teams). A new set is given to this
+  `data/ratings/sets/<set>/`; VRS prior + map stats, or the last rating of the set in `ratingStart.carryFrom`; once results exist it only adds missing teams). A new set is given to this
   event in `data/ratings/owners.json`; a set of another event is refused, also with `--force`
 - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
   into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
@@ -45,7 +45,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   git history for when each result was logged. Done for set 0.4 on 2026-12-14
 - `replay-stage.ts <event> <stage> [version ...]` → replays a stage's saved rounds with each model
   version and scores them (Brier, hits, map guesses); used before releasing a version (`docs/model.md`)
-- `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan]` → predicts each map (or with
+- `backtest.ts [--from <date>] [--series] [--v04] [--grid] [--scan] [--start-from <YYYY_MM_DD>]` → predicts each map (or with
   `--series` each whole series, with the veto) between history teams from the data before it and
   scores rating-build variants (`docs/model.md`, "Rating build")
 - `log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> ... --source "<name>|<url>"`
@@ -71,6 +71,9 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   run in `npm run check`)
 - `import-*-stats.ts` / `import-match-history.ts` (`research/`) refuse another data window than the files
   already there: finished events still read those
+- `rehearse-event.ts <event>` → dress rehearsal of a drafted event (`data/drafts/<event>/`) in a temp copy:
+  builds its ratings, validates, prints the ratings and odds (side by side when a stage scores versions alongside), then runs both
+  flow checks above on the event's own format
 - `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
   the Major's ratings stay as they are, result ids never clash, and team stats from another data
   window stop with an error (runs in `npm run check`)

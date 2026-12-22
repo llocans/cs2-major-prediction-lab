@@ -80,6 +80,12 @@ export const ModelParams = z.object({
     /** Teams with fewer series than this vs VRS top-50 teams in the last 6 months get coldStartRd. */
     coldStartSeries: z.number().int().nonnegative(),
   }),
+  /**
+   * How teams start at an event (docs/model.md, "Starting the next event"). `carryFrom`: each team
+   * keeps its last rating from that rating set; a team it never rated gets the prior. Absent: every
+   * team starts from the prior.
+   */
+  ratingStart: z.object({ carryFrom: RatingSetId }).optional(),
   maps: z.object({
     /** Pseudo-count of maps pulling a map offset toward 0 (the overall rating). */
     shrinkMaps: z.number().positive(),
