@@ -757,3 +757,29 @@ vanished on a hovered team card, the champion card and the first podium step in 
 page's shade), bar tracks in three different colours, a hover that went lighter on some things and
 darker on others in light. `npm run ui-audit` fails on a wrong level or a step that is too small
 (kind `level`), `site/src/lib/levels.test.ts` on the tokens and the class names.
+
+## Light theme colours (2026-12-22): options waiting for the user's pick
+
+The user: in light the green and the red of the bracket's % are hard to notice and close to the same
+colour from afar; dark is easy. Measured: the finished-match % is mixed with grey, so its green is hardly more
+colourful than plain grey text (chroma 0.053; dark 0.087), while its contrast is fine (7.2:1). The
+loss red is also close to the model's orange. So the contrast check passes and the colours still blend.
+
+| Option | Win, loss, model, live text | Bars, squares, arrows | Finished % |
+| --- | --- | --- | --- |
+| A Today | `#2a6248`, `#8f3328`, `#a63808`, `#b3262b` | the text colours | mixed 30% with grey |
+| B Deeper | `#006835`, `#a70d2c`, `#a54200`, `#cb0a0e` | the text colours | the text colours |
+| C Brighter | as B | `#008d44`, `#a70d2c`, `#d65a00`; close loss pale with an edge, upset with a ✗ | green `#007b3a`, red as B |
+| D Chips | as B | as C | as B, on a chip tinted 20% green or 18% red |
+
+- See them on any page: `?light=D` before the `#` (`http://localhost:5174/?light=D#/teams`), with a small
+  switch at the bottom of the page; next to each other: `#/lab/light`.
+- D is recommended: a fresh reviewer, shown shuffled pictures, put it first overall and from afar.
+- Built in `site/src/lab/light.css` only (never in a normal build), so today's look is unchanged. Dark,
+  the page, panel and box shades and the colour meanings stay. All text keeps 4.5:1.
+- Proposed rules, for both themes, with the dark theme's own numbers as the yardstick (OKLCH chroma, OKLab
+  distance): status colours at least 0.085 colourful; win to loss 0.155; a finished % to grey text 0.085;
+  loss to model 0.06, loss to live 0.075, live to model 0.085; no status colour mixed with grey; match
+  squares 0.08 apart as red- and green-blind viewers see them. Today's light breaks 8 of them.
+- After the pick: the values move into `theme.css`, the squares and the chip into the components, the
+  rules into `docs/core/design.md` (a `core/*` branch), the check into `levels.test.ts`, and the lab files go.

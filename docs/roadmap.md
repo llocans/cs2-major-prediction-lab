@@ -158,6 +158,13 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
+- **Light theme colours, the user's pick (2026-12-22).** Three options for the green, red and orange
+  (`docs/visual-upgrade-plan.md`, "Light theme colours"; `#/lab/light`). After the pick: apply it, write
+  the rules into `docs/core/design.md`, add the automatic check, delete the options.
+- **Match squares in dark for colour-blind viewers.** A won and an upset square are hard to tell apart with
+  green blindness (0.034 apart in OKLab). The light options' ✗ on an upset would fix it there too.
+- **Lost picks on Market odds still have a line through them.** The brackets dropped it on 2026-12-22
+  because it read as a cancelled match.
 - **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
   its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
   home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and

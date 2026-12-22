@@ -76,4 +76,6 @@ normal build (`site/src/lib/lab-build.test.ts`).
    variants, each `{ name, render: () => <Section layout={…} /> }`. A is always today's version.
    Use frozen data (the finished Singapore event, `site/fixtures/`), never today's date.
 3. Send the user `#/lab/<id>` and a screenshot. `?width=375` and `?theme=light` narrow it down.
+   A choice about the whole site (colours) uses site variants instead: `{ name, search }` plus
+   `pages`; each frame is the real site opened with that `?…` option (`site/src/lab/light.ts`).
 4. After the pick: make it the default, then delete the entry and the prop.
