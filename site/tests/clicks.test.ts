@@ -177,7 +177,10 @@ describe.skipIf(!hasChromium).concurrent('a visitor', { timeout: 60_000 }, () =>
     '#/lab',
   ])('opens %s', async (route, test) => {
     const page = await open(test, route)
-    await page.waitForLoadState('networkidle')
+    // Settled: no simulation running, and its last numbers drawn. (Not "networkidle": Playwright never
+    // sees a web worker's script finish, so a page with a simulation never gets there.)
+    await page.waitForFunction(() => !document.querySelector('[data-rough]'))
+    await page.waitForTimeout(500)
     expect(await page.getByText('Could not load').count()).toBe(0)
     expect(await page.getByText('Page not found').count()).toBe(0)
   })
