@@ -42,7 +42,7 @@ future events too: formats live in config, never in code.
   (next free port when taken)
 - States today's data cannot show (a live event, an announced event, a backtest):
   `npx vite --mode states` (launch config `site-states`, port 5175; `site/src/lib/preview.ts`)
-  Its `#/lab` page shows variants of a section to pick from (`ui-review` skill, "Variants")
+  Its `#/lab` page (also in `npm run dev`, never in a build) shows variants to pick from (`ui-review` skill, "Variants")
 - Scripts run as `node scripts/<name>.ts` (Node runs TypeScript natively; use `.ts` import extensions).
   Each one, its arguments and what it writes: `docs/scripts.md` (read it before running one).
 

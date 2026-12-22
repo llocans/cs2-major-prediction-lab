@@ -733,3 +733,27 @@ value picks; screenshots at 1440).
   page's section size (24 px); Upcoming's link says how many more ("3 more →"); the Live card opens
   the event whose art it shows. Seen and kept: the black header line barely shows over the home
   photo (it is the user's pick; it shows over the light pages' edge).
+
+## Background levels (2026-12-22): options waiting for the user's pick
+
+The user, on the Stage 1 bracket: match boxes too close to the background, "whatever is on top gets a
+bit lighter", the same doubt about the light theme. Measured: the match boxes use the page's own
+shade inside a panel in both themes, and in dark the panel is only 3.5 L* above the page.
+
+Three options for the whole site, next to today's look, which stays the default:
+
+| Option | Dark: page, panel, box | Light: page, panel, box |
+| --- | --- | --- |
+| A Today | `#0e0f12`, `#16171b`, matches `#0e0f12`, others `#1a1b20` | `#e7e4dc`, `#f0eee8`, matches `#e7e4dc`, others `#dcd8ce` |
+| B Steps | `#0e0f12`, `#1b1c20`, `#28292d` | `#e7e4dc`, `#f1efe8`, `#fbf9f2` |
+| C Charcoal | `#1a1b1f`, `#26272b`, `#333438` | `#dbd9d2`, `#e9e7e0`, `#f6f4ed` |
+| D Lines | `#0e0f12`, `#1b1c20`, a line | `#e7e4dc`, `#f3f1ea`, a line |
+
+- See them on any page: `?levels=B` before the `#` (`http://localhost:5174/?levels=B#/teams`), with a
+  small switch at the bottom of the page; next to each other: `#/lab/levels`.
+- The rule in every option: a level (page, panel, box) is lighter than what it sits on, in both themes;
+  chips, tracks, hover, selected and heading strips are a thin layer of ink over the level under them.
+- Built in `site/src/lab/levels.css` only (never in a normal build), so today's look is unchanged.
+- After the pick: the values move into `theme.css`, the selectors in `levels.css` become class changes in
+  the components, the rules go into `docs/core/design.md` (a `core/*` branch), the audit fails on a
+  wrong level or a step that is too small, and the lab files go.

@@ -65,7 +65,7 @@ list of old exceptions. Never add to that list to get a new value through.
 
 ## Variants (before a change, when the user has to pick)
 
-`#/lab` in the `site-states` build (port 5175) shows two to four versions of one section next to each
+`#/lab` in any development server (5173, 5174) and the `site-states` build (port 5175) shows two to four versions of one section next to each
 other, in both themes and at 1440, 1024 or 375 px, with the site's real components. It is never in the
 normal build (`site/src/lib/lab-build.test.ts`).
 
@@ -74,4 +74,6 @@ normal build (`site/src/lib/lab-build.test.ts`).
    variants, each `{ name, render: () => <Section layout={…} /> }`. A is always today's version.
    Use frozen data (the finished Singapore event, `site/fixtures/`), never today's date.
 3. Send the user `#/lab/<id>` and a screenshot. `?width=375` and `?theme=light` narrow it down.
+   A choice about the whole site (colours) uses site variants instead: `{ name, search }` plus
+   `pages`; each frame is the real site opened with that `?…` option (`site/src/lab/levels.ts`).
 4. After the pick: make it the default, then delete the entry and the prop.

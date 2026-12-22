@@ -33,7 +33,8 @@ export function Lab() {
       </main>
     )
   const variant = letter ? experiment.variants[LETTERS.indexOf(letter)] : undefined
-  if (variant) return <Alone variant={variant} theme={query.get('theme') ?? 'dark'} />
+  if (variant && 'render' in variant)
+    return <Alone variant={variant} theme={query.get('theme') ?? 'dark'} />
   return <Board experiment={experiment} query={query} />
 }
 
@@ -56,7 +57,11 @@ function Alone({ variant, theme }: { variant: Variant; theme: string }) {
 
 function Board({ experiment, query }: { experiment: Experiment; query: URLSearchParams }) {
   const width = WIDTHS.find((w) => String(w) === query.get('width')) ?? experiment.width
-  const themes = THEMES.filter((t) => (query.get('theme') ?? t) === t)
+  const { pages } = experiment
+  const page = pages?.find((p) => p.label === query.get('page')) ?? pages?.[0]
+  // Whole pages: one theme at a time, eight copies of the site at once are slow.
+  const theme = query.get('theme') ?? (pages && THEMES[0])
+  const themes = THEMES.filter((t) => (theme ?? t) === t)
   const to = (change: Record<string, string | undefined>) => {
     const next = new URLSearchParams(query)
     for (const [key, value] of Object.entries(change)) {
@@ -88,12 +93,21 @@ function Board({ experiment, query }: { experiment: Experiment; query: URLSearch
             }))}
           />
           <Choice
-            items={[undefined, ...THEMES].map((t) => ({
+            items={(pages ? THEMES : [undefined, ...THEMES]).map((t) => ({
               label: t ?? 'both themes',
               href: to({ theme: t }),
-              on: t === (query.get('theme') ?? undefined),
+              on: t === theme,
             }))}
           />
+          {pages && (
+            <Choice
+              items={pages.map((p) => ({
+                label: p.label,
+                href: to({ page: p.label }),
+                on: p === page,
+              }))}
+            />
+          )}
         </nav>
       </header>
       {themes.map((theme) => (
@@ -106,8 +120,14 @@ function Board({ experiment, query }: { experiment: Experiment; query: URLSearch
                   <b className="font-semibold text-ink">{LETTERS[i]}</b> {variant.name}
                 </figcaption>
                 <Frame
+                  // A frame whose address changes only after the `#` does not load anew.
+                  key={`${page?.label} ${theme}`}
                   title={`${LETTERS[i]}, ${width} px, ${theme}`}
-                  src={`#/lab/${experiment.id}/${LETTERS[i]}?theme=${theme}`}
+                  src={
+                    'search' in variant
+                      ? `?${variant.search}&theme=${theme}${page?.hash ?? '#/'}`
+                      : `#/lab/${experiment.id}/${LETTERS[i]}?theme=${theme}`
+                  }
                   width={width}
                 />
               </figure>
