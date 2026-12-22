@@ -132,7 +132,8 @@ export interface SlipOutcome {
   chanceAll: number
   /** Combined decimal odds, when every leg's odds are known. */
   odds?: number
-  status: 'won' | 'lost' | 'pending'
+  /** `void`: every leg's match was forfeited, so there was no bet. */
+  status: 'won' | 'lost' | 'pending' | 'void'
   /** Profit from 1 unit: odds − 1 when won, −1 when lost. Set once decided and odds are known. */
   units?: number
 }
@@ -160,7 +161,8 @@ export function slipOutcome(
     (l, i) => results[i] !== undefined && results[i] !== VOID_LEG && results[i] !== l.pick,
   )
   const won = !lost && results.every((r) => r !== undefined)
-  const status = lost ? 'lost' : won ? 'won' : 'pending'
+  const nothing = results.every((r) => r === VOID_LEG)
+  const status = nothing ? 'void' : lost ? 'lost' : won ? 'won' : 'pending'
   const units =
     status === 'lost' ? -1 : status === 'won' && odds !== undefined ? odds - 1 : undefined
   return {

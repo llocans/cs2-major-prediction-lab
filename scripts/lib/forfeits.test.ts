@@ -107,6 +107,14 @@ describe('forfeits on a stage page', () => {
     ])
   })
 
+  it('still wants the decider to be the last map when no map was given away', () => {
+    const page = swiss(`|opponent1={{TeamOpponent|a}}|opponent2={{TeamOpponent|b}}|finished=true
+      |map1=${played('Mirage', 7, 13)}|map2=${played('Inferno', 13, 7)}|map3=${played('Cache', 13, 7)}`)
+    const result = only(page)
+    expect(result.decider).toBe('cache')
+    expect(MatchResult.safeParse({ ...result, decider: 'mirage' }).success).toBe(false)
+  })
+
   it('refuses a result without maps that was not forfeited', () => {
     const { forfeit: _, ...rest } = only(whole)
     expect(MatchResult.safeParse(rest).success).toBe(false)
@@ -184,5 +192,16 @@ describe('what a forfeit counts for', () => {
     const other = { stageId: 'group', round: 1, teamA: 'c', teamB: 'd', winner: 'c' }
     const winners = winnersByPair([forfeit, other], 'group', 1)
     expect(slipOutcome(slip, winners, () => 2)).toMatchObject({ status: 'won', odds: 2, units: 1 })
+  })
+
+  it('voids a slip whose only match was forfeited', () => {
+    const slip = {
+      kind: 'safer' as const,
+      legs: [{ teamA: 'a', teamB: 'b', pick: 'a', chance: 0.8 }],
+    }
+    const winners = winnersByPair([forfeit], 'group', 1)
+    const outcome = slipOutcome(slip, winners, () => 2)
+    expect(outcome.status).toBe('void')
+    expect(outcome.units).toBeUndefined()
   })
 })

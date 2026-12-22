@@ -150,4 +150,5 @@ Cluj-Napoca 2026, which have the same layout. The Bucharest 2027 slots are still
 of a Bo5), 45 minutes the whole Bo5. Liquipedia writes a forfeited match as the scores `W` and `FF` (or `DQ`)
 without maps, a forfeited map as `score1=W|score2=FF`, and an overturned match as `W` and `L` next to the
 played maps. The poller logs all of them (`scripts/lib/forfeits.test.ts` names the pages read). A match
-both teams forfeit has no winner: it is reported as held back and needs a decision by hand.
+both teams forfeit has no winner: it is reported as held back and needs a decision by hand; so
+is a result overturned after it was logged.

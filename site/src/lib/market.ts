@@ -31,7 +31,11 @@ export interface MarketData {
     beforeRound: number
     matches: ReadonlyArray<Pair & { pA: number }>
   }>
-  results: { matches: ReadonlyArray<Pair & { stageId: string; round: number; winner: string }> }
+  results: {
+    matches: ReadonlyArray<
+      Pair & { stageId: string; round: number; winner: string; forfeit?: true | undefined }
+    >
+  }
 }
 
 const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
@@ -113,6 +117,8 @@ export function teamStageMatches(event: MarketData, stageId: string, team: strin
       r.model = undefined
     }
     r.result = match.winner === team ? 'W' : 'L'
+    // Nothing was played, so our chance was neither right nor wrong.
+    if (match.forfeit) r.model = undefined
   }
   for (const r of rows.values()) {
     const quote = marketQuote(event, stageId, r.round, team, r.opponent)

@@ -69,7 +69,9 @@ export const MatchResult = z
     // Played: it is the last map. Unplayed (series decided early): none of the played maps.
     const given = m.forfeitedMaps ?? []
     return m.maps.length + given.length === (m.format === 'bo3' ? 3 : 5)
-      ? [...m.maps, ...given].some((map) => map.map === m.decider)
+      ? given.length === 0
+        ? m.maps.at(-1)?.map === m.decider
+        : [...m.maps, ...given].some((map) => map.map === m.decider)
       : !m.maps.some((map) => map.map === m.decider)
   }, 'decider: the last map when played, none of the played maps when not (Bo3/Bo5 only)')
 export type MatchResult = z.infer<typeof MatchResult>

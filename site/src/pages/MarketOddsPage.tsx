@@ -627,6 +627,7 @@ function SlipKind({ slip }: { slip: SlipView }) {
 
 function SlipResult({ slip }: { slip: SlipView }) {
   if (slip.outcome.status === 'pending') return <span className="text-ink-3">to play</span>
+  if (slip.outcome.status === 'void') return <span className="text-ink-3">forfeit</span>
   return (
     <span className={slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}>
       {slip.outcome.status === 'won' ? 'won' : 'lost'}

@@ -20,6 +20,8 @@ Records finished matches through the one pipeline in `scripts/lib/log-results.ts
 3. If Liquipedia is behind or unreachable, log by hand from a source the user named or HLTV
    (Browser pane), one match per call, scores from teamA's side, maps in play order:
    `node scripts/log-result.ts <event> <stage> <round> <teamA> <teamB> <map:a-b>... --source "<name>|<url>"`
+   A map given away is `<map>:W-FF` (or `FF-W`) next to the played ones; a whole match given away or
+   awarded takes `--forfeit <winning team>` and only the maps really finished, if any.
    Team IDs come from `data/events/<id>/teams.json`; map IDs from `config.json` (e.g. `dust2`).
 4. Run `npm run validate`.
 5. Commit data straight to main: `git add data docs/changelog.md` and

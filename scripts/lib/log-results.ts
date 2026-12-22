@@ -84,6 +84,7 @@ export function logResults(
   const logged: MatchResult[] = []
   const skipped: string[] = []
   const deciders = new Map<string, string>()
+  const held: string[] = []
   for (const match of [...incoming].sort((a, b) => a.round - b.round)) {
     const label = `${match.stageId} R${match.round} ${match.teamA} v ${match.teamB}`
     if (match.stageId !== stageId) throw new Error(`${label}: wrong stage (expected ${stageId})`)
@@ -101,7 +102,10 @@ export function logResults(
       skipped.push(label)
       // The one thing a known result may still gain is its decider; scores and maps never change.
       const known = results.matches.find((existing) => sameMatch(existing, match, bracket))
-      if (known && known.decider === undefined && match.decider !== undefined) {
+      if (known && known.winner !== match.winner) {
+        // Overturned after it was logged: standings and later matches hang on it, so never silently.
+        held.push(`${label}: logged as won by ${known.winner}, now given to ${match.winner}`)
+      } else if (known && known.decider === undefined && match.decider !== undefined) {
         // Extra information only: one that does not fit the stored maps is skipped, never thrown.
         const filled = { ...known, decider: match.decider }
         if (pool.has(match.decider) && MatchResult.safeParse(filled).success) {
@@ -124,7 +128,6 @@ export function logResults(
     })
   }
   const filled = [...deciders.keys()]
-  const held: string[] = []
   if (stage.type === 'single-elimination') {
     const placed = placeInBracket(
       seedList,

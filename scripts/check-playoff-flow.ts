@@ -238,6 +238,11 @@ check(
   done.logged.length === 1 && done.snapshot === 'done',
   `final logged, stage done (${done.snapshot})`,
 )
+const overturned = log([...qf, ...sf, third, { ...final, aWins: false }])
+check(
+  overturned.logged.length === 0 && overturned.held.some((note) => note.includes('now given to')),
+  `a final overturned after it was logged is reported (${overturned.held.join('; ')})`,
+)
 const stored = playoffResults()
 check(
   stored.length === 8 && stored.filter((m) => m.round === 3).length === 2,
