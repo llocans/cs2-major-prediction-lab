@@ -48,7 +48,7 @@ export function ChampionBlock(props: {
             {champion}
           </p>
           <p className="num mt-1.5 text-[15px] text-ink-2">
-            Beat {teamName(event, final.loser)} {final.mapsWon}–{final.mapsLost} in the final
+            Beat {teamName(event, final.loser)} {final.score.replace('-', '–')} in the final
             {final.playedAt && ` on ${dayMonth(final.playedAt.slice(0, 10))}`}
           </p>
         </div>

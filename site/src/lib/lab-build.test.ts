@@ -32,5 +32,7 @@ describe('the variants page', () => {
     expect(site).toContain('#/track-record')
     // Neither its address nor its code (`lab` in the pattern main.tsx tests the address with).
     expect(site).not.toMatch(/#\/lab|\\\/lab|both themes/)
+    // Nor the fictional events of site/fixtures/.
+    expect(site).not.toContain('fixture-forfeits')
   })
 })

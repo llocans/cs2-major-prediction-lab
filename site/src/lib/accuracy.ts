@@ -12,6 +12,7 @@ import type {
   Snapshot,
   Stage,
 } from '../../../data/schemas/index.ts'
+import { scoreFor } from '../../../engine/market-picks.ts'
 import {
   brierScore,
   type CalibrationBin,
@@ -27,7 +28,7 @@ import {
   type VersionScore,
   versionScores,
 } from '../../../engine/track-record.ts'
-import { roundLabel, type Square, squareOf, stageMatchCount, swissShape } from './overview.ts'
+import { roundLabel, type Square, scorableMatchCount, squareOf, swissShape } from './overview.ts'
 
 export interface AccuracyInput {
   config: EventConfig
@@ -88,6 +89,8 @@ export interface StageAccuracy {
   scored: number
   favouriteWon: number
   toPlay: number
+  /** Matches won by forfeit: in no count above, as nothing was played. */
+  forfeited: number
   /** The model version that made the stage's official odds; undefined before its first snapshot. */
   version: string | undefined
   olderVersions: string[]
@@ -154,6 +157,13 @@ export function advancedTeams(
   return new Set(standings.filter((s) => s.status === 'advanced').map((s) => s.teamId))
 }
 
+/** Maps won by a team and by the other side, a map given away included. */
+export function mapsWon(result: MatchResult, team: string): [number, number] {
+  const [own = 0, other = 0] = scoreFor(result, team).split('-').map(Number)
+  // A Bo1's score is in rounds.
+  return result.format === 'bo1' ? [Number(own > other), Number(other > own)] : [own, other]
+}
+
 const scoredOf = (m: TrackedMatch): Scored => ({ p: m.pA, outcome: m.winner === m.teamA ? 1 : 0 })
 
 function stageAccuracy(
@@ -202,14 +212,11 @@ function stageAccuracy(
     }
     const result = tracked && resultByKey.get(pairKey(round, m.teamA, m.teamB))
     if (!tracked || !result) return { ...base, kind: 'open' }
-    // Maps won, counted in the result's own order, then turned to favourite first.
-    const wonA = result.maps.filter((map) => map.scoreA > map.scoreB).length
-    const wonB = result.maps.filter((map) => map.scoreB > map.scoreA).length
     return {
       ...base,
       kind: squareOf(tracked),
       winner: tracked.winner,
-      maps: result.teamA === favourite ? [wonA, wonB] : [wonB, wonA],
+      maps: mapsWon(result, favourite),
       brier: tracked.brier,
       pWinner: tracked.pWinner,
     }
@@ -249,7 +256,8 @@ function stageAccuracy(
   })
   const tracked = record.rounds.flatMap((r) => r.matches)
   const shown = rounds.reduce((sum, r) => sum + r.matches.length, 0)
-  const unpredicted = Math.max(0, stageMatchCount(stage) - shown)
+  const scorable = scorableMatchCount(stage, results)
+  const unpredicted = Math.max(0, scorable - shown)
 
   let expected: StageAccuracy['expected']
   if (record.advance && stage.type === 'swiss') {
@@ -272,7 +280,8 @@ function stageAccuracy(
       unpredicted,
       scored: tracked.length,
       favouriteWon: tracked.filter((m) => m.hit).length,
-      toPlay: stageMatchCount(stage) - tracked.length,
+      toPlay: scorable - tracked.length,
+      forfeited: results.filter((m) => m.stageId === stage.id && m.forfeit).length,
       version: own[0]?.modelVersion,
       olderVersions,
       versions: older.length > 0 ? versionScores(stage.id, own, older, results) : undefined,

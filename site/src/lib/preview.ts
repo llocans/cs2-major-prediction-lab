@@ -7,7 +7,7 @@
  *   was saved: later results and snapshots are left out, so a finished event shows live. Real
  *   data, only earlier; nothing is invented.
  * - `VITE_PREVIEW_FIXTURES=1`: also loads the fictional events in `site/fixtures/events/` (an
- *   announced event and a backtest not run yet), clearly named as fixtures.
+ *   announced event, a backtest not run yet, a finished event with two forfeited matches), clearly named as fixtures.
  *
  * Pure: the caller passes the files.
  */

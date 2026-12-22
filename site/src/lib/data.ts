@@ -72,19 +72,30 @@ const resultsFiles = {
     ? import.meta.glob('../../fixtures/events/*/results.json', { eager: true, import: 'default' })
     : {}),
 }
-const snapshotFiles = import.meta.glob('../../../data/events/*/snapshots/*.json', {
-  import: 'default',
-})
+const snapshotFiles = {
+  ...import.meta.glob('../../../data/events/*/snapshots/*.json', { import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/snapshots/*.json', { import: 'default' })
+    : {}),
+}
 const alongsideFiles = import.meta.glob('../../../data/events/*/snapshots/alongside/*/*.json', {
   import: 'default',
 })
 const benchmarkFiles = import.meta.glob('../../../data/events/*/benchmarks.json', {
   import: 'default',
 })
-const bookmakerFiles = import.meta.glob('../../../data/events/*/bookmaker-odds.json', {
-  import: 'default',
-})
-const slipsFiles = import.meta.glob('../../../data/events/*/slips.json', { import: 'default' })
+const bookmakerFiles = {
+  ...import.meta.glob('../../../data/events/*/bookmaker-odds.json', { import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/bookmaker-odds.json', { import: 'default' })
+    : {}),
+}
+const slipsFiles = {
+  ...import.meta.glob('../../../data/events/*/slips.json', { import: 'default' }),
+  ...(FIXTURES
+    ? import.meta.glob('../../fixtures/events/*/slips.json', { import: 'default' })
+    : {}),
+}
 const gapPartsFiles = import.meta.glob('../../../data/events/*/gap-parts.json', {
   import: 'default',
 })

@@ -235,13 +235,13 @@ async function serve(config: Parameters<typeof preview>[0]) {
  * The states pages worth measuring, only those today's data does not already show: home, All
  * events, Teams and Track record (with its opened rows) with an event live; the live event's overview, playoffs and Accuracy tab (its
  * stage tabs hold the same finished stages as the real build); and each fixture event's overview,
- * first stage, playoffs and Accuracy tab.
+ * first stage, playoffs, Market odds and Accuracy tab.
  */
 async function statesRoutes(page: Page, statesBase: string): Promise<string[]> {
   const env = loadEnv('states', join(root, 'site'), 'VITE_PREVIEW_')
   const live = env.VITE_PREVIEW_AS_OF?.split('/')[0]
   const wanted = new RegExp(
-    `^#/(|events|teams|track-record([?]event=.+)?|e/${live}/(|playoffs|accuracy)|e/fixture-[^/]+/(|stage/stage-1|playoffs|accuracy))$`,
+    `^#/(|events|teams|track-record([?]event=.+)?|e/${live}/(|playoffs|accuracy)|e/fixture-[^/]+/(|stage/stage-1|playoffs|accuracy|market))$`,
   )
   const found = (await siteRoutes(page, statesBase)).filter((route) => wanted.test(route))
   // The filter must never quietly match nothing, e.g. after a renamed fixture or stage.
@@ -277,7 +277,8 @@ async function waitForSimulation(p: Page): Promise<boolean> {
   try {
     await p.waitForFunction(
       () =>
-        document.querySelector('main') !== null &&
+        // Not only the frame: an event's page is empty until its files have loaded.
+        document.querySelector('main > *') !== null &&
         document.querySelector('[data-rough]') === null &&
         // biome-ignore lint/performance/useDomNodeTextContent: only text the viewer can see counts here
         !document.body.innerText.includes('Simulating'),

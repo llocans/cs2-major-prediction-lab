@@ -61,6 +61,11 @@ export function stageMatchCount(stage: Stage): number {
     : bracketMatchCount(stage.bracket.length, stage.thirdPlaceDecider)
 }
 
+/** The stage's matches our predictions can be scored on: all but the forfeited ones. */
+export function scorableMatchCount(stage: Stage, results: readonly MatchResult[]): number {
+  return stageMatchCount(stage) - results.filter((m) => m.stageId === stage.id && m.forfeit).length
+}
+
 /** Each team's wins and losses in one stage. */
 function records(stageId: string, results: readonly MatchResult[]) {
   const byTeam = new Map<string, { wins: number; losses: number }>()
@@ -367,7 +372,7 @@ export interface PredictionRow {
 /**
  * The model's record per stage, one square per match: the favourite won, lost a close one (we gave
  * the winner 40-50%), an upset (under 40%), or still to play. Matches not predicted yet are empty
- * squares up to the stage's size, so the whole stage shows.
+ * squares up to the stage's size, so the whole stage shows; a forfeited match has no square.
  */
 export function predictionRows(
   config: EventConfig,
@@ -381,7 +386,7 @@ export function predictionRows(
       ...round.pendingMatches.map((): Square => 'open'),
     ])
     const shown = rounds.reduce((sum, r) => sum + r.length, 0)
-    const rest = Math.max(0, stageMatchCount(stage) - shown)
+    const rest = Math.max(0, scorableMatchCount(stage, results) - shown)
     if (rest > 0) rounds.push(Array.from({ length: rest }, (): Square => 'open'))
     const scored = record.rounds.reduce((sum, r) => sum + r.matches.length, 0)
     return { stage, rounds, scored, favouriteWon: record.rounds.reduce((s, r) => s + r.hits, 0) }

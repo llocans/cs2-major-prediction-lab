@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-forfeits-2026",
+  "stageId": "playoffs",
+  "beforeRound": 3,
+  "createdAt": "2026-10-12T14:17:04.473Z",
+  "modelVersion": "0.4.0",
+  "seed": 20261124,
+  "runs": 12000,
+  "maxStandardError": 0.004542904966253136,
+  "unverifiedVeto": ["bo5"],
+  "resultsCount": 6,
+  "ratingsAsOf": "2026-10-12T14:17:03.928Z",
+  "matches": [
+    {
+      "teamA": "furia",
+      "teamB": "navi",
+      "format": "bo5",
+      "pA": 0.7933073815359137,
+      "confidence": "high",
+      "reason": "FURIA +127 rating on average; likely maps: Inferno 74%, Ancient 46%, Cache 68%, Mirage 74%, Nuke 67% for FURIA"
+    },
+    {
+      "teamA": "g2",
+      "teamB": "1win",
+      "format": "bo3",
+      "pA": 0.5447575569524256,
+      "confidence": "low",
+      "reason": "G2 +8 rating on average; likely maps: Ancient 66%, Dust II 53%, Mirage 49% for G2"
+    }
+  ],
+  "teams": [],
+  "playoffTeams": [
+    {
+      "teamId": "furia",
+      "pSemifinal": 1,
+      "pFinal": 1,
+      "pTitle": 0.7908333333333334,
+      "pThird": 0,
+      "reason": "seed 1; 79% vs NAVI next (BO5)"
+    },
+    {
+      "teamId": "fut",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 2; eliminated"
+    },
+    {
+      "teamId": "g2",
+      "pSemifinal": 1,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0.5484166666666667,
+      "reason": "seed 3; 54% vs THE ONE next (BO3)"
+    },
+    {
+      "teamId": "vitality",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 4; eliminated"
+    },
+    {
+      "teamId": "1win",
+      "pSemifinal": 1,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0.45158333333333334,
+      "reason": "seed 5; 46% vs G2 next (BO3)"
+    },
+    {
+      "teamId": "nip",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 6; eliminated"
+    },
+    {
+      "teamId": "navi",
+      "pSemifinal": 1,
+      "pFinal": 1,
+      "pTitle": 0.20916666666666667,
+      "pThird": 0,
+      "reason": "seed 7; 21% vs FURIA next (BO5)"
+    },
+    {
+      "teamId": "spirit",
+      "pSemifinal": 0,
+      "pFinal": 0,
+      "pTitle": 0,
+      "pThird": 0,
+      "reason": "seed 8; eliminated"
+    }
+  ]
+}

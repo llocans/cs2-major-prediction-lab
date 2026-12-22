@@ -10,6 +10,7 @@ import type {
   MatchResult,
   Snapshot,
 } from '../../../data/schemas/index.ts'
+import { scoreFor } from '../../../engine/market-picks.ts'
 import { playoffRoundName } from './format.ts'
 
 /** The official ratings as saved after a result (data/ratings, one history file each). */
@@ -157,7 +158,7 @@ export interface RoadMatch {
   format: MatchFormat
   /** The team's chance before the match, from the round's official snapshot. */
   p: number | undefined
-  /** Set once played. `score`: maps won and lost, or the rounds of a Bo1's map. */
+  /** Set once played. `score`: maps won and lost, the rounds of a Bo1's map, or "W-FF" (forfeit). */
   result?: { won: boolean; score: string }
   /** When an unplayed match starts, if logged. */
   startsAt?: string
@@ -185,16 +186,6 @@ export function matchLabel(
       m.winner !== teamId,
   )
   return stage.thirdPlaceDecider && lostBefore ? '3rd place' : 'Final'
-}
-
-function score(match: MatchResult, teamId: string): string {
-  const own = match.teamA === teamId
-  const sides = match.maps.map((m) =>
-    own ? ([m.scoreA, m.scoreB] as const) : ([m.scoreB, m.scoreA] as const),
-  )
-  const [only] = sides
-  if (match.format === 'bo1' && only) return `${only[0]}-${only[1]}`
-  return `${sides.filter(([a, b]) => a > b).length}-${sides.filter(([a, b]) => b > a).length}`
 }
 
 export interface UpcomingMatch {
@@ -233,8 +224,9 @@ export function teamRoad(
       label: matchLabel(config, results, m.stageId, m.round, teamId),
       opponent,
       format: m.format,
-      p: predicted && chance(predicted.teamA, predicted.pA),
-      result: { won: m.winner === teamId, score: score(m, teamId) },
+      // Nothing was played in a forfeited match, so our chance was neither right nor wrong.
+      p: m.forfeit ? undefined : predicted && chance(predicted.teamA, predicted.pA),
+      result: { won: m.winner === teamId, score: scoreFor(m, teamId) },
     }
   })
   const next = upcoming
