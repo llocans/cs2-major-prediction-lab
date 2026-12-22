@@ -138,6 +138,8 @@ export function FinalStandings({ event, standings }: { event: EventData; standin
                 {teamName(event, teamId)}
               </span>
               <span
+                // The step's height is the place, as in a chart.
+                data-chart
                 className={`flex w-full justify-center rounded-t-md border-t-[3px] pt-3.5 ${HEIGHT[rank]} ${METAL[rank]?.step}`}
               >
                 <span

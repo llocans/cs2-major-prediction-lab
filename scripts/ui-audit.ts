@@ -21,9 +21,13 @@
  *  - text contrast under WCAG AA (4.5:1, or 3:1 for large text)
  *  - empty gaps: two neighbours in a row at least 96 px and 25% of their box apart (charts, marked
  *    `data-chart`, are left out; a deliberate gap is marked `data-spread="<reason>"`)
+ *  - empty height: a box at least 96 px and 25% taller than what it holds, or two parts of one box
+ *    that far above each other (the same two ways out)
  *  - lines of text over 85 characters
  * Warnings (listed in the report, not failing):
  *  - mobile tap targets under 24 px that sit closer than 24 px to another target (WCAG 2.5.8)
+ *  - a block that ends at least 160 px and a third of the row above the one beside it, and an empty
+ *    gap in a box under 400 px wide that is not a column of numbers (amber on `-gaps.png`)
  *  - each `data-spread` gap, with its reason, so every exception stays in view
  *
  * Writes `.ui-audit/report.md` and a full-page screenshot per page, width and theme (plus a
@@ -185,8 +189,8 @@ async function auditPage(
         await element.screenshot({ path: join(outDir, `${name}-block${block}.png`) })
       }
 
-      // Empty gaps and long lines drawn on the page, so the reviewer sees what was measured.
-      const marked = measured.failures.filter((i) => i.rect)
+      // Empty gaps and long lines drawn (failures red, warnings amber) on the page, so the reviewer sees what was measured.
+      const marked = [...measured.failures, ...measured.warnings].filter((i) => i.rect)
       if (marked.length > 0) {
         await page.evaluate(drawMarks, marked)
         await page.screenshot({ path: join(outDir, `${name}-gaps.png`), fullPage: true })
@@ -248,14 +252,22 @@ async function statesRoutes(page: Page, statesBase: string): Promise<string[]> {
   return found
 }
 
-/** Runs in the page: a red box with its width over each marked issue (empty gaps, long lines). */
+/** Runs in the page: a box with its size over each marked issue; a warning's (`uneven`) is amber. */
 function drawMarks(issues: Issue[]) {
   for (const { rect, kind } of issues) {
     if (!rect) continue
     const mark = document.createElement('div')
     mark.setAttribute('data-audit-mark', '')
-    mark.style.cssText = `position:absolute;left:${rect.x}px;top:${rect.y}px;width:${rect.width}px;height:${rect.height}px;z-index:2147483647;pointer-events:none;background:rgba(255,0,80,.35);outline:2px solid #ff0050;color:#fff;font:700 12px sans-serif;display:flex;align-items:center;justify-content:center`
-    mark.textContent = kind === 'spread' ? `${Math.round(rect.width)}px` : kind
+    const [fill, line] =
+      kind === 'uneven' || kind === 'spread-narrow'
+        ? ['rgba(255,170,0,.3)', '#ffaa00']
+        : ['rgba(255,0,80,.35)', '#ff0050']
+    mark.style.cssText = `position:absolute;left:${rect.x}px;top:${rect.y}px;width:${rect.width}px;height:${rect.height}px;z-index:2147483647;pointer-events:none;background:${fill};outline:2px solid ${line};color:#fff;font:700 12px sans-serif;display:flex;align-items:center;justify-content:center`
+    mark.textContent = kind.startsWith('spread')
+      ? `${Math.round(rect.width)}px`
+      : kind === 'hollow' || kind === 'uneven'
+        ? `${Math.round(rect.height)}px`
+        : kind
     document.body.appendChild(mark)
   }
 }

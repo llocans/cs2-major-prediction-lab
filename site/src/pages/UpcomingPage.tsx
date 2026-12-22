@@ -124,6 +124,19 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
     return () => observer.disconnect()
   }, [])
   const labels = placeTimelineLabels(points, width)
+  // How far the labels under the line reach past the box (their small text may wrap), measured, so
+  // the chips below always start 12 px under the lowest one (their own margin collapses into this).
+  const [past, setPast] = useState(0)
+  useEffect(() => {
+    const box = ref.current
+    if (!box) return
+    const under = [...box.querySelectorAll<HTMLElement>('[data-under]')]
+    const observer = new ResizeObserver(() =>
+      setPast(Math.max(0, ...under.map((l) => l.offsetTop + l.offsetHeight)) - box.clientHeight),
+    )
+    for (const label of under) observer.observe(label)
+    return () => observer.disconnect()
+  })
   const date = (p: (typeof points)[number]) =>
     p.end ? dateRange(p.start, p.end) : dayMonth(p.start)
   return (
@@ -133,7 +146,12 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
         aside={<span className="hidden md:inline">To scale, today to the last day</span>}
       />
       {/* Desktop: labels above and below the line, never meeting (`placeTimelineLabels`). */}
-      <div ref={ref} className="relative mx-20 mt-2 hidden h-[132px] md:block">
+      <div
+        ref={ref}
+        data-chart
+        className="relative mx-20 mt-2 hidden h-[132px] md:block"
+        style={{ marginBottom: past + 12 }}
+      >
         <div aria-hidden="true" className="absolute top-[64px] right-0 left-0 h-0.5 bg-rule-2" />
         <ol className="absolute inset-0">
           {points.map((p) => (
@@ -161,6 +179,7 @@ function Timeline({ event }: { event: AnnouncedEvent }) {
               style={{ left: `${100 * l.at}%` }}
             >
               <span
+                data-under={l.lane === 'below' ? '' : undefined}
                 className={`absolute -left-20 w-40 text-center ${l.lane === 'above' ? 'bottom-[80px]' : 'top-[82px]'}`}
               >
                 <span

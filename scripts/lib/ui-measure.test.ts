@@ -8,6 +8,8 @@ import {
   SPREAD_MIN_BOX,
   SPREAD_MIN_PX,
   SPREAD_MIN_SHARE,
+  UNEVEN_MIN_PX,
+  UNEVEN_MIN_SHARE,
 } from './ui-measure.ts'
 
 /**
@@ -173,11 +175,50 @@ describe.skipIf(!hasChromium)('measure', () => {
       600,
     )
     expect(grouped.failures).toEqual([])
-    // Under 400 px a number at the row's end is a column (a bracket's score), not a gap.
     const narrow = await run(
-      '<div style="display:flex;justify-content:space-between"><span>Stage 1</span><span>Done</span></div>',
+      '<div style="display:flex;gap:80px"><span>Stage 1</span><span>Done</span></div>',
     )
-    expect(narrow.failures).toEqual([])
+    expect(narrow).toEqual({ failures: [], warnings: [] })
+  })
+
+  it('warns about a gap in a narrow box, unless it is a column', async () => {
+    const row = (name: string, value: string) =>
+      `<li style="display:flex;justify-content:space-between"><span>${name}</span><span>${value}</span></li>`
+    const alone = await run(`<ul style="padding:0">${row('Stage 1', '19')}</ul>`)
+    expect(alone.failures).toEqual([])
+    expect(alone.warnings.map((w) => w.kind)).toEqual(['spread-narrow'])
+    // A bracket's scores, a list's %: the numbers line up from row to row.
+    const column = await run(
+      `<ul style="padding:0">${row('FURIA', '2')}${row('Vitality', '1')}</ul>`,
+    )
+    expect(column).toEqual({ failures: [], warnings: [] })
+  })
+
+  it('catches a card much taller than what it holds', async () => {
+    const card = (style: string, more = '') =>
+      `<section style="border:1px solid;padding:16px;${style}"><p style="margin:0">Map strength</p>${more}</section>`
+    const hollow = await run(card('height:300px'))
+    expect(kinds(hollow)).toEqual(['hollow'])
+    expect(hollow.failures[0]?.rect?.height).toBeGreaterThan(200)
+    // The same space between its two parts (a link pushed to the bottom of a stretched card).
+    const pushed = card(
+      'height:300px;display:flex;flex-direction:column',
+      '<a style="margin-top:auto">All events</a>',
+    )
+    expect(kinds(await run(pushed))).toEqual(['hollow'])
+    // A little room, or a chart's bar whose height is its value.
+    expect(kinds(await run(card('height:100px')))).toEqual([])
+    expect(kinds(await run(`<div data-chart>${card('height:300px')}</div>`))).toEqual([])
+  })
+
+  it('warns about a block that ends far above its neighbour', async () => {
+    const row = (extra: string) =>
+      `<div style="display:flex;align-items:start;gap:16px"><img alt="" style="width:120px;height:40px;${extra}"><img alt="" style="width:120px;height:500px"></div>`
+    const uneven = await run(row(''))
+    expect(uneven.failures).toEqual([])
+    expect(uneven.warnings.map((w) => w.kind)).toEqual(['uneven'])
+    // A sticky side box follows the reader down.
+    expect((await run(row('position:sticky;top:0'))).warnings).toEqual([])
   })
 
   it('leaves charts out and lists a gap marked data-spread as a warning', async () => {
@@ -215,6 +256,8 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(value('spreadMinPx')).toBe(SPREAD_MIN_PX)
     expect(value('spreadMinShare')).toBe(SPREAD_MIN_SHARE)
     expect(value('spreadMinBox')).toBe(SPREAD_MIN_BOX)
+    expect(value('unevenMinPx')).toBe(UNEVEN_MIN_PX)
+    expect(value('unevenMinShare')).toBe(UNEVEN_MIN_SHARE)
     expect(value('lineMaxChars')).toBe(LINE_MAX_CHARS)
   })
 
