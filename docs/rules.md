@@ -144,6 +144,10 @@ Compared with `valve-major-2025`:
 
 Group stage and playoffs are on the one event page [LB], in the Matchlist and Bracket templates our
 parser reads; it reads all 33 Swiss matches and the 8 playoff matches of PGL Bucharest 2026 and PGL
-Cluj-Napoca 2026, which have the same layout. The Bucharest 2027 slots are still empty. A match won by
-forfeit has no maps there (FaZe forfeited two at PGL Bucharest 2026), and our parser cannot log such a
-result yet.
+Cluj-Napoca 2026, which have the same layout. The Bucharest 2027 slots are still empty.
+
+**Forfeits** ([PR] 13.8): 15 minutes late loses the first map, 30 minutes the whole Bo3 (or the second map
+of a Bo5), 45 minutes the whole Bo5. Liquipedia writes a forfeited match as the scores `W` and `FF` (or `DQ`)
+without maps, a forfeited map as `score1=W|score2=FF`, and an overturned match as `W` and `L` next to the
+played maps. The poller logs all of them (`scripts/lib/forfeits.test.ts` names the pages read). A match
+both teams forfeit has no winner: it is reported as held back and needs a decision by hand.

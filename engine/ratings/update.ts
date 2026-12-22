@@ -1,5 +1,6 @@
 import type { MapId, MatchFormat } from '../../data/schemas/common.ts'
 import type { ModelParams, Modifier, Ratings, TeamRating } from '../../data/schemas/model.ts'
+import type { MatchResult } from '../../data/schemas/results.ts'
 import { mapRd } from './map-strength.ts'
 import { modifierDelta } from './modifiers.ts'
 import { uncertaintyFactor, winProbability } from './probability.ts'
@@ -10,6 +11,11 @@ export interface RatedMatch {
   format: MatchFormat
   /** Maps in play order, scores from teamA's side. */
   maps: ReadonlyArray<{ map: MapId; scoreA: number; scoreB: number }>
+}
+
+/** The maps of a real result that count for ratings: none when the match was forfeited. */
+export function ratedMaps(match: Pick<MatchResult, 'maps' | 'forfeit'>): RatedMatch['maps'] {
+  return match.forfeit ? [] : match.maps.map(({ map, scoreA, scoreB }) => ({ map, scoreA, scoreB }))
 }
 
 /**

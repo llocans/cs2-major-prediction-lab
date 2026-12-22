@@ -31,7 +31,19 @@ export const MatchResult = z
     teamA: TeamId,
     teamB: TeamId,
     format: MatchFormat,
-    maps: z.array(MapResult).min(1),
+    /** Maps really played to the end. Empty only when forfeits decided the match. */
+    maps: z.array(MapResult),
+    /**
+     * The match was awarded, not won on the maps: a team forfeited (before or during it) or was
+     * disqualified, or the result was overturned. It counts for standings and the bracket; it moves
+     * no rating and is left out of every score of our predictions (docs/model.md).
+     */
+    forfeit: z.literal(true).optional(),
+    /** Single maps given away in a match that was otherwise played: no rounds, so not in `maps`. */
+    forfeitedMaps: z
+      .array(z.object({ map: MapId.optional(), winner: TeamId }))
+      .min(1)
+      .optional(),
     /**
      * Bo3/Bo5: the decider (the map left after the veto), also when a 2-0 left it unplayed. With
      * the played maps it gives the series' picks and decider; who picked or banned what is not on
@@ -43,12 +55,21 @@ export const MatchResult = z
     source: Source,
   })
   .refine((m) => m.winner === m.teamA || m.winner === m.teamB, 'winner must be teamA or teamB')
+  .refine(
+    (m) => m.maps.length > 0 || m.forfeit,
+    'maps: at least one, unless the match was forfeited',
+  )
+  .refine(
+    (m) => (m.forfeitedMaps ?? []).every((f) => f.winner === m.teamA || f.winner === m.teamB),
+    'forfeitedMaps: winner must be teamA or teamB',
+  )
   .refine((m) => {
     if (m.decider === undefined) return true
     if (m.format === 'bo1') return false
     // Played: it is the last map. Unplayed (series decided early): none of the played maps.
-    return m.maps.length === (m.format === 'bo3' ? 3 : 5)
-      ? m.maps.at(-1)?.map === m.decider
+    const given = m.forfeitedMaps ?? []
+    return m.maps.length + given.length === (m.format === 'bo3' ? 3 : 5)
+      ? [...m.maps, ...given].some((map) => map.map === m.decider)
       : !m.maps.some((map) => map.map === m.decider)
   }, 'decider: the last map when played, none of the played maps when not (Bo3/Bo5 only)')
 export type MatchResult = z.infer<typeof MatchResult>

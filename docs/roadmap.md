@@ -20,8 +20,10 @@ few), and stops for the user before the next.
      apart per event, the three new teams and current rosters, January in the poller.
    - The user picks how ratings start (the open carry-over PR), then: the real config, HLTV pages for
      B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again.
-   - Forfeits: a match won by walkover has no maps, so the poller cannot log it and the stage would
-     stall (FaZe forfeited two at PGL Bucharest 2026). Fix before 17 Jan.
+   - Question for the user: forfeits move no ratings now (`docs/model.md`, "Forfeits"). Keep it so?
+   - On `feat/a2-site`, series scores are counted in the Stage and Playoffs pages and in the accuracy,
+     event-summary and teams helpers: use `seriesScore` (`engine/market-picks.ts`) there, or a
+     forfeit shows as 0-0.
    - Stats from a newer HLTV window need a folder per window first; the importers refuse them now.
    - The site reads only the Major's team forms (`site/src/lib/data.ts`); a new event has its own.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca

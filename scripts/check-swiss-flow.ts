@@ -136,6 +136,8 @@ interface Row extends Pairing {
   winner?: string
   /** Bo3 with one map played. */
   live?: boolean
+  /** Won by forfeit: no maps, letters as scores and "finished" left empty, as Liquipedia does. */
+  forfeit?: boolean
 }
 const mapText = (k: number, aWonMap: boolean | undefined) => {
   if (aWonMap === undefined) return `|map${k + 1}={{Map|map=|finished=}}`
@@ -145,6 +147,11 @@ const mapText = (k: number, aWonMap: boolean | undefined) => {
 const matchText = (row: Row, index: number) => {
   const slots = row.format === 'bo1' ? 1 : 3
   const aWins = row.winner === row.teamA
+  if (row.forfeit && row.winner) {
+    const [a, b] = aWins ? ['W', 'FF'] : ['FF', 'W']
+    const empty = Array.from({ length: slots }, (_, k) => `|map${k + 1}={{Map}}`).join('')
+    return `|M${index + 1}={{Match|opponent1={{TeamOpponent|${liquipedia(row.teamA)}|score=${a}}}|opponent2={{TeamOpponent|${liquipedia(row.teamB)}|score=${b}}}|finished=\n${empty}\n}}`
+  }
   // Bo3s go 2-1; a live Bo3 stands at 1-0 for the first team.
   const maps =
     row.live === true
@@ -210,13 +217,17 @@ for (const [index, stage] of swissStages.entries()) {
     if (!a || !b) throw new Error('unknown team')
     return { ...m, format: swissMatchFormat(a, b, rules, stage.format) }
   })
+  // One forfeit per stage, among round 2's first results.
+  const forfeited = rows.find((r) => r.round === 2)
+  if (forfeited) forfeited.forfeit = true
   const convert = convertOptions(config, registry, stage.id, {
     name: 'made-up stage page',
     retrievedAt: stage.start,
   })
   const apply = (what: string, list: Row[]) =>
     step(`${label} ${what}`, () => applySwissPage(eventId, stage.id, page(list), convert, 'check'))
-  const announcedOnly = (list: Row[]) => list.map(({ winner: _, live: __, ...r }) => r)
+  const announcedOnly = (list: Row[]) =>
+    list.map(({ winner: _, live: __, forfeit: ___, ...r }) => r)
   const snapshotPairs = (round: number) => {
     const path = `${dir}/snapshots/${stage.id}-r${round}.json`
     return existsSync(path) ? readJson(path, Snapshot).matches : []
@@ -312,8 +323,15 @@ for (const [index, stage] of swissStages.entries()) {
     `${label}: rounds and formats as drawn (Bo3 for advancement and elimination matches)`,
   )
   check(
-    stored.every((m) => (m.format === 'bo1' ? !m.decider : m.decider === m.maps.at(-1)?.map)),
+    stored.every(
+      (m) => m.forfeit || (m.format === 'bo1' ? !m.decider : m.decider === m.maps.at(-1)?.map),
+    ),
     `${label}: every Bo3 stores its decider (the last map slot)`,
+  )
+  const given = stored.filter((m) => m.forfeit)
+  check(
+    given.length === 1 && given[0]?.maps.length === 0 && given[0]?.winner === forfeited?.winner,
+    `${label}: the forfeited match is a result without maps, won by ${given[0]?.winner}`,
   )
   check(isSwissStageFinished(eventId, stage.id), `${label}: finished`)
   if (stage.id === 'stage-2') {

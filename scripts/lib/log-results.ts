@@ -22,7 +22,7 @@ import { predictStage } from '../../engine/predict.ts'
 import { predictPlayoffs } from '../../engine/predict-playoffs.ts'
 import { catchUpRatings } from '../../engine/ratings/catch-up.ts'
 import { activeModifiers } from '../../engine/ratings/modifiers.ts'
-import { updateRatings } from '../../engine/ratings/update.ts'
+import { ratedMaps, updateRatings } from '../../engine/ratings/update.ts'
 import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
 import { PairingError, pairRound } from '../../engine/swiss/pairing.ts'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
@@ -196,7 +196,7 @@ export function logResults(
           teamA: match.teamA,
           teamB: match.teamB,
           format: match.format,
-          maps: match.maps.map((m) => ({ map: m.map, scoreA: m.scoreA, scoreB: m.scoreB })),
+          maps: ratedMaps(match),
         },
         params,
         new Date().toISOString(),
@@ -302,9 +302,11 @@ export function placeInBracket(
       return { match, slot }
     })
     const wrong = placed.find(({ match, slot }) => {
-      const won = match.maps.filter((m) =>
-        match.winner === match.teamA ? m.scoreA > m.scoreB : m.scoreB > m.scoreA,
-      ).length
+      if (match.forfeit) return false // Awarded: the maps need not decide it.
+      const won =
+        match.maps.filter((m) =>
+          match.winner === match.teamA ? m.scoreA > m.scoreB : m.scoreB > m.scoreA,
+        ).length + (match.forfeitedMaps ?? []).filter((m) => m.winner === match.winner).length
       return won !== winsNeeded[slot.format]
     })
     if (wrong) {

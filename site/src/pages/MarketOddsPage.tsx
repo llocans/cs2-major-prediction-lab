@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import type { MarketRule, Stage } from '../../../data/schemas/event-config.ts'
+import { VOID_LEG } from '../../../engine/bet-slips.ts'
 import { type GapLayer, type GapTerm, gapTerms, reasonTags } from '../../../engine/gap-parts.ts'
 import {
   type MarketMatch,
@@ -25,6 +26,7 @@ function roundTitle(stage: Stage | undefined, round: number): string {
 const SKIP_LABEL: Record<SkipReason, string> = {
   'no-odds': 'no odds',
   'small-edge': 'small edge',
+  forfeit: 'forfeit',
   'little-data': 'little data',
 }
 
@@ -601,6 +603,7 @@ const slipKey = (slip: SlipView) => `${slip.kind}-${slip.legs.map((l) => l.pick)
 function legStyle(slip: SlipView, i: number): string {
   const winner = slip.winners[i]
   const pick = slip.legs[i]?.pick
+  if (winner === VOID_LEG) return 'text-ink-3'
   return winner === undefined
     ? 'text-accent'
     : winner === pick

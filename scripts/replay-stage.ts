@@ -167,7 +167,7 @@ for (const snapshot of snapshots) {
       const result = real.find(
         (r) => pairKey(r.teamA, r.teamB) === pairKey(match.teamA, match.teamB),
       )
-      if (!result) continue
+      if (!result || result.forfeit) continue
       add(score, match.pA, result.winner === match.teamA)
       const label = `R${round} ${labels.team(match.teamA)} vs ${labels.team(match.teamB)} (${match.format})`
       let row = rows.find((r) => r.label === label)
@@ -176,6 +176,7 @@ for (const snapshot of snapshots) {
         rows.push(row)
       }
       row.p.set(version, match.pA)
+      if (result.forfeitedMaps) continue // Which map stood in which slot is not stored.
       const slots = mapSlotChances(match.teamA, match.teamB, match.format, model, config.veto)
       const playedMaps: MapId[] = result.maps.map((m) => m.map)
       const chances = playedMaps.map((map, slot) => slots[slot]?.get(map) ?? 0)

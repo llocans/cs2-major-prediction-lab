@@ -137,8 +137,12 @@ export interface SlipOutcome {
   units?: number
 }
 
+/** Stands for the winner of a forfeited match in `winnersByPair`: that leg does not count. */
+export const VOID_LEG = 'void'
+
 /**
- * A slip's outcome from the real results: lost as soon as one leg loses, won when all legs win.
+ * A slip's outcome from the real results: lost as soon as one leg loses, won when all legs win. A leg
+ * on a forfeited match (`VOID_LEG`) drops out: odds 1, neither won nor lost.
  * `oddsFor` gives the decimal odds on a leg's pick (real or margin-free), if known.
  */
 export function slipOutcome(
@@ -147,12 +151,14 @@ export function slipOutcome(
   oddsFor: (leg: SlipLeg) => number | undefined,
 ): SlipOutcome {
   const chanceAll = slip.legs.reduce((p, l) => p * l.chance, 1)
-  const legOdds = slip.legs.map(oddsFor)
+  const results = slip.legs.map((l) => winners.get(pairKey(l.teamA, l.teamB)))
+  const legOdds = slip.legs.map((l, i) => (results[i] === VOID_LEG ? 1 : oddsFor(l)))
   const odds = legOdds.every((o): o is number => o !== undefined)
     ? legOdds.reduce((p, o) => p * o, 1)
     : undefined
-  const results = slip.legs.map((l) => winners.get(pairKey(l.teamA, l.teamB)))
-  const lost = slip.legs.some((l, i) => results[i] !== undefined && results[i] !== l.pick)
+  const lost = slip.legs.some(
+    (l, i) => results[i] !== undefined && results[i] !== VOID_LEG && results[i] !== l.pick,
+  )
   const won = !lost && results.every((r) => r !== undefined)
   const status = lost ? 'lost' : won ? 'won' : 'pending'
   const units =
@@ -173,6 +179,7 @@ export function winnersByPair(
     teamA: string
     teamB: string
     winner: string
+    forfeit?: true | undefined
   }>,
   stageId: string,
   round: number,
@@ -180,6 +187,6 @@ export function winnersByPair(
   return new Map(
     results
       .filter((r) => r.stageId === stageId && r.round === round)
-      .map((r) => [pairKey(r.teamA, r.teamB), r.winner]),
+      .map((r) => [pairKey(r.teamA, r.teamB), r.forfeit ? VOID_LEG : r.winner]),
   )
 }

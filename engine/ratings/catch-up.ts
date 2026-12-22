@@ -1,7 +1,7 @@
 import type { ModelParams, Modifier, Ratings } from '../../data/schemas/model.ts'
 import type { MatchResult } from '../../data/schemas/results.ts'
 import { activeModifiers } from './modifiers.ts'
-import { updateRatings } from './update.ts'
+import { ratedMaps, updateRatings } from './update.ts'
 
 /**
  * Brings a named rating set up to date: applies, in order, every result it has not applied yet
@@ -29,7 +29,7 @@ export function catchUpRatings(
         teamA: match.teamA,
         teamB: match.teamB,
         format: match.format,
-        maps: match.maps.map((m) => ({ map: m.map, scoreA: m.scoreA, scoreB: m.scoreB })),
+        maps: ratedMaps(match),
       },
       params,
       asOf,
