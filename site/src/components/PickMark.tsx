@@ -2,8 +2,8 @@ import { pct } from '../lib/format.ts'
 import type { Pick } from '../lib/verdict.ts'
 
 /**
- * The model's pre-match pick on a finished match: muted green ✓ if it won, muted red and crossed out
- * if not, close calls included. Shared by the Swiss and playoff brackets.
+ * The model's pre-match pick on a finished match: muted green ✓ if it won, muted red ✗
+ * if not (no line through it: that read as a cancelled match), close calls included. Shared by the Swiss and playoff brackets.
  */
 export function PickMark({ pick }: { pick: Pick }) {
   const label = `Model's pick before the match: ${pct(pick.p)}, ${pick.verdict === 'hit' ? 'won' : 'lost'}`
@@ -17,7 +17,7 @@ export function PickMark({ pick }: { pick: Pick }) {
     >
       <span className="sr-only">{label}</span>
       <span aria-hidden="true">
-        <span className={pick.verdict === 'miss' ? 'line-through' : ''}>{pct(pick.p)}</span>
+        {pct(pick.p)}
         {pick.verdict === 'hit' && ' ✓'}
         {pick.verdict === 'miss' && ' ✗'}
       </span>

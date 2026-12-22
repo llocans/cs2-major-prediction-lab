@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo } from 'react'
+import { useMemo } from 'react'
 import type { PlayoffStage, SwissStage } from '../../../data/schemas/event-config.ts'
 import type { PlayoffTeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { buildEventChain } from '../../../engine/event-chain.ts'
@@ -16,6 +16,7 @@ import { WhatIfBar } from '../components/WhatIfBar.tsx'
 import { type EventData, stageRatings, syncStatus, teamName, teamShortName } from '../lib/data.ts'
 import { kickoffLabel, playoffRoundName, shortDate, zoneLabel } from '../lib/format.ts'
 import { readWhatIf, toggleOverride, writeWhatIf } from '../lib/overrides.ts'
+import { wentTo } from '../lib/overview.ts'
 import { playoffStart } from '../lib/playoff-start.ts'
 import { setQuery } from '../lib/router.ts'
 import { PHONE, useMediaQuery } from '../lib/useMediaQuery.ts'
@@ -27,8 +28,6 @@ interface Props {
   event: EventData
   stage: PlayoffStage
   query: URLSearchParams
-  /** Another key for the picks' marks, for the variants page (`site/src/lab/`). */
-  pickKey?: ReactNode
 }
 
 const unverifiedNote = (formats: readonly string[]) =>
@@ -36,11 +35,11 @@ const unverifiedNote = (formats: readonly string[]) =>
     ? `The final is ${formats.join('/').toUpperCase()} (confirmed). Its map ban/pick order is not published yet, so title odds use an assumed order.`
     : undefined
 
-export function PlayoffsPage({ event, stage, query, pickKey }: Props) {
+export function PlayoffsPage({ event, stage, query }: Props) {
   const seeds = stageSeeds(event.teams.participants, stage.id)
   const seeded = seeds.length === stage.bracket.length * 2
   return seeded ? (
-    <SeededPlayoffs event={event} stage={stage} seeds={seeds} query={query} pickKey={pickKey} />
+    <SeededPlayoffs event={event} stage={stage} seeds={seeds} query={query} />
   ) : (
     <ProjectedPlayoffs event={event} stage={stage} />
   )
@@ -79,7 +78,7 @@ function Header(props: {
 
 /** The bracket with real results, what-ifs and odds, once the seeds are known. */
 function SeededPlayoffs(props: Props & { seeds: string[] }) {
-  const { event, stage, seeds, query, pickKey } = props
+  const { event, stage, seeds, query } = props
   const whatIf = readWhatIf(query)
   const phone = useMediaQuery(PHONE)
   const name = (id: string) => teamName(event, id)
@@ -177,6 +176,15 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
     o?.pTitle,
     ...(stage.thirdPlaceDecider ? [o?.pThird] : []),
   ]
+  const columns = [
+    { label: 'Semis', title: 'Reaches the semifinals' },
+    { label: 'Final', title: 'Reaches the final' },
+    { label: 'Title', title: 'Wins the Major', strong: true },
+  ]
+  // Once played, the odds are all 100% and 0%: show what was said before it instead, with how far
+  // each team went (user's pick after the visitor review, 2026-12-22).
+  const before = finished && start ? [...start.values()] : undefined
+  const went = wentTo(stage, event.results.matches)
   // Kickoffs from the logged Liquipedia times, else when the result says it was played.
   const now = new Date()
   const times = new Map<string, string>()
@@ -217,12 +225,8 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
           {!finished && <ChanceKey label="the model's chance to win" />}
           {picks.size > 0 && (
             <span>
-              {pickKey ?? (
-                <>
-                  <span className="text-win">✓</span> <span className="text-loss">✗</span> the
-                  model's favourite won or lost
-                </>
-              )}
+              <span className="text-win">✓</span> <span className="text-loss">✗</span> the model's
+              favourite won or lost
             </span>
           )}
           {shownTimes && <span>times in your time zone ({zoneLabel(now)})</span>}
@@ -244,14 +248,29 @@ function SeededPlayoffs(props: Props & { seeds: string[] }) {
         />
       </section>
       <section className="max-w-4xl">
-        <SectionHeader title="Probabilities" aside={oddsNote} />
-        {prediction ? (
+        <SectionHeader
+          title={before ? "AI's chances before the playoffs" : 'Probabilities'}
+          aside={before ? 'Saved before the first match, next to how far each team went' : oddsNote}
+        />
+        {before ? (
+          <PlayoffOddsTable
+            tagOnPhones
+            tagLabel="Finished"
+            columns={columns}
+            rows={before
+              .sort((a, b) => b.pTitle - a.pTitle)
+              .map((t) => ({
+                teamId: t.teamId,
+                tag: went.get(t.teamId) ?? '',
+                values: [t.pSemifinal, t.pFinal, t.pTitle],
+              }))}
+            name={phone ? (id) => teamShortName(event, id) : name}
+          />
+        ) : prediction ? (
           <PlayoffOddsTable
             tagLabel="Seed"
             columns={[
-              { label: 'Semis', title: 'Reaches the semifinals' },
-              { label: 'Final', title: 'Reaches the final' },
-              { label: 'Title', title: 'Wins the Major', strong: true },
+              ...columns,
               ...(stage.thirdPlaceDecider
                 ? [{ label: '3rd', title: 'Wins the third-place match' }]
                 : []),

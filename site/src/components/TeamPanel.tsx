@@ -293,7 +293,7 @@ function Section(props: {
 
 /**
  * This team's chance before a played match. Coloured like the bracket only when the model picked
- * this team: muted green ✓ if it won, muted red and crossed out if it lost.
+ * this team: muted green ✓ if it won, muted red ✗ if it lost.
  */
 function ModelChance({ p, won }: { p: number | undefined; won: boolean }) {
   if (p === undefined) return <span className="text-ink-3">–</span>
@@ -314,7 +314,7 @@ function ModelChance({ p, won }: { p: number | undefined; won: boolean }) {
     </span>
   ) : (
     <span className="font-semibold text-loss-muted">
-      <span className="line-through">{pct(p)}</span>
+      {pct(p)}
       {mark('✗')}
     </span>
   )

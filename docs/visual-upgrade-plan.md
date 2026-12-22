@@ -87,8 +87,9 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   Methodology.
 - **Not found** (`NotFound`). "Page not found" with links to Home, All events and Teams.
 - **Home** (`ArenaImgOperator`, phone `PhHome`; redrawn in review rounds 2 to 4). The operator
-  image hero with "AI vs MARKET" over two lines, a button to what is on now or next and two site
-  numbers (matches predicted, how often the AI's 70%+ favourites won); the season's events as a
+  image hero with "AI vs MARKET" over two lines, a button to what is live or how the AI did at
+  the last event (the next event is a link beside it) and two site numbers (the share of all matches
+  called right, how often the AI's 70%+ favourites won); the season's events as a
   draggable row with "today" marked; three columns, Live (the title favourite, or the next event's
   art with "Nothing live until 14 Jan"), Upcoming (the next three) and Finished (art, name, dates,
   place; the winner's logo), from 768 to 1279 px Live and Finished stacked beside a longer Upcoming

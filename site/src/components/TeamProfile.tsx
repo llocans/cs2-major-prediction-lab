@@ -375,7 +375,7 @@ function MatchCard({ match }: { match: RoadMatch }) {
 
 /**
  * Our chance before the match. Once played, marked as in the brackets only when we picked this
- * team: muted green ✓ if it won, muted red and crossed out if it lost.
+ * team: muted green ✓ if it won, muted red ✗ if it lost.
  */
 function Chance({ p, won }: { p: number; won: boolean | undefined }) {
   const verdict = won === undefined ? undefined : chanceVerdict(p, won)
@@ -392,7 +392,7 @@ function Chance({ p, won }: { p: number; won: boolean | undefined }) {
       className={`num font-display text-base font-bold leading-none ${colour}`}
       title="The model's chance for this team before the match"
     >
-      <span className={verdict === 'miss' ? 'line-through' : ''}>{pct(p)}</span>
+      {pct(p)}
       {verdict && <span className="ml-0.5">{verdict === 'hit' ? '✓' : '✗'}</span>}
     </span>
   )
