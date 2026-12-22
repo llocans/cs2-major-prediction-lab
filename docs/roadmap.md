@@ -158,8 +158,6 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
-- **Match squares in dark for colour-blind viewers.** A won and an upset square are hard to tell apart with
-  green blindness (0.034 apart in OKLab). The light options' ✗ on an upset would fix it there too.
 - **Light theme colours: left over (2026-12-22, `ui-reviewer`).** Each needs the user's choice: on an
   opened Accuracy stage a close loss and an upset differ only by the shade of their card's 3 px edge, and
   the favourites' % there have no ✓ ✗ chip as in the brackets; on a phone the Track record squares are

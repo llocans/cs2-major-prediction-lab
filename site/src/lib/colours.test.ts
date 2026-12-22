@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chroma, color, contrast, distance, hex, mix, type Rgb } from './theme-css.ts'
+import { chroma, color, contrast, distance, hex, mix, type Rgb, themes } from './theme-css.ts'
 
 /**
  * The status colours (docs/core/design.md, "Telling the colours apart"): colourful enough not to read
@@ -47,10 +47,15 @@ describe('status colours', () => {
   })
 
   it('are colourful and apart in dark, but for one known pair of squares', () => {
-    // Not fixed by loosening the limit: a won and an upset square need a new dark shade or a mark.
+    // The limit stays: this pair is told apart by the cross on an upset instead (below).
     expect(broken((token) => color('dark', token))).toEqual([
       'squares win-mark from loss, green blind: 0.034, at least 0.08',
     ])
+  })
+
+  it('puts a cross on an upset square in both themes', () => {
+    for (const theme of ['dark', 'light'] as const)
+      expect(themes[theme]['upset-cross'], theme).toMatch(/^url\(/)
   })
 
   it('fails on the light colours before 2026-12-22, which passed the contrast check', () => {

@@ -5,6 +5,8 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Dark theme: an upset's match square has the small ✗ too. With green blindness its red and
+  the green of a win are nearly the same shade (0.034 apart in OKLab, our limit is 0.08).
 - 2026-12-22: Light theme colours, the user's pick D ("Chips"). A deeper green, red and orange with no
   grey mixed in, brighter bars, squares and arrows, and each finished match's % on a tinted chip. The
   match squares differ in shape too: a close loss is pale with an edge, an upset has a small ✗. A test

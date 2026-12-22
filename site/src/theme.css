@@ -142,7 +142,7 @@
   --pick-loss: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
   --pick-win-chip: transparent;
   --pick-loss-chip: transparent;
-  --upset-cross: none;
+  --upset-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1l-6 6' stroke='%23131012' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   --win-soft: #1c2d26;
   --loss-soft: #2f2121;
   --metal-gold: #e3bb4f;
@@ -182,7 +182,7 @@
     --pick-loss: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
     --pick-win-chip: transparent;
     --pick-loss-chip: transparent;
-    --upset-cross: none;
+    --upset-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1l-6 6' stroke='%23131012' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
     --win-soft: #1c2d26;
     --loss-soft: #2f2121;
     --metal-gold: #e3bb4f;
