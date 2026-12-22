@@ -128,10 +128,21 @@ the live red itself.
 ## Type
 
 - Headings and big numbers: Barlow Condensed 600-800, headings in upper case.
-- Text: IBM Plex Sans 400-600, 12-15 px in panels.
+- Text: IBM Plex Sans 400-600, 12-14 px in panels.
 - Both SIL OFL, self-hosted (no Google Fonts call from the site), with system fallbacks
   (`'Arial Narrow'`, `system-ui`).
-- Spacing on a 4 px grid.
+
+## Sizes
+
+For new and changed code: pick from these, no in-between values. They are the sizes the site already
+uses most; older code with others stays as it is until someone changes that part anyway.
+
+- Text sizes in px: 12, 13, 14, 16, 20, 24, 32, 40, 48, 64. Running text and labels 12-16 (nothing
+  under 12), headings and numbers from 16 up.
+- Spacing in px (padding, margin, gap): 0, 1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64. Up to
+  12 inside a component, 12-24 between the parts of a section, 32 and up between sections.
+- `size-scale.test.ts` fails on a new value outside these. Today's exceptions are listed
+  per file in `size-scale-exceptions.json`; that list only gets shorter.
 
 ## Space
 
@@ -260,5 +271,8 @@ rejected as having nothing of its own.
 
 ## Routes
 
-Hash routes (any static host). The route list lives in `docs/visual-upgrade-plan.md`, "Routes",
-until phase 3 builds it; then in `site/src/` with its tests.
+Hash routes, so the built site works on any static host. The list is the code: `Route` and
+`parseHash` in `site/src/lib/router.ts` (tests in `router.test.ts`). Site-wide pages sit at the top
+(`#/teams`), an event's pages under `#/e/<event-id>/`. What is on screen that a visitor may want to
+share or go back to (an opened row, a filter, a what-if) is in the address; links from before the
+multi-event site keep working by redirect.
