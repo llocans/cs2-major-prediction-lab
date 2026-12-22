@@ -176,7 +176,7 @@ export function LiveCard({ event }: { event: EventSummary }) {
   const leader = highlights.get(event.id)?.latest?.titleOdds[0]
   const light = lightEvent(event.id)
   return (
-    <div className="overflow-hidden rounded-md border border-rule bg-paper-2">
+    <div className="overflow-hidden rounded-md border border-rule bg-box">
       <a
         href={eventHref(event.id, stage?.view ?? { tab: 'overview' })}
         className="relative flex min-h-44 flex-col justify-end bg-banner p-4 text-banner-ink"
@@ -223,7 +223,7 @@ export function UpcomingRow({
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className={`${className} grid-cols-[64px_minmax(0,1fr)] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3`}
+      className={`${className} grid-cols-[64px_minmax(0,1fr)] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:over-hover`}
     >
       <span
         className="relative block h-14 overflow-hidden rounded-sm bg-banner"
@@ -260,7 +260,7 @@ export function FinishedCard({ event }: { event: EventSummary }) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="grid grid-cols-[64px_minmax(0,max-content)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
+      className="grid grid-cols-[64px_minmax(0,max-content)_auto] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:over-hover"
     >
       <span
         className="relative block h-14 overflow-hidden rounded-sm bg-banner"

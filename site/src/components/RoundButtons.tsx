@@ -20,7 +20,7 @@ export function RoundButtons(props: {
           aria-pressed={round === selected}
           onClick={() => onSelect(round)}
           className={`num h-11 min-w-11 rounded-md border px-3 text-base font-semibold ${
-            round === selected ? 'border-ink bg-ink text-paper' : 'border-rule-2 text-ink-2'
+            round === selected ? 'border-ink bg-ink text-page' : 'border-rule-2 text-ink-2'
           }`}
         >
           {text}

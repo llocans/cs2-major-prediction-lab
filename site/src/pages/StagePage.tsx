@@ -329,7 +329,7 @@ export function StagePage({ event, stage, query }: Props) {
             className="order-first scroll-mt-4 lg:order-none lg:sticky lg:top-6 lg:self-start"
           >
             {panel ? (
-              <div className="rounded-md bg-paper-2 p-5">{panel}</div>
+              <div className="rounded-md bg-panel p-5">{panel}</div>
             ) : (
               <p className="border-t border-rule pt-3 text-sm text-ink-3">
                 Click a team in the bracket or the table to see its details.

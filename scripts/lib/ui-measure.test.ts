@@ -2,6 +2,9 @@ import { existsSync } from 'node:fs'
 import { type Browser, chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
+  LEVEL_STEP_DARK,
+  LEVEL_STEP_LIGHT,
+  LEVEL_STEP_TINT,
   LINE_MAX_CHARS,
   type Measured,
   measure,
@@ -259,6 +262,92 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(value('unevenMinPx')).toBe(UNEVEN_MIN_PX)
     expect(value('unevenMinShare')).toBe(UNEVEN_MIN_SHARE)
     expect(value('lineMaxChars')).toBe(LINE_MAX_CHARS)
+    expect(value('stepDark')).toBe(LEVEL_STEP_DARK)
+    expect(value('stepLight')).toBe(LEVEL_STEP_LIGHT)
+    expect(value('stepTint')).toBe(LEVEL_STEP_TINT)
+  })
+
+  describe('background levels', () => {
+    const themes = {
+      dark: { page: '#0e0f12', panel: '#1b1c20', box: '#28292d', ink: '#ecebe6' },
+      light: { page: '#e7e4dc', panel: '#f1efe8', box: '#fbf9f2', ink: '#15171b' },
+    }
+    /** The details of the level failures of a body drawn in a theme's shades. */
+    async function levels(body: string, shades: Partial<typeof themes.dark> = {}, theme = 'dark') {
+      const c = { ...themes[theme as 'dark' | 'light'], ...shades }
+      const result = await run(
+        `<style>html, body, .bg-page { background: ${c.page}; color: ${c.ink} } .bg-panel { background: ${c.panel} } .bg-box { background: ${c.box} } .bg-panel, .bg-box { padding: 12px }</style>${body}`,
+      )
+      return result.failures.filter((f) => f.kind === 'level').map((f) => f.detail)
+    }
+    const match = (level: string) =>
+      `<section class="bg-panel"><h2>0-0</h2><div class="${level}">NIP 13 M80 10</div></section>`
+
+    it.each(['dark', 'light'])('passes page, panel, box in order (%s)', async (theme) => {
+      expect(await levels(match('bg-box'), {}, theme)).toEqual([])
+    })
+
+    it.each(['dark', 'light'])(
+      "catches the old bracket: a match in the page's shade (%s)",
+      async (theme) => {
+        const [first, ...rest] = await levels(match('bg-page'), {}, theme)
+        expect(first).toMatch(/^the page's shade inside a panel: /)
+        expect(rest).toEqual([])
+      },
+    )
+
+    it('catches the old dark shades: right order, steps too small to see', async () => {
+      const old = await levels(match('bg-box'), { panel: '#16171b', box: '#1a1b20' })
+      expect(old).toEqual([
+        expect.stringContaining('a panel 3.5 lighter than the page under it (at least 5.5)'),
+        expect.stringContaining('a box 2.1 lighter than the panel under it (at least 5.5)'),
+      ])
+    })
+
+    it('catches the old light shades: a raised box darker than its panel', async () => {
+      const [old] = await levels(match('bg-box'), { box: '#dcd8ce' }, 'light')
+      expect(old).toMatch(/^a box -\d/)
+    })
+
+    it('catches a panel in a panel and a box straight on the page', async () => {
+      expect(await levels(match('bg-panel'))).toEqual([
+        expect.stringMatching(/^a panel on a panel, it belongs on a page/),
+      ])
+      expect(await levels('<div class="bg-box">Match</div>')).toEqual([
+        expect.stringMatching(/^a box on a page, it belongs on a panel/),
+      ])
+    })
+
+    it('leaves table rows, small marks and a dialog alone', async () => {
+      const row = '<table><tr class="bg-panel"><td>FURIA</td></tr></table>'
+      const dot = '<span class="bg-page" style="display:block;width:14px;height:14px"></span>'
+      expect(
+        await levels(
+          `<section class="bg-panel">${row}</section>${dot}<dialog open class="bg-page"><div class="bg-panel">Rating</div></dialog>`,
+        ),
+      ).toEqual([])
+    })
+  })
+
+  it('measures text on a see-through fill, a hovered row and an oklab colour as drawn', async () => {
+    const on = (style: string) =>
+      run(
+        `<div style="background:#28292d;color:#8d9199"><p style="${style}">Rating</p></div>`,
+      ).then(kinds)
+    expect(await on('')).toEqual([])
+    expect(await on('background:rgb(236 235 230 / 0.08)')).toEqual(['contrast'])
+    const row = 'rgb(236 235 230 / 0.08)'
+    expect(await on(`background-image:linear-gradient(${row}, ${row})`)).toEqual(['contrast'])
+    expect(await on('background:oklab(0.6 0 0 / 0.5)')).toEqual(['contrast'])
+  })
+
+  it('does not call the space round a note on a see-through veil empty', async () => {
+    const card = (layer: string) =>
+      run(
+        `<div style="position:relative;height:400px;background:#eee"><p style="height:400px;margin:0;background:#ddd"></p><div style="position:absolute;inset:0;background:${layer}"><p style="margin:0">Title odds appear once the draw is known</p></div></div>`,
+      ).then(kinds)
+    expect(await card('oklab(0.95 0 0 / 0.55)')).toEqual([])
+    expect(await card('#fff')).toEqual(['hollow'])
   })
 
   it('warns about crowded small tap targets on mobile only', async () => {

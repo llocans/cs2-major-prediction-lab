@@ -17,7 +17,7 @@ export function NotFoundPage() {
         <div className="flex flex-wrap gap-3">
           <a
             href="#/"
-            className="inline-flex min-h-11 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-paper"
+            className="inline-flex min-h-11 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-page"
           >
             Home
           </a>

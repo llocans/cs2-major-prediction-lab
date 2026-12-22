@@ -74,7 +74,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
   const { event, team, stageId } = props
   const sub = subline(event, team.teamId, stageId)
   return (
-    <div className="flex flex-col gap-3.5 rounded-lg border border-rule border-t-[3px] border-t-rule-2 bg-paper-2 p-[18px]">
+    <div className="flex flex-col gap-3.5 rounded-lg border border-rule border-t-[3px] border-t-rule-2 bg-panel p-[18px]">
       <div className="flex items-center gap-3">
         <TeamLogo teamId={team.teamId} size="lg" />
         <div className="min-w-0">
@@ -97,7 +97,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
               >
                 {pct(step.p)}
               </p>
-              <div className="mt-1.5 h-1 bg-rule-2">
+              <div className="mt-1.5 h-1 bg-track">
                 <div className="h-1 bg-accent" style={{ width: `${100 * step.p}%` }} />
               </div>
             </div>
@@ -131,7 +131,7 @@ function Others({ event, teams }: { event: EventData; teams: TitleContender[] })
   const tiles =
     groups.length > TILES ? [...groups.slice(0, TILES - 1), groups.slice(TILES - 1).flat()] : groups
   return (
-    <div className="flex flex-col rounded-lg border border-rule border-t-[3px] border-t-rule-2 bg-paper-2 p-3">
+    <div className="flex flex-col rounded-lg border border-rule border-t-[3px] border-t-rule-2 bg-panel p-3">
       <div className="grid flex-1 grid-cols-2 gap-2">
         {tiles.map((tile) => (
           <Tile key={tile.map((t) => t.teamId).join('-')} event={event} teams={tile} />
@@ -151,7 +151,7 @@ function Tile({ event, teams }: { event: EventData; teams: TitleContender[] }) {
       : teams.map((t) => teamShortName(event, t.teamId)).join(' · ')
   const next = teams.flatMap((t) => (t.next ? [t.next] : []))
   return (
-    <div className="flex min-w-0 flex-col gap-1.5 rounded-md bg-paper-3 p-2.5">
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-md border border-rule bg-box p-2.5">
       <div className="flex flex-wrap gap-1.5">
         {teams.slice(0, 6).map((t) => (
           <TeamLogo key={t.teamId} teamId={t.teamId} />

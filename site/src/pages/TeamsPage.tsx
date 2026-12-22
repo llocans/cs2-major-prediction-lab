@@ -75,7 +75,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
               type="button"
               aria-pressed={filter === f}
               onClick={() => set('show', f)}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm max-lg:min-h-11 ${filter === f ? 'border-ink bg-ink font-semibold text-paper' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm max-lg:min-h-11 ${filter === f ? 'border-ink bg-ink font-semibold text-page' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
             >
               {f === 'playing' && playing > 0 && (
                 <span className="h-[7px] w-[7px] rounded-full bg-live" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function TeamsPage({ teamId, query }: { teamId?: string; query: URLSearch
               <TopCard key={row.teamId} row={row} query={query} />
             ))}
           </div>
-          <span className="scroll-fade-paper absolute inset-y-0 right-0 w-8 md:hidden" />
+          <span className="scroll-fade-ground absolute inset-y-0 right-0 w-8 md:hidden" />
         </section>
       )}
 
@@ -165,7 +165,7 @@ function TopCard({ row, query }: { row: TeamRow; query: URLSearchParams }) {
   return (
     <a
       href={teamHref(row.teamId, query)}
-      className={`relative flex min-h-[220px] w-[280px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-lg border border-t-[3px] border-rule ${metal.edge} bg-paper-2 p-[18px] hover:border-x-rule-2 hover:border-b-rule-2 md:w-auto md:min-h-[236px] md:p-[22px]`}
+      className={`relative flex min-h-[220px] w-[280px] shrink-0 flex-col gap-3.5 overflow-hidden rounded-lg border border-t-[3px] border-rule ${metal.edge} bg-panel p-[18px] hover:border-x-rule-2 hover:border-b-rule-2 md:w-auto md:min-h-[236px] md:p-[22px]`}
     >
       <TeamLogo
         teamId={row.teamId}
@@ -214,7 +214,7 @@ function Card({ row, query }: { row: TeamRow; query: URLSearchParams }) {
   return (
     <a
       href={teamHref(row.teamId, query)}
-      className="relative flex min-w-0 flex-1 flex-col gap-2.5 overflow-hidden rounded-lg border border-rule bg-paper-2 p-3 hover:border-rule-2 hover:bg-paper-3 md:gap-3 md:p-4"
+      className="relative flex min-w-0 flex-1 flex-col gap-2.5 overflow-hidden rounded-lg border border-rule bg-panel p-3 hover:border-rule-2 hover:over-hover md:gap-3 md:p-4"
     >
       <TeamLogo
         teamId={row.teamId}
@@ -239,7 +239,7 @@ function Card({ row, query }: { row: TeamRow; query: URLSearchParams }) {
         {maps && (
           <span className="flex flex-wrap gap-1 text-[11px] md:flex-col md:items-start md:text-xs">
             <span
-              className="rounded-md bg-paper-3 px-1.5 py-px font-semibold text-ink"
+              className="rounded-md bg-fill px-1.5 py-px font-semibold text-ink"
               title="Best map"
             >
               <span>Best </span>

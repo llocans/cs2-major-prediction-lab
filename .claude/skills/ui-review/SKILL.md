@@ -30,6 +30,8 @@ When unsure, use light: the audit still runs, and CI runs it again on the PR.
    together, the box is capped or centred (docs/core/design.md, "Space"); never by a smaller
    threshold or by hiding the part. `data-chart` only on charts, where a position is a value;
    `data-spread="<reason>"` only for a gap the user agreed to (the report lists each one).
+   A wrong shade (`level`) is fixed by the class that names what the part is: `bg-page`, `bg-panel` on
+   the page, `bg-box` in a panel, `bg-fill` for chips and tracks, `hover:over-hover` for hover.
    A box much taller than what it holds (`hollow`) is fixed by letting its rows share the height or
    by ending the box where its content ends.
    `<page>-<width>-<theme>-gaps.png` shows each failing gap boxed in red. Amber boxes are warnings
@@ -74,6 +76,4 @@ normal build (`site/src/lib/lab-build.test.ts`).
    variants, each `{ name, render: () => <Section layout={…} /> }`. A is always today's version.
    Use frozen data (the finished Singapore event, `site/fixtures/`), never today's date.
 3. Send the user `#/lab/<id>` and a screenshot. `?width=375` and `?theme=light` narrow it down.
-   A choice about the whole site (colours) uses site variants instead: `{ name, search }` plus
-   `pages`; each frame is the real site opened with that `?…` option (`site/src/lab/levels.ts`).
 4. After the pick: make it the default, then delete the entry and the prop.

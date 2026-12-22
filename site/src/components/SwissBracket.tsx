@@ -200,7 +200,7 @@ function Group(props: {
           : ''
   return (
     <section
-      className={`flex flex-col rounded-md border border-rule bg-paper-2 ${group ? '' : 'border-dashed'} ${placed ? 'absolute' : ''}`}
+      className={`flex flex-col rounded-md border border-rule bg-panel ${group ? '' : 'border-dashed'} ${placed ? 'absolute' : ''}`}
       style={
         placed
           ? { left: slot.x, top: slot.y, width: LAYOUT.columnWidth, height: slot.height }
@@ -266,7 +266,7 @@ function MatchRow(props: {
 
   return (
     <div
-      className="grid overflow-hidden rounded-sm border border-rule bg-paper"
+      className="grid overflow-hidden rounded-sm border border-rule bg-box"
       // A phone's rows of a match still to play are taller than the drawn bracket's fixed box.
       style={{
         height: phone && match.kind !== 'real' ? undefined : LAYOUT.matchHeight,
@@ -295,7 +295,7 @@ function MatchRow(props: {
               index === 0 ? 'border-b border-rule' : '',
               // A soft tint marks the selected team; a dashed outline marks a what-if win (a guess,
               // not a result). A selected what-if winner shows both.
-              isSelected ? 'bg-paper-3' : '',
+              isSelected ? 'bg-fill' : '',
               won && match.kind === 'override'
                 ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2'
                 : '',
@@ -463,7 +463,7 @@ function ResultBox(props: {
                   className={[
                     'flex min-w-0 items-center gap-1.5 text-left text-sm',
                     f.override ? 'text-accent' : 'text-ink',
-                    selected === f.team ? 'bg-paper-3' : '',
+                    selected === f.team ? 'bg-fill' : '',
                   ].join(' ')}
                   style={{ height: LAYOUT.resultRow }}
                 >

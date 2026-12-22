@@ -86,7 +86,8 @@ future events too: formats live in config, never in code.
     on empty gaps: parts of one section sit together, never at the two ends of a wide box, and no
     card is much taller than what it holds
     (`docs/core/design.md`, "Space"); fix by grouping, capping or centring, never by an exception
-    the user has not agreed to (`data-spread`). Layout changes, new components and new pages also
+    the user has not agreed to (`data-spread`). It also fails on a wrong background level: page, then
+    panel, then box, each lighter (`docs/core/design.md`, "Background levels"). Layout changes, new components and new pages also
     get the `ui-reviewer` agent once (fresh eyes, about 100k tokens) and `design:design-critique`
     on full-page screenshots, scoped to the changed pages; wording, colours and small fixes do not.
     The `ui-review` skill picks the tier.

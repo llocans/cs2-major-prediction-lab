@@ -37,7 +37,7 @@ export function ChampionBlock(props: {
   // holds, so no gap opens between the name and the title chances on a wide screen, and centred:
   // it stands alone in its row (design.md, "Space"; round 5's reviewer).
   return (
-    <section className="mx-auto flex w-fit max-w-full flex-wrap items-center gap-x-10 gap-y-6 rounded-md border-t-[3px] border-gold bg-[color-mix(in_srgb,var(--color-gold)_7%,var(--color-paper-2))] px-5 py-5 lg:px-7 lg:py-6">
+    <section className="mx-auto flex w-fit max-w-full flex-wrap items-center gap-x-10 gap-y-6 rounded-md border-t-[3px] border-gold bg-[color-mix(in_srgb,var(--color-gold)_7%,var(--tint-ground))] px-5 py-5 lg:px-7 lg:py-6">
       <div className="flex min-w-0 items-center gap-5 lg:gap-6">
         <TeamLogo teamId={final.winner} size="xl" />
         <div className="min-w-0">
@@ -92,17 +92,17 @@ function ordinal(n: number): string {
 const METAL = [
   {
     text: 'text-gold',
-    step: 'border-gold bg-[color-mix(in_srgb,var(--color-gold)_9%,var(--color-paper-2))]',
+    step: 'border-gold bg-[color-mix(in_srgb,var(--color-gold)_7%,var(--tint-ground))]',
   },
   {
     text: 'text-silver',
-    step: 'border-silver bg-[color-mix(in_srgb,var(--color-silver)_var(--silver-tint),var(--color-paper-2))]',
+    step: 'border-silver bg-[color-mix(in_srgb,var(--color-silver)_7%,var(--tint-ground))]',
   },
   {
     text: 'text-bronze',
-    step: 'border-bronze bg-[color-mix(in_srgb,var(--color-bronze)_7%,var(--color-paper-2))]',
+    step: 'border-bronze bg-[color-mix(in_srgb,var(--color-bronze)_7%,var(--tint-ground))]',
   },
-  { text: '', step: 'border-rule-2 bg-paper-2' },
+  { text: '', step: 'border-rule-2 bg-panel' },
 ]
 
 const HEIGHT = ['h-[200px]', 'h-[150px]', 'h-[110px]', 'h-[76px]']

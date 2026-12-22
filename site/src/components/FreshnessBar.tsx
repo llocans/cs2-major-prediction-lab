@@ -128,7 +128,7 @@ function LiveLine(props: { label: string; parts: Array<string | undefined>; deta
       </button>
       <p
         id={id}
-        className={`absolute top-full left-0 z-40 w-max max-w-[min(20rem,85vw)] rounded-md border border-rule-2 bg-paper-3 px-3 py-2 text-xs text-ink-2 md:right-0 md:left-auto ${open ? 'block' : 'hidden group-hover:block'}`}
+        className={`absolute top-full left-0 z-40 w-max max-w-[min(20rem,85vw)] rounded-md border border-rule-2 bg-panel px-3 py-2 text-xs text-ink-2 md:right-0 md:left-auto ${open ? 'block' : 'hidden group-hover:block'}`}
       >
         {props.detail}
       </p>

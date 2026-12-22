@@ -27,7 +27,7 @@ export function TeamSheet(props: { label: string; onClose: () => void; children:
       ref={ref}
       tabIndex={-1}
       aria-label={label}
-      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border-t border-rule-2 bg-paper-2 px-4 pt-2 pb-6 text-ink backdrop:bg-banner/70"
+      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border-t border-rule-2 bg-panel px-4 pt-2 pb-6 text-ink backdrop:bg-banner/70"
       onCancel={(e) => {
         e.preventDefault()
         onClose()
@@ -37,7 +37,7 @@ export function TeamSheet(props: { label: string; onClose: () => void; children:
         e.target === ref.current && e.clientY < e.currentTarget.offsetTop && onClose()
       }
     >
-      <span className="mx-auto mb-3 block h-1 w-10 rounded-sm bg-rule-2" aria-hidden="true" />
+      <span className="mx-auto mb-3 block h-1 w-10 rounded-sm bg-ink-4" aria-hidden="true" />
       {children}
     </dialog>
   )

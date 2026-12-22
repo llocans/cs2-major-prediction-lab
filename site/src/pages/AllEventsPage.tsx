@@ -46,7 +46,7 @@ export function AllEventsPage({ query }: { query: URLSearchParams }) {
               type="button"
               aria-pressed={filter === f}
               onClick={() => choose(f)}
-              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border px-3.5 text-sm ${filter === f ? 'border-ink bg-ink font-semibold text-paper' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
+              className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border px-3.5 text-sm ${filter === f ? 'border-ink bg-ink font-semibold text-page' : 'border-rule-2 text-ink-2 hover:text-ink'}`}
             >
               {f === 'live' && count(f) > 0 && (
                 <span className="h-[7px] w-[7px] rounded-full bg-live" aria-hidden="true" />

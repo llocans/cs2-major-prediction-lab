@@ -36,7 +36,9 @@ detail). This file is the short version to build from; when the two disagree, as
 
 ## The look (A2)
 
-Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.md`.
+Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.md`, which holds
+today's values: the panel, raised, line and muted shades below changed on 2026-12-22 ("Background
+levels", at the end).
 
 - **Ground and ink.** Page `#0e0f12`; panels `#16171b` (raised `#1a1b20`); lines `#22252a` /
   `#2b2e34`; ink `#ecebe6`, secondary `#c9cbd0` / `#9a9da4`, muted `#80848c`. Text keeps 4.5:1.
@@ -735,26 +737,22 @@ value picks; screenshots at 1440).
   the event whose art it shows. Seen and kept: the black header line barely shows over the home
   photo (it is the user's pick; it shows over the light pages' edge).
 
-## Background levels (2026-12-22): options waiting for the user's pick
+## Background levels (2026-12-22): picked (B, "Steps") and built
 
 The user, on the Stage 1 bracket: match boxes too close to the background, "whatever is on top gets a
-bit lighter", the same doubt about the light theme. Measured: the match boxes use the page's own
-shade inside a panel in both themes, and in dark the panel is only 3.5 L* above the page.
+bit lighter", the same doubt about the light theme. Measured: the match boxes used the page's own
+shade inside a panel in both themes, and in dark a panel was only 3.5 L* (lightness, 0-100) above the
+page. Three options were shown on the real pages; the user picked B.
 
-Three options for the whole site, next to today's look, which stays the default:
+- B, Steps (picked): the page as it was, each level on it clearly lighter, in both themes.
+- C, Charcoal: a greyer dark page (`#1a1b1f`) and a deeper light one (`#dbd9d2`). Not chosen: it needs
+  paler orange and red to keep text readable, and its light page leans to the "dim" one.
+- D, Lines: two shades, a box in a panel drawn with a line. Not chosen: busy with outlines.
 
-| Option | Dark: page, panel, box | Light: page, panel, box |
-| --- | --- | --- |
-| A Today | `#0e0f12`, `#16171b`, matches `#0e0f12`, others `#1a1b20` | `#e7e4dc`, `#f0eee8`, matches `#e7e4dc`, others `#dcd8ce` |
-| B Steps | `#0e0f12`, `#1b1c20`, `#28292d` | `#e7e4dc`, `#f1efe8`, `#fbf9f2` |
-| C Charcoal | `#1a1b1f`, `#26272b`, `#333438` | `#dbd9d2`, `#e9e7e0`, `#f6f4ed` |
-| D Lines | `#0e0f12`, `#1b1c20`, a line | `#e7e4dc`, `#f3f1ea`, a line |
-
-- See them on any page: `?levels=B` before the `#` (`http://localhost:5174/?levels=B#/teams`), with a
-  small switch at the bottom of the page; next to each other: `#/lab/levels`.
-- The rule in every option: a level (page, panel, box) is lighter than what it sits on, in both themes;
-  chips, tracks, hover, selected and heading strips are a thin layer of ink over the level under them.
-- Built in `site/src/lab/levels.css` only (never in a normal build), so today's look is unchanged.
-- After the pick: the values move into `theme.css`, the selectors in `levels.css` become class changes in
-  the components, the rules go into `docs/core/design.md` (a `core/*` branch), the audit fails on a
-  wrong level or a step that is too small, and the lab files go.
+The rules and values are in `docs/core/design.md`, "Background levels". The class names the level
+(`bg-page`, `bg-panel`, `bg-box`; `bg-fill`, `over-hover` and `over-fill` for what lies over them), so
+the old `paper` names are gone. Fixed with it: opened rows on Accuracy and Track record, chips that
+vanished on a hovered team card, the champion card and the first podium step in light (they had the
+page's shade), bar tracks in three different colours, a hover that went lighter on some things and
+darker on others in light. `npm run ui-audit` fails on a wrong level or a step that is too small
+(kind `level`), `site/src/lib/levels.test.ts` on the tokens and the class names.

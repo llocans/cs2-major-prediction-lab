@@ -94,7 +94,7 @@ export function TeamProfile(props: {
       ref={ref}
       tabIndex={-1}
       aria-label={row.name}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[920px] overflow-y-auto overscroll-contain bg-paper text-ink backdrop:bg-banner/75 md:border-l md:border-rule-2"
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[920px] overflow-y-auto overscroll-contain bg-page text-ink backdrop:bg-banner/75 md:border-l md:border-rule-2"
       onCancel={(e) => {
         e.preventDefault()
         close()
@@ -103,7 +103,7 @@ export function TeamProfile(props: {
       onClick={(e) => e.target === ref.current && e.clientX < e.currentTarget.offsetLeft && close()}
     >
       <div
-        className="sticky top-0 z-10 flex items-center gap-2 border-b border-rule bg-paper-2 px-2 py-1.5 md:gap-3 md:px-6 md:py-3"
+        className="sticky top-0 z-10 flex items-center gap-2 border-b border-rule bg-panel px-2 py-1.5 md:gap-3 md:px-6 md:py-3"
         data-spread="the panel's bar: back at its start, stepping and close at its end"
       >
         <button
@@ -196,7 +196,7 @@ function Body({ row }: { row: TeamRow }) {
           </div>
         </span>
         <dl className="grid w-full grid-cols-2 gap-2.5 md:w-auto md:gap-7">
-          <div className="rounded-md border border-rule bg-paper-2 px-3.5 py-3 md:border-0 md:bg-transparent md:p-0">
+          <div className="rounded-md border border-rule bg-panel px-3.5 py-3 md:border-0 md:bg-transparent md:p-0">
             <dt className={LABEL}>Rating</dt>
             <dd className="num mt-1.5 font-display text-[34px] font-bold leading-none md:text-[40px]">
               {Math.round(row.rating)}
@@ -206,7 +206,7 @@ function Body({ row }: { row: TeamRow }) {
               <RankMove move={row.move} since={movesSince} />
             </dd>
           </div>
-          <div className="rounded-md border border-rule bg-paper-2 px-3.5 py-3 md:border-0 md:bg-transparent md:p-0">
+          <div className="rounded-md border border-rule bg-panel px-3.5 py-3 md:border-0 md:bg-transparent md:p-0">
             <dt className={LABEL}>Form</dt>
             <dd className="mt-2.5 flex">
               <FormSquares results={last} name={shortName} size="lg" />
@@ -285,7 +285,7 @@ function EventBlock({ teamId, event }: { teamId: string; event: Followed }) {
 
   return (
     <section
-      className={`flex flex-col gap-3.5 rounded-md border border-l-[3px] border-rule bg-paper-2 p-3.5 md:px-5 md:py-4 ${playing ? 'border-l-live' : event.status === 'finished' ? 'border-l-win' : 'border-l-rule-2'}`}
+      className={`flex flex-col gap-3.5 rounded-md border border-l-[3px] border-rule bg-panel p-3.5 md:px-5 md:py-4 ${playing ? 'border-l-live' : event.status === 'finished' ? 'border-l-win' : 'border-l-rule-2'}`}
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
         <h3 className="flex items-center gap-2.5 text-sm font-semibold">
@@ -350,7 +350,7 @@ function MatchCard({ match }: { match: RoadMatch }) {
   const edge = result ? (result.won ? 'border-t-win' : 'border-t-loss') : 'border-t-ink-4'
   return (
     <li
-      className={`flex min-w-0 flex-col gap-1.5 rounded-md border-t-2 bg-paper-3 px-2.5 py-2.5 ${edge}`}
+      className={`flex min-w-0 flex-col gap-1.5 rounded-md border border-t-2 border-rule bg-box px-2.5 py-2.5 ${edge}`}
     >
       <span className="flex items-baseline justify-between gap-2">
         <span className="text-[11px] uppercase tracking-wide text-ink-3">{match.label}</span>
@@ -417,7 +417,7 @@ function Card(props: { title: string; note?: ReactNode; className?: string; chil
   const { title, note, className = '', children } = props
   return (
     <section
-      className={`rounded-md border border-rule bg-paper-2 p-3.5 md:px-5 md:py-4 ${className}`}
+      className={`rounded-md border border-rule bg-panel p-3.5 md:px-5 md:py-4 ${className}`}
     >
       <div className="mb-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">{title}</h3>
@@ -448,7 +448,7 @@ function MapCard({ teamId }: { teamId: string }) {
             className="grid grid-cols-[62px_minmax(0,1fr)_36px_42px] items-center gap-2.5 py-1.5"
           >
             <span className="text-[13px] font-medium">{m.name}</span>
-            <span className="relative block h-3 rounded-sm bg-paper-3" aria-hidden="true">
+            <span className="relative block h-3 rounded-sm bg-track" aria-hidden="true">
               <span className="absolute -top-0.5 -bottom-0.5 left-1/2 w-px bg-rule-2" />
               {m.offset !== undefined && (
                 <span
@@ -601,7 +601,7 @@ function LineupCard({ teamId }: { teamId: string }) {
             className="grid grid-cols-[92px_minmax(0,1fr)_34px] items-center gap-2.5 py-1"
           >
             <span className="text-[13px] font-medium">{p.player}</span>
-            <span className="block h-1.5 rounded-sm bg-paper-3" aria-hidden="true">
+            <span className="block h-1.5 rounded-sm bg-track" aria-hidden="true">
               <span
                 className={`block h-1.5 rounded-sm ${p.rating >= 1 ? 'bg-ink-2' : 'bg-ink-4'}`}
                 style={{ width: `${width(p.rating)}%` }}
@@ -647,7 +647,7 @@ function BeforeForm({ teamId }: { teamId: string }) {
           <li
             // biome-ignore lint/suspicious/noArrayIndexKey: the same opponent can appear twice on one day; the list never reorders.
             key={i}
-            className={`min-w-0 rounded-md border-t-[3px] bg-paper-2 px-1 py-2 text-center ${s.result === 'W' ? 'border-t-win' : 'border-t-loss'}`}
+            className={`min-w-0 rounded-md border-t-[3px] bg-panel px-1 py-2 text-center ${s.result === 'W' ? 'border-t-win' : 'border-t-loss'}`}
             title={`${shortDate(s.date)}: ${s.result === 'W' ? 'won' : 'lost'} against ${s.opponent}`}
           >
             <p

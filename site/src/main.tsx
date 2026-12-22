@@ -24,8 +24,6 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Missing #root element')
 const Shell = LAB && labOpen() ? (await import('./lab/Lab.tsx')).Lab : App
 if (LAB) {
-  const search = new URLSearchParams(window.location.search)
-  if (search.has('levels')) (await import('./lab/levels.ts')).startLevels(search)
   const opened = labOpen()
   window.addEventListener('hashchange', () => labOpen() !== opened && window.location.reload())
 }

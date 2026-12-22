@@ -42,7 +42,7 @@ export function TrackEventRow(props: {
   const edge = summary.status === 'live' ? 'var(--color-live)' : summary.look.colour
   return (
     <div
-      className="rounded-md border border-l-[3px] border-rule bg-paper-2"
+      className="rounded-md border border-l-[3px] border-rule bg-panel"
       style={{ borderLeftColor: edge }}
     >
       <h3>
@@ -52,7 +52,7 @@ export function TrackEventRow(props: {
           aria-controls={open ? id : undefined}
           data-event={summary.id}
           onClick={(e) => onToggle(e.currentTarget)}
-          className="group grid w-full grid-cols-[minmax(0,1fr)_14px] items-center gap-x-4 gap-y-4 px-4 py-4 text-left hover:bg-paper-3 focus-visible:-outline-offset-2 sm:px-5 md:grid-cols-[220px_minmax(0,1fr)_16px] md:gap-x-8"
+          className="group grid w-full grid-cols-[minmax(0,1fr)_14px] items-center gap-x-4 gap-y-4 px-4 py-4 text-left hover:over-hover focus-visible:-outline-offset-2 sm:px-5 md:grid-cols-[220px_minmax(0,1fr)_16px] md:gap-x-8"
         >
           <span className="col-start-1 flex flex-col gap-2.5">
             <span className="flex flex-col gap-1">
@@ -167,14 +167,11 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
   const head = 'border-b border-rule px-2.5 pb-2 align-bottom text-xs font-medium'
   const cell = 'num border-b border-rule px-2.5 py-2.5 text-right align-top'
   return (
-    <div
-      id={id}
-      className="flex flex-col gap-3.5 border-t border-rule-2 bg-paper px-4 py-4 sm:px-5"
-    >
+    <div id={id} className="flex flex-col gap-3.5 border-t border-rule-2 px-4 py-4 sm:px-5">
       <ScrollTable>
         <table className="w-full min-w-[720px] border-separate border-spacing-0 text-sm">
           <thead>
-            <tr className="bg-paper text-ink-4">
+            <tr className="bg-panel text-ink-4">
               <th className={`${head} ${STICKY} pl-0 text-left`}>Stage</th>
               <th className={`${head} text-right`}>Matches</th>
               <th className={`${head} text-right`}>Favourite won</th>
@@ -190,7 +187,7 @@ function StageTable({ id, event }: { id: string; event: TrackedEvent }) {
               const partial = market !== undefined && market.matches < scored
               const pending = stage.stage.type === 'swiss' && boxes[i]?.state !== 'finished'
               return (
-                <tr key={stage.stage.id} className="bg-paper">
+                <tr key={stage.stage.id} className="bg-panel">
                   <th
                     scope="row"
                     className={`${STICKY} border-b border-rule py-2.5 pr-2.5 text-left align-top font-semibold`}

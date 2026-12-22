@@ -67,7 +67,7 @@ export function HomeValuePicks() {
         Teams the AI model rates higher than the bookmakers do. Picked for the price, so often the
         underdog; not a tip on who wins.
       </p>
-      <div className="overflow-hidden rounded-md border border-rule bg-paper-2 lg:flex">
+      <div className="overflow-hidden rounded-md border border-rule bg-panel lg:flex">
         <div className="border-b border-rule px-5 py-4 lg:w-[250px] lg:border-r lg:border-b-0">
           <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-3">
             All events

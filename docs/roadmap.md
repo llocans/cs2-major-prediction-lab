@@ -158,11 +158,6 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
-- **Background levels, the user's pick (2026-12-22).** Three options for the page, panel and box
-  shades (`docs/visual-upgrade-plan.md`, "Background levels"; `#/lab/levels`). After the pick: apply
-  it, write the rules into `docs/core/design.md`, add the automatic level check, delete the options.
-- **Contrast check and `oklab(…)`.** The audit likely still skips `oklab(…)` colours, which Tailwind
-  opacity classes such as `bg-banner/65` compute to (not confirmed in a browser).
 - **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
   its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
   home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and

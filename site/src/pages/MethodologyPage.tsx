@@ -93,7 +93,7 @@ export function MethodologyPage() {
 
       <section
         aria-label="In use now"
-        className="grid gap-6 rounded-md border border-l-[3px] border-rule border-l-ink-4 bg-paper-2 px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center md:gap-8"
+        className="grid gap-6 rounded-md border border-l-[3px] border-rule border-l-ink-4 bg-panel px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center md:gap-8"
       >
         <div>
           <p className="flex items-center gap-2 text-xs uppercase tracking-[0.06em] text-ink-2">
@@ -147,7 +147,7 @@ export function MethodologyPage() {
         {STEPS.map(([title, text, icon], i) => (
           <li
             key={title}
-            className="flex flex-col gap-3 rounded-md border border-t-[3px] border-rule border-t-rule-2 bg-paper-2 px-5 py-[18px]"
+            className="flex flex-col gap-3 rounded-md border border-t-[3px] border-rule border-t-rule-2 bg-panel px-5 py-[18px]"
           >
             <span className="flex items-center justify-between">
               <svg
@@ -182,7 +182,7 @@ export function MethodologyPage() {
             {SOURCES.map(([tag, name, what]) => (
               <li
                 key={name}
-                className="flex flex-col gap-2 rounded-md border border-rule bg-paper-2 px-5 py-[18px]"
+                className="flex flex-col gap-2 rounded-md border border-rule bg-panel px-5 py-[18px]"
               >
                 <span className="font-display text-xs uppercase tracking-[0.14em] text-ink-3">
                   {tag}
@@ -285,12 +285,12 @@ function Stages({ version }: { version: string }) {
   return (
     <p className="flex flex-wrap gap-1.5 text-xs">
       {used.map((s) => (
-        <span key={s.key} className="rounded-sm bg-paper-3 px-2 py-[3px]">
+        <span key={s.key} className="rounded-sm bg-fill px-2 py-[3px]">
           {s.label}
         </span>
       ))}
       {used.length === 0 && (
-        <span className="rounded-sm bg-paper-3 px-2 py-[3px] text-ink-3">
+        <span className="rounded-sm bg-fill px-2 py-[3px] text-ink-3">
           {known ? 'Compared only' : 'Not used'}
         </span>
       )}
