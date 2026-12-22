@@ -26,7 +26,8 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    `format`, `initialPairing`, `pairingRules`, `rounds`, `liquipediaPage`, `advanceTo`, `model`,
    `source`). Leave out `stageTagPrefix` and `matchIdPrefix`: only PGL Singapore sets them, new events
    get `<event-id>/stage1-start` tags and `<event-id>/...` match ids. `model` names a version with a
-   rating set of its own (`docs/model.md`, "One event per rating set"): a new one comes first, by PR. Add
+   rating set of its own (`docs/model.md`, "One event per rating set"): a new one comes first, by PR, with
+   `ratingStart.carryFrom` set to the last event's rating set (never copied unchanged). Add
    `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only;
    take the id from its "next 7 days" list, OddsPapi can re-list an event under a new id),
    and `pickem` only with a source.

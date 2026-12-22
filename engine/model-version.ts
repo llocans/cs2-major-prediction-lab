@@ -118,11 +118,12 @@ export function assertSharedRatingRules(a: ModelParams, b: ModelParams): void {
       maps: p.maps,
       update: p.update,
       ratingBuild: p.ratingBuild,
+      ratingStart: p.ratingStart,
     })
   if (rules(a) !== rules(b)) {
     throw new Error(
       `Model ${b.version} cannot share a ratings file with ${a.version}: their rating rules ` +
-        'differ (scale, prior, maps, update or ratingBuild); give one of them its own ratingSet',
+        'differ (scale, prior, maps, update, ratingBuild or ratingStart); give one of them its own ratingSet',
     )
   }
 }

@@ -1,5 +1,6 @@
 /**
  * Builds the pre-event ratings from the VRS prior, the cold-start rule and map stats where available.
+ * With `ratingStart.carryFrom` a team that rating set already rated keeps its last rating instead.
  * Inputs: data/events/<id>/teams.json, the event's team forms (scripts/lib/team-form.ts), data/teams/maps/*.json (optional).
  * Usage: node scripts/build-ratings.ts <event-id> [--model <version>] [--force]
  *
@@ -28,6 +29,7 @@ import {
   TeamRegistry,
 } from '../data/schemas/index.ts'
 import { DEFAULT_RATING_SET, ratingSetOf } from '../engine/model-version.ts'
+import { carriedRating } from '../engine/ratings/carry-over.ts'
 import { catchUpRatings } from '../engine/ratings/catch-up.ts'
 import {
   coldStartPenalty,
@@ -97,9 +99,14 @@ function buildSet(set: string, params: ModelParams): void {
         : `${eventId} has ${results.length} result(s): keeping current ratings, adding missing teams only`,
     )
   }
+  const carryFrom = params.ratingStart?.carryFrom
+  if (carryFrom === set) throw new Error(`Rating set ${set} cannot carry over from itself`)
+  const source = carryFrom ? { set: carryFrom, ratings: loadRatings(carryFrom) } : undefined
   for (const participant of eventTeams.participants) {
     if (teams[participant.teamId]) continue
-    teams[participant.teamId] = teamPrior(participant, params)
+    teams[participant.teamId] =
+      (source && carriedRating(source.ratings, source.set, participant.teamId)) ??
+      teamPrior(participant, params)
   }
 
   const asOf = new Date().toISOString()
@@ -107,8 +114,8 @@ function buildSet(set: string, params: ModelParams): void {
     schemaVersion: 1,
     asOf,
     reason: existing
-      ? `added missing teams for ${eventId} (VRS prior); existing ratings kept`
-      : `prior for ${eventId} (VRS + cold-start rule + ${params.ratingBuild ? 'match histories' : 'map stats'} where available)`,
+      ? `added missing teams for ${eventId} (${carryFrom ? `carried over from rating set ${carryFrom}, else ` : ''}VRS prior); existing ratings kept`
+      : `prior for ${eventId} (${carryFrom ? `carried over from rating set ${carryFrom}; new teams: ` : ''}VRS + cold-start rule + ${params.ratingBuild ? 'match histories' : 'map stats'} where available)`,
     teams,
   }
   if (named) {

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "betclic-apogee",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 47,
+    "points": 1255
+  },
+  "roster": [
+    "Brain47",
+    "Demho",
+    "ex1st",
+    "Prism",
+    "Qlocuu"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 17,
+      "lost": 15
+    },
+    "vsTop30": {
+      "won": 3,
+      "lost": 7
+    },
+    "tier1Series": 20
+  },
+  "recent": [
+    {
+      "date": "2026-12-04",
+      "opponent": "B8",
+      "opponentRank": 23,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-30",
+      "opponent": "Alliance",
+      "opponentRank": 49,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-30",
+      "opponent": "BRUTE",
+      "opponentRank": 84,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-30",
+      "opponent": "Alliance",
+      "opponentRank": 49,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-23",
+      "opponent": "Virtus.pro",
+      "opponentRank": 33,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-23",
+      "opponent": "Phantom",
+      "opponentRank": 62,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-22",
+      "opponent": "Nuclear TigeRES",
+      "opponentRank": 52,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-21",
+      "opponent": "FORZE Reload",
+      "opponentRank": 71,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-18",
+      "opponent": "BIG",
+      "opponentRank": 20,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-17",
+      "opponent": "Inner Circle",
+      "opponentRank": 45,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-16",
+      "opponent": "MAYBE",
+      "opponentRank": 116,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-15",
+      "opponent": "PRIVATE",
+      "opponentRank": 51,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-13",
+      "opponent": "Leo",
+      "opponentRank": 108,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-01",
+      "opponent": "FOKUS",
+      "opponentRank": 61,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-01",
+      "opponent": "Phantom",
+      "opponentRank": 62,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-31",
+      "opponent": "9INE",
+      "opponentRank": 101,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-30",
+      "opponent": "Illyrians",
+      "opponentRank": 123,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-22",
+      "opponent": "UNiTY",
+      "opponentRank": 63,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-21",
+      "opponent": "aimclub",
+      "opponentRank": 114,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-20",
+      "opponent": "Nemesis",
+      "opponentRank": 46,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0047--betclic--brain47-demho-ex1st-prism-qlocuu.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0047--betclic--brain47-demho-ex1st-prism-qlocuu.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

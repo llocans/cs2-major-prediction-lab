@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "spirit",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 5,
+    "points": 1845
+  },
+  "roster": [
+    "donk",
+    "magixx",
+    "sh1ro",
+    "tN1R",
+    "zont1x"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 9,
+      "lost": 8
+    },
+    "vsTop30": {
+      "won": 22,
+      "lost": 10
+    },
+    "tier1Series": 36
+  },
+  "recent": [
+    {
+      "date": "2026-11-15",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-14",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-12",
+      "opponent": "G2",
+      "opponentRank": 11,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-11",
+      "opponent": "FUT",
+      "opponentRank": 10,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-26",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-25",
+      "opponent": "TYLOO",
+      "opponentRank": 60,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "BETBOOM",
+      "opponentRank": 4,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-11",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-10",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-09",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-07",
+      "opponent": "M80",
+      "opponentRank": 28,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-06",
+      "opponent": "1win",
+      "opponentRank": 13,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "PARIVISION",
+      "opponentRank": 15,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "ShindeN",
+      "opponentRank": 98,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-06",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-05",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "W"
+    },
+    {
+      "date": "2026-08-31",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0005--spirit--donk-magixx-sh1ro-tn1r-zont1x.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0005--spirit--donk-magixx-sh1ro-tn1r-zont1x.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

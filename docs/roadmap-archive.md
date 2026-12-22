@@ -49,6 +49,9 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   six) and makes its two builds together: 43 s instead of 105 s on the Mac for 42 pages x 3 widths x
   2 themes. The report came out identical to the one-at-a-time run, also with four faults put in on
   purpose (an empty gap, low contrast, cut-off text, a console error: 17 failures in both).
+- 2026-12-22: How ratings start at the next event (user: carry on). Model 0.5.0 starts each known team from
+  its last Major rating (`ratingStart.carryFrom`, `docs/model.md`); PGL Bucharest is drafted and
+  rehearsed with it (`scripts/rehearse-event.ts`). Not in use until the event is set up.
 - 2026-12-22: Forfeits. The poller and `log-result.ts` record a match or map won by forfeit and an
   overturned result, so a stage no longer stalls on one; they move no rating and are not scored
   (`docs/model.md`, "Forfeits"; shapes in `scripts/lib/forfeits.test.ts`).

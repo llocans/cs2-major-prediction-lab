@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "b8",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 23,
+    "points": 1453
+  },
+  "roster": [
+    "alex666",
+    "esenthial",
+    "kensizor",
+    "npl",
+    "s1zzi"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 15,
+      "lost": 11
+    },
+    "vsTop30": {
+      "won": 9,
+      "lost": 13
+    },
+    "tier1Series": 34
+  },
+  "recent": [
+    {
+      "date": "2026-12-05",
+      "opponent": "SAW",
+      "opponentRank": 50,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-04",
+      "opponent": "Betclic",
+      "opponentRank": 47,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-01",
+      "opponent": "Iberian Soul",
+      "opponentRank": 54,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-01",
+      "opponent": "PURE",
+      "opponentRank": 72,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-03",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-03",
+      "opponent": "Legacy",
+      "opponentRank": 16,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-01",
+      "opponent": "HEROIC",
+      "opponentRank": 24,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "FaZe",
+      "opponentRank": 31,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "HOTU",
+      "opponentRank": 27,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "K27",
+      "opponentRank": 39,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "Alliance",
+      "opponentRank": 49,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "K27",
+      "opponentRank": 39,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-02",
+      "opponent": "fnatic",
+      "opponentRank": 22,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-01",
+      "opponent": "Luminosity",
+      "opponentRank": 30,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-22",
+      "opponent": "Luminosity",
+      "opponentRank": 30,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-17",
+      "opponent": "M80",
+      "opponentRank": 28,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-17",
+      "opponent": "Luminosity",
+      "opponentRank": 30,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-17",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentRank": 14,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-17",
+      "opponent": "GamerLegion",
+      "opponentRank": 40,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-17",
+      "opponent": "Metizport",
+      "opponentRank": 55,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0023--b8--alex666-esenthial-kensizor-npl-s1zzi.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0023--b8--alex666-esenthial-kensizor-npl-s1zzi.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

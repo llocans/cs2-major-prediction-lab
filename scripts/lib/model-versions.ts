@@ -1,6 +1,6 @@
 /**
  * Model params by version: data/model/params.json is the latest version, data/model/archive/ keeps
- * older versions that a stage still runs on or scores alongside. When params.json gets a new
+ * older versions that a stage still runs on or scores alongside, and a new one waiting for its event. When params.json gets a new
  * version, the old file is copied to archive/<old version>.json first (docs/model.md).
  */
 import { existsSync, readdirSync } from 'node:fs'

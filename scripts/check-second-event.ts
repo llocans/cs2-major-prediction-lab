@@ -16,6 +16,7 @@ import {
   ModelParams,
   Ratings,
   TeamMatchHistory,
+  type TeamRating,
   TeamRegistry,
   TeamVetoStats,
 } from '../data/schemas/index.ts'
@@ -188,6 +189,7 @@ writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
   ...played,
   version: OWN,
   ratingSet: 'made-up',
+  ratingStart: { carryFrom: '0.4' },
 })
 const ownConfig = writeSecond(OWN)
 const ownBuild = build()
@@ -196,6 +198,15 @@ const ownError = errorOf(() => {
   const outcome = logResults(SECOND, stage1Id, secondResults(ownConfig), 'check')
   check(outcome.logged.length === 8, 'its 8 results are logged')
 })
+const priorPath = repoPath('data/ratings/sets/made-up/prior.json')
+const prior = readJson(priorPath, Ratings).teams
+/** What a carried team keeps: everything but the sources, which gain a line. */
+const kept = (team: TeamRating | undefined) => JSON.stringify([team?.rating, team?.rd, team?.maps])
+const known = Object.keys(prior).filter((id) => carried.teams[id])
+check(
+  known.length > 0 && known.every((id) => kept(prior[id]) === kept(carried.teams[id])),
+  `${known.length} teams start from their last rating (ratingStart.carryFrom)`,
+)
 check(ownError === undefined, `logging on its own ratings works ${ownError ?? ''}`)
 const own = readJson(repoPath('data/ratings/sets/made-up/current.json'), Ratings)
 check(own.applied?.length === 8, 'its own rating set applied all 8')
@@ -203,6 +214,22 @@ const changedByOwn = damaged()
 check(changedByOwn.length === 0, `the finished event's files are unchanged ${changedByOwn}`)
 const { problems } = validateAllData()
 check(problems.length === 0, `both events validate ${problems.join('; ')}`)
+
+// Building again once results exist: a missing team is carried over too, and --force gives the same.
+const builtPrior = readJson(priorPath, Ratings)
+const { [known[0] ?? '']: _missing, ...others } = builtPrior.teams
+writeJson(priorPath, Ratings, { ...builtPrior, teams: others })
+for (const args of [[], ['--force']]) {
+  const again = build(...args)
+  const teams = readJson(priorPath, Ratings).teams
+  const now = readJson(repoPath('data/ratings/sets/made-up/current.json'), Ratings)
+  check(
+    again.status === 0 &&
+      known.every((id) => kept(teams[id]) === kept(carried.teams[id])) &&
+      now.applied?.length === 8,
+    `building again${args[0] ? ` with ${args[0]}` : ' with a team missing'} keeps the carried ratings and the 8 results`,
+  )
+}
 
 writeJson(`${secondDir}/config.json`, EventConfig, { ...ownConfig, matchIdPrefix: '' })
 check(
@@ -238,6 +265,12 @@ const historyTeam = teams.participants.find(
 const historyPath = repoPath('data/teams/matches', `${historyTeam}.json`)
 const history = readJson(historyPath, TeamMatchHistory)
 writeJson(historyPath, TeamMatchHistory, { ...history, window: newer, maps: [] })
+// A carried rating reads no history, so this one starts every team from the prior.
+writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
+  ...played,
+  version: OWN,
+  ratingSet: 'made-up',
+})
 const windowBuild = build('--force')
 check(
   windowBuild.status !== 0 && windowBuild.stderr.includes('uses match histories from'),

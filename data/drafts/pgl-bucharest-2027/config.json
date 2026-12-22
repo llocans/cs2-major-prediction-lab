@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "pgl-bucharest-2027",
+  "name": "PGL Bucharest 2027",
+  "organizer": "PGL",
+  "timezone": "Europe/Bucharest",
+  "location": {
+    "city": "Bucharest",
+    "country": "Romania",
+    "venue": "PGL Studio"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1000000,
+  "look": {
+    "colour": "#d9b44a",
+    "mark": "PGL Bucharest",
+    "banner": "pgl-bucharest-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): infobox: city, country, venue, prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 2), a gold no other event uses; banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "mapPoolSource": [
+    {
+      "name": "PGL 2027 Counter-Strike Tournament Rulebook, version 2026.11.1",
+      "url": "https://docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I",
+      "retrievedAt": "2026-12-22"
+    },
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+      "retrievedAt": "2026-12-22",
+      "license": "CC-BY-SA 3.0"
+    }
+  ],
+  "veto": {
+    "bo1": {
+      "steps": [
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 2
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 3
+        },
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        }
+      ],
+      "source": {
+        "name": "PGL 2027 Counter-Strike Tournament Rulebook, version 2026.11.1, section 14.6 (Bo1)",
+        "url": "https://docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    "bo3": {
+      "steps": [
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        }
+      ],
+      "source": {
+        "name": "PGL 2027 Counter-Strike Tournament Rulebook, version 2026.11.1, section 14.6 (Bo3)",
+        "url": "https://docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    "bo5": {
+      "steps": [
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "pick",
+          "count": 1
+        }
+      ],
+      "source": {
+        "name": "PGL 2027 Counter-Strike Tournament Rulebook, version 2026.11.1, section 14.6 (Bo5)",
+        "url": "https://docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I",
+        "retrievedAt": "2026-12-22"
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "group-stage",
+      "name": "Group stage",
+      "type": "swiss",
+      "start": "2027-01-17",
+      "end": "2027-01-24",
+      "teamCount": 16,
+      "winsToAdvance": 3,
+      "lossesToEliminate": 3,
+      "format": {
+        "default": "bo3",
+        "decider": "bo3"
+      },
+      "initialPairing": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          16
+        ]
+      ],
+      "pairingRules": "valve-major-2025",
+      "rounds": [],
+      "liquipediaPage": "PGL/2027/Bucharest",
+      "advanceTo": "playoffs",
+      "model": {
+        "version": "0.5.0"
+      },
+      "marketRule": {
+        "minEdge": 0.05,
+        "skipLittleData": true,
+        "slips": {
+          "maxLegs": 4,
+          "safeMinChance": 0.5
+        }
+      },
+      "source": [
+        {
+          "name": "PGL 2027 Counter-Strike Tournament Rulebook, version 2026.11.1",
+          "url": "https://docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I",
+          "retrievedAt": "2026-12-22"
+        },
+        {
+          "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+          "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+          "retrievedAt": "2026-12-22",
+          "license": "CC-BY-SA 3.0"
+        },
+        {
+          "name": "Dates: only the event's 17-24 Jan is published, not the day the playoffs start; round dates left out",
+          "retrievedAt": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "start": "2027-01-17",
+      "end": "2027-01-24",
+      "bracket": [
+        [
+          1,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "format": {
+        "default": "bo3",
+        "final": "bo5",
+        "thirdPlace": "bo3"
+      },
+      "thirdPlaceDecider": true,
+      "liquipediaPage": "PGL/2027/Bucharest",
+      "model": {
+        "version": "0.5.0"
+      },
+      "marketRule": {
+        "minEdge": 0.05,
+        "skipLittleData": true,
+        "slips": {
+          "maxLegs": 4,
+          "safeMinChance": 0.5
+        }
+      },
+      "source": [
+        {
+          "name": "PGL 2027 Counter-Strike Tournament Rulebook, version 2026.11.1",
+          "url": "https://docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I",
+          "retrievedAt": "2026-12-22"
+        },
+        {
+          "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+          "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+          "retrievedAt": "2026-12-22",
+          "license": "CC-BY-SA 3.0"
+        },
+        {
+          "name": "Dates: only the event's 17-24 Jan is published, not the day the playoffs start; round dates left out",
+          "retrievedAt": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}

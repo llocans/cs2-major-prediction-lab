@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "vitality",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 3,
+    "points": 1863
+  },
+  "roster": [
+    "apEX",
+    "flameZ",
+    "mezii",
+    "ropz",
+    "ZywOo"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 15,
+      "lost": 6
+    },
+    "vsTop30": {
+      "won": 20,
+      "lost": 11
+    },
+    "tier1Series": 38
+  },
+  "recent": [
+    {
+      "date": "2026-11-13",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-11",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-10",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-31",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-30",
+      "opponent": "Nemiga",
+      "opponentRank": 12,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-26",
+      "opponent": "FUT",
+      "opponentRank": 10,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-25",
+      "opponent": "The MongolZ",
+      "opponentRank": 9,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-11",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-10",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-09",
+      "opponent": "PARIVISION",
+      "opponentRank": 15,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "1win",
+      "opponentRank": 13,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-20",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-20",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-19",
+      "opponent": "Aurora",
+      "opponentRank": 6,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-18",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0003--vitality--flamez-jl-mezii-ropz-zywoo.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0003--vitality--flamez-jl-mezii-ropz-zywoo.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "astralis",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 17,
+    "points": 1554
+  },
+  "roster": [
+    "Anlelele",
+    "phzy",
+    "ryu",
+    "siuhy",
+    "Staehr"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 16,
+      "lost": 8
+    },
+    "vsTop30": {
+      "won": 11,
+      "lost": 11
+    },
+    "tier1Series": 30
+  },
+  "recent": [
+    {
+      "date": "2026-11-30",
+      "opponent": "The MongolZ",
+      "opponentRank": 9,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-29",
+      "opponent": "FUT",
+      "opponentRank": 10,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-28",
+      "opponent": "Natus Vincere",
+      "opponentRank": 7,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-27",
+      "opponent": "Imperial",
+      "opponentRank": 36,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "Eternal Fire",
+      "opponentRank": 26,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "Inner Circle",
+      "opponentRank": 45,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-28",
+      "opponent": "magic",
+      "opponentRank": 32,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "fnatic",
+      "opponentRank": 22,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-16",
+      "opponent": "MIBR",
+      "opponentRank": 21,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "HOTU",
+      "opponentRank": 27,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "Sashi",
+      "opponentRank": 109,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "Nemiga",
+      "opponentRank": 12,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "Luminosity",
+      "opponentRank": 30,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "fnatic",
+      "opponentRank": 22,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "BIG",
+      "opponentRank": 20,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-02",
+      "opponent": "FaZe",
+      "opponentRank": 31,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-01",
+      "opponent": "Alliance",
+      "opponentRank": 49,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-26",
+      "opponent": "100 Thieves",
+      "opponentRank": 18,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-25",
+      "opponent": "Betclic",
+      "opponentRank": 47,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-21",
+      "opponent": "FOKUS",
+      "opponentRank": 61,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0017--astralis--phzy-ryu-siuhy-staehr.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0017--astralis--phzy-ryu-siuhy-staehr.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

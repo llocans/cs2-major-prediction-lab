@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "legacy",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 16,
+    "points": 1557
+  },
+  "roster": [
+    "arT",
+    "dumau",
+    "ksloks",
+    "latto",
+    "try"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 8,
+      "lost": 12
+    },
+    "vsTop30": {
+      "won": 11,
+      "lost": 18
+    },
+    "tier1Series": 33
+  },
+  "recent": [
+    {
+      "date": "2026-11-11",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-10",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-03",
+      "opponent": "B8",
+      "opponentRank": 23,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-01",
+      "opponent": "The MongolZ",
+      "opponentRank": 9,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "The MongolZ",
+      "opponentRank": 9,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-26",
+      "opponent": "Liquid",
+      "opponentRank": 19,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-25",
+      "opponent": "DENDELE",
+      "opponentRank": 34,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "Nemiga",
+      "opponentRank": 12,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-16",
+      "opponent": "BETBOOM",
+      "opponentRank": 4,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "PARIVISION",
+      "opponentRank": 15,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-06",
+      "opponent": "M80",
+      "opponentRank": 28,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "1win",
+      "opponentRank": 13,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "ShindeN",
+      "opponentRank": 98,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "PARIVISION",
+      "opponentRank": 15,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-13",
+      "opponent": "G2",
+      "opponentRank": 11,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-12",
+      "opponent": "MIBR",
+      "opponentRank": 21,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-10",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-09",
+      "opponent": "Alliance",
+      "opponentRank": 49,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-08",
+      "opponent": "magic",
+      "opponentRank": 32,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0016--legacy--art-dumau-latto-n1ssim-try.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0016--legacy--art-dumau-latto-n1ssim-try.md",
+    "retrievedAt": "2026-12-22"
+  }
+}

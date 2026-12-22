@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "teamId": "aurora",
+  "asOf": "2026-12-07",
+  "vrs": {
+    "rank": 6,
+    "points": 1790
+  },
+  "roster": [
+    "Jimpphat",
+    "kyxsan",
+    "Wicadia",
+    "woxic",
+    "XANTARES"
+  ],
+  "summary": {
+    "last90Days": {
+      "won": 15,
+      "lost": 9
+    },
+    "vsTop30": {
+      "won": 18,
+      "lost": 14
+    },
+    "tier1Series": 41
+  },
+  "recent": [
+    {
+      "date": "2026-11-03",
+      "opponent": "BETBOOM",
+      "opponentRank": 4,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-02",
+      "opponent": "G2",
+      "opponentRank": 11,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-01",
+      "opponent": "Liquid",
+      "opponentRank": 19,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-29",
+      "opponent": "MOUZ",
+      "opponentRank": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-27",
+      "opponent": "Liquid",
+      "opponentRank": 19,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-26",
+      "opponent": "Nemiga",
+      "opponentRank": 12,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-25",
+      "opponent": "G2",
+      "opponentRank": 11,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-24",
+      "opponent": "The MongolZ",
+      "opponentRank": 9,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-18",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-17",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-16",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "Ninjas in Pyjamas",
+      "opponentRank": 14,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-14",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-11",
+      "opponent": "Spirit",
+      "opponentRank": 5,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-10",
+      "opponent": "Vitality",
+      "opponentRank": 3,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-09",
+      "opponent": "1win",
+      "opponentRank": 13,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-06",
+      "opponent": "FURIA",
+      "opponentRank": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "BETBOOM",
+      "opponentRank": 4,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-04",
+      "opponent": "Falcons",
+      "opponentRank": 8,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-03",
+      "opponent": "9z",
+      "opponentRank": 43,
+      "result": "W"
+    }
+  ],
+  "source": {
+    "name": "Valve VRS 2026-12-07: details/2026_12_07/0006--aurora--jimpphat-kyxsan-wicadia-woxic-xantares.md",
+    "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/details/2026_12_07/0006--aurora--jimpphat-kyxsan-wicadia-woxic-xantares.md",
+    "retrievedAt": "2026-12-22"
+  }
+}
