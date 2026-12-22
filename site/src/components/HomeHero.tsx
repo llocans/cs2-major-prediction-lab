@@ -9,28 +9,21 @@ import { headline, homeEvents, liveStage, OperatorBackdrop } from './HomeParts.t
  */
 const MODEL_WORD = 'AI'
 
-/** What the site is, in two lines under the title (user, review round 5). */
-const LINES = ["AI model's odds against the bookmakers.", 'Value picks before each game.']
-
-/** Other words and links for the variants page (`site/src/lab/`); the site uses none of them. */
-export interface HeroChanges {
-  lines?: string[]
-  /** The hit rate over every match in place of the match count. */
-  overall?: boolean
-  /** With nothing live, how the last event went: as the button, or as a link beside it. */
-  last?: 'button' | 'link'
-  events?: ReturnType<typeof homeEvents>
-  numbers?: ReturnType<typeof headline>
-}
+/** What the site is, in two lines under the title (user's pick after the visitor review, 2026-12-22). */
+const LINES = [
+  "Before each match, an AI model gives both teams' chance to win.",
+  'See where it disagrees with the bookmakers, and how often it was right.',
+]
 
 /** The site as the home page's lead: what it does, what is on, the numbers. */
-export function HomeTop({ lines = LINES, overall, last, ...data }: HeroChanges) {
-  const { live, upcoming, finished } = data.events ?? homeEvents()
-  const numbers = data.numbers ?? headline()
-  const next = live[0] ?? upcoming[0]
-  const done = live[0] ? undefined : finished.find((e) => e.champion)
-  const on = last === 'button' && done ? done : next
-  const beside = on === next ? last && done : next
+export function HomeTop() {
+  const { live, upcoming, finished } = homeEvents()
+  const numbers = headline()
+  // Between events the button shows what the AI has done; the next event, still without
+  // predictions, is the link beside it.
+  const last = finished.find((e) => e.champion)
+  const on = live[0] ?? last ?? upcoming[0]
+  const next = !live[0] && last ? upcoming[0] : undefined
   const stage = live[0] && liveStage(live[0])
   const confident = numbers.confident
   return (
@@ -46,7 +39,7 @@ export function HomeTop({ lines = LINES, overall, last, ...data }: HeroChanges) 
             <span className="text-[0.6em]">vs</span> Market
           </h1>
           <p className="mt-4 max-w-[640px] text-base text-banner-ink-2 lg:text-[17px]">
-            {lines.map((line) => (
+            {LINES.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
@@ -68,25 +61,26 @@ export function HomeTop({ lines = LINES, overall, last, ...data }: HeroChanges) 
               <span aria-hidden="true">→</span>
             </a>
           )}
-          {last && beside && (
+          {next && (
             <a
-              href={eventHref(beside.id, { tab: 'overview' })}
+              href={eventHref(next.id, { tab: 'overview' })}
               className="ml-5 inline-flex min-h-11 items-center text-sm text-banner-ink-2 underline underline-offset-4 max-sm:ml-0 max-sm:flex"
             >
-              {heroLabel(beside)}
+              {heroLabel(next)}
             </a>
           )}
         </div>
         <dl className="grid grid-cols-2 gap-x-10 gap-y-1 lg:gap-x-14">
-          {overall ? (
-            <Stat
-              value={pct(numbers.favouriteWon / numbers.scored)}
-              label="of all matches called right"
-              sub={`${numbers.favouriteWon} of ${numbers.scored}; guessing gets about 50%`}
-            />
-          ) : (
-            <Stat value={String(numbers.scored)} label="matches predicted" />
-          )}
+          {/* Every match counted: the confident calls' share alone read as the whole record. */}
+          <Stat
+            value={numbers.scored > 0 ? pct(numbers.favouriteWon / numbers.scored) : 'TBA'}
+            label="of all matches called right"
+            sub={
+              numbers.scored > 0
+                ? `${numbers.favouriteWon} of ${numbers.scored}; guessing gets about 50%`
+                : undefined
+            }
+          />
           {/* Confident calls: favourites the AI gave 70% or more, and how many won (Track record's
               calibration). The label names that group, so the share is not read as the hit rate of
               every favourite. In the win green: picks that came right. */}

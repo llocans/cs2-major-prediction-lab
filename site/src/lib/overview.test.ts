@@ -21,6 +21,7 @@ import {
   standings,
   swissShape,
   titleRace,
+  wentTo,
 } from './overview.ts'
 import { parseAsOf, resultsAsOf, snapshotsAsOf, todayAsOf } from './preview.ts'
 
@@ -140,6 +141,21 @@ describe('titleRace', () => {
     const race = titleRace(config, live.results, live.snapshots, odds)
     expect(race?.teams.length).toBeGreaterThan(8)
     expect(race?.teams[0]?.path.map((s) => s.label)).toEqual(['Playoffs', 'Title'])
+  })
+})
+
+describe('wentTo', () => {
+  it('names the round each team first lost in, whatever the third-place match said', () => {
+    expect(Object.fromEntries(wentTo(playoffs, results))).toEqual({
+      furia: 'Champion',
+      navi: 'Final',
+      g2: 'Semifinal',
+      '1win': 'Semifinal',
+      fut: 'Quarterfinal',
+      nip: 'Quarterfinal',
+      spirit: 'Quarterfinal',
+      vitality: 'Quarterfinal',
+    })
   })
 })
 

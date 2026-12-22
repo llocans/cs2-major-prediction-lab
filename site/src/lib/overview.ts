@@ -321,6 +321,22 @@ export function playoffPlaces(
   return places
 }
 
+/**
+ * How far each team went in a finished playoff: the round it first lost in ("Quarterfinal"; the
+ * third-place match changes nothing), or "Champion".
+ */
+export function wentTo(stage: PlayoffStage, results: readonly MatchResult[]): Map<string, string> {
+  const rounds = Math.log2(stage.bracket.length * 2)
+  const went = new Map<string, string>()
+  const played = results.filter((m) => m.stageId === stage.id).sort((a, b) => a.round - b.round)
+  for (const m of played) {
+    const loser = m.winner === m.teamA ? m.teamB : m.teamA
+    if (!went.has(loser)) went.set(loser, playoffRoundName(m.round, rounds).replace(/s$/, ''))
+  }
+  for (const m of played) if (!went.has(m.winner)) went.set(m.winner, 'Champion')
+  return went
+}
+
 export interface Standing {
   /** "1st", "2nd", "3rd", "3rd–4th", "5th–8th". */
   label: string
