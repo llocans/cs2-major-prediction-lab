@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-forfeits-2026",
+  "stageId": "stage-1",
+  "beforeRound": 2,
+  "createdAt": "2026-10-02T15:17:13.055Z",
+  "modelVersion": "0.4.0",
+  "seed": 20261124,
+  "runs": 12000,
+  "maxStandardError": 0.004562908974567122,
+  "unverifiedVeto": ["bo5"],
+  "resultsCount": 8,
+  "ratingsAsOf": "2026-10-02T15:17:04.689Z",
+  "matches": [
+    {
+      "teamA": "furia",
+      "teamB": "navi",
+      "format": "bo3",
+      "pA": 0.7963763331560828,
+      "confidence": "high",
+      "reason": "FURIA +160 rating on average; likely maps: Ancient 51%, Inferno 77%, Mirage 77% for FURIA"
+    },
+    {
+      "teamA": "spirit",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "pA": 0.7134542869007665,
+      "confidence": "high",
+      "reason": "Spirit +108 rating on average; likely maps: Dust II 55%, Anubis 71%, Ancient 61% for Spirit"
+    },
+    {
+      "teamA": "falcons",
+      "teamB": "1win",
+      "format": "bo3",
+      "pA": 0.6176252601052565,
+      "confidence": "medium",
+      "reason": "Falcons +61 rating on average; likely maps: Dust II 59%, Anubis 58%, Mirage 53% for Falcons"
+    },
+    {
+      "teamA": "fut",
+      "teamB": "g2",
+      "format": "bo3",
+      "pA": 0.5668242951737884,
+      "confidence": "medium",
+      "reason": "FUT +57 rating on average; likely maps: Ancient 48%, Cache 69%, Mirage 49% for FUT"
+    },
+    {
+      "teamA": "mouz",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "pA": 0.8396064429257738,
+      "confidence": "high",
+      "reason": "MOUZ +205 rating on average; likely maps: Mirage 83%, Dust II 61%, Inferno 76% for MOUZ"
+    },
+    {
+      "teamA": "vitality",
+      "teamB": "astralis",
+      "format": "bo3",
+      "pA": 0.8253841279850274,
+      "confidence": "high",
+      "reason": "Vitality +182 rating on average; likely maps: Dust II 71%, Cache 76%, Mirage 76% for Vitality; Astralis -15: Anlelele plays the Major on loan in place of jabbi; the 3-month map stats were played without him"
+    },
+    {
+      "teamA": "aurora",
+      "teamB": "nip",
+      "format": "bo3",
+      "pA": 0.7131153496305039,
+      "confidence": "high",
+      "reason": "Aurora +110 rating on average; likely maps: Dust II 66%, Nuke 61%, Mirage 65% for Aurora"
+    },
+    {
+      "teamA": "betboom",
+      "teamB": "legacy",
+      "format": "bo3",
+      "pA": 0.7052419966062288,
+      "confidence": "high",
+      "reason": "BB Team +111 rating on average; likely maps: Ancient 68%, Dust II 56%, Mirage 62% for BB Team; Legacy -10: ksloks replaces benched n1ssim (benched 2026-10-28); only 10 maps with the team, most map stats were played with n1ssim"
+    }
+  ],
+  "teams": [
+    {
+      "teamId": "mouz",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.749,
+      "p03": 0.029083333333333333,
+      "pEliminated": 0.251,
+      "pPlayoffs": 0.749,
+      "pTitle": 0.17083333333333334,
+      "confidence": "medium",
+      "reason": "strength rank 2 of 16; 84% vs 100 Thieves next (BO3)"
+    },
+    {
+      "teamId": "vitality",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.6461666666666667,
+      "p03": 0.043583333333333335,
+      "pEliminated": 0.35383333333333333,
+      "pPlayoffs": 0.6461666666666667,
+      "pTitle": 0.09991666666666667,
+      "confidence": "medium",
+      "reason": "strength rank 3 of 16; 83% vs Astralis next (BO3)"
+    },
+    {
+      "teamId": "furia",
+      "record": "1-0",
+      "p30": 0.58275,
+      "pAdvance": 0.94475,
+      "p03": 0,
+      "pEliminated": 0.05525,
+      "pPlayoffs": 0.94475,
+      "pTitle": 0.3254166666666667,
+      "confidence": "high",
+      "reason": "strength rank 1 of 16; 80% vs NAVI next (BO3)"
+    },
+    {
+      "teamId": "aurora",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.481,
+      "p03": 0.08875,
+      "pEliminated": 0.519,
+      "pPlayoffs": 0.481,
+      "pTitle": 0.03941666666666667,
+      "confidence": "medium",
+      "reason": "strength rank 6 of 16; 71% vs Ninjas in Pyjamas next (BO3)"
+    },
+    {
+      "teamId": "spirit",
+      "record": "1-0",
+      "p30": 0.38125,
+      "pAdvance": 0.8504166666666667,
+      "p03": 0,
+      "pEliminated": 0.14958333333333335,
+      "pPlayoffs": 0.8504166666666667,
+      "pTitle": 0.12775,
+      "confidence": "high",
+      "reason": "strength rank 4 of 16; 71% vs Nemiga next (BO3)"
+    },
+    {
+      "teamId": "betboom",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.37366666666666665,
+      "p03": 0.10283333333333333,
+      "pEliminated": 0.6263333333333333,
+      "pPlayoffs": 0.37366666666666665,
+      "pTitle": 0.022333333333333334,
+      "confidence": "medium",
+      "reason": "strength rank 8 of 16; 71% vs Legacy next (BO3)"
+    },
+    {
+      "teamId": "falcons",
+      "record": "1-0",
+      "p30": 0.25325,
+      "pAdvance": 0.7108333333333333,
+      "p03": 0,
+      "pEliminated": 0.2891666666666667,
+      "pPlayoffs": 0.7108333333333333,
+      "pTitle": 0.043,
+      "confidence": "medium",
+      "reason": "strength rank 7 of 16; 62% vs THE ONE next (BO3)"
+    },
+    {
+      "teamId": "legacy",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.07425,
+      "p03": 0.40941666666666665,
+      "pEliminated": 0.92575,
+      "pPlayoffs": 0.07425,
+      "pTitle": 0.0003333333333333333,
+      "confidence": "high",
+      "reason": "strength rank 16 of 16; 29% vs BB Team next (BO3)"
+    },
+    {
+      "teamId": "fut",
+      "record": "1-0",
+      "p30": 0.3055833333333333,
+      "pAdvance": 0.82,
+      "p03": 0,
+      "pEliminated": 0.18,
+      "pPlayoffs": 0.82,
+      "pTitle": 0.08841666666666667,
+      "confidence": "high",
+      "reason": "strength rank 5 of 16; 57% vs G2 next (BO3)"
+    },
+    {
+      "teamId": "g2",
+      "record": "1-0",
+      "p30": 0.19033333333333333,
+      "pAdvance": 0.69025,
+      "p03": 0,
+      "pEliminated": 0.30975,
+      "pPlayoffs": 0.69025,
+      "pTitle": 0.0395,
+      "confidence": "medium",
+      "reason": "strength rank 9 of 16; 43% vs FUT next (BO3)"
+    },
+    {
+      "teamId": "nip",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.12316666666666666,
+      "p03": 0.3625833333333333,
+      "pEliminated": 0.8768333333333334,
+      "pPlayoffs": 0.12316666666666666,
+      "pTitle": 0.001,
+      "confidence": "high",
+      "reason": "strength rank 13 of 16; 29% vs Aurora next (BO3)"
+    },
+    {
+      "teamId": "1win",
+      "record": "1-0",
+      "p30": 0.09925,
+      "pAdvance": 0.4781666666666667,
+      "p03": 0,
+      "pEliminated": 0.5218333333333334,
+      "pPlayoffs": 0.4781666666666667,
+      "pTitle": 0.012583333333333334,
+      "confidence": "medium",
+      "reason": "strength rank 12 of 16; 38% vs Falcons next (BO3)"
+    },
+    {
+      "teamId": "astralis",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.06158333333333333,
+      "p03": 0.48741666666666666,
+      "pEliminated": 0.9384166666666667,
+      "pPlayoffs": 0.06158333333333333,
+      "pTitle": 0.0003333333333333333,
+      "confidence": "high",
+      "reason": "strength rank 15 of 16; 17% vs Vitality next (BO3)"
+    },
+    {
+      "teamId": "nemiga",
+      "record": "1-0",
+      "p30": 0.1,
+      "pAdvance": 0.45516666666666666,
+      "p03": 0,
+      "pEliminated": 0.5448333333333333,
+      "pPlayoffs": 0.45516666666666666,
+      "pTitle": 0.011416666666666667,
+      "confidence": "medium",
+      "reason": "strength rank 11 of 16; 29% vs Spirit next (BO3)"
+    },
+    {
+      "teamId": "100-thieves",
+      "record": "0-1",
+      "p30": 0,
+      "pAdvance": 0.08041666666666666,
+      "p03": 0.47633333333333333,
+      "pEliminated": 0.9195833333333333,
+      "pPlayoffs": 0.08041666666666666,
+      "pTitle": 0.0008333333333333334,
+      "confidence": "high",
+      "reason": "strength rank 14 of 16; 16% vs MOUZ next (BO3)"
+    },
+    {
+      "teamId": "navi",
+      "record": "1-0",
+      "p30": 0.08758333333333333,
+      "pAdvance": 0.46116666666666667,
+      "p03": 0,
+      "pEliminated": 0.5388333333333334,
+      "pPlayoffs": 0.46116666666666667,
+      "pTitle": 0.016916666666666667,
+      "confidence": "medium",
+      "reason": "strength rank 10 of 16; 20% vs FURIA next (BO3)"
+    }
+  ]
+}

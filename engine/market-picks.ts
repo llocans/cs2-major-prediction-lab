@@ -119,6 +119,12 @@ export function seriesScore(result: MatchResult): string {
   return winnerIsA ? `${winsA}-${winsB}` : `${winsB}-${winsA}`
 }
 
+/** The same score with `team`'s side first: "1-2", or "FF-W" for the team that forfeited. */
+export function scoreFor(result: MatchResult, team: string): string {
+  const score = seriesScore(result)
+  return result.winner === team ? score : score.split('-').reverse().join('-')
+}
+
 function tally(matches: readonly MarketMatch[]): Tally {
   const picked = matches.filter((m) => m.pick !== undefined)
   return {

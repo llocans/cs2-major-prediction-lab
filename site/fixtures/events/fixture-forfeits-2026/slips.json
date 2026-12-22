@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-forfeits-2026",
+  "batches": [
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "builtAt": "2026-10-01T15:07:04Z",
+      "odds": "margin-free",
+      "slips": [],
+      "left": []
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "builtAt": "2026-10-01T15:23:17Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "nip",
+              "pick": "furia",
+              "chance": 0.8298
+            },
+            {
+              "teamA": "mouz",
+              "teamB": "fut",
+              "pick": "mouz",
+              "chance": 0.7524
+            },
+            {
+              "teamA": "aurora",
+              "teamB": "1win",
+              "pick": "aurora",
+              "chance": 0.7419
+            },
+            {
+              "teamA": "betboom",
+              "teamB": "nemiga",
+              "pick": "betboom",
+              "chance": 0.6823
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "legacy",
+              "teamB": "navi",
+              "pick": "legacy",
+              "chance": 0.4239
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "builtAt": "2026-10-02T22:00:04Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "mouz",
+              "teamB": "100-thieves",
+              "pick": "mouz",
+              "chance": 0.8396
+            },
+            {
+              "teamA": "furia",
+              "teamB": "navi",
+              "pick": "furia",
+              "chance": 0.7964
+            },
+            {
+              "teamA": "aurora",
+              "teamB": "nip",
+              "pick": "aurora",
+              "chance": 0.7131
+            },
+            {
+              "teamA": "betboom",
+              "teamB": "legacy",
+              "pick": "betboom",
+              "chance": 0.7052
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "falcons",
+              "teamB": "1win",
+              "pick": "1win",
+              "chance": 0.3824
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "builtAt": "2026-10-03T18:51:15Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "1win",
+              "pick": "furia",
+              "chance": 0.8147
+            },
+            {
+              "teamA": "navi",
+              "teamB": "vitality",
+              "pick": "vitality",
+              "chance": 0.7325
+            },
+            {
+              "teamA": "astralis",
+              "teamB": "betboom",
+              "pick": "betboom",
+              "chance": 0.7301
+            },
+            {
+              "teamA": "g2",
+              "teamB": "legacy",
+              "pick": "g2",
+              "chance": 0.6879
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "aurora",
+              "teamB": "100-thieves",
+              "pick": "aurora",
+              "chance": 0.6703
+            },
+            {
+              "teamA": "falcons",
+              "teamB": "nip",
+              "pick": "nip",
+              "chance": 0.4072
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "builtAt": "2026-10-04T18:11:41Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "aurora",
+              "teamB": "falcons",
+              "pick": "aurora",
+              "chance": 0.6082
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "navi",
+              "teamB": "betboom",
+              "pick": "betboom",
+              "chance": 0.4431
+            },
+            {
+              "teamA": "g2",
+              "teamB": "spirit",
+              "pick": "g2",
+              "chance": 0.3293
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "stage-1",
+      "round": 5,
+      "builtAt": "2026-10-05T16:25:18Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "navi",
+              "teamB": "aurora",
+              "pick": "aurora",
+              "chance": 0.579
+            },
+            {
+              "teamA": "mouz",
+              "teamB": "spirit",
+              "pick": "mouz",
+              "chance": 0.5554
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "builtAt": "2026-10-06T18:50:52Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "spirit",
+              "pick": "furia",
+              "chance": 0.6464
+            },
+            {
+              "teamA": "fut",
+              "teamB": "navi",
+              "pick": "fut",
+              "chance": 0.6226
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "builtAt": "2026-10-11T07:48:51Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "vitality",
+              "teamB": "1win",
+              "pick": "1win",
+              "chance": 0.2585
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "builtAt": "2026-10-11T19:29:19Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "g2",
+              "teamB": "navi",
+              "pick": "g2",
+              "chance": 0.4387
+            }
+          ]
+        }
+      ],
+      "left": []
+    },
+    {
+      "stageId": "playoffs",
+      "round": 3,
+      "builtAt": "2026-10-12T17:57:04Z",
+      "odds": "margin-free",
+      "slips": [
+        {
+          "kind": "safer",
+          "legs": [
+            {
+              "teamA": "furia",
+              "teamB": "navi",
+              "pick": "furia",
+              "chance": 0.7933
+            }
+          ]
+        },
+        {
+          "kind": "riskier",
+          "legs": [
+            {
+              "teamA": "g2",
+              "teamB": "1win",
+              "pick": "1win",
+              "chance": 0.4294
+            }
+          ]
+        }
+      ],
+      "left": []
+    }
+  ]
+}

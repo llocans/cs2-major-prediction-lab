@@ -96,7 +96,7 @@ function Card(props: { label: string; children: ReactNode; className?: string })
 }
 
 function Score({ stage }: { stage: StageAccuracy }) {
-  const { scored, favouriteWon, brier, market, toPlay, version } = stage
+  const { scored, favouriteWon, brier, market, toPlay, forfeited, version } = stage
   return (
     <Card label={`${stage.stage.name} score`}>
       <p className="num font-display font-bold leading-none">
@@ -106,6 +106,7 @@ function Score({ stage }: { stage: StageAccuracy }) {
       <p className="num text-[13px] text-ink-2">
         {scored ? `favourites won (${pct(favouriteWon / scored)})` : 'no match played yet'}
         {toPlay > 0 && ` · ${toPlay} to play`}
+        {forfeited > 0 && ` · ${forfeited} forfeited, not scored`}
       </p>
       {brier !== undefined && (
         <p className="num text-[13px] leading-relaxed text-ink-3">

@@ -11,6 +11,7 @@ import type {
   EventTeams,
 } from '../../../data/schemas/index.ts'
 import { bracketMatchCount, type EventStatus, eventStatus } from '../../../engine/event-status.ts'
+import { seriesScore } from '../../../engine/market-picks.ts'
 
 export interface EventSummary extends EventDetails {
   id: string
@@ -27,8 +28,8 @@ export interface EventSummary extends EventDetails {
   backtest?: boolean
   /** The winner of the final, once it is played (full events only). */
   champion?: string
-  /** The final, once played: who beat whom, maps won, and when. */
-  final?: { winner: string; loser: string; mapsWon: number; mapsLost: number; playedAt?: string }
+  /** The final, once played: who beat whom, the score ("3-1", "W-FF" for a forfeit), and when. */
+  final?: { winner: string; loser: string; score: string; playedAt?: string }
 }
 
 const details = (event: EventDetails): EventDetails => ({
@@ -75,10 +76,7 @@ export function fullSummary(
     final: final && {
       winner: final.winner,
       loser: final.winner === final.teamA ? final.teamB : final.teamA,
-      mapsWon: final.maps.filter((m) => m.scoreA > m.scoreB === (final.winner === final.teamA))
-        .length,
-      mapsLost: final.maps.filter((m) => m.scoreA > m.scoreB !== (final.winner === final.teamA))
-        .length,
+      score: seriesScore(final),
       playedAt: final.playedAt,
     },
     ...details(config),

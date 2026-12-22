@@ -1,0 +1,1134 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-forfeits-2026",
+  "matches": [
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-betboom-nemiga",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "betboom",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "nemiga",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-100-thieves-falcons",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "falcons",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "decider": "nuke",
+      "winner": "falcons",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-fut-mouz",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "mouz",
+      "teamB": "fut",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "fut",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-astralis-spirit",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "spirit",
+      "teamB": "astralis",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "decider": "nuke",
+      "winner": "spirit",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-legacy-navi",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "legacy",
+      "teamB": "navi",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "mirage",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "decider": "inferno",
+      "winner": "navi",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-g2-vitality",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "vitality",
+      "teamB": "g2",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "dust2",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "decider": "inferno",
+      "winner": "g2",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-1win-aurora",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "aurora",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 17,
+          "scoreB": 19
+        },
+        {
+          "map": "anubis",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "1win",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r1-furia-nip",
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "furia",
+      "teamB": "nip",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "decider": "cache",
+      "winner": "furia",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-nemiga-spirit",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "spirit",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "nuke",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "decider": "dust2",
+      "winner": "spirit",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-100-thieves-mouz",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "mouz",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "decider": "inferno",
+      "winner": "mouz",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-fut-g2",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "fut",
+      "teamB": "g2",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "decider": "ancient",
+      "winner": "fut",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-betboom-legacy",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "betboom",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "ancient",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "decider": "ancient",
+      "winner": "legacy",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-1win-falcons",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "falcons",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [],
+      "winner": "1win",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "forfeit": true
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-astralis-vitality",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "vitality",
+      "teamB": "astralis",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "decider": "nuke",
+      "winner": "vitality",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-furia-navi",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "navi",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "decider": "mirage",
+      "winner": "furia",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r2-aurora-nip",
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "aurora",
+      "teamB": "nip",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "nuke",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "winner": "nip",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-g2-legacy",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "g2",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "decider": "dust2",
+      "winner": "g2",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-mouz-nemiga",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "mouz",
+      "teamB": "nemiga",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "nuke",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "decider": "dust2",
+      "winner": "mouz",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-falcons-nip",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "falcons",
+      "teamB": "nip",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "decider": "mirage",
+      "winner": "nip",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-navi-vitality",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "navi",
+      "teamB": "vitality",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "anubis",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "cache",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "decider": "cache",
+      "winner": "vitality",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-astralis-betboom",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "astralis",
+      "teamB": "betboom",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "cache",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "betboom",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-fut-spirit",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "fut",
+      "teamB": "spirit",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "cache",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "anubis",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "decider": "anubis",
+      "winner": "fut",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-100-thieves-aurora",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "aurora",
+      "teamB": "100-thieves",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "decider": "inferno",
+      "winner": "aurora",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r3-1win-furia",
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "furia",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 1
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "decider": "mirage",
+      "winner": "furia",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r4-nip-vitality",
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "nip",
+      "teamB": "vitality",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "decider": "cache",
+      "winner": "vitality",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r4-legacy-nemiga",
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "nemiga",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "legacy",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r4-betboom-navi",
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "navi",
+      "teamB": "betboom",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "ancient",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "decider": "anubis",
+      "winner": "navi",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r4-1win-mouz",
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "1win",
+      "teamB": "mouz",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "decider": "dust2",
+      "winner": "1win",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r4-g2-spirit",
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "g2",
+      "teamB": "spirit",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "decider": "dust2",
+      "winner": "g2",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r4-aurora-falcons",
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "aurora",
+      "teamB": "falcons",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "inferno",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "decider": "cache",
+      "winner": "aurora",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r5-legacy-nip",
+      "stageId": "stage-1",
+      "round": 5,
+      "teamA": "nip",
+      "teamB": "legacy",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "mirage",
+          "scoreA": 22,
+          "scoreB": 18
+        }
+      ],
+      "decider": "mirage",
+      "winner": "nip",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r5-aurora-navi",
+      "stageId": "stage-1",
+      "round": 5,
+      "teamA": "navi",
+      "teamB": "aurora",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "decider": "anubis",
+      "winner": "navi",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/stage-1-r5-mouz-spirit",
+      "stageId": "stage-1",
+      "round": 5,
+      "teamA": "mouz",
+      "teamB": "spirit",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "mirage",
+          "scoreA": 2,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "spirit",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r1-g2-nip",
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "g2",
+      "teamB": "nip",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "anubis",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "decider": "ancient",
+      "winner": "g2",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r1-fut-navi",
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "navi",
+      "teamB": "fut",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "decider": "nuke",
+      "winner": "navi",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r1-1win-vitality",
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "1win",
+      "teamB": "vitality",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "inferno",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "decider": "mirage",
+      "winner": "1win",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r1-furia-spirit",
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "furia",
+      "teamB": "spirit",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "ancient",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "decider": "mirage",
+      "winner": "furia",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r2-g2-navi",
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "g2",
+      "teamB": "navi",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "decider": "ancient",
+      "winner": "navi",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r2-1win-furia",
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "1win",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "cache",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "dust2",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "decider": "mirage",
+      "winner": "furia",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r3-1win-g2-third",
+      "stageId": "playoffs",
+      "round": 3,
+      "teamA": "1win",
+      "teamB": "g2",
+      "format": "bo3",
+      "maps": [
+        {
+          "map": "mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "ancient",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "dust2",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "decider": "dust2",
+      "winner": "g2",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "fixture-forfeits-2026/playoffs-r3-furia-navi",
+      "stageId": "playoffs",
+      "round": 3,
+      "teamA": "furia",
+      "teamB": "navi",
+      "format": "bo5",
+      "maps": [],
+      "winner": "furia",
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "forfeit": true
+    }
+  ]
+}

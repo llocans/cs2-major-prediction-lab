@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-forfeits-2026",
+  "name": "Fixture Forfeits 2026",
+  "organizer": "Fixture",
+  "timezone": "Asia/Singapore",
+  "location": {
+    "city": "Fixture City",
+    "country": "Nowhere"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Major"
+  },
+  "look": {
+    "colour": "#6f9bff",
+    "mark": "Fixture Forfeits"
+  },
+  "detailsSource": [
+    {
+      "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+      "retrievedAt": "2026-12-22"
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "mapPoolSource": [
+    {
+      "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+      "retrievedAt": "2026-12-22"
+    }
+  ],
+  "veto": {
+    "bo1": {
+      "steps": [
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 2
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 3
+        },
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        }
+      ],
+      "source": {
+        "name": "Valve Major Supplemental Rulebook: Best of 1 Pick-Ban Process",
+        "url": "https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md",
+        "retrievedAt": "2026-11-21"
+      }
+    },
+    "bo3": {
+      "steps": [
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        }
+      ],
+      "source": {
+        "name": "Valve Major Supplemental Rulebook: Best of 3 Pick/Ban Process",
+        "url": "https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/main/major-supplemental-rulebook.md",
+        "retrievedAt": "2026-11-21"
+      }
+    },
+    "bo5": {
+      "steps": [
+        {
+          "team": "A",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "ban",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "A",
+          "action": "pick",
+          "count": 1
+        },
+        {
+          "team": "B",
+          "action": "pick",
+          "count": 1
+        }
+      ],
+      "source": {
+        "name": "PGL Bo5 grand final practice, not the Singapore rulebook: HLTV match 2389987, PGL Cluj-Napoca 2026 grand final veto (A removes 1, B removes 1, A picks, B picks, A picks, B picks, last map decider)",
+        "url": "https://www.hltv.org/matches/2389987/vitality-vs-parivision-pgl-cluj-napoca-2026",
+        "retrievedAt": "2026-11-22"
+      },
+      "unverified": true
+    }
+  },
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1",
+      "type": "swiss",
+      "start": "2026-10-02",
+      "end": "2026-10-06",
+      "teamCount": 16,
+      "winsToAdvance": 3,
+      "lossesToEliminate": 3,
+      "format": {
+        "default": "bo3",
+        "decider": "bo3"
+      },
+      "initialPairing": [[1, 9], [2, 10], [3, 11], [4, 12], [5, 13], [6, 14], [7, 15], [8, 16]],
+      "pairingRules": "valve-major-2025",
+      "rounds": [
+        {
+          "round": 1,
+          "date": "2026-10-02"
+        },
+        {
+          "round": 2,
+          "date": "2026-10-03"
+        },
+        {
+          "round": 3,
+          "date": "2026-10-04"
+        },
+        {
+          "round": 4,
+          "date": "2026-10-05"
+        },
+        {
+          "round": 5,
+          "date": "2026-10-06"
+        }
+      ],
+      "advanceTo": "playoffs",
+      "model": {
+        "version": "0.4.0"
+      },
+      "marketRule": {
+        "minEdge": 0.05,
+        "skipLittleData": true,
+        "slips": {
+          "maxLegs": 4,
+          "safeMinChance": 0.5
+        }
+      },
+      "source": [
+        {
+          "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+          "retrievedAt": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "start": "2026-10-10",
+      "end": "2026-10-13",
+      "bracket": [[1, 8], [4, 5], [2, 7], [3, 6]],
+      "format": {
+        "default": "bo3",
+        "final": "bo5",
+        "thirdPlace": "bo3"
+      },
+      "thirdPlaceDecider": true,
+      "model": {
+        "version": "0.4.0"
+      },
+      "marketRule": {
+        "minEdge": 0.05,
+        "skipLittleData": true,
+        "slips": {
+          "maxLegs": 4,
+          "safeMinChance": 0.5
+        }
+      },
+      "source": [
+        {
+          "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+          "retrievedAt": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}

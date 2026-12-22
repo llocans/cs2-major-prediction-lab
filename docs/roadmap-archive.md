@@ -5,6 +5,12 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Forfeits on the new site (`feat/a2-site`). Every score comes from `seriesScore` and
+  `scoreFor` (`engine/market-picks.ts`), so a forfeit reads W-FF in both brackets, a team's panel,
+  Market odds and the champion card. It decides who goes on, and is left out of the squares, counts,
+  picks and calibration; an opened Accuracy stage says how many there were. Shown by a fictional
+  finished event, `fixture-forfeits-2026` (`vite --mode states`). The audit no longer measures an
+  event's page before its files have loaded.
 - 2026-12-22: UI quality tools on `feat/a2-site`. A variants page (`#/lab`, preview-states build only)
   shows versions of a section side by side; click tests of what-if, menus, team panel and theme in
   the development build (`site/tests/`), failing on React warnings; a text and spacing scale

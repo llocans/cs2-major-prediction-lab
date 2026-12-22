@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-forfeits-2026",
+  "participants": [
+    {
+      "teamId": "nip",
+      "displayName": "Ninjas in Pyjamas",
+      "entryStage": "stage-1",
+      "stageSeed": 11,
+      "vrsPoints": 1564,
+      "advancedSeeds": {
+        "playoffs": 6
+      }
+    },
+    {
+      "teamId": "100-thieves",
+      "displayName": "100 Thieves",
+      "entryStage": "stage-1",
+      "stageSeed": 15,
+      "vrsPoints": 1511
+    },
+    {
+      "teamId": "fut",
+      "displayName": "FUT",
+      "entryStage": "stage-1",
+      "stageSeed": 9,
+      "vrsPoints": 1721,
+      "advancedSeeds": {
+        "playoffs": 2
+      }
+    },
+    {
+      "teamId": "nemiga",
+      "displayName": "Nemiga",
+      "entryStage": "stage-1",
+      "stageSeed": 14,
+      "vrsPoints": 1650
+    },
+    {
+      "teamId": "g2",
+      "displayName": "G2",
+      "entryStage": "stage-1",
+      "stageSeed": 10,
+      "vrsPoints": 1616,
+      "advancedSeeds": {
+        "playoffs": 3
+      }
+    },
+    {
+      "teamId": "1win",
+      "displayName": "THE ONE",
+      "shortName": "THE ONE",
+      "entryStage": "stage-1",
+      "stageSeed": 12,
+      "vrsPoints": 1598,
+      "advancedSeeds": {
+        "playoffs": 5
+      }
+    },
+    {
+      "teamId": "navi",
+      "displayName": "NAVI",
+      "entryStage": "stage-1",
+      "stageSeed": 16,
+      "vrsPoints": 1589,
+      "advancedSeeds": {
+        "playoffs": 7
+      }
+    },
+    {
+      "teamId": "astralis",
+      "displayName": "Astralis",
+      "entryStage": "stage-1",
+      "stageSeed": 13,
+      "vrsPoints": 1572
+    },
+    {
+      "teamId": "mouz",
+      "displayName": "MOUZ",
+      "entryStage": "stage-1",
+      "stageSeed": 1,
+      "vrsPoints": 1960
+    },
+    {
+      "teamId": "vitality",
+      "displayName": "Vitality",
+      "entryStage": "stage-1",
+      "stageSeed": 2,
+      "vrsPoints": 1922,
+      "advancedSeeds": {
+        "playoffs": 4
+      }
+    },
+    {
+      "teamId": "furia",
+      "displayName": "FURIA",
+      "entryStage": "stage-1",
+      "stageSeed": 3,
+      "vrsPoints": 1912,
+      "advancedSeeds": {
+        "playoffs": 1
+      }
+    },
+    {
+      "teamId": "aurora",
+      "displayName": "Aurora",
+      "entryStage": "stage-1",
+      "stageSeed": 4,
+      "vrsPoints": 1860
+    },
+    {
+      "teamId": "spirit",
+      "displayName": "Spirit",
+      "entryStage": "stage-1",
+      "stageSeed": 5,
+      "vrsPoints": 1842,
+      "advancedSeeds": {
+        "playoffs": 8
+      }
+    },
+    {
+      "teamId": "betboom",
+      "displayName": "BB Team",
+      "entryStage": "stage-1",
+      "stageSeed": 6,
+      "vrsPoints": 1786
+    },
+    {
+      "teamId": "falcons",
+      "displayName": "Falcons",
+      "entryStage": "stage-1",
+      "stageSeed": 7,
+      "vrsPoints": 1764
+    },
+    {
+      "teamId": "legacy",
+      "displayName": "Legacy",
+      "entryStage": "stage-1",
+      "stageSeed": 8,
+      "vrsPoints": 1662
+    }
+  ],
+  "source": [
+    {
+      "name": "Liquipedia: PGL/2026/Singapore/Stage 1 (seed order, rev 3471273)",
+      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1",
+      "retrievedAt": "2026-11-21",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Strafe: Stage 1 seeds and opening matches",
+      "url": "https://www.strafe.com/news/read/cs2-singapore-major-2026-format-teams-schedule-and-opening-matches/",
+      "retrievedAt": "2026-11-21"
+    },
+    {
+      "name": "Valve VRS global standings 2026-11-02 (vrsPoints)",
+      "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/standings_global_2026_11_02.md",
+      "retrievedAt": "2026-11-21"
+    },
+    {
+      "name": "Liquipedia: PGL/2026/Singapore/Stage 2 (invited seeds 1-8, rev 3471275)",
+      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_2",
+      "retrievedAt": "2026-11-21",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Liquipedia: PGL/2026/Singapore/Stage 3 (invited seeds 1-8, rev 3471276)",
+      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3",
+      "retrievedAt": "2026-11-21",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "shortName for GOSH (BC.Game) and THE ONE (1win): the names these teams use at this event, as on the Liquipedia stage pages above; Liquipedia's TeamShort gives their usual sponsor names",
+      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_1",
+      "retrievedAt": "2026-11-24",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

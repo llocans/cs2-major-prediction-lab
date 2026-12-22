@@ -173,6 +173,7 @@ describe.skipIf(!hasChromium).concurrent('a visitor', { timeout: 60_000 }, () =>
     `${EVENT}pickem`,
     '#/e/pgl-bucharest-2027/',
     '#/e/fixture-backtest-2026/',
+    '#/e/fixture-forfeits-2026/playoffs',
     '#/lab',
   ])('opens %s', async (route, test) => {
     const page = await open(test, route)
