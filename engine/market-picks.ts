@@ -26,9 +26,9 @@ export function marginFree(oddsA: number, oddsB: number): number {
 /**
  * Why a match has no pick: no odds logged, the edge is under the rule's `minEdge`, or (when the rule
  * says so) the model flags little tier-1 data for a team (it then pulls toward 50%, its known blind
- * spot).
+ * spot), or the match was forfeited (a bet on it is not scored).
  */
-export type SkipReason = 'no-odds' | 'small-edge' | 'little-data'
+export type SkipReason = 'no-odds' | 'small-edge' | 'little-data' | 'forfeit'
 
 export interface MarketMatch {
   teamA: string
@@ -102,15 +102,20 @@ export function displayOdds<
   return [...preferred, ...fallback.filter((o) => o.round !== undefined && !have.has(key(o)))]
 }
 
-function seriesScore(result: MatchResult): string {
+/** A result's score from the winner's side: rounds for one map, maps for a series. */
+export function seriesScore(result: MatchResult): string {
+  if (result.forfeit) return 'W-FF'
   const winnerIsA = result.winner === result.teamA
-  if (result.maps.length === 1) {
+  const given = result.forfeitedMaps ?? []
+  if (result.format === 'bo1' || (result.maps.length === 1 && given.length === 0)) {
     const [map] = result.maps
     if (!map) return ''
     return winnerIsA ? `${map.scoreA}-${map.scoreB}` : `${map.scoreB}-${map.scoreA}`
   }
-  const winsA = result.maps.filter((m) => m.scoreA > m.scoreB).length
-  const winsB = result.maps.length - winsA
+  const winsA =
+    result.maps.filter((m) => m.scoreA > m.scoreB).length +
+    given.filter((m) => m.winner === result.teamA).length
+  const winsB = result.maps.length + given.length - winsA
   return winnerIsA ? `${winsA}-${winsB}` : `${winsB}-${winsA}`
 }
 
@@ -177,6 +182,7 @@ export function stageMarketPicks(
           value: Math.abs(edgeA),
         }
         const priced = { ...match, marketA, edge }
+        if (result?.forfeit) return { ...priced, skip: 'forfeit' }
         // A small tolerance so an edge that prints as 5.0 pp counts as 5 pp.
         if (edge.value < rule.minEdge - 1e-9) return { ...priced, skip: 'small-edge' }
         if (littleData && rule.skipLittleData) return { ...priced, skip: 'little-data' }

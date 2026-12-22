@@ -26,12 +26,15 @@ export interface StagePageData {
   results: MatchResult[]
   /** Pairings with both teams known but no result yet, by round. */
   announced: Map<number, Pairing[]>
+  /** Matches marked finished that nothing decides (e.g. both teams forfeited): not logged. */
+  undecided: string[]
 }
 
 /** Converts a Swiss stage page into finished results and announced pairings. Pure. */
 export function readStagePage(text: string, options: ConvertOptions): StagePageData {
   const results: MatchResult[] = []
   const announced = new Map<number, Pairing[]>()
+  const undecided: string[] = []
   for (const match of parseSwissMatches(text)) {
     if (!match.opponent1 || !match.opponent2) continue
     const teamA = options.resolveTeam(match.opponent1)
@@ -40,12 +43,13 @@ export function readStagePage(text: string, options: ConvertOptions): StagePageD
     if (match.finished && winner) {
       results.push(toResult(match, teamA, teamB, winner, options))
     } else if (!winner) {
+      if (match.finished) undecided.push(undecidedNote(match))
       const list = announced.get(match.round) ?? []
       list.push({ teamA, teamB })
       announced.set(match.round, list)
     }
   }
-  return { results, announced }
+  return { results, announced, undecided }
 }
 
 export interface Kickoff {
@@ -95,9 +99,7 @@ export function readBracketPage(
   for (const match of parseBracketMatches(text)) {
     const winner = matchWinner(match)
     if (match.finished && !winner) {
-      skipped.push(
-        `${match.opponent1} v ${match.opponent2}: marked finished but its maps decide no winner`,
-      )
+      skipped.push(undecidedNote(match))
     }
     if (!match.finished || !winner) continue
     const teamA = options.resolveTeam(match.opponent1)
@@ -107,6 +109,9 @@ export function readBracketPage(
   return { results, skipped }
 }
 
+const undecidedNote = (match: WikiMatch) =>
+  `${match.opponent1} v ${match.opponent2}: marked finished but its maps decide no winner`
+
 function toResult(
   match: WikiMatch,
   teamA: string,
@@ -115,6 +120,13 @@ function toResult(
   options: ConvertOptions,
   thirdPlace = false,
 ): MatchResult {
+  const side = (n: 1 | 2) => (n === 1 ? teamA : teamB)
+  const given = (match.forfeitedMaps ?? []).map((f) => ({
+    ...optionalMap(f.map, options.resolveMap),
+    winner: side(f.winner),
+  }))
+  // Decided without a single map played: a forfeit, also when the page only marks the maps.
+  const forfeit = match.awarded !== undefined || match.maps.length === 0
   return {
     id: matchId(options.idPrefix, {
       stageId: options.stageId,
@@ -127,7 +139,7 @@ function toResult(
     round: match.round,
     teamA,
     teamB,
-    format: match.mapSlots === 1 ? 'bo1' : match.mapSlots === 3 ? 'bo3' : 'bo5',
+    format: match.mapSlots === 1 ? 'bo1' : match.mapSlots > 3 ? 'bo5' : 'bo3',
     maps: match.maps.map((map) => ({
       map: options.resolveMap(map.map),
       scoreA: map.score1,
@@ -144,25 +156,30 @@ function toResult(
           }
         : {}),
     })),
-    ...optionalDecider(match.decider, options.resolveMap),
-    winner: winner === 1 ? teamA : teamB,
+    ...(forfeit ? { forfeit: true as const } : {}),
+    ...(given.length > 0 ? { forfeitedMaps: given } : {}),
+    ...(forfeit ? {} : optionalDecider(match.decider, options.resolveMap)),
+    winner: side(winner),
     source: options.source,
   }
 }
 
-/**
- * The decider as a map ID, or nothing when its name is not a pool map ("TBD", "Default"): a decider
- * is extra information and must never stop a result from being logged.
- */
-function optionalDecider(
-  name: string | undefined,
-  resolveMap: ConvertOptions['resolveMap'],
-): { decider?: string } {
+/** A map name as `{ map }`, or nothing when it is empty or not a pool map ("TBD", "Default"). */
+function optionalMap(name: string, resolveMap: ConvertOptions['resolveMap']): { map?: string } {
   if (!name) return {}
   try {
-    return { decider: resolveMap(name) }
+    return { map: resolveMap(name) }
   } catch (error) {
     if (error instanceof UnknownMapError) return {}
     throw error
   }
+}
+
+/** The decider, when it is a pool map: extra information that must never stop a result. */
+function optionalDecider(
+  name: string | undefined,
+  resolveMap: ConvertOptions['resolveMap'],
+): { decider?: string } {
+  const { map } = optionalMap(name ?? '', resolveMap)
+  return map === undefined ? {} : { decider: map }
 }

@@ -5,10 +5,12 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 `.env`: `node --env-file-if-exists=.env scripts/<name>.ts`. The npm commands (`check`, `validate`,
 `coverage`, `ui-audit`, `dev`, `build`) are in `CLAUDE.md`.
 
-- `research/vrs-form.ts <event> <YYYY_MM_DD>` → `data/teams/form/` (Valve VRS match tables)
+- `research/vrs-form.ts <event> <YYYY_MM_DD>` → the event's team forms (Valve VRS match tables): `form/` in
+  the event's folder (PGL Singapore 2026: `data/teams/form/`), so a finished event keeps its own
 - `research/team-files.ts <event>` → lean `data/teams/<id>.md` (never overwrites)
-- `research/liquipedia-rosters.ts <event>` → dated rosters in `registry.json` (Liquipedia API)
-- `research/short-names.ts <event>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
+- `research/liquipedia-rosters.ts <event | --teams id,id>` → dated rosters in `registry.json` (Liquipedia
+  API); `--teams` works before the event has files, also for the next script
+- `research/short-names.ts <event | --teams id,id>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
   API call); teams renamed for the event get `shortName` in its `teams.json`
 - `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 240x160) in
   `site/public/logos/` + `logo` in `registry.json`; a team renamed for the event (GOSH) gets its
@@ -60,7 +62,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `build-slips.ts <event> <stage> <round>` → one frozen batch of bet slips in
   `data/events/<id>/slips.json` from the round's value picks (`engine/bet-slips.ts`; real odds when
   saved locally) · `build-slips.ts <event> <stage> --replay` prints every round's slips (a check)
-- `log-result.ts ...` (manual) · `poll-liquipedia.ts <event>` (runs in GitHub Actions, event picked by date: `event-window.ts`; needs `LIQUIPEDIA_CONTACT`;
+- `log-result.ts ...` (manual; `--forfeit <winning team>` for a match without a played decision) · `poll-liquipedia.ts <event>` (runs in GitHub Actions, event picked by date: `event-window.ts`; needs `LIQUIPEDIA_CONTACT`;
   Swiss stages, then the playoff bracket once Stage 3 has advanced; with no new result it still
   commits `status.md` when its stage, results, next matches or model version changed:
   `statusNeedsCommit` in `scripts/lib/status.ts`)

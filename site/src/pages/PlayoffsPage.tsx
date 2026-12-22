@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import type { PlayoffStage, SwissStage } from '../../../data/schemas/event-config.ts'
 import type { PlayoffTeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { buildEventChain } from '../../../engine/event-chain.ts'
+import { seriesScore } from '../../../engine/market-picks.ts'
 import { type BracketMatch, resolveBracket, roundCount } from '../../../engine/playoffs/bracket.ts'
 import type { EventChain } from '../../../engine/simulate-event.ts'
 import { currentRound } from '../../../engine/simulate-swiss.ts'
@@ -113,11 +114,11 @@ function SeededPlayoffs(props: EventProps & { seeds: string[]; query: URLSearchP
   )
   const scores = new Map(
     real.map((m) => {
-      const winsA = m.maps.filter((map) => map.scoreA > map.scoreB).length
+      const [won, lost] = seriesScore(m).split('-')
       // Scores are shown teamA (higher seed) first, whatever order Liquipedia used.
-      const higherFirst = seeds.indexOf(m.teamA) < seeds.indexOf(m.teamB)
-      const [a, b] = higherFirst ? [winsA, m.maps.length - winsA] : [m.maps.length - winsA, winsA]
-      return [pairKey(m.teamA, m.teamB), `${a}-${b}`]
+      const higher = seeds.indexOf(m.teamA) < seeds.indexOf(m.teamB) ? m.teamA : m.teamB
+      const score = m.winner === higher ? `${won}-${lost}` : `${lost}-${won}`
+      return [pairKey(m.teamA, m.teamB), score]
     }),
   )
 

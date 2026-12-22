@@ -140,7 +140,10 @@ export function resultsWithoutBenchmark(
   entries: readonly Entry[],
 ): MatchResult[] {
   const have = new Set(entries.map((e) => `${e.stageId}|${e.round}|${pairKey(e.teamA, e.teamB)}`))
-  return results.filter((r) => !have.has(`${r.stageId}|${r.round}|${pairKey(r.teamA, r.teamB)}`))
+  // A forfeited match is not scored, so its odds are not needed.
+  return results.filter(
+    (r) => !r.forfeit && !have.has(`${r.stageId}|${r.round}|${pairKey(r.teamA, r.teamB)}`),
+  )
 }
 
 export interface FixtureMatch {

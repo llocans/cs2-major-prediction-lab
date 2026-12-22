@@ -81,6 +81,7 @@ export function applySwissPage(
       : ensureRoundSnapshot(eventId, stageId, data.announced)
   return {
     ...outcome,
+    held: [...outcome.held, ...data.undecided],
     snapshot,
     ...(drawSaved !== undefined ? { drawSaved } : {}),
     next: advanceAndSnapshot(eventId, stageId),

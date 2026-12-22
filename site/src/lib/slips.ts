@@ -90,6 +90,7 @@ export function stageSlipRecord(
   const record = new Map<Slip['kind'], SlipTally>()
   for (const round of rounds) {
     for (const slip of roundSlips(event, stageId, round)?.slips ?? []) {
+      if (slip.outcome.status === 'void') continue
       const t = record.get(slip.kind) ?? { slips: 0, won: 0, lost: 0, units: 0 }
       t.slips++
       if (slip.outcome.status === 'won') t.won++

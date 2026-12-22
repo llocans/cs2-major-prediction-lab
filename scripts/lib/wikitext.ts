@@ -137,6 +137,13 @@ export interface WikiMatch {
   mapSlots: number
   /** Played maps only. */
   maps: WikiMap[]
+  /** Maps given away (score "W" against "FF" or "DQ"), with the side that got them. */
+  forfeitedMaps?: Array<{ map: string; winner: 1 | 2 }>
+  /**
+   * The side the match was awarded to: a "W" against "FF", "DQ" or "L" as the match score, whatever
+   * the maps say (a forfeit before or during the match, or an overturned result).
+   */
+  awarded?: 1 | 2
   /**
    * The decider: the map in the last slot of a Bo3/Bo5 once the veto is listed, played or not
    * (`finished=skip` after a 2-0). Undefined for a Bo1 and while the slot has no map.
@@ -247,13 +254,32 @@ export function parseKickoff(raw: string | undefined): string | undefined {
   return new Date(utc).toISOString().replace(/\.\d+Z$/, 'Z')
 }
 
+/** The side a pair of scores awards the match or map to, when they are letters and not rounds. */
+function awardedSide(score1: string | undefined, score2: string | undefined): 1 | 2 | undefined {
+  const [a, b] = [score1, score2].map((score) => (score ?? '').trim().toUpperCase())
+  const lost = (score: string | undefined) => score === 'FF' || score === 'DQ' || score === 'L'
+  if (a === 'W' && lost(b)) return 1
+  if (b === 'W' && lost(a)) return 2
+  return undefined
+}
+
+const opponentScore = (value: string | undefined) =>
+  findTemplates(value ?? '', 'TeamOpponent')[0]?.named.score
+
 function parseMatch(match: Template, round: number): WikiMatch {
   const slots = Object.keys(match.named).filter((key) => /^map\d+$/.test(key))
   slots.sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)))
   const maps: WikiMap[] = []
+  const forfeitedMaps: NonNullable<WikiMatch['forfeitedMaps']> = []
   for (const slot of slots) {
     const map = findTemplates(match.named[slot] ?? '', 'Map')[0]
     if (!map) continue
+    // Before the rounds: a map given away at 3-2 still lists its half scores.
+    const given = awardedSide(map.named.score1, map.named.score2)
+    if (given) {
+      forfeitedMaps.push({ map: map.named.map?.trim() ?? '', winner: given })
+      continue
+    }
     const parsed = parseMap(map)
     if (parsed) maps.push(parsed)
   }
@@ -267,7 +293,13 @@ function parseMatch(match: Template, round: number): WikiMatch {
     finished: false,
     mapSlots: slots.length,
     maps,
+    ...(forfeitedMaps.length > 0 ? { forfeitedMaps } : {}),
   }
+  const awarded = awardedSide(
+    opponentScore(match.named.opponent1),
+    opponentScore(match.named.opponent2),
+  )
+  if (awarded) result.awarded = awarded
   // Some pages leave the match-level "finished" empty although the maps decide it.
   result.finished = match.named.finished === 'true' || matchWinner(result) !== undefined
   const startsAt = parseKickoff(match.named.date)
@@ -322,11 +354,17 @@ function parseMap(map: Template): WikiMap | undefined {
   return result
 }
 
-/** Winner by maps won: 1, 2, or undefined if not decided. */
+/** The side the match was awarded to, else the winner by maps won: 1, 2, or undefined if not decided. */
 export function matchWinner(match: WikiMatch): 1 | 2 | undefined {
+  if (match.awarded) return match.awarded
+  const given = match.forfeitedMaps ?? []
   const needed = Math.floor(match.mapSlots / 2) + 1
-  const won1 = match.maps.filter((map) => map.score1 > map.score2).length
-  const won2 = match.maps.filter((map) => map.score2 > map.score1).length
+  const won1 =
+    match.maps.filter((map) => map.score1 > map.score2).length +
+    given.filter((m) => m.winner === 1).length
+  const won2 =
+    match.maps.filter((map) => map.score2 > map.score1).length +
+    given.filter((m) => m.winner === 2).length
   if (won1 >= needed) return 1
   if (won2 >= needed) return 2
   return undefined

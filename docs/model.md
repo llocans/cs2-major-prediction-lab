@@ -170,6 +170,14 @@ against what was actually predicted (modifiers themselves are never changed by r
 - `r += K × (s − E)`; map offset `+= 0.5 × K × (s − E) × (rd_map/newMapRd)²`, `n += 1`, `rd_map` recomputed.
 - `rd = max(minRd, 1/sqrt(1/rd² + q²·g²·E(1−E)))`.
 
+**Forfeits.** A match a team forfeited, or that was awarded or overturned (`forfeit` in `results.json`),
+counts for the standings, the pairing and the bracket, but moves no rating, not even for maps finished
+before it was called off, and is left out of every score of our predictions, value picks and slips. When
+only a map was given away (`forfeitedMaps`), the match counts as usual and the maps really played move
+the ratings. Our choice (2026-12-22), as no source settles it for map ratings: PGL's rulebook only says who
+gets the win, and Valve's published ranking code treats forfeited matches like others in its win/loss
+rating (its model folder, commit 5b54394), a rating without maps.
+
 ## Simulation
 
 Monte Carlo over the rest of the stage from the real results: `sim.runs` = 12,000 runs, seeded

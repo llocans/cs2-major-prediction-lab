@@ -1,6 +1,6 @@
 /**
  * Builds the pre-event ratings from the VRS prior, the cold-start rule and map stats where available.
- * Inputs: data/events/<id>/teams.json, data/teams/form/*.json, data/teams/maps/*.json (optional).
+ * Inputs: data/events/<id>/teams.json, the event's team forms (scripts/lib/team-form.ts), data/teams/maps/*.json (optional).
  * Usage: node scripts/build-ratings.ts <event-id> [--model <version>] [--force]
  *
  * Builds every rating set the event uses (each stage's model version and its alongside versions),
@@ -47,6 +47,7 @@ import {
   savePrior,
   saveRatings,
 } from './lib/ratings-store.ts'
+import { teamFormPath } from './lib/team-form.ts'
 
 const args = process.argv.slice(2)
 const eventId = args[0]
@@ -137,7 +138,7 @@ function teamPrior(
   participant: EventTeams['participants'][number],
   params: ModelParams,
 ): TeamRating {
-  const formPath = repoPath('data/teams/form', `${participant.teamId}.json`)
+  const formPath = teamFormPath(eventTeams.eventId, participant.teamId)
   if (!existsSync(formPath))
     throw new Error(`Missing ${formPath}. Run scripts/research/vrs-form.ts`)
   const form = readJson(formPath, TeamForm)

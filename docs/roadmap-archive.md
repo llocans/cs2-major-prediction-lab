@@ -16,6 +16,11 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
   six) and makes its two builds together: 43 s instead of 105 s on the Mac for 42 pages x 3 widths x
   2 themes. The report came out identical to the one-at-a-time run, also with four faults put in on
   purpose (an empty gap, low contrast, cut-off text, a console error: 17 failures in both).
+- 2026-12-22: Forfeits. The poller and `log-result.ts` record a match or map won by forfeit and an
+  overturned result, so a stage no longer stalls on one; they move no rating and are not scored
+  (`docs/model.md`, "Forfeits"; shapes in `scripts/lib/forfeits.test.ts`).
+- 2026-12-22: A second event cannot touch a finished one: match ids start with the event id, each
+  rating set belongs to one event, team forms live per event (`docs/model.md`).
 - 2026-12-22: Setup review, step 1: the hooks look at the right folder. In sessions started in a
   worktree every hook looked at the main folder: the Stop hooks checked nothing there, and saved
   snapshots could be edited in another worktree. The edit hooks now judge a file by its own checkout

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { SwissStage } from '../../../data/schemas/event-config.ts'
 import { buildEventChain } from '../../../engine/event-chain.ts'
+import { seriesScore } from '../../../engine/market-picks.ts'
 import { type KnownMatch, swissBracket } from '../../../engine/swiss/bracket.ts'
 import { swissMatchFormat } from '../../../engine/swiss/format.ts'
 import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
@@ -127,11 +128,8 @@ export function StagePage({ event, stage, query }: Props) {
   const pending = new Map((prediction?.matches ?? []).map((m) => [pairKey(m.teamA, m.teamB), m.pA]))
   const scores = new Map(
     real.map((m) => {
-      const winsA = m.maps.filter((map) => map.scoreA > map.scoreB).length
-      const score =
-        m.maps.length === 1
-          ? `${m.maps[0]?.scoreA}-${m.maps[0]?.scoreB}`
-          : `${winsA}-${m.maps.length - winsA}`
+      const [won, lost] = seriesScore(m).split('-')
+      const score = m.winner === m.teamA ? `${won}-${lost}` : `${lost}-${won}`
       return [`${m.round}|${pairKey(m.teamA, m.teamB)}`, score]
     }),
   )

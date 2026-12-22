@@ -16,13 +16,16 @@ few), and stops for the user before the next.
    step is in `docs/visual-upgrade-plan.md`, "Switch checklist"; how it was decided and built is in
    `docs/roadmap-archive.md` (Done 2026-12-14). After it: small PRs to main, no long-running branches.
 2. **PGL Bucharest (17 Jan 2027), the first event that is not a Major.**
-   - Ratings carry over from Singapore: a new rating set, the event in match IDs, tests that the
-     Major's files stay unchanged; the user picks the starting method. (Before this, `build-ratings.ts`
-     for a second event rebuilds `current.json` from the old prior plus only the new event's results.)
-   - Check PGL's pairing and veto rules (the Bo5 final too, below) and the real Liquipedia page.
-   - Rate the three unrated teams (B8, BBL, Betclic Apogee), recheck rosters, read HLTV in Chrome.
-   - January in the cron of `.github/workflows/poll.yml`; a rehearsal on a copy of the repo. The
-     `new-event` skill (`.claude/skills/new-event/SKILL.md`) has never been run: fix it on the way.
+   - Done (2026-12-22): PGL's rules checked against ours (`docs/rules.md`), match ids and rating sets kept
+     apart per event, the three new teams and current rosters, January in the poller.
+   - The user picks how ratings start (the open carry-over PR), then: the real config, HLTV pages for
+     B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again.
+   - Question for the user: forfeits move no ratings now (`docs/model.md`, "Forfeits"). Keep it so?
+   - On `feat/a2-site`, series scores are counted in the Stage and Playoffs pages and in the accuracy,
+     event-summary and teams helpers: use `seriesScore` (`engine/market-picks.ts`) there, or a
+     forfeit shows as 0-0.
+   - Stats from a newer HLTV window need a folder per window first; the importers refuse them now.
+   - The site reads only the Major's team forms (`site/src/lib/data.ts`); a new event has its own.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca
      (13 Feb). BLAST and IEM formats (groups, double elimination) are shown, not predicted.
 3. **UI quality,** alongside step 2 or after it. Built 2026-12-22 (archive): the variants page, click
@@ -36,7 +39,8 @@ Decided against (2026-12-22): more plugins, routines or agents, and a full compo
 
 ## Next event
 
-- **Bo5 final veto.** The Bo5 final is Valve's rule for all Majors; its veto order is not published.
+- **Bo5 final veto.** PGL publishes it from 2027 (`docs/rules.md`, the same steps we use). For Valve's
+  Majors: the Bo5 final is Valve's rule; its veto order is not published.
   `veto.bo5` copies PGL's Cluj-Napoca 2026 grand final and is marked `unverified`. Singapore's
   procedure was not published when last checked (2026-12-01, `docs/rules.md`). See how the Singapore
   final's veto really went, and look again before the next Bo5.
