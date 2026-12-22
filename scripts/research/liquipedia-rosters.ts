@@ -70,6 +70,10 @@ function rosterFrom(page: WikiPage): RosterEntry[] {
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
 
+for (const id of wanted.ids) {
+  if (!registry.teams.some((team) => team.id === id)) console.error(`${id}: not in registry.json`)
+}
+
 for (const team of registry.teams) {
   if (!wanted.ids.has(team.id)) continue
   const title = team.liquipediaPage ?? team.name

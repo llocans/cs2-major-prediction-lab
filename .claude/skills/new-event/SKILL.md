@@ -24,7 +24,9 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    the previous event's config: `id`, `name`, `organizer`, `timezone`, `mapPool` (+ `mapPoolSource`),
    `veto` (`bo1`, `bo3`, `bo5`), and one entry per stage (`start`/`end` in UTC dates, `teamCount`,
    `format`, `initialPairing`, `pairingRules`, `rounds`, `liquipediaPage`, `advanceTo`, `model`,
-   `source`). Leave out `stageTagPrefix`: new events get `<event-id>/stage1-start` tags. Add
+   `source`). Leave out `stageTagPrefix` and `matchIdPrefix`: only PGL Singapore sets them, new events
+   get `<event-id>/stage1-start` tags and `<event-id>/...` match ids. `model` names a version with a
+   rating set of its own (`docs/model.md`, "One event per rating set"): a new one comes first, by PR. Add
    `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only;
    take the id from its "next 7 days" list, OddsPapi can re-list an event under a new id),
    and `pickem` only with a source.
@@ -43,7 +45,8 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
 4. `node scripts/research/vrs-form.ts <event> <YYYY_MM_DD>` (latest standings date in Valve's repo)
 5. `node scripts/research/team-files.ts <event>` (lean notes for teams without one; never overwrites)
 6. HLTV map stats, pick and ban shares and match histories: interactive only, in Claude in Chrome, as
-   the `research-team` skill describes (step 2). Ask the user before starting: it is long.
+   the `research-team` skill describes (step 2). Ask the user before starting: it is long. The
+   importers refuse another data window than the files already there (finished events read those).
 7. `research-team` for news and modifiers, at most 4 `team-researcher` subagents at once.
 
 ## 3. Ratings, poller and first snapshot
