@@ -154,6 +154,7 @@ async function poll(current: SwissStage | PlayoffStage, pageTitle: string): Prom
   if (current.type === 'single-elimination') {
     const { results, skipped } = readBracketPage(page.text, convert)
     for (const note of skipped) log(`${stageId}: skipped ${note}`)
+    heldBack.push(...skipped)
     const outcome = logResults(eventId as string, stageId, results, 'poll-liquipedia')
     const snapshot =
       outcome.logged.length > 0 ? outcome.snapshot : ensureRoundSnapshot(eventId as string, stageId)

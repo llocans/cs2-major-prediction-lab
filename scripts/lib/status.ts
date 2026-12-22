@@ -28,7 +28,7 @@ export function writeStatus(context: StageContext, prediction: StagePrediction):
       ? ['- none yet']
       : last.map(
           (m) =>
-            `- R${m.round}: ${labels.team(m.winner)} beat ${labels.team(m.winner === m.teamA ? m.teamB : m.teamA)} (${m.format})`,
+            `- R${m.round}: ${labels.team(m.winner)} beat ${labels.team(m.winner === m.teamA ? m.teamB : m.teamA)} (${m.forfeit ? 'forfeit' : m.format})`,
         )),
     '',
     '## Next matches',

@@ -42,12 +42,15 @@ export function stagePicks(
     beforeRound: number
     matches: ReadonlyArray<Pair & { pA: number }>
   }>,
-  results: ReadonlyArray<Pair & { stageId: string; round: number; winner: string }>,
+  results: ReadonlyArray<
+    Pair & { stageId: string; round: number; winner: string; forfeit?: true | undefined }
+  >,
   stageId: string,
 ): Map<string, Pick> {
   const picks = new Map<string, Pick>()
   for (const m of results) {
-    if (m.stageId !== stageId) continue
+    // A forfeited match says nothing about our pick.
+    if (m.stageId !== stageId || m.forfeit) continue
     const snapshot = snapshots.find((s) => s.stageId === stageId && s.beforeRound === m.round)
     const saved = snapshot?.matches.find(
       (s) => pairKey(s.teamA, s.teamB) === pairKey(m.teamA, m.teamB),

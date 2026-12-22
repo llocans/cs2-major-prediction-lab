@@ -82,6 +82,8 @@ interface Score {
   brier: number
   /** Sum over matches of the mean chance given to the maps actually played, slot by slot. */
   mapChance: number
+  /** Matches in `mapChance` (one with a map given away is left out). */
+  mapMatches: number
   bo1: number
   bo1TopRight: number
   /**
@@ -98,6 +100,7 @@ const empty = (): Score => ({
   hits: 0,
   brier: 0,
   mapChance: 0,
+  mapMatches: 0,
   bo1: 0,
   bo1TopRight: 0,
   bo3Maps: 0,
@@ -167,7 +170,7 @@ for (const snapshot of snapshots) {
       const result = real.find(
         (r) => pairKey(r.teamA, r.teamB) === pairKey(match.teamA, match.teamB),
       )
-      if (!result) continue
+      if (!result || result.forfeit) continue
       add(score, match.pA, result.winner === match.teamA)
       const label = `R${round} ${labels.team(match.teamA)} vs ${labels.team(match.teamB)} (${match.format})`
       let row = rows.find((r) => r.label === label)
@@ -176,9 +179,11 @@ for (const snapshot of snapshots) {
         rows.push(row)
       }
       row.p.set(version, match.pA)
+      if (result.forfeitedMaps) continue // Which map stood in which slot is not stored.
       const slots = mapSlotChances(match.teamA, match.teamB, match.format, model, config.veto)
       const playedMaps: MapId[] = result.maps.map((m) => m.map)
       const chances = playedMaps.map((map, slot) => slots[slot]?.get(map) ?? 0)
+      score.mapMatches += 1
       score.mapChance += chances.reduce((sum, p) => sum + p, 0) / chances.length
       if (match.format === 'bo1') {
         score.bo1 += 1
@@ -215,7 +220,7 @@ console.log(
 )
 line(`saved (${[...new Set(snapshots.map((s) => s.modelVersion))].join(', ')})`, saved, '')
 for (const [version, s] of replayed) {
-  const map = `${((s.mapChance / s.matches) * 100).toFixed(1).padStart(9)}%`
+  const map = `${((s.mapChance / s.mapMatches) * 100).toFixed(1).padStart(9)}%`
   const top = `${`${s.bo1TopRight}/${s.bo1}`.padStart(12)}`
   const bo3 = s.bo3MapCount > 0 ? `${((s.bo3Maps / s.bo3MapCount) * 100).toFixed(1)}%` : '-'
   const diff = `  match ${(s.maxMatchDiff * 100).toFixed(1)} pp, advance ${(s.maxTeamDiff * 100).toFixed(1)} pp`

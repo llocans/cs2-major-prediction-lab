@@ -138,8 +138,12 @@ interface Slot {
   b: string
   slots: number
   aWins: boolean
+  forfeit?: boolean
 }
+/** Opponents' match scores: letters only when the match was forfeited. */
+const score = (s: Slot, a: boolean) => (s.forfeit ? `|score=${a === s.aWins ? 'W' : 'FF'}` : '')
 const mapText = (k: number, s: Slot) => {
+  if (s.forfeit) return `|map${k + 1}={{Map}}`
   const need = Math.ceil(s.slots / 2)
   if (k >= need) return `|map${k + 1}={{Map|map=|finished=}}`
   const [t1, t2] = s.aWins ? [13, 7] : [7, 13]
@@ -149,7 +153,7 @@ const page = (slots: Slot[]) =>
   `{{Bracket|Bracket/8|id=check\n${slots
     .map(
       (s) =>
-        `|${s.key}={{Match|opponent1={{TeamOpponent|${liquipedia(s.a)}}}|opponent2={{TeamOpponent|${liquipedia(s.b)}}}|finished=true\n${Array.from({ length: s.slots }, (_, k) => mapText(k, s)).join('\n')}\n}}`,
+        `|${s.key}={{Match|opponent1={{TeamOpponent|${liquipedia(s.a)}${score(s, true)}}}|opponent2={{TeamOpponent|${liquipedia(s.b)}${score(s, false)}}}|finished=true\n${Array.from({ length: s.slots }, (_, k) => mapText(k, s)).join('\n')}\n}}`,
     )
     .join('\n')}\n}}`
 const teamIds = liquipediaTeamIds(registry)
@@ -205,7 +209,8 @@ check(log(qf.slice(0, 2)).snapshot === 'not-due', 'two quarterfinals: no snapsho
 check(log(qf).snapshot === 'saved', 'all quarterfinals: semifinal snapshot saved')
 const sf: Slot[] = [
   { key: 'R2M1', a: p4, b: p8, slots: 3, aWins: false },
-  { key: 'R2M2', a: p2, b: p3, slots: 3, aWins: true },
+  // Won by forfeit: no maps, and the bracket still moves on.
+  { key: 'R2M2', a: p2, b: p3, slots: 3, aWins: true, forfeit: true },
 ]
 check(log([...qf, ...sf]).snapshot === 'saved', 'semifinals: final snapshot saved')
 const last = readJson(`${dir}/snapshots/${playoffs.id}-r3.json`, Snapshot)
@@ -233,10 +238,20 @@ check(
   done.logged.length === 1 && done.snapshot === 'done',
   `final logged, stage done (${done.snapshot})`,
 )
+const overturned = log([...qf, ...sf, third, { ...final, aWins: false }])
+check(
+  overturned.logged.length === 0 && overturned.held.some((note) => note.includes('now given to')),
+  `a final overturned after it was logged is reported (${overturned.held.join('; ')})`,
+)
 const stored = playoffResults()
 check(
   stored.length === 8 && stored.filter((m) => m.round === 3).length === 2,
   'eight results, final and third place both in round 3',
+)
+const given = stored.filter((m) => m.forfeit)
+check(
+  given.length === 1 && given[0]?.maps.length === 0 && given[0]?.winner === p2,
+  'the forfeited semifinal is a result without maps',
 )
 check(
   stored.filter((m) => m.format === playoffs.format.final).length === 1,
@@ -255,9 +270,11 @@ const accuracy = readFileSync(`${dir}/accuracy.md`, 'utf8')
 check(
   scored.status === 0 &&
     accuracy.includes(`<!-- score:${playoffs.id}:start`) &&
-    accuracy.includes('- Matches scored: 8 from 3 snapshot(s); 0 still to play') &&
+    accuracy.includes(
+      '- Matches scored: 7 from 3 snapshot(s); 0 still to play; 1 forfeited, not scored',
+    ) &&
     accuracy.includes('not applicable (single elimination)'),
-  `score-stage.ts scores the playoffs: 8 matches, 3 snapshots (${scored.stderr.trim().slice(0, 200)})`,
+  `score-stage.ts scores the playoffs: 7 matches and a forfeit, 3 snapshots (${scored.stderr.trim().slice(0, 200)})`,
 )
 
 console.log(failures === 0 ? 'All playoff flow checks passed.' : `${failures} check(s) failed.`)

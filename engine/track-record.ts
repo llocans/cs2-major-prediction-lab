@@ -89,6 +89,7 @@ export function stageTrackRecord(
         pendingMatches.push(prediction)
         continue
       }
+      if (result.forfeit) continue // Nothing was played, so there is nothing to score.
       const aWon = result.winner === prediction.teamA
       const pWinner = aWon ? prediction.pA : 1 - prediction.pA
       const market = benchmarks.find(
@@ -197,7 +198,7 @@ export function versionScores(
 
   const resultByKey = new Map(
     results
-      .filter((m) => m.stageId === stageId)
+      .filter((m) => m.stageId === stageId && !m.forfeit)
       .map((m) => [pairKey(m.round, m.teamA, m.teamB), m]),
   )
   const predictions = new Map(
