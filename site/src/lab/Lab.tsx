@@ -27,7 +27,11 @@ export function Lab() {
   const { id, letter, query } = address
   const experiment = experiments.find((e) => e.id === id) ?? experiments[0]
   if (!experiment)
-    return <p className="p-8 text-sm">Nothing to choose: experiments.tsx is empty.</p>
+    return (
+      <main>
+        <p className="p-8 text-sm">No open choice: experiments.tsx is empty.</p>
+      </main>
+    )
   const variant = letter ? experiment.variants[LETTERS.indexOf(letter)] : undefined
   if (variant) return <Alone variant={variant} theme={query.get('theme') ?? 'dark'} />
   return <Board experiment={experiment} query={query} />

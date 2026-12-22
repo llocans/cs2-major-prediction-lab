@@ -91,7 +91,8 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   numbers (matches predicted, how often the AI's 70%+ favourites won); the season's events as a
   draggable row with "today" marked; three columns, Live (the title favourite, or the next event's
   art with "Nothing live until 14 Jan"), Upcoming (the next three) and Finished (art, name, dates,
-  place; the winner's logo); the value picks to close.
+  place; the winner's logo), from 768 to 1279 px Live and Finished stacked beside a longer Upcoming
+  (user's pick, 2026-12-22; with two events live, Live beside Upcoming and Finished); the value picks to close.
 - **All events** (`AllEvents`, new, `#/events`). Reached from "All events →" on the home page,
   in the switcher and in the footer. Filter buttons (All, Live, Upcoming, Finished, with counts);
   the live event as a wide card with its favourite to win; upcoming events as the home page's
@@ -121,8 +122,8 @@ chosen, replaced versions) sit in an Archive row at the bottom and are not part 
   countdown in days; "Before it starts" timeline to scale (today, qualifiers, start, last day)
   with unannounced steps as TBA chips; team slots (known teams with our rank and latest event,
   unrated teams marked, dashed slots for qualifiers); the format drawn from the config (groups,
-  where each place goes, the playoff bracket, map pool); an empty Predictions box until the field
-  and draw are known. Tabs that cannot work yet are greyed. Also works with no teams known.
+  where each place goes, the playoff bracket, map pool); beside it, as high as it, an empty
+  Predictions box until the field and draw are known. Tabs that cannot work yet are greyed. Also works with no teams known.
   Its banner does not reuse the home hero's dark layer and grain: the event's photo spans the
   whole banner in its own colours, with a short fade in the page colour only behind the text and
   the tabs on a plain strip below (`UpBannerB`, chosen over a plain colour block, `UpBannerA`).
