@@ -4,6 +4,16 @@
  * components on frozen data. Remove an entry once the choice is made.
  */
 import type { ReactNode } from 'react'
+import { HomeTop } from '../components/HomeHero.tsx'
+import { HomeValuePicks } from '../components/HomeValuePicks.tsx'
+import {
+  BeforePlayoffs,
+  Bracket,
+  BracketKey,
+  betweenEvents,
+  majorNumbers,
+  Probabilities,
+} from './finished-major.tsx'
 
 /** The widths the site is checked at. */
 export type LabWidth = 1440 | 1024 | 375
@@ -25,4 +35,74 @@ export interface Experiment {
   variants: [Variant, Variant, Variant?, Variant?]
 }
 
-export const experiments: Experiment[] = []
+/** Home's top between two events. */
+const between = { events: betweenEvents, numbers: majorNumbers }
+const PLAIN = [
+  "Before each match, an AI model gives both teams' chance to win.",
+  'See where it disagrees with the bookmakers, and how often it was right.',
+]
+const PICK =
+  'Teams the AI model rates higher than the bookmakers do. Picked for the price, so often the underdog; not a tip on who wins.'
+
+/** From the first-time visitor review (2026-12-22), most helpful to a newcomer first. */
+export const experiments: Experiment[] = [
+  {
+    id: 'value-picks',
+    title: '1. Value picks on home',
+    question:
+      'A newcomer read these as tips on who wins. Say what they are? (Totals here include a fictional event.)',
+    width: 1440,
+    variants: [
+      { name: 'Today', render: () => <HomeValuePicks /> },
+      { name: 'One line says what a pick is', render: () => <HomeValuePicks explain={PICK} /> },
+      {
+        name: 'The line, and each row names the pick (recommended)',
+        render: () => <HomeValuePicks explain={PICK} named />,
+      },
+    ],
+  },
+  {
+    id: 'before-playoffs',
+    title: '2. Finished playoffs table',
+    question: 'Once played it is all 100% and 0%. Show what AI gave each team before?',
+    width: 1440,
+    variants: [
+      { name: 'Today: results, with the change in small', render: () => <Probabilities /> },
+      {
+        name: "AI's chances before the playoffs, and how each team did (recommended)",
+        render: () => <BeforePlayoffs />,
+      },
+    ],
+  },
+  {
+    id: 'hero',
+    title: '3. Top of home',
+    question: 'The button leads to an event with no predictions; 70% covers only the sure calls.',
+    width: 1440,
+    variants: [
+      { name: 'Today', render: () => <HomeTop {...between} /> },
+      {
+        name: 'The hit rate over all matches, and a link to the last event',
+        render: () => <HomeTop {...between} overall last="link" />,
+      },
+      {
+        name: 'Plainer lines, and the last event as the button (recommended)',
+        render: () => <HomeTop {...between} lines={PLAIN} overall last="button" />,
+      },
+    ],
+  },
+  {
+    id: 'wrong-calls',
+    title: '4. Wrong calls in the brackets',
+    question: 'A crossed-out 74% ✗ read as a cancelled match. Drop the line through it?',
+    width: 1440,
+    variants: [
+      { name: 'Today: crossed out', render: () => <Bracket /> },
+      { name: 'Only the ✗', render: () => <Bracket plain /> },
+      {
+        name: 'Only the ✗, and a key that says what the % is (recommended)',
+        render: () => <Bracket plain pickKey={<BracketKey />} />,
+      },
+    ],
+  },
+]
