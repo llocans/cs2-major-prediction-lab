@@ -6,7 +6,10 @@ const WinLoss = z.object({
   lost: z.number().int().nonnegative(),
 })
 
-/** data/teams/form/<team-id>.json: recent series results derived from Valve's VRS match tables. */
+/**
+ * data/events/<id>/form/<team-id>.json (PGL Singapore 2026: data/teams/form/): recent series results
+ * derived from Valve's VRS match tables.
+ */
 export const TeamForm = z.object({
   schemaVersion: z.literal(1),
   teamId: TeamId,

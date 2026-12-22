@@ -2,18 +2,22 @@
  * Pulls dated rosters for an event's teams from Liquipedia team pages (MediaWiki API) into
  * data/teams/registry.json. Keeps the current squad plus anyone who left or was benched since
  * `since`, so recent predictions can point to the lineup that played.
- * Usage: node --env-file-if-exists=.env scripts/research/liquipedia-rosters.ts <event-id> [since YYYY-MM-DD]
+ * Usage: node --env-file-if-exists=.env scripts/research/liquipedia-rosters.ts <event-id | --teams id,id> [since YYYY-MM-DD]
  */
-import { EventTeams, type RosterEntry, TeamRegistry } from '../../data/schemas/index.ts'
+import { type RosterEntry, TeamRegistry } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
 import { getPage, type WikiPage } from '../lib/liquipedia.ts'
+import { wantedTeams } from '../lib/wanted-teams.ts'
 import { findTemplates } from '../lib/wikitext.ts'
 
-const [eventId, since = '2026-01-01'] = process.argv.slice(2)
-if (!eventId) {
-  console.error('Usage: node scripts/research/liquipedia-rosters.ts <event-id> [since]')
+const wanted = wantedTeams(process.argv.slice(2))
+if (!wanted) {
+  console.error(
+    'Usage: node scripts/research/liquipedia-rosters.ts <event-id | --teams id,id> [since]',
+  )
   process.exit(1)
 }
+const since = wanted.rest[0] ?? '2026-01-01'
 
 const DATE = /\d{4}-\d{2}-(?:\d{2}|\?\?)/
 
@@ -29,7 +33,8 @@ function firstDate(value: string | undefined): { date: string; approximate: bool
 function roleOf(role: string | undefined): RosterEntry['role'] | undefined {
   const value = (role ?? '').toLowerCase()
   if (value === '' || value.includes('loan')) return 'player'
-  if (value.includes('stand-in')) return 'stand-in'
+  // A player on trial (Nemiga's robo) plays, but has not joined.
+  if (value.includes('stand-in') || value.includes('trial')) return 'stand-in'
   if (value.includes('coach')) return 'coach'
   return undefined // analysts, managers, etc.
 }
@@ -64,11 +69,9 @@ function rosterFrom(page: WikiPage): RosterEntry[] {
 }
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
-const eventTeams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
-const wanted = new Set(eventTeams.participants.map((p) => p.teamId))
 
 for (const team of registry.teams) {
-  if (!wanted.has(team.id)) continue
+  if (!wanted.ids.has(team.id)) continue
   const title = team.liquipediaPage ?? team.name
   let page: WikiPage
   try {

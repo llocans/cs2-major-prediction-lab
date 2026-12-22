@@ -40,6 +40,7 @@ const routes: Array<[RegExp, ZodType]> = [
   [/^data\/events\/[^/]+\/snapshots\/[^/]+\.json$/, Snapshot],
   [/^data\/events\/[^/]+\/snapshots\/alongside\/[^/]+\/[^/]+\.json$/, Snapshot],
   [/^data\/teams\/registry\.json$/, TeamRegistry],
+  [/^data\/events\/[^/]+\/form\/[^/]+\.json$/, TeamForm],
   [/^data\/teams\/form\/[^/]+\.json$/, TeamForm],
   [/^data\/teams\/maps\/[^/]+\.json$/, TeamMapStats],
   [/^data\/teams\/vetoes\/[^/]+\.json$/, TeamVetoStats],

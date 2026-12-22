@@ -2,25 +2,24 @@
  * Fills `shortName` in data/teams/registry.json for an event's teams from Liquipedia's TeamShort
  * team template (one action=expandtemplates request for all teams). Teams that play under another
  * name at the event get `shortName` in the event's teams.json instead (set by hand, sourced there).
- * Usage: node --env-file-if-exists=.env scripts/research/short-names.ts <event-id>
+ * Usage: node --env-file-if-exists=.env scripts/research/short-names.ts <event-id | --teams id,id>
  */
-import { EventTeams, TeamRegistry } from '../../data/schemas/index.ts'
+import { TeamRegistry } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
 import { expandTemplates } from '../lib/liquipedia.ts'
+import { wantedTeams } from '../lib/wanted-teams.ts'
 import { parseTeamShortLines } from '../lib/wikitext.ts'
 
-const [eventId] = process.argv.slice(2)
-if (!eventId) {
-  console.error('Usage: node scripts/research/short-names.ts <event-id>')
+const wanted = wantedTeams(process.argv.slice(2))
+if (!wanted) {
+  console.error('Usage: node scripts/research/short-names.ts <event-id | --teams id,id>')
   process.exit(1)
 }
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
-const eventTeams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
-const wanted = new Set(eventTeams.participants.map((p) => p.teamId))
-const teams = registry.teams.filter((t) => wanted.has(t.id) && t.liquipedia)
+const teams = registry.teams.filter((t) => wanted.ids.has(t.id) && t.liquipedia)
 
-for (const id of wanted) {
+for (const id of wanted.ids) {
   if (!teams.some((t) => t.id === id))
     console.error(`${id}: no "liquipedia" key in registry, skipped`)
 }
@@ -44,9 +43,9 @@ for (const team of teams) {
       license: 'CC-BY-SA 3.0',
     },
   }
-  const override = eventTeams.participants.find((p) => p.teamId === team.id)?.shortName
+  const override = wanted.participants.find((p) => p.teamId === team.id)?.shortName
   console.log(
-    `${team.id.padEnd(18)} ${entry.short}${override ? `  (at ${eventId}: ${override})` : ''}`,
+    `${team.id.padEnd(18)} ${entry.short}${override ? `  (at this event: ${override})` : ''}`,
   )
 }
 
