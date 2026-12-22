@@ -3,7 +3,8 @@
  *
  * Opens every page (the home page's links, each event's tabs and each opened Accuracy row,
  * `lib/site-routes.ts`) at desktop (1440x900), laptop (1024x768) and mobile (375x812) widths, in the
- * light and dark themes, waits for the simulation to finish and measures:
+ * light and dark themes, waits for the simulation to finish and measures it. WORKERS pages are
+ * measured at a time, each worker in a browser context of its own; the report keeps the page order.
  *
  * A second, shorter pass builds the preview states (`site/.env.states`: an event shown live, an
  * announced event, a backtest) and measures the pages that differ there; today's data cannot show
@@ -32,8 +33,9 @@
  *
  * Usage: node scripts/ui-audit.ts [--no-build]  (the states build is always made)
  */
-import { spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { availableParallelism } from 'node:os'
 import { dirname, join } from 'node:path'
 import { chromium, type Page } from 'playwright'
 import { loadEnv, preview } from 'vite'
@@ -52,22 +54,43 @@ const VIEWPORTS = [
 ] as const
 const THEMES = ['light', 'dark'] as const
 
+interface AuditPage {
+  route: string
+  base: string
+  tag: string
+}
+
+interface PageResult {
+  /** One report section per width and theme. */
+  sections: string[]
+  failures: number
+  warnings: number
+}
+
+/** Pages measured at once. Each runs its own simulation, so never more than the machine has cores. */
+const WORKERS = Math.min(6, availableParallelism())
+
 // Relative to Vite's root, `site/`.
 const STATES_DIST = '../.ui-audit/states-dist'
 
-function build(...args: string[]) {
-  const run = spawnSync('npx', ['vite', 'build', '--logLevel', 'warn', ...args], {
+async function build(...args: string[]) {
+  const run = spawn('npx', ['vite', 'build', '--logLevel', 'warn', ...args], {
     cwd: root,
     stdio: 'inherit',
   })
-  if (run.status !== 0) process.exit(run.status ?? 1)
+  const status = await new Promise<number | null>((resolve, reject) => {
+    run.on('error', reject)
+    run.on('exit', resolve)
+  })
+  if (status !== 0) process.exit(status ?? 1)
 }
-
-if (!process.argv.includes('--no-build')) build()
 
 rmSync(outDir, { recursive: true, force: true })
 mkdirSync(outDir, { recursive: true })
-build('--mode', 'states', '--outDir', STATES_DIST)
+await Promise.all([
+  process.argv.includes('--no-build') ? undefined : build(),
+  build('--mode', 'states', '--outDir', STATES_DIST),
+])
 
 // vite.config.ts sets `root: 'site'` relative to the working directory.
 process.chdir(root)
@@ -75,30 +98,69 @@ const server = await serve({})
 const states = await serve({ mode: 'states', build: { outDir: STATES_DIST } })
 
 const browser = await chromium.launch()
-const page = await browser.newPage()
-let pageErrors: string[] = []
-page.on('console', (msg) => {
-  if (msg.type() === 'error') pageErrors.push(msg.text())
-})
-page.on('pageerror', (error) => pageErrors.push(error.message))
-
-const pages = [
-  ...(await siteRoutes(page, server.base)).map((route) => ({ route, base: server.base, tag: '' })),
-  ...(await statesRoutes(states.base)).map((route) => ({
-    route,
-    base: states.base,
-    tag: 'states',
-  })),
+const [siteFound, statesFound] = await Promise.all([
+  inNewPage((page) => siteRoutes(page, server.base)),
+  inNewPage((page) => statesRoutes(page, states.base)),
+])
+const pages: AuditPage[] = [
+  ...siteFound.map((route) => ({ route, base: server.base, tag: '' })),
+  ...statesFound.map((route) => ({ route, base: states.base, tag: 'states' })),
 ]
 
-const sections: string[] = []
-let failureCount = 0
-let warningCount = 0
+// Each worker takes the next page until none are left; results keep the page's place in the list.
+const results: PageResult[] = []
+let next = 0
+await Promise.all(
+  Array.from({ length: Math.min(WORKERS, pages.length) }, () =>
+    inNewPage(async (page) => {
+      const pageErrors: string[] = []
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') pageErrors.push(msg.text())
+      })
+      page.on('pageerror', (error) => pageErrors.push(error.message))
+      for (let i = next++; i < pages.length; i = next++) {
+        results[i] = await auditPage(page, pageErrors, pages[i] as AuditPage)
+      }
+    }),
+  ),
+)
+const sections = results.flatMap((result) => result.sections)
+const failureCount = results.reduce((sum, result) => sum + result.failures, 0)
+const warningCount = results.reduce((sum, result) => sum + result.warnings, 0)
 
-for (const { route, base, tag } of pages) {
+await browser.close()
+await server.close()
+await states.close()
+
+const report = `# UI audit\n\n${failureCount} failures, ${warningCount} warnings across ${pages.length} pages x ${VIEWPORTS.length} widths x ${THEMES.length} themes.\n\n${sections.join('\n')}`
+writeFileSync(join(outDir, 'report.md'), report)
+console.log(`\n${failureCount} failures, ${warningCount} warnings. Report: .ui-audit/report.md`)
+
+if (failureCount > 0) process.exit(1)
+const stamp = join(root, AUDIT_STAMP)
+mkdirSync(dirname(stamp), { recursive: true })
+writeFileSync(stamp, JSON.stringify({ fingerprint: siteFingerprint(root), at: new Date() }))
+
+/** Runs `use` in a page with a browser context of its own (no shared storage). */
+async function inNewPage<T>(use: (page: Page) => Promise<T>): Promise<T> {
+  const context = await browser.newContext()
+  try {
+    return await use(await context.newPage())
+  } finally {
+    await context.close()
+  }
+}
+
+/** Measures one page at every width and theme, in the page's own tab. */
+async function auditPage(
+  page: Page,
+  pageErrors: string[],
+  { route, base, tag }: AuditPage,
+): Promise<PageResult> {
+  const result: PageResult = { sections: [], failures: 0, warnings: 0 }
   for (const viewport of VIEWPORTS) {
     for (const theme of THEMES) {
-      pageErrors = []
+      pageErrors.length = 0
       await page.setViewportSize({ width: viewport.width, height: viewport.height })
       await page.emulateMedia({ colorScheme: theme })
       await page.goto(`${base}${route}`)
@@ -133,14 +195,14 @@ for (const { route, base, tag } of pages) {
         })
       }
 
-      failureCount += measured.failures.length
-      warningCount += measured.warnings.length
+      result.failures += measured.failures.length
+      result.warnings += measured.warnings.length
       const lines = [
         ...measured.failures.map((i) => `- FAIL ${i.kind}: ${i.detail}`),
         ...measured.warnings.map((i) => `- warn ${i.kind}: ${i.detail}`),
       ]
       const gapsShot = marked.length > 0 ? ` · marked: \`${name}-gaps.png\`` : ''
-      sections.push(
+      result.sections.push(
         `## ${label}\n\nScreenshot: \`${shot}\`${gapsShot}\n\n${lines.join('\n') || '- clean'}\n`,
       )
       console.log(
@@ -150,20 +212,8 @@ for (const { route, base, tag } of pages) {
       )
     }
   }
+  return result
 }
-
-await browser.close()
-await server.close()
-await states.close()
-
-const report = `# UI audit\n\n${failureCount} failures, ${warningCount} warnings across ${pages.length} pages x ${VIEWPORTS.length} widths x ${THEMES.length} themes.\n\n${sections.join('\n')}`
-writeFileSync(join(outDir, 'report.md'), report)
-console.log(`\n${failureCount} failures, ${warningCount} warnings. Report: .ui-audit/report.md`)
-
-if (failureCount > 0) process.exit(1)
-const stamp = join(root, AUDIT_STAMP)
-mkdirSync(dirname(stamp), { recursive: true })
-writeFileSync(stamp, JSON.stringify({ fingerprint: siteFingerprint(root), at: new Date() }))
 
 async function serve(config: Parameters<typeof preview>[0]) {
   const running = await preview({
@@ -183,7 +233,7 @@ async function serve(config: Parameters<typeof preview>[0]) {
  * stage tabs hold the same finished stages as the real build); and each fixture event's overview,
  * first stage, playoffs and Accuracy tab.
  */
-async function statesRoutes(statesBase: string): Promise<string[]> {
+async function statesRoutes(page: Page, statesBase: string): Promise<string[]> {
   const env = loadEnv('states', join(root, 'site'), 'VITE_PREVIEW_')
   const live = env.VITE_PREVIEW_AS_OF?.split('/')[0]
   const wanted = new RegExp(

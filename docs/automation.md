@@ -121,7 +121,7 @@ Each prompt keeps its guardrails (date window, "already done", stage complete).
 
 `.github/workflows/check.yml` runs `npm run check`, `npm run validate`, `npm run build` and the UI audit
 (`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark, empty gaps
-included; report and screenshots uploaded as the `ui-audit` artifact) on every pull request to main or to the A2 build
+included, up to six pages at once; report and screenshots uploaded as the `ui-audit` artifact) on every pull request to main or to the A2 build
 branch `feat/a2-site` (free: public repository). The poller's data commits go straight to main and
 are validated by the poller itself.
 
@@ -186,7 +186,7 @@ Which folder they look at (`.claude/hooks/checkout.ts`; tests in `.claude/hooks/
 | PreToolUse Edit\|Write  | `guard-edits.ts`: deny docs/core edits on main and edits to saved snapshots, in every worktree of this repo                                                              | active |
 | PostToolUse Edit\|Write | `validate-data.ts`: validate edited data files against the schemas of their own checkout                                                                        | active |
 | Stop                    | `stop-check.ts`: `npm run check` only if code changed since the last pass; blocks on failure, reports after 3 attempts (built-in cap is 8); the Stop hooks keep one state file per session in the git-ignored .claude/state folder; this one deletes those older than a week | active |
-| Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; stopped after 300 s and then reported as a timeout, not as a UI failure; skipped without Chromium | active |
+| Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (under a minute, no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; stopped after 300 s and then reported as a timeout, not as a UI failure; skipped without Chromium | active |
 | SessionStart            | `session-start.ts`: print the newest `data/events/<id>/status.md`, open findings in `data/checkup.md`, and the git state (warns when the folder has uncommitted changes, and lists worktrees and branches whose work is merged: remote branch gone, `scripts/lib/merged-branches.ts`); then the main chat's coordinator state (`coordinator.md` in .claude/state, git-ignored), so it can clear itself and carry on (`coordinator` skill)                                   | active |
 
 ## Headless fallback
