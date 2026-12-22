@@ -158,7 +158,7 @@ export function advancedTeams(
 }
 
 /** Maps won by a team and by the other side, a map given away included. */
-function mapsWon(result: MatchResult, team: string): [number, number] {
+export function mapsWon(result: MatchResult, team: string): [number, number] {
   const [own = 0, other = 0] = scoreFor(result, team).split('-').map(Number)
   // A Bo1's score is in rounds.
   return result.format === 'bo1' ? [Number(own > other), Number(other > own)] : [own, other]

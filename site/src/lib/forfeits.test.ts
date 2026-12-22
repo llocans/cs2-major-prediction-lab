@@ -8,8 +8,8 @@ import {
   MatchResult,
   Snapshot,
 } from '../../../data/schemas/index.ts'
-import { scoreFor, seriesScore } from '../../../engine/market-picks.ts'
-import { eventAccuracy } from './accuracy.ts'
+import { scoreFor, seriesScore, stageMarketPicks } from '../../../engine/market-picks.ts'
+import { eventAccuracy, mapsWon } from './accuracy.ts'
 import { eventHighlights } from './event-highlights.ts'
 import { fullSummary } from './event-summary.ts'
 import { predictionRows, stageBoxes } from './overview.ts'
@@ -63,6 +63,13 @@ describe('a forfeited match on the site', () => {
     expect(seriesScore(given)).toBe('2-1')
     const road = teamRoad(given.winner, config, [given], [])
     expect(road[0]?.result).toEqual({ won: true, score: '2-1' })
+    const loser = given.winner === given.teamA ? given.teamB : given.teamA
+    expect(mapsWon(given, given.winner)).toEqual([2, 1])
+    expect(mapsWon(given, loser)).toEqual([1, 2])
+    // A Bo1's score is in rounds; its card still counts one map.
+    const bo1 = MatchResult.parse({ ...played, format: 'bo1', decider: undefined, maps: [first] })
+    const mapWinner = first.scoreA > first.scoreB ? played.teamA : played.teamB
+    expect(mapsWon({ ...bo1, winner: mapWinner }, mapWinner)).toEqual([1, 0])
   })
 
   it('decides the stage, the bracket and the title', () => {
@@ -109,21 +116,21 @@ describe('a forfeited match on the site', () => {
     const shown = eventHighlights({ config, results, snapshots, odds })
     expect(shown.scored).toBe(39)
     expect(shown.latest?.nextMatches).toEqual([])
-    const isForfeit = (p: { stageId: string; round: number; team: string }) =>
-      forfeited.some(
-        (m) =>
-          m.stageId === p.stageId && m.round === p.round && [m.teamA, m.teamB].includes(p.team),
-      )
-    expect(shown.picks.latest.length).toBeGreaterThan(0)
-    expect(shown.picks.latest.filter(isForfeit)).toEqual([])
     // The same event with the two matches played: exactly their picks are gone.
     const asPlayed = matches.map((m) => ({ ...m, forfeit: undefined }))
-    const all = eventHighlights({
-      config,
-      results: { ...results, matches: asPlayed },
-      snapshots,
-      odds,
-    })
-    expect(all.picks.won + all.picks.lost).toBeGreaterThan(shown.picks.won + shown.picks.lost)
+    const picksOf = (of: MatchResult[]) =>
+      config.stages.flatMap((stage) =>
+        stage.marketRule
+          ? stageMarketPicks(stage.id, stage.marketRule, snapshots, odds, of).rounds.flatMap((r) =>
+              r.matches.flatMap((m) => (m.pick ? [`${stage.id} r${r.round} ${m.pick}`] : [])),
+            )
+          : [],
+      )
+    const left = picksOf(matches)
+    expect(picksOf(asPlayed).filter((pick) => !left.includes(pick))).toEqual([
+      'stage-1 r2 1win',
+      'playoffs r3 furia',
+    ])
+    expect(shown.picks.won + shown.picks.lost).toBe(left.length)
   })
 })

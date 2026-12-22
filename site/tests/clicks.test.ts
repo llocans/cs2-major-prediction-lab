@@ -161,6 +161,27 @@ describe.skipIf(!hasChromium).concurrent('a visitor', { timeout: 60_000 }, () =>
     expect(await ground()).toBe(light)
   })
 
+  it('reads a forfeit as W-FF on every page that shows it', async (test) => {
+    const event = '#/e/fixture-forfeits-2026/'
+    const page = await open(test, event)
+    await page.getByText('Beat NAVI W–FF in the final').waitFor()
+    // Both brackets: "W" on the winner's row, "FF" on the other's.
+    for (const [route, winner, loser] of [
+      [`${event}playoffs`, 'FURIA', 'NAVI'],
+      [`${event}stage/stage-1`, 'THE ONE', 'Falcons'],
+    ] as const) {
+      await page.goto(`${base}${route}`)
+      const lost = page.getByText('FF', { exact: true })
+      await lost.waitFor()
+      expect(await lost.locator('..').textContent()).toContain(loser)
+      const won = page.getByRole('main').getByText('W', { exact: true })
+      expect(await won.locator('..').textContent()).toContain(winner)
+    }
+    await page.goto(`${base}${event}market/playoffs`)
+    await page.getByText('W-FF', { exact: true }).waitFor()
+    await page.getByText('skip · forfeit').waitFor()
+  })
+
   // One full load each. `open` fails the test on a React warning or any other console error.
   it.for([
     '#/events',
