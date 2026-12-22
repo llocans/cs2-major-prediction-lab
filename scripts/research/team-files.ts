@@ -1,12 +1,13 @@
 /**
  * Creates the lean research file data/teams/<team-id>.md for each event team that has none yet.
- * Facts come from data/teams/form/<id>.json (Valve VRS) and event files; sections that need
+ * Facts come from the event's team forms (Valve VRS, scripts/lib/team-form.ts) and event files; sections that need
  * interactive research are marked "pending". Never overwrites an existing file.
  * Usage: node scripts/research/team-files.ts <event-id>
  */
 import { existsSync, writeFileSync } from 'node:fs'
 import { EventConfig, EventTeams, TeamForm, TeamRegistry } from '../../data/schemas/index.ts'
 import { readJson, repoPath } from '../lib/files.ts'
+import { teamFormPath } from '../lib/team-form.ts'
 
 const eventId = process.argv[2]
 if (!eventId) {
@@ -27,7 +28,7 @@ for (const participant of eventTeams.participants) {
     continue
   }
   const team = registry.teams.find((t) => t.id === participant.teamId)
-  const form = readJson(repoPath('data/teams/form', `${participant.teamId}.json`), TeamForm)
+  const form = readJson(teamFormPath(eventId, participant.teamId), TeamForm)
   const stage = config.stages.find((s) => s.id === participant.entryStage)
   const s = form.summary
   const vsEvent = form.recent.filter((r) =>

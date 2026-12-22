@@ -8,7 +8,7 @@
  * Usage: node scripts/check-second-event.ts   (exit code 1 if any check fails)
  */
 import { spawnSync } from 'node:child_process'
-import { globSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, globSync, readFileSync, writeFileSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
@@ -73,6 +73,7 @@ const files = (pattern: string) =>
 const before = new Map([
   ...files('data/ratings/{current,history/*,sets/**/*}.json'),
   ...files(`data/events/${FINISHED}/**/*.json`),
+  ...files('data/teams/form/*.json'),
 ])
 /** Files of the finished event that changed; puts them back, so each step starts clean. */
 function damaged(): string[] {
@@ -126,6 +127,7 @@ writeJson(`${secondDir}/teams.json`, EventTeams, {
 })
 const noResults = { schemaVersion: 1 as const, eventId: SECOND, matches: [] }
 writeJson(`${secondDir}/results.json`, EventResults, noResults)
+cpSync(repoPath('data/teams/form'), `${secondDir}/form`, { recursive: true })
 
 // 1. Ratings: the finished event's model versions belong to it, whatever the options.
 const played = loadParams(FINISHED_VERSION)

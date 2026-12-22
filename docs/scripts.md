@@ -5,10 +5,12 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 `.env`: `node --env-file-if-exists=.env scripts/<name>.ts`. The npm commands (`check`, `validate`,
 `coverage`, `ui-audit`, `dev`, `build`) are in `CLAUDE.md`.
 
-- `research/vrs-form.ts <event> <YYYY_MM_DD>` → `data/teams/form/` (Valve VRS match tables)
+- `research/vrs-form.ts <event> <YYYY_MM_DD>` → the event's team forms (Valve VRS match tables): `form/` in
+  the event's folder (PGL Singapore 2026: `data/teams/form/`), so a finished event keeps its own
 - `research/team-files.ts <event>` → lean `data/teams/<id>.md` (never overwrites)
-- `research/liquipedia-rosters.ts <event>` → dated rosters in `registry.json` (Liquipedia API)
-- `research/short-names.ts <event>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
+- `research/liquipedia-rosters.ts <event | --teams id,id>` → dated rosters in `registry.json` (Liquipedia
+  API); `--teams` works before the event has files, also for the next script
+- `research/short-names.ts <event | --teams id,id>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
   API call); teams renamed for the event get `shortName` in its `teams.json`
 - `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 120x80) in
   `site/public/logos/` + `logo` in `registry.json`; a team renamed for the event (GOSH) gets its

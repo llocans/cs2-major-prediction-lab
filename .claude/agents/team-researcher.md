@@ -11,7 +11,7 @@ You research one CS2 team for the prediction lab and return facts, you do not ed
 Return, in at most 15 lines:
 - Roster news since the date you are given: joins, departures, stand-ins, illness, visa or travel
   problems. One line each with date and source URL.
-- Results since that date that are not in `data/teams/form/<id>.json` (event, opponent, score, date,
+- Results since that date that are not in the event's team form (`scripts/lib/team-form.ts`; event, opponent, score, date,
   source).
 - Anything that should become a model modifier (`data/model/modifiers.json`): the suggested size
   (within ±40 rating points), reason, source and expiry. Say when evidence is thin.

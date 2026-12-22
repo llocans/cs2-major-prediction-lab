@@ -1,10 +1,12 @@
 /**
  * Derives each event team's recent form from Valve's VRS match tables (no Claude usage, no scraping).
- * Writes data/teams/form/<team-id>.json.
+ * Writes data/events/<event-id>/form/<team-id>.json (the first event: data/teams/form/, see
+ * scripts/lib/team-form.ts).
  * Usage: node scripts/research/vrs-form.ts <event-id> <standings-date YYYY_MM_DD>
  */
 import { EventTeams, TeamForm, TeamRegistry } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
+import { teamFormPath } from '../lib/team-form.ts'
 import { globalStandings, type StandingRow, VRS_REPO, vrsFile } from '../lib/vrs.ts'
 
 const [eventId, standingsDate] = process.argv.slice(2)
@@ -91,7 +93,7 @@ for (const participant of eventTeams.participants) {
       retrievedAt: new Date().toISOString().slice(0, 10),
     },
   }
-  writeJson(repoPath('data/teams/form', `${participant.teamId}.json`), TeamForm, form)
+  writeJson(teamFormPath(eventId, participant.teamId), TeamForm, form)
   const s = form.summary
   console.log(
     `${participant.teamId.padEnd(18)} #${row.rank} ${row.points}  90d ${s.last90Days.won}-${s.last90Days.lost}  top30 ${s.vsTop30.won}-${s.vsTop30.lost}  tier1 ${s.tier1Series}`,
