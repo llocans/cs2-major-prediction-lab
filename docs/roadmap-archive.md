@@ -5,6 +5,10 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-22: Light theme colours, the user's pick D ("Chips"). A deeper green, red and orange with no
+  grey mixed in, brighter bars, squares and arrows, and each finished match's % on a tinted chip. The
+  match squares differ in shape too: a close loss is pale with an edge, an upset has a small ✗. A test
+  fails when a status colour gets too grey or too close to another (`site/src/lib/colours.test.ts`).
 - 2026-12-22: A finished stage's table shows the AI's chances saved before its first match and how
   each team finished, as the playoffs' does, instead of 100% and 0%. The odds locked at its end
   (Playoffs, Title) are off the page.

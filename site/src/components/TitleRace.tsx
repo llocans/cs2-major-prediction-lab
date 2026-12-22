@@ -98,7 +98,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
                 {pct(step.p)}
               </p>
               <div className="mt-1.5 h-1 bg-track">
-                <div className="h-1 bg-accent" style={{ width: `${100 * step.p}%` }} />
+                <div className="h-1 bg-accent-mark" style={{ width: `${100 * step.p}%` }} />
               </div>
             </div>
           ))}
@@ -109,7 +109,7 @@ function Card(props: { event: EventData; team: TitleContender; stageId: string }
           <>
             Next: vs {teamShortName(event, team.next.opponent)}
             {team.next.startsAt && ` · ${kickoffLabel(team.next.startsAt, new Date())}`} ·{' '}
-            <span className="num text-accent">{pct(team.next.p)}</span>
+            <span className="num font-semibold text-accent">{pct(team.next.p)}</span>
           </>
         ) : (
           'Next match TBA'

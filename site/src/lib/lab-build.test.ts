@@ -9,7 +9,7 @@ describe('the variants page', () => {
   const dir = mkdtempSync(join(tmpdir(), 'lab-build-'))
   afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
-  /** All the JavaScript and styles of a fresh build. */
+  /** All the JavaScript of a fresh build. */
   function built(name: string, ...args: string[]): string {
     const outDir = join(dir, name)
     const vite = join('node_modules', 'vite', 'bin', 'vite.js')
@@ -21,21 +21,17 @@ describe('the variants page', () => {
     expect(run.status, run.stderr).toBe(0)
     const assets = join(outDir, 'assets')
     return readdirSync(assets)
-      .filter((file) => /\.(js|css)$/.test(file))
+      .filter((file) => file.endsWith('.js'))
       .map((file) => readFileSync(join(assets, file), 'utf8'))
       .join('\n')
   }
 
   it('is in the preview-states build and absent from the normal one', { timeout: 60_000 }, () => {
-    const states = built('states', '--mode', 'states')
-    expect(states).toContain('#/lab')
-    expect(states).toContain('data-light')
+    expect(built('states', '--mode', 'states')).toContain('#/lab')
     const site = built('site')
     expect(site).toContain('#/track-record')
     // Neither its address nor its code (`lab` in the pattern main.tsx tests the address with).
     expect(site).not.toMatch(/#\/lab|\\\/lab|both themes/)
-    // Nor the light colour options (site/src/lab/light.ts and .css).
-    expect(site).not.toMatch(/data-light|Light colour options/)
     // Nor the fictional events of site/fixtures/.
     expect(site).not.toContain('fixture-forfeits')
     // An event's heavy files are one download, not one per snapshot (vite.config.ts, `eventChunk`).

@@ -1,26 +1,44 @@
+import type { ReactNode } from 'react'
 import { pct } from '../lib/format.ts'
 import type { Pick } from '../lib/verdict.ts'
 
 /**
- * The model's pre-match pick on a finished match: muted green ✓ if it won, muted red ✗
- * if not (no line through it: that read as a cancelled match), close calls included. Shared by the Swiss and playoff brackets.
+ * The chip a % stands on once the model's pick has won (green) or lost (red): in light a tinted
+ * ground, in dark the same room without one, so nothing moves between the themes. Shared by both
+ * brackets, the team panel and a team's page.
  */
-export function PickMark({ pick }: { pick: Pick }) {
-  const label = `Model's pick before the match: ${pct(pick.p)}, ${pick.verdict === 'hit' ? 'won' : 'lost'}`
+export function PickChip(props: {
+  won: boolean
+  className?: string
+  title?: string
+  children: ReactNode
+}) {
+  const colour = props.won ? 'bg-pick-win-chip text-pick-win' : 'bg-pick-loss-chip text-pick-loss'
   return (
     <span
-      className={[
-        'num shrink-0 text-xs font-semibold',
-        pick.verdict === 'hit' ? 'text-win-muted' : 'text-loss-muted',
-      ].join(' ')}
-      title={label}
+      className={`num inline-block rounded-sm px-1 py-px ${colour} ${props.className ?? ''}`}
+      title={props.title}
     >
+      {props.children}
+    </span>
+  )
+}
+
+/**
+ * The model's pre-match pick on a finished match: green ✓ if it won, red ✗ if not (no line through
+ * it: that read as a cancelled match), close calls included. Shared by the Swiss and playoff brackets.
+ */
+export function PickMark({ pick }: { pick: Pick }) {
+  const won = pick.verdict === 'hit'
+  const label = `Model's pick before the match: ${pct(pick.p)}, ${won ? 'won' : 'lost'}`
+  return (
+    <PickChip won={won} className="shrink-0 text-xs leading-4 font-semibold" title={label}>
       <span className="sr-only">{label}</span>
       <span aria-hidden="true">
         {pct(pick.p)}
-        {pick.verdict === 'hit' && ' ✓'}
-        {pick.verdict === 'miss' && ' ✗'}
+        {/* A fixed slot, so the chips under each other are equally wide. */}
+        <span className="inline-block w-3.5 text-right">{won ? '✓' : '✗'}</span>
       </span>
-    </span>
+    </PickChip>
   )
 }

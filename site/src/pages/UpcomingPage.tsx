@@ -362,7 +362,11 @@ const keepScores = (text: string) =>
     ),
   )
 
-const OUTCOME: Record<PlaceOutcome, string> = { best: 'bg-win', on: 'bg-ink-4', out: 'bg-loss' }
+const OUTCOME: Record<PlaceOutcome, string> = {
+  best: 'bg-win-mark',
+  on: 'bg-ink-4',
+  out: 'bg-loss',
+}
 
 /** The format, drawn from the announced file: groups and where each place goes, the bracket, maps. */
 function Format({ event }: { event: AnnouncedEvent }) {

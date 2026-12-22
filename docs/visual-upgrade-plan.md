@@ -38,7 +38,7 @@ detail). This file is the short version to build from; when the two disagree, as
 
 Measured from the confirmed artboards. Phase 0 writes it into `docs/core/design.md`, which holds
 today's values: the panel, raised, line and muted shades below changed on 2026-12-22 ("Background
-levels", at the end).
+levels", at the end), the light theme's status colours the same day ("Light theme colours").
 
 - **Ground and ink.** Page `#0e0f12`; panels `#16171b` (raised `#1a1b20`); lines `#22252a` /
   `#2b2e34`; ink `#ecebe6`, secondary `#c9cbd0` / `#9a9da4`, muted `#80848c`. Text keeps 4.5:1.
@@ -758,28 +758,22 @@ page's shade), bar tracks in three different colours, a hover that went lighter 
 darker on others in light. `npm run ui-audit` fails on a wrong level or a step that is too small
 (kind `level`), `site/src/lib/levels.test.ts` on the tokens and the class names.
 
-## Light theme colours (2026-12-22): options waiting for the user's pick
+## Light theme colours (2026-12-22): picked (D, "Chips") and built
 
-The user: in light the green and the red of the bracket's % are hard to notice and close to the same
-colour from afar; dark is easy. Measured: the finished-match % is mixed with grey, so its green is hardly more
-colourful than plain grey text (chroma 0.053; dark 0.087), while its contrast is fine (7.2:1). The
-loss red is also close to the model's orange. So the contrast check passes and the colours still blend.
+The user: in light the green and the red of the bracket's % were hard to notice and close to the same
+colour from afar; dark is easy. Measured: the finished-match % was mixed with grey, so its green was
+hardly more colourful than plain grey text (chroma 0.053; dark 0.087), while its contrast was fine
+(7.2:1). The loss red was also close to the model's orange. Three options were shown on the real pages
+next to the old look; the user picked D, and a reviewer shown shuffled pictures ranked it first.
 
-| Option | Win, loss, model, live text | Bars, squares, arrows | Finished % |
-| --- | --- | --- | --- |
-| A Today | `#2a6248`, `#8f3328`, `#a63808`, `#b3262b` | the text colours | mixed 30% with grey |
-| B Deeper | `#006835`, `#a70d2c`, `#a54200`, `#cb0a0e` | the text colours | the text colours |
-| C Brighter | as B | `#008d44`, `#a70d2c`, `#d65a00`; close loss pale with an edge, upset with a ✗ | green `#007b3a`, red as B |
-| D Chips | as B | as C | as B, on a chip tinted 20% green or 18% red |
+- B, Deeper: stronger green, red and orange text, no grey mixed in. Not chosen: from afar the % still
+  nearly disappear.
+- C, Brighter: B, with brighter bars, squares and arrows, a close loss as a pale square with an edge and
+  an upset with a small ✗. Not chosen on its own, D holds all of it.
+- D, Chips (picked): C, with each finished % on a chip tinted in its own colour.
 
-- See them on any page: `?light=D` before the `#` (`http://localhost:5174/?light=D#/teams`), with a small
-  switch at the bottom of the page; next to each other: `#/lab/light`.
-- D is recommended: a fresh reviewer, shown shuffled pictures, put it first overall and from afar.
-- Built in `site/src/lab/light.css` only (never in a normal build), so today's look is unchanged. Dark,
-  the page, panel and box shades and the colour meanings stay. All text keeps 4.5:1.
-- Proposed rules, for both themes, with the dark theme's own numbers as the yardstick (OKLCH chroma, OKLab
-  distance): status colours at least 0.085 colourful; win to loss 0.155; a finished % to grey text 0.085;
-  loss to model 0.06, loss to live 0.075, live to model 0.085; no status colour mixed with grey; match
-  squares 0.08 apart as red- and green-blind viewers see them. Today's light breaks 8 of them.
-- After the pick: the values move into `theme.css`, the squares and the chip into the components, the
-  rules into `docs/core/design.md` (a `core/*` branch), the check into `levels.test.ts`, and the lab files go.
+The values and rules are in `docs/core/design.md` ("Colours", "Telling the colours apart"). In the code:
+`PickMark.tsx` holds the chip (both brackets, the team panel, a team's page); bars, dots, arrows and
+squares use the `-mark` shades; dark keeps its look, its % only have the chip's room, so nothing moves
+between the themes. `site/src/lib/colours.test.ts` fails on a status colour that is too grey or too
+close to another, in both themes, and shows that the old light colours break eight of its limits.

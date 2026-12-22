@@ -158,11 +158,15 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
-- **Light theme colours, the user's pick (2026-12-22).** Three options for the green, red and orange
-  (`docs/visual-upgrade-plan.md`, "Light theme colours"; `#/lab/light`). After the pick: apply it, write
-  the rules into `docs/core/design.md`, add the automatic check, delete the options.
 - **Match squares in dark for colour-blind viewers.** A won and an upset square are hard to tell apart with
   green blindness (0.034 apart in OKLab). The light options' ✗ on an upset would fix it there too.
+- **Light theme colours: left over (2026-12-22, `ui-reviewer`).** Each needs the user's choice: on an
+  opened Accuracy stage a close loss and an upset differ only by the shade of their card's 3 px edge, and
+  the favourites' % there have no ✓ ✗ chip as in the brackets; on a phone the Track record squares are
+  7 px wide, so the ✗ and the pale squares are small.
+- **Keyboard ring on opened rows.** The rows of Track record and Accuracy ask for a ring inside the row,
+  but the site-wide ring rule in `site/src/theme.css` wins, so it is drawn outside (`TrackEvent.tsx`,
+  `AccuracyPage.tsx`).
 - **Lost picks on Market odds still have a line through them.** The brackets dropped it on 2026-12-22
   because it read as a cancelled match.
 - **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on

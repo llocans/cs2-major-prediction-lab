@@ -55,7 +55,7 @@ export function StageBoxes(props: { event: EventData; boxes: StageBox[]; next: N
             <a
               key={stage.id}
               href={href}
-              className={`flex flex-col gap-1.5 border-t-[3px] px-4 pt-3 pb-3.5 sm:gap-2.5 sm:px-[18px] sm:pt-4 sm:pb-[18px] ${state === 'live' ? 'border-live bg-[color-mix(in_srgb,var(--color-live)_7%,var(--tint-ground))] hover:over-hover' : 'border-rule-2 bg-panel hover:over-hover'}`}
+              className={`flex flex-col gap-1.5 border-t-[3px] px-4 pt-3 pb-3.5 sm:gap-2.5 sm:px-[18px] sm:pt-4 sm:pb-[18px] ${state === 'live' ? 'border-live bg-[color-mix(in_srgb,var(--color-live)_6%,var(--tint-ground))] hover:over-hover' : 'border-rule-2 bg-panel hover:over-hover'}`}
             >
               {/* The state right after the name, never at the far end of the box. */}
               <span className="flex flex-wrap items-baseline gap-x-2.5">

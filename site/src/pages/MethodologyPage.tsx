@@ -208,8 +208,9 @@ export function MethodologyPage() {
                 </>
               }
             >
-              <span className="text-accent">Orange</span> is a prediction, plain text a real result.{' '}
-              {phone ? 'Tap' : 'Click'} a prediction to try a what-if; it is never saved.
+              <span className="font-semibold text-accent">Orange</span> is a prediction, plain text
+              a real result. {phone ? 'Tap' : 'Click'} a prediction to try a what-if; it is never
+              saved.
             </Good>
             <Good icon={<path d="M5 10h14v10H5zM8 10V7a4 4 0 0 1 8 0v3" />}>
               Each round’s predictions are saved before it starts and never changed: see{' '}
