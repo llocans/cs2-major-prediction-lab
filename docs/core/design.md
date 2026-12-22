@@ -160,13 +160,18 @@ judged by eye.
 - Cap and centre: running text at most 85 characters a line (`max-w-prose`); a block that holds
   little is only as wide as its content, centred when it stands alone.
 - Measured by `npm run ui-audit` at 1440, 1024 and 375 px; it fails on two neighbours in a row at
-  least 96 px and 25% of their box apart, in a box 400 px or wider (narrower boxes are cards and
-  table rows, where a number at the row's end is a column), and on lines over 85 characters.
+  least 96 px and 25% of their box apart, on a box that much taller than what it holds (or with two
+  parts that far above each other), and on lines over 85 characters. It warns, with an amber box on
+  the picture, about a block that ends at least 160 px and a third of the row above its neighbour,
+  and about a gap in a box under 400 px (a card, a list row) that is not a column of numbers.
+- A card beside a taller one: its rows share the height, or it ends where its content ends. Never an
+  empty block under the last row.
 - Two ways out, both in the code: `data-chart` on a chart, where a position is a value (axis ends,
-  bars); `data-spread="<reason>"` on a gap the user agreed to (a dialog's bar: back at its start,
-  close at its end). The audit lists each `data-spread` with its reason.
-- Space the audit does not measure (below a block, inside a narrow card, a card much taller than
-  its content) is the `ui-reviewer` agent's first check.
+  bars, the podium's steps); `data-spread="<reason>"` on a gap the user agreed to (a dialog's bar:
+  back at its start, close at its end; a Swiss group not drawn yet, which keeps its place). The
+  audit lists each `data-spread` with its reason.
+- What the audit only warns about, and a block alone on a wide row, which it cannot see, is the
+  `ui-reviewer` agent's first check.
 
 ## Images
 
