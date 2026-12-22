@@ -64,8 +64,8 @@ Anything that has none of these meanings is neutral.
 - Text on a filled live badge is the page ground (`#131012` on the dark boards).
 - The soft loss stays quiet (3:1 on the ground) and clearly apart from the full loss colour.
 - The model's pick on a finished match keeps muted marks: the favourite's pre-match % on its row,
-  the win colour with ✓ if it won, the loss colour crossed out with ✗ if it lost, both mixed 70%
-  with the muted ink so a played bracket stays calm. The colour sits only on the pick, never on the
+  the win colour with ✓ if it won, the loss colour with ✗ if it lost (no line through the %: a
+  newcomer read that as a cancelled match; user, 2026-12-22), both mixed 70% with the muted ink so a played bracket stays calm. The colour sits only on the pick, never on the
   whole match, so a losing team is never green.
 - The Playoffs final stands out without colour of its own: a larger card, a neutral edge and a
   "Final" label.
