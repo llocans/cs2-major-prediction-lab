@@ -10,38 +10,25 @@ import {
 } from './HomeParts.tsx'
 
 /**
- * Upcoming rows on the board; the season row above shows every event, so the column stays short
- * and the board's three columns keep one height (no empty run under Live and Finished).
+ * Upcoming rows on the board; the season row above shows every event, so the column stays short.
+ * From 768 to 1279 px Upcoming stands beside two stacked columns and is longer, so no column has an
+ * empty run under its rows (user's pick, 2026-12-22).
  */
-const UPCOMING_SHOWN = 3
-
-/** Where the board's columns sit at each width (Tailwind classes). */
-export interface BoardLayout {
-  grid: string
-  live?: string
-  upcoming?: string
-  finished?: string
-  /** Upcoming rows shown, when not `UPCOMING_SHOWN`. */
-  rows?: number
-}
-
-const LAYOUT: BoardLayout = {
-  grid: 'md:grid-cols-2 xl:grid-cols-3',
-  // As tall as its rows: one finished event left an empty block under it (ui-reviewer).
-  finished: 'self-start md:col-span-2 xl:col-span-1',
-}
+const ROWS = 3
+const ROWS_BESIDE_TWO = 5
 
 /**
  * Home's board of three columns (Live, Upcoming, Finished), each with an honest empty state.
- * `events` and `layout` are for the variants page (`site/src/lab/`); the site uses the defaults.
+ * `events` is for the variants page (`site/src/lab/`); the site uses the default.
  */
-export function HomeBoard(props: { events?: ReturnType<typeof homeEvents>; layout?: BoardLayout }) {
+export function HomeBoard(props: { events?: ReturnType<typeof homeEvents> }) {
   const { live, upcoming, finished } = props.events ?? homeEvents()
-  const layout = props.layout ?? LAYOUT
-  const rows = layout.rows ?? UPCOMING_SHOWN
+  const more = (rows: number) => (
+    <AllEventsLink show="upcoming" more={Math.max(0, upcoming.length - rows)} />
+  )
   return (
-    <div className={`grid gap-4 ${layout.grid}`}>
-      <Column title="Live" count={live.length} live className={layout.live}>
+    <div className="grid gap-4 md:grid-cols-2 md:grid-rows-[1fr_auto] xl:grid-cols-3 xl:grid-rows-1">
+      <Column title="Live" count={live.length} live>
         {live.length > 0 ? (
           <div className="flex flex-col gap-3">
             {live.map((event) => (
@@ -52,17 +39,34 @@ export function HomeBoard(props: { events?: ReturnType<typeof homeEvents>; layou
           <NothingLive next={upcoming[0]} />
         )}
       </Column>
-      <Column title="Upcoming" count={upcoming.length} className={layout.upcoming}>
+      <Column
+        title="Upcoming"
+        count={upcoming.length}
+        className="md:col-start-2 md:row-span-2 md:row-start-1 xl:row-span-1"
+      >
         {upcoming.length > 0 ? (
-          upcoming.slice(0, rows).map((event) => <UpcomingRow key={event.id} event={event} />)
+          upcoming
+            .slice(0, ROWS_BESIDE_TWO)
+            .map((event, i) => (
+              <UpcomingRow
+                key={event.id}
+                event={event}
+                className={i < ROWS ? 'grid' : 'hidden md:max-xl:grid'}
+              />
+            ))
         ) : (
           <Empty>No events announced yet.</Empty>
         )}
         <span className="mt-auto pt-2">
-          <AllEventsLink show="upcoming" more={Math.max(0, upcoming.length - rows)} />
+          <span className="md:max-xl:hidden">{more(ROWS)}</span>
+          <span className="hidden md:max-xl:inline">{more(ROWS_BESIDE_TWO)}</span>
         </span>
       </Column>
-      <Column title="Finished" count={finished.length} className={layout.finished}>
+      <Column
+        title="Finished"
+        count={finished.length}
+        className="md:col-start-1 md:row-start-2 xl:col-start-3 xl:row-start-1 xl:self-start"
+      >
         {finished.length > 0 ? (
           finished.map((event) => <FinishedCard key={event.id} event={event} />)
         ) : (

@@ -212,11 +212,17 @@ export function LiveCard({ event }: { event: EventSummary }) {
 }
 
 /** An upcoming event as a compact row: art thumbnail, then name, dates and place on three lines. */
-export function UpcomingRow({ event }: { event: EventSummary }) {
+export function UpcomingRow({
+  event,
+  className = 'grid',
+}: {
+  event: EventSummary
+  className?: string
+}) {
   return (
     <a
       href={eventHref(event.id, { tab: 'overview' })}
-      className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3"
+      className={`${className} grid-cols-[64px_minmax(0,1fr)] items-center gap-3 border-b border-rule py-3 last:border-b-0 hover:bg-paper-3`}
     >
       <span
         className="relative block h-14 overflow-hidden rounded-sm bg-banner"
