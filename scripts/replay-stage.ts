@@ -62,7 +62,8 @@ const snapshots = globSync(`data/events/${eventId}/snapshots/${stageId}-r*.json`
 const seeds = stageSeeds(teams.participants, stageId)
 // Pick and ban shares: a replay is only honest if their window ended before the stage started.
 const vetoStatsOf = new Map(versions.map((v) => [v, loadVetoStats(loadParams(v))]))
-for (const stats of new Set([...vetoStatsOf.values()].flatMap((all) => Object.values(all)))) {
+const shares = [...vetoStatsOf.values()].flatMap((all) => Object.values(all))
+for (const stats of new Map(shares.map((s) => [`${s.teamId} ${s.window.to}`, s])).values()) {
   if (stats.window.to > swiss.start) {
     console.warn(
       `Note: ${stats.teamId}'s pick and ban shares run to ${stats.window.to}, after the stage start`,

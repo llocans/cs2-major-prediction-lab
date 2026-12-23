@@ -4,9 +4,17 @@
  * its place in `data/teams/<kind>/`; every other one is `data/teams/stats/<from>_<to>/<kind>/`.
  */
 import { globSync, readFileSync } from 'node:fs'
+import { basename } from 'node:path'
 import { z } from 'zod'
-import { FIRST_STATS_WINDOW, type StatsWindow, statsWindowKey } from '../../engine/stats-window.ts'
+import {
+  buildWindow,
+  FIRST_STATS_WINDOW,
+  habitsWindow,
+  type StatsWindow,
+  statsWindowKey,
+} from '../../engine/stats-window.ts'
 import { repoPath } from './files.ts'
+import { allParams } from './model-versions.ts'
 
 export type StatsKind = 'maps' | 'vetoes' | 'matches'
 
@@ -35,6 +43,36 @@ export function statsFiles(kind: StatsKind, window: StatsWindow): string[] {
       }
       return repoPath(file)
     })
+}
+
+/** Problems with any stats folder: a file whose own window is not its folder's. */
+export function statsFolderProblems(): string[] {
+  const windows = globSync('data/teams/stats/*/', { cwd: repoPath() }).map((folder) => {
+    const [from = '', to = ''] = basename(folder).split('_')
+    return { from, to }
+  })
+  return [FIRST_STATS_WINDOW, ...windows].flatMap((window) =>
+    (['maps', 'vetoes', 'matches'] as const).flatMap((kind) => {
+      try {
+        statsFiles(kind, window)
+        return []
+      } catch (error) {
+        return [String(error)]
+      }
+    }),
+  )
+}
+
+/** The importers' window: checked, its folder too, with a warning when no model version reads it. */
+export function importWindow(kind: StatsKind, from: string, to: string): StatsWindow {
+  const window = parseWindow(from, to)
+  statsFiles(kind, window)
+  const key = statsWindowKey(window)
+  const used = allParams().flatMap((p) => [buildWindow(p), habitsWindow(p)])
+  if (!used.some((w) => statsWindowKey(w) === key)) {
+    console.warn(`Note: no model version reads the window ${from} to ${to} yet (docs/model.md)`)
+  }
+  return window
 }
 
 /** The importers' arguments as a window. Throws on a date that is not one, or the wrong way round. */

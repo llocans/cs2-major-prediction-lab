@@ -83,6 +83,7 @@ claimRatingSets(eventId, targets.keys(), (set) => {
   return existsSync(current) || (prior !== undefined && existsSync(prior))
 })
 for (const params of targets.values()) {
+  statsFiles('maps', buildWindow(params)) // Throws on a file from another window.
   // A version made for a window nobody has read yet would quietly rate every team without its maps.
   const window = buildWindow(params)
   if (params.ratingBuild && statsFiles('matches', window).length === 0) {

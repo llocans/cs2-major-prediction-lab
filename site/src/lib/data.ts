@@ -243,6 +243,14 @@ export const latestForms: ReadonlyMap<string, TeamForm> = new Map(
     .map((form) => [form.teamId, form]),
 )
 
+/** The day of Valve's newest list we hold: ranks from an older one cannot stand next to its. */
+const newestList = allForms.reduce((day, { form }) => (form.asOf > day ? form.asOf : day), '')
+/** A team's rank on that list; undefined when its last form is from an older one. */
+export function currentVrsRank(teamId: string): number | undefined {
+  const form = latestForms.get(teamId)
+  return form?.asOf === newestList ? form.vrs.rank : undefined
+}
+
 export interface EventData {
   config: EventConfig
   teams: EventTeams

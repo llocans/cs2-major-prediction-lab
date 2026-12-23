@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { TeamMapStats, TeamVetoStats } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
-import { parseWindow, statsFiles, statsFolder } from '../lib/stats-window.ts'
+import { importWindow, statsFolder } from '../lib/stats-window.ts'
 
 const [input, from, to, filter] = process.argv.slice(2)
 if (!input || !from || !to || !filter) {
@@ -20,8 +20,7 @@ if (!input || !from || !to || !filter) {
   process.exit(1)
 }
 
-const window = parseWindow(from, to)
-statsFiles('vetoes', window)
+const window = importWindow('vetoes', from, to)
 const today = new Date().toISOString().slice(0, 10)
 for (const line of readFileSync(input, 'utf8').split('\n')) {
   const [teamId, hltvPath, played, ...pairs] = line.trim().split(/\s+/)

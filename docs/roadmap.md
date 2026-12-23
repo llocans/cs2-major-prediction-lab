@@ -23,7 +23,8 @@ few), and stops for the user before the next.
    - From 4 Jan: Valve's list gives the seeds, the new teams' points and every team's form; read the
      lineups again (Falcons two places, Legacy, Astralis, Betclic Apogee one each), the playoff start
      day and round 1.
-   - Lineup changes the carried ratings miss: the user picks the sizes of the prepared modifiers.
+   - Lineup changes the carried ratings miss (Falcons, Legacy, Betclic Apogee, Astralis): modifiers wait
+     in an open PR until the user picks their sizes.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca
      (13 Feb). BLAST and IEM formats (groups, double elimination) are shown, not predicted.
 3. **UI quality,** alongside step 2 or after it. Built 2026-12-22 (archive): the variants page, click
