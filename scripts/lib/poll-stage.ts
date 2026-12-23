@@ -11,7 +11,13 @@ import { saveDraw } from './draw-store.ts'
 import { loadStageContext } from './event-context.ts'
 import { type ConvertOptions, readStagePage, UnknownMapError } from './liquipedia-results.ts'
 import { liquipediaTeamIds } from './liquipedia-teams.ts'
-import { ensureRoundSnapshot, type LogOutcome, logResults } from './log-results.ts'
+import {
+  ensureRoundSnapshot,
+  type LogOutcome,
+  logResults,
+  seedsDiffer,
+  tryRoundSnapshot,
+} from './log-results.ts'
 
 /** Liquipedia names → our IDs, through registry.json and the event's map pool. */
 export function convertOptions(
@@ -57,6 +63,8 @@ export function advanceAndSnapshot(eventId: string, stageId: string): AdvanceSte
 
 export interface SwissPageOutcome extends LogOutcome {
   next: AdvanceStep
+  /** The page's round 1 pairs other teams than our seeds do. */
+  wrongSeeds: boolean
   /** The current round's full draw, newly stored in draw.json. */
   drawSaved?: number
 }
@@ -74,34 +82,62 @@ export function applySwissPage(
 ): SwissPageOutcome {
   const data = readStagePage(text, convert)
   const outcome = logResults(eventId, stageId, data.results, actor, data.announced)
-  const drawSaved = storeDraw(eventId, stageId, data.announced, convert.source)
-  const snapshot =
-    outcome.logged.length > 0
-      ? outcome.snapshot
-      : ensureRoundSnapshot(eventId, stageId, data.announced)
+  const wrongSeeds = seedsWrong(eventId, stageId, data.announced, data.results)
+  const drawSaved = storeDraw(eventId, stageId, data.announced, convert.source, wrongSeeds)
+  const prediction =
+    outcome.logged.length > 0 ? {} : tryRoundSnapshot(eventId, stageId, data.announced)
   return {
     ...outcome,
-    held: [...outcome.held, ...data.undecided],
-    snapshot,
+    held: [
+      ...outcome.held,
+      ...data.undecided,
+      ...(wrongSeeds
+        ? [`${stageId} round 1: the page pairs other teams than our seeds; fix the seeds`]
+        : []),
+    ],
+    wrongSeeds,
+    ...prediction,
     ...(drawSaved !== undefined ? { drawSaved } : {}),
     next: advanceAndSnapshot(eventId, stageId),
   }
 }
 
 /**
+ * True when the page's round 1 has a pair our seeds do not give (another order, or a team we do not
+ * have). Every later round is paired from the seeds, so a person must fix teams.json before the first
+ * match. One such pair is enough: a page can list the round bit by bit.
+ */
+function seedsWrong(
+  eventId: string,
+  stageId: string,
+  announced: ReadonlyMap<number, Pairing[]>,
+  results: readonly MatchResult[],
+): boolean {
+  const context = loadStageContext(eventId, stageId)
+  const { seeds, played, rules } = context.simInput
+  if (currentRound(seeds, played, rules) !== 1) return false
+  return seedsDiffer(context, [
+    ...(announced.get(1) ?? []),
+    ...results.filter((r) => r.round === 1),
+  ])
+}
+
+/**
  * Stores the current round's draw in draw.json once the page lists all of it (with the round's
- * results), for the site and simulate.ts. Round 1 follows from the seeds. Returns the round when
- * the stored draw changed.
+ * results), for the site and simulate.ts. Round 1 follows from the seeds, so it is stored only when
+ * they are wrong (the real pairs then keep the odds running). Returns the round when the stored draw
+ * changed.
  */
 function storeDraw(
   eventId: string,
   stageId: string,
   announced: ReadonlyMap<number, Pairing[]>,
   source: ConvertOptions['source'],
+  wrongSeeds: boolean,
 ): number | undefined {
   const { seeds, played, rules } = loadStageContext(eventId, stageId).simInput
   const round = currentRound(seeds, played, rules)
-  if (round < 2 || round > 5) return undefined
+  if ((round < 2 && !wrongSeeds) || round > 5) return undefined
   const draw = fullDraw(seeds, played, rules, round, announced.get(round))
   if (!draw) return undefined
   return saveDraw(eventId, stageId, round, draw, source) === 'saved' ? round : undefined

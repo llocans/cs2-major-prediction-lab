@@ -49,11 +49,14 @@ describe('teamNotes', () => {
     expect(teamNotes('# Empty')).toEqual({})
   })
 
-  it('reads a coach and five or so players from every team note', () => {
+  it('reads a coach from every team note, and five or so players once their ratings were read', () => {
     const dir = new URL('../../../data/teams/', import.meta.url)
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
-      const read = teamNotes(readFileSync(new URL(file, dir), 'utf8'))
+      const note = readFileSync(new URL(file, dir), 'utf8')
+      const read = teamNotes(note)
       expect(read.coach, file).toBeTruthy()
+      // A new team's lean note (team-files.ts) says so until its HLTV player page is read.
+      if (note.includes('## Key players\n- pending')) continue
       expect(read.ratings?.players.length ?? 0, file).toBeGreaterThanOrEqual(4)
       expect(read.ratings?.players.length ?? 0, file).toBeLessThanOrEqual(6)
     }

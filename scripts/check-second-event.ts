@@ -9,7 +9,7 @@
  * Usage: node scripts/check-second-event.ts   (exit code 1 if any check fails)
  */
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, globSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
@@ -27,7 +27,7 @@ import { readJson, repoPath, writeJson } from './lib/files.ts'
 import { readStagePage } from './lib/liquipedia-results.ts'
 import { logResults } from './lib/log-results.ts'
 import { loadParams } from './lib/model-versions.ts'
-import { convertOptions } from './lib/poll-stage.ts'
+import { applySwissPage, convertOptions } from './lib/poll-stage.ts'
 import { type StatsKind, statsFolder } from './lib/stats-window.ts'
 import { enterTempCopy } from './lib/temp-copy.ts'
 import { validateAllData } from './lib/validate-data.ts'
@@ -154,12 +154,14 @@ const playedR1 = finishedResults.filter((m) => m.stageId === stage1Id && m.round
 const liquipedia = (id: string) => registry.teams.find((t) => t.id === id)?.liquipedia ?? id
 const map = (slot: number) =>
   `|map${slot}={{Map|map=${finishedConfig.mapPool[slot]?.name}|finished=true|t1t=6|t1ct=7|t2t=3|t2ct=2}}`
-const pageText = `{{Matchlist|id=r1|matchsection=Round 1\n${playedR1
-  .map(
-    (m, i) =>
-      `|M${i + 1}={{Match|opponent1={{TeamOpponent|${liquipedia(m.teamA)}}}|opponent2={{TeamOpponent|${liquipedia(m.teamB)}}}|finished=true\n${map(1)}\n${map(2)}\n|map3={{Map|map=|finished=}}\n}}`,
-  )
-  .join('\n')}\n}}`
+const pageOf = (matches: readonly { teamA: string; teamB: string }[]) =>
+  `{{Matchlist|id=r1|matchsection=Round 1\n${matches
+    .map(
+      (m, i) =>
+        `|M${i + 1}={{Match|opponent1={{TeamOpponent|${liquipedia(m.teamA)}}}|opponent2={{TeamOpponent|${liquipedia(m.teamB)}}}|finished=true\n${map(1)}\n${map(2)}\n|map3={{Map|map=|finished=}}\n}}`,
+    )
+    .join('\n')}\n}}`
+const pageText = pageOf(playedR1)
 const source = { name: 'made-up stage page', retrievedAt: '2027-01-17' }
 const secondResults = (config: EventConfig) =>
   readStagePage(pageText, convertOptions(config, registry, stage1Id, source)).results
@@ -232,6 +234,25 @@ for (const args of [[], ['--force']]) {
     `building again${args[0] ? ` with ${args[0]}` : ' with a team missing'} keeps the carried ratings and the 8 results`,
   )
 }
+
+// Wrong seeds must never cost a result: round 1 with two opponents swapped, only 3 matches listed.
+writeJson(`${secondDir}/results.json`, EventResults, noResults)
+rmSync(`${secondDir}/snapshots`, { recursive: true, force: true })
+build('--force')
+const [one, two, three] = playedR1
+if (!one || !two || !three) throw new Error('no round 1')
+const swapped = [{ ...one, teamB: two.teamB }, { ...two, teamB: one.teamB }, three]
+const convert = convertOptions(ownConfig, registry, stage1Id, source)
+const poll = () => applySwissPage(SECOND, stage1Id, pageOf(swapped), convert, 'check')
+const mismatchError = errorOf(() => {
+  const outcome = poll()
+  check(
+    outcome.logged.length === 3 && outcome.wrongSeeds,
+    `round 1 that does not match our seeds is reported, its results logged (${outcome.logged.length} of 3)`,
+  )
+  check(poll().skipped.length === 3, 'and the next check knows them')
+})
+check(mismatchError === undefined, `the poller goes on with wrong seeds ${mismatchError ?? ''}`)
 
 writeJson(`${secondDir}/config.json`, EventConfig, { ...ownConfig, matchIdPrefix: '' })
 check(

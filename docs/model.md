@@ -333,7 +333,7 @@ stage runs on.
   new: they get the prior (VRS points, map offsets and veto habits from their HLTV pages, read
   2026-12-23 for the same window as everyone else's). The window ends before the VRS list that seeds the
   event, so they get no form step: that list already holds those results. Nothing runs on it until the event
-  is set up from its draft (`data/drafts/pgl-bucharest-2027/`); once its ratings are built, it becomes
+  is set up from its draft (`data/drafts/`); once its ratings are built, it becomes
   `params.json`.
   `carryFrom` names one set: the version for the event after this one must name this event's set (0.5).
   The other way was a fresh start: every team from the newest VRS list. Evidence (2026-12-22,

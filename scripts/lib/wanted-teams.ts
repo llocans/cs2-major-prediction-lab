@@ -1,6 +1,7 @@
 /** Which teams a research script works on: an event's participants, or `--teams <id,id,...>`. */
 import { EventTeams } from '../../data/schemas/index.ts'
-import { readJson, repoPath } from './files.ts'
+import { eventDir } from './event-dir.ts'
+import { readJson } from './files.ts'
 
 export interface WantedTeams {
   ids: Set<string>
@@ -18,6 +19,6 @@ export function wantedTeams(args: readonly string[]): WantedTeams | undefined {
     const ids = (rest[0] ?? '').split(',').filter(Boolean)
     return ids.length > 0 ? { ids: new Set(ids), participants: [], rest: rest.slice(1) } : undefined
   }
-  const { participants } = readJson(repoPath('data/events', first, 'teams.json'), EventTeams)
+  const { participants } = readJson(`${eventDir(first)}/teams.json`, EventTeams)
   return { ids: new Set(participants.map((p) => p.teamId)), participants, rest }
 }

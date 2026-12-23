@@ -12,7 +12,7 @@
  * Usage: node scripts/check-swiss-flow.ts [event-id]   (exit code 1 if any check fails)
  */
 import { spawnSync } from 'node:child_process'
-import { existsSync, globSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readFileSync, rmSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
@@ -251,6 +251,33 @@ for (const [index, stage] of swissStages.entries()) {
     const now = rows.filter((r) => r.round === round)
     const next = rows.filter((r) => r.round === round + 1)
     const tag = `round ${round}`
+
+    // The event's first round: no snapshot before the page lists it, nor while it pairs other teams.
+    if (round === 1 && index === 0) {
+      const [a, b, ...others] = announcedOnly(now)
+      if (!a || !b) throw new Error('no round 1')
+      const swapped = [{ ...a, teamB: b.teamB }, { ...b, teamB: a.teamB }, ...others]
+      const outsider = seeds.includes('betclic-apogee') ? 'navi' : 'betclic-apogee'
+      const unlisted = apply('round 1 not listed yet', [])
+      const wrong = apply('round 1 with other pairs', swapped)
+      check(
+        unlisted.snapshot === 'waiting' && !unlisted.wrongSeeds,
+        `${label} round 1 not listed yet: snapshot ${unlisted.snapshot} (expected waiting)`,
+      )
+      check(
+        wrong.snapshot === 'waiting' && wrong.wrongSeeds && wrong.held.length === 1,
+        `${label} round 1 pairs other teams than our seeds: reported, snapshot ${wrong.snapshot}`,
+      )
+      check(
+        apply('round 1 with one wrong pair', swapped.slice(0, 1)).wrongSeeds,
+        `${label} round 1 partly listed with a wrong pair: reported`,
+      )
+      check(
+        apply('round 1 with another team', [{ ...a, teamB: outsider }, b, ...others]).wrongSeeds,
+        `${label} round 1 lists a team we do not have: reported`,
+      )
+      rmSync(`${dir}/draw.json`, { force: true })
+    }
 
     // Round start: the page lists the round's pairings (unless never listed), no results yet.
     const start = apply(`${tag} start`, [

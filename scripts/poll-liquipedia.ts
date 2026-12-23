@@ -164,6 +164,8 @@ async function poll(current: SwissStage | PlayoffStage, pageTitle: string): Prom
 
   const outcome = applySwissPage(eventId as string, stageId, page.text, convert, 'poll-liquipedia')
   report(current, page.revid, outcome, outcome.snapshot)
+  // Fails the run at its end, so GitHub mails the owner: only a person can fix the seeds.
+  if (outcome.wrongSeeds) process.exitCode = 1
   if (outcome.drawSaved !== undefined) {
     log(`${stageId}: round ${outcome.drawSaved} draw stored`)
     changes.push(`${current.name} round ${outcome.drawSaved} draw`)
@@ -181,6 +183,11 @@ function report(
   log(
     `${current.id} rev ${revid}: ${outcome.logged.length} new, ${outcome.skipped.length} known, snapshot ${snapshot}`,
   )
+  if (outcome.snapshotError) {
+    // The results are committed all the same; the run fails at its end, so GitHub mails the owner.
+    process.exitCode = 1
+    heldBack.push(`${current.name}: no prediction (${outcome.snapshotError.slice(0, 120)})`)
+  }
   for (const note of outcome.held) log(`${current.id}: held back ${note}`)
   heldBack.push(...outcome.held)
   const n = outcome.logged.length

@@ -1,40 +1,45 @@
 /**
  * Dress rehearsal of an event that is still a draft (data/drafts/<event-id>/), in a throwaway copy of
- * the repo: puts the draft in place, builds its ratings, validates, prints the ratings and
+ * the repo: sets the event up as start-event.ts will, prints the ratings and
  * odds of the stage's model version (next to its alongside versions, if any), then runs both end-to-end
  * poller checks on the event's own format. Writes nothing here; made-up results only.
- * Usage: node scripts/rehearse-event.ts <event-id>   (exit code 1 if any part fails)
+ * With `--play <folder>` it plays the whole event with made-up results instead of the checks
+ * (lib/play-event.ts) and leaves the copy in that new folder, outside the repo, to look at its pages:
+ * there, `VITE_PREVIEW_AS_OF=<event>/<stage>-r<round> npm run ui-audit` shows the event at that point.
+ * Usage: node scripts/rehearse-event.ts <event-id> [--play <folder>]   (exit code 1 if any part fails)
  */
-import { spawn, spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync } from 'node:fs'
-import { EventConfig, EventResults, Ratings } from '../data/schemas/index.ts'
+import { spawn } from 'node:child_process'
+import { cpSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { EventConfig, Ratings } from '../data/schemas/index.ts'
 import { ratingSetOf } from '../engine/model-version.ts'
 import { predictStage } from '../engine/predict.ts'
 import { loadStageContext } from './lib/event-context.ts'
-import { readJson, repoPath, writeJson } from './lib/files.ts'
+import { readJson, repoPath, repoRoot } from './lib/files.ts'
 import { loadStageVersions } from './lib/model-versions.ts'
+import { playEvent } from './lib/play-event.ts'
 import { ratingSetPaths } from './lib/ratings-store.ts'
+import { startEvent } from './lib/start-event.ts'
 import { enterTempCopy } from './lib/temp-copy.ts'
 import { validateAllData } from './lib/validate-data.ts'
 
-const eventId = process.argv.slice(2).find((arg) => !arg.startsWith('--'))
-if (!eventId) {
-  console.error('Usage: node scripts/rehearse-event.ts <event-id>')
+const [eventId, flag, folder] = process.argv.slice(2).filter((arg) => arg !== '--in-copy')
+if (!eventId || eventId.startsWith('--') || (flag && (flag !== '--play' || !folder))) {
+  console.error('Usage: node scripts/rehearse-event.ts <event-id> [--play <folder>]')
   process.exit(1)
 }
-enterTempCopy(import.meta.filename, [eventId], 'cs2-rehearsal-')
+const playTo = folder && resolve(folder)
+if (playTo && (existsSync(playTo) || playTo.startsWith(`${repoRoot}/`))) {
+  throw new Error(`--play needs a new folder outside the repo, not ${playTo}`)
+}
+enterTempCopy(
+  import.meta.filename,
+  [eventId, ...(playTo ? ['--play', playTo] : [])],
+  'cs2-rehearsal-',
+)
 
 const dir = repoPath('data/events', eventId)
-mkdirSync(dir, { recursive: true })
-cpSync(repoPath('data/drafts', eventId), dir, { recursive: true })
-writeJson(`${dir}/results.json`, EventResults, { schemaVersion: 1, eventId, matches: [] })
-
-const build = spawnSync(process.execPath, [repoPath('scripts/build-ratings.ts'), eventId], {
-  encoding: 'utf8',
-})
-if (build.status !== 0) throw new Error(build.stderr || build.stdout)
-const { problems } = validateAllData()
-if (problems.length > 0) throw new Error(`not valid: ${problems.join('; ')}`)
+startEvent(eventId, { rehearsal: true })
 console.log('OK   ratings built, all data valid\n')
 
 const config = readJson(`${dir}/config.json`, EventConfig)
@@ -82,6 +87,15 @@ for (const [i, match] of first.prediction.matches.entries()) {
       ...runs.map((r) => pct(r.prediction.matches[i]?.pA)),
     ]),
   )
+}
+
+if (playTo) {
+  playEvent(eventId)
+  const { problems } = validateAllData()
+  if (problems.length > 0) throw new Error(`not valid after the event: ${problems.join('; ')}`)
+  cpSync(repoRoot, playTo, { recursive: true, verbatimSymlinks: true })
+  console.log(`\nOK   the event played with made-up results: ${playTo}`)
+  process.exit(0)
 }
 
 console.log('')

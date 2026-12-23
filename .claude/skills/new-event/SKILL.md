@@ -11,6 +11,12 @@ Input: the event's name (and Liquipedia page if known). Formats live in config, 
 (`CLAUDE.md`); every value carries a source and a date (`docs/core/data.md`). Verify every fact live:
 rosters, dates and formats change, and memory is not a source.
 
+Prepare the event as a draft: the same files in `data/drafts/<id>/` (not shown, not polled) while
+`announced.json` keeps it on the site as upcoming. `node scripts/rehearse-event.ts <id>` tries it out on a
+copy; `--play <folder>` lets you look at its pages before, during and after. Once Valve publishes the
+list that seeds it, `node scripts/seed-event.ts <id> <YYYY_MM_DD>`; on the user's go,
+`node scripts/start-event.ts <id>` does steps 2.4, 2.5 and 3.1 below and moves it to `data/events/`.
+
 Work in your own worktree. Data commits go to main after `npm run validate`; any code or docs change
 (`poll.yml` months, `docs/rules.md`, `CLAUDE.md`, routines) goes through one PR.
 
@@ -70,9 +76,10 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
    (3 days before its first stage to 1 day after its last) touches a month missing from the cron in
    `.github/workflows/poll.yml`. Add the months there (PR). The poller then picks the event by date;
    check with `node scripts/event-window.ts` (no id) on a day inside the window.
-3. `node scripts/simulate.ts <event> stage-1` and, before the first round,
-   `node scripts/snapshot.ts <event> stage-1`. Tag that commit `<event-id>/stage1-start` (the poller
-   tags later stages itself).
+3. `node scripts/simulate.ts <event> <first stage>` prints the odds. The poller saves round 1's prediction
+   from the day before the event, once the Liquipedia page lists round 1 and it matches our seeds, and
+   tags every stage's start. Only without the poller: `node scripts/snapshot.ts <event>
+   <first stage> --engine-draw`, after comparing round 1 with the page yourself.
 
 ## 4. Docs and routines (one PR)
 

@@ -85,8 +85,10 @@ has faced in this stage. Example from [V]: opponents at 2-0 and 1-1 give 3 − 1
   (nothing the model reads has changed yet). Its pairs: the results' own plus the page's announced
   ones when they make the full draw; else those plus the engine's pairing for the teams in neither,
   when that completes it; else the engine's pairing for the whole round. The snapshot records which
-  (`lateSave.draw`: `real`, `partly-engine`, `engine`). Round 1 follows from the seeds and never
-  waits. `scripts/snapshot.ts --engine-draw` saves a round's snapshot without waiting.
+  (`lateSave.draw`: `real`, `partly-engine`, `engine`). A later stage's round 1
+  follows from the seeds and never waits. The event's own first round waits too, as its seeds are our
+  reading of a list: while the page pairs other teams, the poller reports it and saves nothing until
+  the round's first results. `scripts/snapshot.ts --engine-draw` saves a round's snapshot without waiting.
 
 ## Stage seeding [V]
 
@@ -121,7 +123,7 @@ Active Duty: Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke (Cache repla
 
 ## PGL Bucharest 2027 (17-24 Jan 2027)
 
-Checked 2026-12-23. The config is a draft (`data/drafts/pgl-bucharest-2027/`) until the seeds are known. Sources:
+Checked 2026-12-23. The config is a draft (`data/drafts/`) until the seeds are known. Sources:
 
 - **[PR]** PGL, _PGL 2027 Counter-Strike Tournament Rulebook_, version 2026.11.1, linked as the rulebook
   on Liquipedia's event page: docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I

@@ -16,7 +16,7 @@ export type DrawRound = z.infer<typeof DrawRound>
 
 /**
  * Announced Swiss draws of an event, one entry per stage and round (round 1 follows from the seeds
- * and is not stored). Written by the poller; read by the site and simulate.ts for the current round.
+ * and is stored only when the page pairs other teams than our seeds). Written by the poller; read by the site and simulate.ts for the current round.
  */
 export const EventDraw = z
   .object({
