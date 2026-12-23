@@ -19,8 +19,10 @@ Every fact gets a date and a source. Never invent stats; if a source is unreacha
    - New event only, never in scheduled runs (one template expansion each): short names
      `node --env-file-if-exists=.env scripts/research/short-names.ts <event>` and team logos
      `node --env-file-if-exists=.env scripts/research/team-logos.ts <event>`. Then `npm run validate`.
-2. **HLTV map stats** (interactive only, never in scheduled runs): in Claude in Chrome, read
-   `hltv.org/stats/teams/maps/<id>/<slug>?startDate=<3 months ago>&endDate=<today>&rankingFilter=Top50`
+2. **HLTV map stats** (interactive only, never in scheduled runs). Window: the one the event's model
+   version names (`ratingBuild.window`, `veto.habits.window` in its params); stats from any other window
+   are kept but no version reads them (the importers warn). In Claude in Chrome, read
+   `hltv.org/stats/teams/maps/<id>/<slug>?startDate=<from>&endDate=<to>&rankingFilter=Top50`
    (the built-in Browser pane loops on Cloudflare). Write `<team-id> <id/slug> map:W/L ...` lines to a
    scratch file and import with `node scripts/research/import-map-stats.ts <file> <from> <to> Top50`.
    The same page shows "Pick %" and "Ban %" under each map: write

@@ -4,11 +4,12 @@
  * teams and round 1 pairs repeat the finished one's.
  * 1. Building its ratings with the finished event's model versions must not touch that event's files.
  * 2. Its results must not be taken for the finished event's results (match ids).
- * 3. Team stats from another data window must be refused loudly, never mixed in.
+ * 3. Team stats from another data window live in their own folder: both events keep working, and a
+ *    file in the wrong folder is refused loudly.
  * Usage: node scripts/check-second-event.ts   (exit code 1 if any check fails)
  */
 import { spawnSync } from 'node:child_process'
-import { cpSync, globSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, globSync, readFileSync, writeFileSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
@@ -27,6 +28,7 @@ import { readStagePage } from './lib/liquipedia-results.ts'
 import { logResults } from './lib/log-results.ts'
 import { loadParams } from './lib/model-versions.ts'
 import { convertOptions } from './lib/poll-stage.ts'
+import { type StatsKind, statsFolder } from './lib/stats-window.ts'
 import { enterTempCopy } from './lib/temp-copy.ts'
 import { validateAllData } from './lib/validate-data.ts'
 
@@ -238,43 +240,81 @@ check(
 )
 writeSecond(OWN)
 
-// 3. Another data window: one file per team, so newer stats for a team replace the finished
-//    event's. Until files are kept per window, that must stop with an error, never mix silently.
+// 3. Another data window: newer stats go to a folder of their own, so the finished event keeps
+//    simulating on its own files and a version made for the newer window reads the new ones.
 const [playoffStage] = finishedConfig.stages.filter((s) => s.type === 'single-elimination')
 const lastSwiss = finishedConfig.stages.filter((s) => s.type === 'swiss').at(-1)
 const loadFinished = () => {
   loadPlayoffContext(FINISHED, playoffStage?.id ?? '')
   loadStageContext(FINISHED, lastSwiss?.id ?? '')
 }
-check(errorOf(loadFinished) === undefined, 'the finished event still simulates')
+const statsBefore = files('data/teams/{maps,vetoes,matches}/*.json')
 const newer = { from: '2026-10-10', to: '2027-01-10' }
-const vetoPath = repoPath('data/teams/vetoes/furia.json')
-const veto = readJson(vetoPath, TeamVetoStats)
-writeJson(vetoPath, TeamVetoStats, { ...veto, window: newer })
-const vetoError = errorOf(loadFinished)
-check(
-  vetoError?.includes('a new window needs a new version') === true,
-  'newer pick and ban shares for one team stop the finished event with an error (still open)',
-)
-writeJson(vetoPath, TeamVetoStats, veto)
-const historyTeam = teams.participants.find(
-  (p) =>
-    p.entryStage === stage1Id &&
-    globSync(`data/teams/matches/${p.teamId}.json`, { cwd: repoPath() }).length > 0,
-)?.teamId
-const historyPath = repoPath('data/teams/matches', `${historyTeam}.json`)
-const history = readJson(historyPath, TeamMatchHistory)
-writeJson(historyPath, TeamMatchHistory, { ...history, window: newer, maps: [] })
-// A carried rating reads no history, so this one starts every team from the prior.
-writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
+const inFolder = (kind: StatsKind, teamId: string) =>
+  repoPath(statsFolder(kind, newer), `${teamId}.json`)
+const entrants = teams.participants.filter((p) => p.entryStage === stage1Id).map((p) => p.teamId)
+for (const teamId of entrants) {
+  const vetoPath = repoPath('data/teams/vetoes', `${teamId}.json`)
+  const historyPath = repoPath('data/teams/matches', `${teamId}.json`)
+  if (!existsSync(vetoPath) || !existsSync(historyPath)) continue
+  writeJson(inFolder('vetoes', teamId), TeamVetoStats, {
+    ...readJson(vetoPath, TeamVetoStats),
+    window: newer,
+  })
+  writeJson(inFolder('matches', teamId), TeamMatchHistory, {
+    ...readJson(historyPath, TeamMatchHistory),
+    window: newer,
+    maps: [],
+  })
+}
+if (!played.ratingBuild || !played.veto.habits) throw new Error('unexpected finished version')
+// A carried rating reads no history, so this version starts every team from the prior.
+const newVersion = {
   ...played,
   version: OWN,
   ratingSet: 'made-up',
-})
+  ratingBuild: { ...played.ratingBuild, window: newer },
+  veto: { ...played.veto, habits: { ...played.veto.habits, window: newer } },
+}
+writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, newVersion)
 const windowBuild = build('--force')
+check(windowBuild.status === 0, `ratings build from the newer window ${windowBuild.stderr}`)
 check(
-  windowBuild.status !== 0 && windowBuild.stderr.includes('uses match histories from'),
-  'a newer match history for one team stops the build with an error (still open)',
+  Object.values(readJson(priorPath, Ratings).teams).every((t) =>
+    Object.values(t.maps).every((m) => m.n === 0),
+  ),
+  'and read its files, not the finished event’s (made empty here: no map samples)',
+)
+const newError = errorOf(() => loadStageContext(SECOND, stage1Id))
+check(newError === undefined, `the second event simulates on the newer window ${newError ?? ''}`)
+const finishedError = errorOf(loadFinished)
+check(finishedError === undefined, `the finished event still simulates ${finishedError ?? ''}`)
+const statsAfter = files('data/teams/{maps,vetoes,matches}/*.json')
+check(
+  statsAfter.size === statsBefore.size &&
+    [...statsBefore].every(([file, text]) => statsAfter.get(file) === text),
+  "the finished event's team stats are unchanged",
+)
+const clean = validateAllData().problems
+check(clean.length === 0, `everything validates with two windows ${clean.join('; ')}`)
+
+// A file in the wrong window's folder is refused, and so is a version whose window nobody read.
+const wrongPath = repoPath('data/teams/vetoes/furia.json')
+const veto = readJson(wrongPath, TeamVetoStats)
+writeJson(wrongPath, TeamVetoStats, { ...veto, window: newer })
+check(
+  errorOf(loadFinished)?.includes('but its folder is for') === true,
+  'newer shares put in the finished event’s folder stop with an error',
+)
+writeJson(wrongPath, TeamVetoStats, veto)
+writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, {
+  ...newVersion,
+  ratingBuild: { ...newVersion.ratingBuild, window: { from: '2027-02-01', to: '2027-05-01' } },
+})
+const unread = build('--force')
+check(
+  unread.status !== 0 && unread.stderr.includes('has none'),
+  'a version whose window has not been read yet stops the build with an error',
 )
 
 console.log(failures === 0 ? '\nAll second event checks passed.' : `\n${failures} check(s) failed.`)

@@ -18,6 +18,7 @@ import { DataError, readJson, repoPath, repoRoot, toRepoRelative } from './files
 import { loadEventRatingSets } from './model-versions.ts'
 import { loadRatingSetOwners, ownerProblem } from './rating-set-owners.ts'
 import { ratingSetPaths } from './ratings-store.ts'
+import { statsFolderProblems } from './stats-window.ts'
 
 /** Validates every data file and cross-file references. Returns the problems found (empty = valid). */
 export function validateAllData(): { checked: number; problems: string[] } {
@@ -68,6 +69,7 @@ export function validateAllData(): { checked: number; problems: string[] } {
   try {
     problems.push(...checkEventFolders())
     problems.push(...checkMatchIds())
+    problems.push(...statsFolderProblems())
   } catch (error) {
     if (!(error instanceof DataError)) throw error
     problems.push(error.message)

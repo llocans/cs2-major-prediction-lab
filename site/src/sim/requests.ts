@@ -1,8 +1,9 @@
 import type { Stage } from '../../../data/schemas/index.ts'
+import { simulationDay } from '../../../engine/event-status.ts'
 import { currentRound } from '../../../engine/simulate-swiss.ts'
 import type { Pairing, SwissMatch, SwissRules } from '../../../engine/swiss/types.ts'
 import type { EventData } from '../lib/data.ts'
-import { modifiers, stageParams, stageRatings, vetoStats } from '../lib/data.ts'
+import { modifiers, stageParams, stageRatings, vetoStatsFor } from '../lib/data.ts'
 
 /**
  * The model part of every simulation request for an event (see protocol.ts), with the params of the
@@ -17,10 +18,10 @@ export function modelRequest(event: EventData, stage: Stage) {
     ratings: stageRatings(stage),
     modifiers,
     params,
-    vetoStats,
+    vetoStats: vetoStatsFor(params),
     mapPool: event.config.mapPool.map((m) => m.id),
     veto: event.config.veto,
-    today: new Date().toISOString().slice(0, 10),
+    today: simulationDay(event.config.stages, new Date().toISOString().slice(0, 10)),
     teamNames: Object.fromEntries(event.teams.participants.map((p) => [p.teamId, p.displayName])),
     mapNames: Object.fromEntries(event.config.mapPool.map((m) => [m.id, m.name])),
   }

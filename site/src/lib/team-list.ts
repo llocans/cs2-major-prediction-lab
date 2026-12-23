@@ -4,8 +4,8 @@
  */
 import {
   currentEventId,
+  currentVrsRank,
   eventSummaries,
-  forms,
   highlights,
   lightEvent,
   mapStats,
@@ -115,7 +115,7 @@ export const teamRows: TeamRow[] = [...ranks.entries()].map(([teamId, rank]) => 
     rank,
     rating: ratings[teamId] ?? 0,
     move: before === undefined ? undefined : before - rank,
-    vrsRank: forms.get(teamId)?.vrs.rank,
+    vrsRank: currentVrsRank(teamId),
     form: teamResults(teamId, followedEvents).slice(-5),
     maps: bestAndWorst(
       mapStrengths(

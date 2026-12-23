@@ -38,6 +38,8 @@ import { SyncStatus } from '../../../data/schemas/sync.ts'
 import registryJson from '../../../data/teams/registry.json'
 import { dateInZone } from '../../../engine/event-status.ts'
 import { DEFAULT_RATING_SET, ratingSetOf, stageVersions } from '../../../engine/model-version.ts'
+import { mergeRatingChain, ratingSetChain } from '../../../engine/ratings/rating-chain.ts'
+import { buildWindow, habitsWindow, statsWindowKey } from '../../../engine/stats-window.ts'
 import type { EventHighlights } from './event-highlights.ts'
 import { announcedSummary, type EventSummary, fullSummary } from './event-summary.ts'
 import { parseAsOf, resultsAsOf, snapshotsAsOf, todayAsOf } from './preview.ts'
@@ -108,18 +110,20 @@ const syncFiles = import.meta.glob('../../../.cache/sync-status.json', {
   eager: true,
   import: 'default',
 })
-const formFiles = import.meta.glob('../../../data/teams/form/*.json', {
-  eager: true,
-  import: 'default',
-})
-const mapFiles = import.meta.glob('../../../data/teams/maps/*.json', {
-  eager: true,
-  import: 'default',
-})
-const vetoFiles = import.meta.glob('../../../data/teams/vetoes/*.json', {
-  eager: true,
-  import: 'default',
-})
+/** Team forms per event; PGL Singapore 2026's were saved before events had their own folder. */
+const formFiles = import.meta.glob(
+  ['../../../data/teams/form/*.json', '../../../data/events/*/form/*.json'],
+  { eager: true, import: 'default' },
+)
+/** HLTV stats of every data window (scripts/lib/stats-window.ts); each file names its window. */
+const mapFiles = import.meta.glob(
+  ['../../../data/teams/maps/*.json', '../../../data/teams/stats/*/maps/*.json'],
+  { eager: true, import: 'default' },
+)
+const vetoFiles = import.meta.glob(
+  ['../../../data/teams/vetoes/*.json', '../../../data/teams/stats/*/vetoes/*.json'],
+  { eager: true, import: 'default' },
+)
 const archivedParamsFiles = import.meta.glob('../../../data/model/archive/*.json', {
   eager: true,
   import: 'default',
@@ -160,23 +164,43 @@ export function stageRatings(stage: Stage): Ratings {
   return ratingsFor(stageParams(stage))
 }
 export const registry = TeamRegistry.parse(registryJson)
-/** Teams' pick and ban shares by team ID (data/teams/vetoes/). */
-export const vetoStats: Record<string, TeamVetoStats> = Object.fromEntries(
-  Object.values(vetoFiles).map((raw) => {
-    const stats = TeamVetoStats.parse(raw)
-    return [stats.teamId, stats]
-  }),
-)
+/** Team files by data window, then team ID. */
+function byWindow<T extends { teamId: string; window: { from: string; to: string } }>(
+  files: readonly T[],
+): Map<string, Map<string, T>> {
+  const windows = new Map<string, Map<string, T>>()
+  for (const file of files) {
+    const key = statsWindowKey(file.window)
+    const teams = windows.get(key) ?? new Map<string, T>()
+    windows.set(key, teams.set(file.teamId, file))
+  }
+  return windows
+}
+const vetoWindows = byWindow(Object.values(vetoFiles).map((raw) => TeamVetoStats.parse(raw)))
+/** Teams' pick and ban shares by team ID, from the data window a model version uses. */
+export function vetoStatsFor(version: ModelParams): Record<string, TeamVetoStats> {
+  return Object.fromEntries(vetoWindows.get(statsWindowKey(habitsWindow(version))) ?? [])
+}
 
-/** Teams' map records in their research window (data/teams/maps/), by team ID. */
+const mapWindows = byWindow(Object.values(mapFiles).map((raw) => TeamMapStats.parse(raw)))
+/** Teams' map records by team ID: the latest model version's window, else the team's newest. */
 export const mapStats: ReadonlyMap<string, TeamMapStats> = new Map(
-  Object.values(mapFiles).map((raw) => {
-    const stats = TeamMapStats.parse(raw)
-    return [stats.teamId, stats]
+  [
+    ...[...mapWindows].sort(([x], [y]) => x.localeCompare(y)).map(([, teams]) => teams),
+    mapWindows.get(statsWindowKey(buildWindow(params))) ?? new Map<string, TeamMapStats>(),
+  ].flatMap((teams) => [...teams]),
+)
+/**
+ * The ratings the Teams page ranks by: the latest model version's, and for a team not at its event
+ * the last rating it had before (`ratingStart.carryFrom`).
+ */
+export const officialRatings = mergeRatingChain(
+  ratingSetChain(params, allParams).map((set) => {
+    const found = ratingSets.get(set)
+    if (!found) throw new Error(`No ratings for rating set ${set}`)
+    return found
   }),
 )
-/** The ratings of the latest model version, the ones the Teams page ranks by. */
-export const officialRatings = ratingsFor(params)
 /** Those ratings after every result, oldest first, and the facts from the team notes. */
 export const {
   history: ratingHistory,
@@ -201,12 +225,31 @@ export const syncStatus = (() => {
   return parsed.success ? parsed.data : undefined
 })()
 
-export const forms = new Map(
-  Object.values(formFiles).map((raw) => {
-    const form = TeamForm.parse(raw)
-    return [form.teamId, form] as const
-  }),
+/** PGL Singapore 2026 (scripts/lib/team-form.ts). */
+const FIRST_EVENT = 'pgl-major-singapore-2026'
+const allForms = Object.entries(formFiles).map(([path, raw]) => ({
+  eventId: /\/events\/([^/]+)\/form\//.exec(path)?.[1] ?? FIRST_EVENT,
+  form: TeamForm.parse(raw),
+}))
+/** A team's results and Valve rank as they stood before an event. */
+export function eventForm(eventId: string, teamId: string): TeamForm | undefined {
+  return allForms.find((f) => f.eventId === eventId && f.form.teamId === teamId)?.form
+}
+/** The newest form of every team, from any event. */
+export const latestForms: ReadonlyMap<string, TeamForm> = new Map(
+  allForms
+    .map(({ form }) => form)
+    .sort((x, y) => x.asOf.localeCompare(y.asOf))
+    .map((form) => [form.teamId, form]),
 )
+
+/** The day of Valve's newest list we hold: ranks from an older one cannot stand next to its. */
+const newestList = allForms.reduce((day, { form }) => (form.asOf > day ? form.asOf : day), '')
+/** A team's rank on that list; undefined when its last form is from an older one. */
+export function currentVrsRank(teamId: string): number | undefined {
+  const form = latestForms.get(teamId)
+  return form?.asOf === newestList ? form.vrs.rank : undefined
+}
 
 export interface EventData {
   config: EventConfig

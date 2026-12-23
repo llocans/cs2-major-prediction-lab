@@ -322,8 +322,8 @@ stage runs on.
   writing anything, and `npm run validate` reports it. So the next event needs a model version with
   its own `ratingSet`. A set remembers applied results by match id, so ids start with the event id
   (`engine/match-id.ts`; PGL Singapore sets `matchIdPrefix: ""` and keeps its old ids).
-  The stats importers refuse another data window than the
-  files already there (`scripts/lib/stats-window.ts`): finished events still read those.
+  Each HLTV data window has a folder of its own (`scripts/lib/stats-window.ts`), and a version reads the
+  window its params name, so a newer read never touches a finished event.
   `scripts/finished-major.test.ts` fails when the finished Major's ratings, result ids or rebuilt
   playoff predictions change.
 - **Starting the next event: carry on (decided by the user, 2026-12-22).** With `ratingStart.carryFrom`,

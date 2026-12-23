@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   type EventData,
-  forms,
   highlights,
+  latestForms,
   loadEvent,
   mapStats,
   officialRatings,
@@ -165,7 +165,7 @@ function StepButton(props: {
 function Body({ row }: { row: TeamRow }) {
   const { teamId } = row
   const notes = teamNotesById[teamId] ?? {}
-  const form = forms.get(teamId)
+  const form = latestForms.get(teamId)
   // A backtest only replays a past event: no block of its own.
   const events = followedEvents.filter(
     (e) => !e.config.backtest && e.teams.participants.some((p) => p.teamId === teamId),
@@ -627,7 +627,7 @@ function LineupCard({ teamId }: { teamId: string }) {
 
 /** The last ten series of the team's research, from Valve's ranking tables. */
 function BeforeForm({ teamId }: { teamId: string }) {
-  const form = forms.get(teamId)
+  const form = latestForms.get(teamId)
   if (!form || form.recent.length === 0) return null
   const series = form.recent.slice(0, 10).reverse()
   const mark =

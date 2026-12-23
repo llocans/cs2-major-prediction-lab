@@ -2,7 +2,7 @@
  * Loads and validates everything needed to simulate one Swiss stage of an event.
  * The single place where scripts turn data files into engine inputs.
  */
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
@@ -20,21 +20,20 @@ import type { PlayoffSimInput } from '../../engine/playoffs/simulate-playoffs.ts
 import type { Labels } from '../../engine/predict.ts'
 import type { EventChain } from '../../engine/simulate-event.ts'
 import { currentRound, type SwissSimInput } from '../../engine/simulate-swiss.ts'
+import { habitsWindow } from '../../engine/stats-window.ts'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing, SwissMatch } from '../../engine/swiss/types.ts'
 import { storedDraw } from './draw-store.ts'
 import { readJson, repoPath } from './files.ts'
 import { loadParams, loadStageVersions } from './model-versions.ts'
 import { loadRatingsFor } from './ratings-store.ts'
+import { statsFiles } from './stats-window.ts'
 
-/** Every team's pick and ban shares (data/teams/vetoes/), by team ID. */
-export function loadVetoStats(): Record<string, TeamVetoStats> {
-  const dir = repoPath('data/teams/vetoes')
-  if (!existsSync(dir)) return {}
-  const files = readdirSync(dir).filter((file) => file.endsWith('.json'))
+/** Every team's pick and ban shares in the data window a model version uses, by team ID. */
+export function loadVetoStats(params: ModelParams): Record<string, TeamVetoStats> {
   return Object.fromEntries(
-    files.map((file) => {
-      const stats = readJson(`${dir}/${file}`, TeamVetoStats)
+    statsFiles('vetoes', habitsWindow(params)).map((file) => {
+      const stats = readJson(file, TeamVetoStats)
       return [stats.teamId, stats]
     }),
   )
@@ -92,7 +91,7 @@ export function loadEventData(eventId: string, today?: string, version?: string)
     params,
     config.mapPool.map((map) => map.id),
     today ?? new Date().toISOString().slice(0, 10),
-    loadVetoStats(),
+    loadVetoStats(params),
   )
   const displayNames = new Map(teams.participants.map((p) => [p.teamId, p.displayName]))
   const mapNames = new Map(config.mapPool.map((map) => [map.id, map.name]))

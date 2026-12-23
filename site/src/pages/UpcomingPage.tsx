@@ -3,7 +3,7 @@ import type { AnnouncedEvent, AnnouncedStage } from '../../../data/schemas/index
 import { visitorToday } from '../components/EventCards.tsx'
 import { Page, SectionHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
-import { eventSummaries, lightEvent, params, ratingsFor } from '../lib/data.ts'
+import { eventSummaries, lightEvent, officialRatings } from '../lib/data.ts'
 import { dateRange, dayMonth } from '../lib/event-list.ts'
 import { ordinal } from '../lib/format.ts'
 import { latestEvent } from '../lib/team-history.ts'
@@ -25,7 +25,7 @@ import {
  * teams known. Every fact comes from `announced.json` and its sources; unknowns read TBA.
  */
 export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
-  const ratings = ratingsFor(params).teams
+  const ratings = officialRatings.teams
   const slots = teamSlots(event, ratings)
   const known = slots.filter((s) => s.kind === 'known')
   const unrated = known.filter((s) => s.kind === 'known' && s.rank === undefined)

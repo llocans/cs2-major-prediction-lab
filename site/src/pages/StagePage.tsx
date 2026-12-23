@@ -188,6 +188,7 @@ export function StagePage({ event, stage, query }: Props) {
     selected === '' ? undefined : (
       <TeamPanel
         teamId={selected}
+        eventId={event.config.id}
         ratings={stageRatings(stage)}
         seed={seeds.indexOf(selected) + 1 || undefined}
         outlook={outlook}

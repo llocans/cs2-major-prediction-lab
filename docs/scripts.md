@@ -12,14 +12,15 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   API); `--teams` works before the event has files, also for the next script
 - `research/short-names.ts <event | --teams id,id>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
   API call); teams renamed for the event get `shortName` in its `teams.json`
-- `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 240x160) in
+- `research/team-logos.ts <event | --teams id,id>` → team logos (Liquipedia team template, scaled to 240x160) in
   `site/public/logos/` + `logo` in `registry.json`; a team renamed for the event (GOSH) gets its
   event logo in `logos/<event>/` + `logo` in its `teams.json`. Downloads only new or changed logos
-- `research/import-map-stats.ts <file> <from> <to> Top50` → `data/teams/maps/` (HLTV counts)
+- `research/import-map-stats.ts <file> <from> <to> Top50` → the window's `maps` folder (HLTV counts): `data/teams/maps/`
+  for the first window (2026-08-21 to 2026-11-21), `data/teams/stats/<from>_<to>/maps/` for any other
 - `research/import-veto-stats.ts <file> <from> <to> Top50` → pick and ban shares per map (HLTV,
-  the same page and window as the map stats) in a `vetoes` folder in `data/teams/`
+  the same page and window as the map stats) in the window's `vetoes` folder
 - `research/import-match-history.ts <file> <from> <to> <vrs YYYY_MM_DD>` → one row per map a team
-  played (HLTV team matches page, LAN marked; opponents' VRS rank) in a `matches` folder in `data/teams/`
+  played (HLTV team matches page, LAN marked; opponents' VRS rank) in the window's `matches` folder
 - `research/oddspapi-setup.ts [pattern]` → prints OddsPapi ids for `marketOdds` in event config
   (market odds are then collected by the poller; benchmark only). Take the tournament id from its
   "next 7 days" list: OddsPapi can re-list an event under a new id
@@ -69,14 +70,14 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `check-swiss-flow.ts` / `check-playoff-flow.ts` → end-to-end Swiss (Stage 1 → playoffs seeded,
   through the poller's own page handling) and playoff pipelines on made-up data in a temp copy (both
   run in `npm run check`)
-- `import-*-stats.ts` / `import-match-history.ts` (`research/`) refuse another data window than the files
-  already there: finished events still read those
+- The three HLTV importers write each data window to its own folder (`scripts/lib/stats-window.ts`), so
+  a finished event keeps the files it was predicted from
 - `rehearse-event.ts <event>` → dress rehearsal of a drafted event (`data/drafts/<event>/`) in a temp copy:
   builds its ratings, validates, prints the ratings and odds (side by side when a stage scores versions alongside), then runs both
   flow checks above on the event's own format
 - `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
-  the Major's ratings stay as they are, result ids never clash, and team stats from another data
-  window stop with an error (runs in `npm run check`)
+  the Major's ratings stay as they are, result ids never clash, and team stats from a newer data
+  window leave the Major's alone (runs in `npm run check`)
 - `check-history.ts <base> [head]` → fails when a saved snapshot was edited, renamed or deleted, or a
   result removed, between two commits (no head: the working tree); `.github/workflows/guard.yml`
 - `merge-window.ts <event>` → "safe to merge a poller PR now?": live or about-to-start matches

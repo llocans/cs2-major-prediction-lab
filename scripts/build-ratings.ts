@@ -1,7 +1,8 @@
 /**
  * Builds the pre-event ratings from the VRS prior, the cold-start rule and map stats where available.
  * With `ratingStart.carryFrom` a team that rating set already rated keeps its last rating instead.
- * Inputs: data/events/<id>/teams.json, the event's team forms (scripts/lib/team-form.ts), data/teams/maps/*.json (optional).
+ * Inputs: data/events/<id>/teams.json, the event's team forms (scripts/lib/team-form.ts), and the HLTV stats of the
+ * version's data window (scripts/lib/stats-window.ts, optional per team).
  * Usage: node scripts/build-ratings.ts <event-id> [--model <version>] [--force]
  *
  * Builds every rating set the event uses (each stage's model version and its alongside versions),
@@ -39,6 +40,7 @@ import {
 } from '../engine/ratings/history-strength.ts'
 import { mapStrengthFromSample, unplayedMapStrength } from '../engine/ratings/map-strength.ts'
 import { priorRating } from '../engine/ratings/prior.ts'
+import { buildWindow } from '../engine/stats-window.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { loadEventRatingSets, loadParams } from './lib/model-versions.ts'
 import { claimRatingSets } from './lib/rating-set-owners.ts'
@@ -49,6 +51,7 @@ import {
   savePrior,
   saveRatings,
 } from './lib/ratings-store.ts'
+import { statsFiles, statsFolder } from './lib/stats-window.ts'
 import { teamFormPath } from './lib/team-form.ts'
 
 const args = process.argv.slice(2)
@@ -79,6 +82,17 @@ claimRatingSets(eventId, targets.keys(), (set) => {
   const { current, prior } = ratingSetPaths(set)
   return existsSync(current) || (prior !== undefined && existsSync(prior))
 })
+for (const params of targets.values()) {
+  statsFiles('maps', buildWindow(params)) // Throws on a file from another window.
+  // A version made for a window nobody has read yet would quietly rate every team without its maps.
+  const window = buildWindow(params)
+  if (params.ratingBuild && statsFiles('matches', window).length === 0) {
+    throw new Error(
+      `Model ${params.version} uses match histories from ${window.from} to ${window.to}, but ` +
+        `${statsFolder('matches', window)} has none`,
+    )
+  }
+}
 for (const [set, params] of targets) buildSet(set, params)
 
 function buildSet(set: string, params: ModelParams): void {
@@ -152,11 +166,12 @@ function teamPrior(
   const vrsPoints = participant.vrsPoints ?? form.vrs.points
   const prior = priorRating({ vrsPoints, tier1Series: form.summary.tier1Series }, params)
 
-  const mapsPath = repoPath('data/teams/maps', `${participant.teamId}.json`)
+  const window = buildWindow(params)
+  const mapsPath = repoPath(statsFolder('maps', window), `${participant.teamId}.json`)
   const sources = [form.source]
   const maps: TeamRating['maps'] = {}
   const build = params.ratingBuild
-  const historyPath = repoPath('data/teams/matches', `${participant.teamId}.json`)
+  const historyPath = repoPath(statsFolder('matches', window), `${participant.teamId}.json`)
   let penalty = 0
   let formChange = 0
   if (build) penalty = coldStartPenalty(form.summary.tier1Series, params)

@@ -41,7 +41,10 @@ const MapRecord = z
   .object({ won: z.number().int().nonnegative(), played: z.number().int().nonnegative() })
   .refine((r) => r.won <= r.played, 'won must not exceed played')
 
-/** data/teams/maps/<team-id>.json: map results in a window (from HLTV stats, interactive research). */
+/**
+ * data/teams/maps/<team-id>.json (another window than the first: data/teams/stats/<from>_<to>/maps/):
+ * map results in a window (from HLTV stats, interactive research).
+ */
 export const TeamMapStats = z.object({
   schemaVersion: z.literal(1),
   teamId: TeamId,
@@ -61,7 +64,7 @@ export const MapVetoRates = z.object({
 })
 
 /**
- * data/teams/vetoes/<team-id>.json: how often a team picked and banned each map, from the same HLTV
+ * data/teams/vetoes/<team-id>.json (or its window's folder, as above): how often a team picked and banned each map, from the same HLTV
  * team map stats page and window as data/teams/maps/ (HLTV shows "Pick %" and "Ban %" per map).
  * HLTV lists only maps the team played in the window; a map it never played is absent here.
  */

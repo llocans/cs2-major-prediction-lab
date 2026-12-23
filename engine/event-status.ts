@@ -29,3 +29,12 @@ export function bracketMatchCount(firstRoundMatches: number, thirdPlaceDecider: 
 export function dateInZone(now: Date, timeZone: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone }).format(now)
 }
+
+/**
+ * The day whose news (modifiers) a page's simulation uses: today, but never past the event's last
+ * day, so news from after a finished event never changes its pages.
+ */
+export function simulationDay(stages: ReadonlyArray<{ end: string }>, today: string): string {
+  const end = stages.at(-1)?.end
+  return end !== undefined && end < today ? end : today
+}
