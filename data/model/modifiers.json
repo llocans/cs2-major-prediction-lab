@@ -1,4 +1,47 @@
 {
   "schemaVersion": 1,
-  "modifiers": []
+  "modifiers": [
+    {
+      "id": "falcons-two-benched-2026-12",
+      "teamId": "falcons",
+      "delta": -30,
+      "reason": "karrigan (in-game leader) and kyousuke benched 2026-12-09, no replacements named; the carried rating was earned with both. Second source: esport.vision, 2026-12-09",
+      "source": {
+        "name": "Liquipedia: Team Falcons (rev 3482764)",
+        "url": "https://liquipedia.net/counterstrike/Team_Falcons",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      },
+      "createdAt": "2026-12-23",
+      "expires": "2027-01-24"
+    },
+    {
+      "id": "legacy-fifth-open-2026-12",
+      "teamId": "legacy",
+      "delta": -10,
+      "reason": "ksloks left 2026-12-17, no fifth player named; the carried rating was earned with him or n1ssim. Second source: pley.gg transfer page, read 2026-12-23",
+      "source": {
+        "name": "Liquipedia: Legacy (rev 3482057)",
+        "url": "https://liquipedia.net/counterstrike/Legacy",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      },
+      "createdAt": "2026-12-23",
+      "expires": "2027-01-24"
+    },
+    {
+      "id": "betclic-apogee-awp-open-2026-12",
+      "teamId": "betclic-apogee",
+      "delta": -10,
+      "reason": "AWPer ultimate released 2026-11-21, his stand-in Brain on loan only until the end of the season; map stats were played with ultimate. One source (Liquipedia, citing the team's own post)",
+      "source": {
+        "name": "Liquipedia: Betclic Apogee Esports (rev 3476164)",
+        "url": "https://liquipedia.net/counterstrike/Betclic_Apogee_Esports",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      },
+      "createdAt": "2026-12-23",
+      "expires": "2027-01-24"
+    }
+  ]
 }

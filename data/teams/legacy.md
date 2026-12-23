@@ -73,6 +73,7 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 - Series form: 14-12 in 90 days, 20-17 vs VRS top 30 [VRS]
 
 ## Modifiers
+- `legacy-fifth-open-2026-12` (−10, fifth place open; expires 2027-01-24) [LP2]
 - none active; `legacy-ksloks-2026-11` (−10, stand-in with 10 maps; map stats mostly with n1ssim) expired 2026-12-13, removed 2026-12-14 [HLTV-E] [PLEY]
 
 ## Sources

@@ -70,7 +70,7 @@ VRS #7, 1764 points (2026-11-02) · Stage 3, seed 7 · Last updated 2026-11-21
 - Series form: 11-7 in 90 days, 18-12 vs VRS top 30 [VRS]
 
 ## Modifiers
-- none
+- `falcons-two-benched-2026-12` (−30, two players benched, no replacements named; expires 2027-01-24) [LP2]
 
 ## Sources
 - [LP2] Liquipedia: Team Falcons (rev 3482764), https://liquipedia.net/counterstrike/Team_Falcons (retrieved 2026-12-23, CC-BY-SA 3.0)
