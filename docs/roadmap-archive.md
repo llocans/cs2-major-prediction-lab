@@ -5,6 +5,12 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-23: Accuracy and Track record at a glance, the user's picks 1B and 2B. An opened Accuracy stage
+  marks each favourite's % with ✓ or ✗ as the brackets do, and an upset's card has a red outline. On Track
+  record below 1024 px the squares are 14 px on two lines (were 7 px on a phone, 4 px on a tablet), with
+  the count beside the stage's name.
+- 2026-12-23: The keyboard ring of the rows on Track record and Accuracy is drawn inside the row, as
+  they ask: the site-wide rule is in the base layer now, so a class can move it.
 - 2026-12-23: The switch: the A2 multi-event site replaced the old one on main, on the user's go. The old
   site is the tag `pre-a2`. `feat/a2-site` is gone from the workflows.
 - 2026-12-22: Dark theme: an upset's match square has the small ✗ too. With green blindness its red and

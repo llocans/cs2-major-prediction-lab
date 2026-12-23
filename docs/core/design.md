@@ -51,7 +51,7 @@ Anything that has none of these meanings is neutral.
 | Orange: the model | `#ff7a3d` | `#a54200`; bars and dots `#d65a00` | predicted %, the model's bars, its pick marks on unplayed matches, the what-if outline and bar, the model's marks and lines in charts |
 | Red: live | `#ea5d62` | `#cb0a0e` | on now: badge, dot, banner line. Never a match square, never a loss |
 | Green: win | `#5fbf8a` | `#006835`; squares, arrows and edges `#008d44` | wins, a pick that came right (also their share, the home hero's), finished stages and events |
-| Loss | `#ed8778` | `#a70d2c` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square, with a small ✗ |
+| Loss | `#ed8778` | `#a70d2c` | losses, W/L marks, eliminated teams, a pick that went wrong; full strength also fills an upset square, with a small ✗, and outlines an upset's card on Accuracy |
 | Loss, soft | `#985750` | `#be6169`; as a square `#ebb4b8` with a full-strength edge | match squares and their match's edge only: the favourite lost a close one |
 | Ink (`ink`) | `#ecebe6` | `#15171b` | selected or active (tabs: an ink underline; a selected item) and keyboard focus |
 
@@ -71,6 +71,9 @@ Anything that has none of these meanings is neutral.
   its own colour over the box shade, 20% green or 18% red, the same on every level. In dark there is no
   chip, only its room, so nothing moves between the themes, and the colours are mixed 70% with the muted
   ink so a played bracket stays calm. Chips under each other are equally wide and line up.
+- A match card on an opened Accuracy stage has the same ✓ ✗ mark; its left edge has its square's colour,
+  and an upset's card is outlined in the full loss colour all round, so it is not read as a close loss
+  (user, 2026-12-23).
 - The Playoffs final stands out without colour of its own: a larger card, a neutral edge and a
   "Final" label.
 - Market odds keeps the win and loss colours for money: units won in the win colour, units lost
@@ -293,7 +296,8 @@ rejected as having nothing of its own.
   loss colours.
 - Match squares (Accuracy, Track record, a team's last 5): one square per match, filled win, close
   loss (in light pale with an edge) or upset (with a small ✗); a match still to play is an empty box with an `ink-4` outline. Gaps between rounds;
-  the bracket size comes from the config.
+  the bracket size comes from the config. On Track record below 1024 px they are 14 px and wrap by whole
+  rounds, the count beside the stage's name (user, 2026-12-23): on one line they were 4-7 px wide.
 
 ## Team names and logos
 

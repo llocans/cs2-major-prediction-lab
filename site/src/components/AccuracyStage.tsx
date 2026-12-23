@@ -7,17 +7,14 @@ import { pct, shortDate } from '../lib/format.ts'
 import { marketSide } from '../lib/track.ts'
 import { CalibrationDots } from './CalibrationDots.tsx'
 import { PickMark } from './PickMark.tsx'
-import { SQUARE } from './SquareLegend.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
-/** How a played match's card marks the favourite (lab, "accuracy-cards"). */
-export type CardMarks = 'edge' | 'chip-outline' | 'chip-filled' | 'square'
-
+/** A match card's border: the left edge in its square's colour, an upset outlined all round. */
 const EDGE = {
-  won: 'border-l-win-mark',
-  close: 'border-l-loss-close',
-  upset: 'border-l-loss',
-  open: 'border-l-ink-4',
+  won: 'border-rule border-l-win-mark',
+  close: 'border-rule border-l-loss-close',
+  upset: 'border-loss',
+  open: 'border-rule border-l-ink-4',
 }
 
 /** "v0.4" for "0.4.0": the versions never differ in the last digit. */
@@ -32,8 +29,7 @@ export function marketVerdict(model: number, market: number): string {
   return side < 0 ? 'The model was a little better' : 'The market was a little better'
 }
 
-export function StageDetail(props: { event: EventData; stage: StageAccuracy; marks?: CardMarks }) {
-  const { event, stage, marks = 'edge' } = props
+export function StageDetail({ event, stage }: { event: EventData; stage: StageAccuracy }) {
   // The extras the stage does not need at a glance, folded away until asked for.
   const [more, setMore] = useState(false)
   if (stage.scored === 0 && stage.rounds.length === 0) {
@@ -61,11 +57,7 @@ export function StageDetail(props: { event: EventData; stage: StageAccuracy; mar
 
       {stage.rounds.length > 0 && (
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-3">
-          <span>
-            {marks === 'edge' || marks === 'square'
-              ? "Orange: the favourite's chance. Right: maps won."
-              : '✓ ✗: did the favourite win. Right: maps won.'}
-          </span>
+          <span>✓ ✗: did the favourite win. Right: maps won.</span>
           {stage.olderVersions.length > 0 && (
             <span>
               "older": the favourite's chance in {stage.olderVersions.map(shortVersion).join(' · ')}
@@ -82,7 +74,7 @@ export function StageDetail(props: { event: EventData; stage: StageAccuracy; mar
         style={{ '--rounds': Math.max(4, stage.rounds.length) } as CSSProperties}
       >
         {stage.rounds.map((round) => (
-          <Round key={round.round} event={event} round={round} more={more} marks={marks} />
+          <Round key={round.round} event={event} round={round} more={more} />
         ))}
       </div>
       {more && stage.calibration.length > 0 && (
@@ -252,8 +244,8 @@ function Expected(props: { event: EventData; stage: StageAccuracy; more: boolean
 const advanceTo = (stage: StageAccuracy) =>
   stage.stage.type === 'swiss' ? stage.stage.advanceTo : undefined
 
-function Round(props: { event: EventData; round: AccuracyRound; more: boolean; marks: CardMarks }) {
-  const { event, round, more, marks } = props
+function Round(props: { event: EventData; round: AccuracyRound; more: boolean }) {
+  const { event, round, more } = props
   return (
     <section className="flex min-w-0 flex-col gap-2">
       <div>
@@ -270,20 +262,14 @@ function Round(props: { event: EventData; round: AccuracyRound; more: boolean; m
           event={event}
           match={match}
           more={more}
-          marks={marks}
         />
       ))}
     </section>
   )
 }
 
-function MatchCard(props: {
-  event: EventData
-  match: AccuracyMatch
-  more: boolean
-  marks: CardMarks
-}) {
-  const { event, match, more, marks } = props
+function MatchCard(props: { event: EventData; match: AccuracyMatch; more: boolean }) {
+  const { event, match, more } = props
   // Hover shows the reason on a computer; a touch screen needs a tap.
   const [why, setWhy] = useState(false)
   const played = match.winner !== undefined
@@ -307,13 +293,8 @@ function MatchCard(props: {
   const row = (teamId: string, chance: number, favourite: boolean, maps: number | undefined) => {
     const lost = played && match.winner !== teamId
     const won = match.winner === teamId
-    const chip = marks === 'chip-outline' || marks === 'chip-filled'
-    const columns =
-      marks === 'edge'
-        ? 'grid-cols-[20px_minmax(0,1fr)_34px_14px] gap-[7px]'
-        : 'grid-cols-[20px_minmax(0,1fr)_auto_10px] gap-1.5 lg:max-xl:gap-1'
     return (
-      <div className={`grid items-center text-[13px] ${columns}`}>
+      <div className="grid grid-cols-[20px_minmax(0,1fr)_auto_10px] items-center gap-1.5 text-[13px] lg:max-xl:gap-1">
         <TeamLogo teamId={teamId} />
         <span
           className={`truncate ${won ? 'font-semibold' : lost ? 'text-ink-4' : ''}`}
@@ -322,25 +303,15 @@ function MatchCard(props: {
           {teamShortName(event, teamId)}
           {won && <span className="sr-only"> (won)</span>}
         </span>
-        {chip && favourite && played ? (
-          <span className="text-right">
-            <PickMark
-              pick={{ team: teamId, p: chance, verdict: won ? 'hit' : 'miss' }}
-              upset={upset && marks === 'chip-filled'}
-            />
-          </span>
+        {favourite && played ? (
+          <PickMark pick={{ team: teamId, p: chance, verdict: won ? 'hit' : 'miss' }} />
         ) : (
           <span
-            className={`num text-right ${favourite ? 'font-semibold text-accent' : 'text-ink-4'} ${chip ? 'pr-1 text-xs' : ''} ${marks === 'square' ? 'flex items-center justify-end gap-1.5' : ''}`}
+            className={`num pr-1 text-right text-xs ${favourite ? 'font-semibold text-accent' : 'text-ink-4'}`}
           >
             {pct(chance)}
-            {/* The room of the mark above or below it, so the numbers line up. */}
-            {chip && <span className="inline-block w-3.5" />}
-            {marks === 'square' && (
-              <span
-                className={`box-border size-3 rounded-sm ${favourite ? SQUARE[match.kind] : ''}`}
-              />
-            )}
+            {/* The room of the favourite's ✓ or ✗, so the two numbers line up. */}
+            <span className="inline-block w-3.5" />
           </span>
         )}
         <span className={`num text-right ${won ? 'font-semibold' : 'text-ink-4'}`}>
@@ -351,7 +322,7 @@ function MatchCard(props: {
   }
   return (
     <article
-      className={`flex flex-col gap-1.5 rounded-md border border-l-[3px] ${upset && marks === 'chip-outline' ? 'border-loss' : 'border-rule'} bg-box px-2.5 py-2 ${EDGE[match.kind]}`}
+      className={`flex flex-col gap-1.5 rounded-md border border-l-[3px] bg-box px-2.5 py-2 ${EDGE[match.kind]}`}
       title={note || undefined}
     >
       {row(match.favourite, match.p, true, match.maps?.[0])}
