@@ -100,7 +100,6 @@ export function splitSnapshots(eventId: string, options: { write?: boolean } = {
   const done = new Set(
     stored.entries.map((e) => key(e.stageId, e.round, e.modelVersion, e.teamA, e.teamB)),
   )
-  const vetoStats = loadVetoStats()
   const mapPool = config.mapPool.map((map) => map.id)
   const added: EventGapParts['entries'] = []
   const skipped: string[] = []
@@ -130,7 +129,7 @@ export function splitSnapshots(eventId: string, options: { write?: boolean } = {
       mapPool,
       veto: config.veto,
       today: snapshot.createdAt.slice(0, 10),
-      vetoStats,
+      vetoStats: loadVetoStats(params),
     }
     const rows = todo.map((m) => ({ m, chances: gapChances(m.teamA, m.teamB, m.format, inputs) }))
     const off = rows.filter((r) => Math.abs(r.chances.news - r.m.pA) > MATCH_TOLERANCE)

@@ -57,8 +57,9 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
 4. `node scripts/research/vrs-form.ts <event> <YYYY_MM_DD>` (latest standings date in Valve's repo)
 5. `node scripts/research/team-files.ts <event>` (lean notes for teams without one; never overwrites)
 6. HLTV map stats, pick and ban shares and match histories: interactive only, in Claude in Chrome, as
-   the `research-team` skill describes (step 2). Ask the user before starting: it is long. The
-   importers refuse another data window than the files already there (finished events read those).
+   the `research-team` skill describes (step 2). Ask the user before starting: it is long. Each
+   data window gets a folder of its own; the model version names the window it reads (`ratingBuild.window`,
+   `veto.habits.window`), so a new window needs a new version.
 7. `research-team` for news and modifiers, at most 4 `team-researcher` subagents at once.
 
 ## 3. Ratings, poller and first snapshot

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bracketMatchCount, dateInZone, eventStatus } from './event-status.ts'
+import { bracketMatchCount, dateInZone, eventStatus, simulationDay } from './event-status.ts'
 
 const event = { start: '2026-11-24', end: '2026-12-13' }
 
@@ -38,5 +38,14 @@ describe('dateInZone', () => {
     const now = new Date('2026-12-13T17:30:00Z')
     expect(dateInZone(now, 'Asia/Singapore')).toBe('2026-12-14')
     expect(dateInZone(now, 'UTC')).toBe('2026-12-13')
+  })
+})
+
+describe('simulationDay', () => {
+  const stages = [{ end: '2026-12-06' }, { end: '2026-12-13' }]
+  it('is today until the event ends, then its last day', () => {
+    expect(simulationDay(stages, '2026-12-01')).toBe('2026-12-01')
+    expect(simulationDay(stages, '2026-12-13')).toBe('2026-12-13')
+    expect(simulationDay(stages, '2026-12-23')).toBe('2026-12-13')
   })
 })

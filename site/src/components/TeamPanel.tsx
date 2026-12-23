@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Ratings } from '../../../data/schemas/model.ts'
 import type { MatchPrediction, TeamOutlook } from '../../../data/schemas/snapshot.ts'
 import { LITTLE_DATA_RD } from '../../../engine/explain.ts'
-import { forms } from '../lib/data.ts'
+import { eventForm } from '../lib/data.ts'
 import { outcomeOpen, pct, shortDate } from '../lib/format.ts'
 import type { TeamMatchRow } from '../lib/market.ts'
 import { chanceVerdict } from '../lib/verdict.ts'
@@ -11,6 +11,8 @@ import { TeamLogo } from './TeamLogo.tsx'
 
 interface Props {
   teamId: string
+  /** The event whose Valve rank and form are shown. */
+  eventId: string
   /** The ratings of the model version the stage runs on. */
   ratings: Ratings
   /** Seed in the stage being shown (entry or advanced seed). */
@@ -42,6 +44,7 @@ interface Props {
 export function TeamPanel(props: Props) {
   const {
     teamId,
+    eventId,
     ratings,
     seed,
     outlook,
@@ -57,7 +60,7 @@ export function TeamPanel(props: Props) {
     before,
   } = props
   const played = matches.filter((m) => m.result !== undefined)
-  const form = forms.get(teamId)
+  const form = eventForm(eventId, teamId)
   const rating = ratings.teams[teamId]
   const opponent = next ? (next.teamA === teamId ? next.teamB : next.teamA) : undefined
   const pNext = next ? (next.teamA === teamId ? next.pA : 1 - next.pA) : undefined

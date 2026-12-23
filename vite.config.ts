@@ -14,7 +14,7 @@ import {
   Ratings,
   Snapshot,
 } from './data/schemas/index.ts'
-import { ratingSetOf } from './engine/model-version.ts'
+import { ratingSetChain } from './engine/ratings/rating-chain.ts'
 import { eventHighlights } from './site/src/lib/event-highlights.ts'
 import { parseAsOf, resultsAsOf, snapshotsAsOf } from './site/src/lib/preview.ts'
 import { teamNotes } from './site/src/lib/team-notes.ts'
@@ -167,7 +167,7 @@ function eventHighlightsModule(preview: { asOf?: string; fixtures: boolean }): P
 
 /**
  * `virtual:team-data`, for the Teams page: the official model's ratings after every result (the
- * history of its rating set, oldest first) and the facts read from each team's research note
+ * history of its rating set and of those it carries on from, oldest first) and the facts read from each team's research note
  * (`site/src/lib/team-notes.ts`). Built here so the site never bundles the history files whole.
  */
 function teamDataModule(): Plugin {
@@ -184,29 +184,36 @@ function teamDataModule(): Plugin {
         return readFileSync(file, 'utf8')
       }
       const params = ModelParams.parse(JSON.parse(read(join(data, 'model', 'params.json'))))
-      const set = ratingSetOf(params)
-      const dir = join(data, 'ratings', ...(set === 'default' ? [] : ['sets', set]), 'history')
+      const archive = join(data, 'model', 'archive')
+      const versions = readdirSync(archive)
+        .filter((file) => file.endsWith('.json'))
+        .map((file) => ModelParams.parse(JSON.parse(read(join(archive, file)))))
+      // The latest version's set after the sets it carries on from, oldest first: one history.
+      const files = ratingSetChain(params, [params, ...versions]).map((set) => {
+        const dir = join(data, 'ratings', ...(set === 'default' ? [] : ['sets', set]), 'history')
+        const saved = existsSync(dir) ? readdirSync(dir).sort() : []
+        return saved.filter((file) => file.endsWith('.json')).map((file) => join(dir, file))
+      })
       const applied = new Set<string>()
       // Points replayed after the fact (Ratings `replay`) come first; the first point saved at the
       // time ends them, and the Teams page says so.
       let replayed = false
       let replayedUntil: string | undefined
-      const history: RatingSnapshot[] = (existsSync(dir) ? readdirSync(dir).sort() : [])
-        .filter((file) => file.endsWith('.json'))
-        .map((file) => {
-          const ratings = Ratings.parse(JSON.parse(read(join(dir, file))))
+      let last: Record<string, number> = {}
+      const history: RatingSnapshot[] = files.flatMap((ofSet) => {
+        // Teams this set does not rate keep the last rating of the sets before it.
+        const before = last
+        return ofSet.map((file) => {
+          const ratings = Ratings.parse(JSON.parse(read(file)))
           if (ratings.replay) replayed = true
           else if (replayed) replayedUntil ??= ratings.asOf
           const added = (ratings.applied ?? []).filter((match) => !applied.has(match))
           for (const match of added) applied.add(match)
-          return {
-            asOf: ratings.asOf,
-            added,
-            ratings: Object.fromEntries(
-              Object.entries(ratings.teams).map(([team, r]) => [team, r.rating]),
-            ),
-          }
+          const own = Object.entries(ratings.teams).map(([team, r]) => [team, r.rating] as const)
+          last = { ...before, ...Object.fromEntries(own) }
+          return { asOf: ratings.asOf, added, ratings: last }
         })
+      })
       const teams = join(data, 'teams')
       const notes = Object.fromEntries(
         readdirSync(teams)

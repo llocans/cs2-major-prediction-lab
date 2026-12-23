@@ -78,7 +78,7 @@ describe('PGL Major Singapore 2026 stays as it finished', () => {
         mapPool: config.mapPool.map((map) => map.id),
         veto: config.veto,
         today: snapshot.createdAt.slice(0, 10),
-        vetoStats: loadVetoStats(),
+        vetoStats: loadVetoStats(params),
       }).news
       expect(rebuilt).toBeCloseTo(match.pA, 9)
     }

@@ -1,5 +1,5 @@
 /**
- * Backtest of the rating build on the per-map team histories (data/teams/matches/): every map two
+ * Backtest of the rating build on the per-map team histories (data/teams/matches/, the first data window): every map two
  * history teams played against each other is predicted from only what was known the day before:
  * each team's VRS points from the last standings Valve published before the match (opponents' too),
  * its maps of the 90 days before, and its lineup on that day. The map is given (this tests ratings

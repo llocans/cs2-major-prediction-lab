@@ -1,6 +1,7 @@
 /**
  * Imports map W-L counts collected interactively from HLTV team map stats into
- * data/teams/maps/<team-id>.json. Input is a small text file, one team per line:
+ * the window's folder (data/teams/maps/ for the first window, else data/teams/stats/<from>_<to>/maps/;
+ * scripts/lib/stats-window.ts). Input is a small text file, one team per line:
  *   <team-id> <hltv-team-path> <map>:<won>/<lost> ...
  * e.g. "nip 4411/ninjas-in-pyjamas nuke:6/1 cache:6/7"
  * Usage: node scripts/research/import-map-stats.ts <input.txt> <from YYYY-MM-DD> <to YYYY-MM-DD> <filter>
@@ -9,7 +10,7 @@
 import { readFileSync } from 'node:fs'
 import { TeamMapStats } from '../../data/schemas/index.ts'
 import { repoPath, writeJson } from '../lib/files.ts'
-import { assertStatsWindow } from '../lib/stats-window.ts'
+import { parseWindow, statsFiles, statsFolder } from '../lib/stats-window.ts'
 
 const [input, from, to, filter] = process.argv.slice(2)
 if (!input || !from || !to || !filter) {
@@ -17,7 +18,8 @@ if (!input || !from || !to || !filter) {
   process.exit(1)
 }
 
-assertStatsWindow('data/teams/maps', from, to)
+const window = parseWindow(from, to)
+statsFiles('maps', window)
 const today = new Date().toISOString().slice(0, 10)
 for (const line of readFileSync(input, 'utf8').split('\n')) {
   const [teamId, hltvPath, ...pairs] = line.trim().split(/\s+/)
@@ -33,7 +35,7 @@ for (const line of readFileSync(input, 'utf8').split('\n')) {
     (sum, m) => ({ won: sum.won + m.won, played: sum.played + m.played }),
     { won: 0, played: 0 },
   )
-  writeJson(repoPath('data/teams/maps', `${teamId}.json`), TeamMapStats, {
+  writeJson(repoPath(statsFolder('maps', window), `${teamId}.json`), TeamMapStats, {
     schemaVersion: 1,
     teamId,
     window: { from, to },

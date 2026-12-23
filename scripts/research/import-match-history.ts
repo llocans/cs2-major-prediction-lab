@@ -1,8 +1,8 @@
 /**
  * Imports per-map team histories copied interactively from HLTV team matches pages
  * (hltv.org/stats/teams/matches/<id>/<slug>?startDate=<from>&endDate=<to>, read once as is and once
- * with &matchType=Lan to mark LAN maps) into data/teams/matches/<team-id>.json. Opponents get their
- * rank and points from Valve's VRS global standings of the given date (no scraping: `gh api`).
+ * with &matchType=Lan to mark LAN maps) into the window's matches folder (scripts/lib/stats-window.ts).
+ * Opponents get their rank and points from Valve's VRS global standings of the given date (no scraping: `gh api`).
  *
  * Input: a text file of blocks, one per team, newest map first:
  *   #<team-id> <hltv-team-path>
@@ -20,7 +20,7 @@ import {
   TeamRegistry,
 } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
-import { assertStatsWindow } from '../lib/stats-window.ts'
+import { parseWindow, statsFiles, statsFolder } from '../lib/stats-window.ts'
 import { globalStandings, nameKey as key, vrsLookup } from '../lib/vrs.ts'
 
 const [input, from, to, vrsDate] = process.argv.slice(2)
@@ -34,7 +34,8 @@ if (!input || !isDate(from) || !isDate(to) || !/^\d{4}_\d{2}_\d{2}$/.test(vrsDat
 const windowFrom = from as string
 const windowTo = to as string
 const standingsDate = vrsDate as string
-assertStatsWindow('data/teams/matches', windowFrom, windowTo)
+const statsWindow = parseWindow(windowFrom, windowTo)
+statsFiles('matches', statsWindow)
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
 const teamByName = new Map<string, string>()
@@ -101,7 +102,7 @@ for (const block of readFileSync(input, 'utf8')
     })
   }
   const url = `https://www.hltv.org/stats/teams/matches/${hltvTeam}?startDate=${windowFrom}&endDate=${windowTo}`
-  writeJson(repoPath('data/teams/matches', `${teamId}.json`), TeamMatchHistory, {
+  writeJson(repoPath(statsFolder('matches', statsWindow), `${teamId}.json`), TeamMatchHistory, {
     schemaVersion: 1,
     teamId,
     hltvTeam,

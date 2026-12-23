@@ -9,7 +9,8 @@
  *   teams: for the others Liquipedia's dated history can point to an older or a wordmark logo.
  * Downloads only logos that are new or changed. Requests: one expandtemplates, one query per 50
  * files, one download per new file, all at Liquipedia's pace.
- * Usage: node --env-file-if-exists=.env scripts/research/team-logos.ts <event-id>
+ * Usage: node --env-file-if-exists=.env scripts/research/team-logos.ts <event-id | --teams id,id>
+ * (`--teams`: only the teams' own logos, before their event has files)
  */
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
@@ -22,42 +23,53 @@ import {
 } from '../../data/schemas/index.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
 import { downloadFile, expandTemplates, imageThumbUrls } from '../lib/liquipedia.ts'
+import { wantedTeams } from '../lib/wanted-teams.ts'
 import { parseTeamLogoLines } from '../lib/wikitext.ts'
 
 /** Three times the largest size the site shows (80 px, the team panel heading), for phone screens. */
 const BOX = { width: 240, height: 160 }
 
-const [eventId] = process.argv.slice(2)
-if (!eventId) {
-  console.error('Usage: node scripts/research/team-logos.ts <event-id>')
+const wanted = wantedTeams(process.argv.slice(2))
+if (!wanted) {
+  console.error('Usage: node scripts/research/team-logos.ts <event-id | --teams id,id>')
   process.exit(1)
 }
+const eventId = process.argv[2] === '--teams' ? undefined : process.argv[2]
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
-const config = readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
-const eventTeams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
+const config = eventId
+  ? readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
+  : undefined
+const eventTeams = eventId
+  ? readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
+  : undefined
 const today = new Date().toISOString().slice(0, 10)
 
 interface Job {
   team: TeamRegistry['teams'][number]
-  participant: EventTeams['participants'][number]
-  date: string
+  /** Absent with `--teams`. */
+  participant?: EventTeams['participants'][number]
+  /** The day the team enters the event. */
+  date?: string
 }
 const jobs: Job[] = []
-for (const participant of eventTeams.participants) {
-  const team = registry.teams.find((t) => t.id === participant.teamId)
-  const date = config.stages.find((s) => s.id === participant.entryStage)?.start
-  if (!team?.liquipedia || !date) {
-    console.error(`${participant.teamId}: no "liquipedia" key or entry stage date, skipped`)
+for (const id of wanted.ids) {
+  const team = registry.teams.find((t) => t.id === id)
+  const participant = eventTeams?.participants.find((p) => p.teamId === id)
+  const date = participant && config?.stages.find((s) => s.id === participant.entryStage)?.start
+  if (!team?.liquipedia || (eventId && !date)) {
+    console.error(`${id}: no "liquipedia" key or entry stage date, skipped`)
     continue
   }
-  jobs.push({ team, participant, date })
+  jobs.push({ team, ...(participant && date ? { participant, date } : {}) })
 }
 
 const text = jobs
   .flatMap(({ team, participant, date }) => [
     `${team.id}={{TeamShort|${team.liquipedia}}}`,
-    ...(participant.shortName ? [`${team.id}@event={{TeamShort|${team.liquipedia}|${date}}}`] : []),
+    ...(participant?.shortName
+      ? [`${team.id}@event={{TeamShort|${team.liquipedia}|${date}}}`]
+      : []),
   ])
   .join('\n')
 const found = parseTeamLogoLines(await expandTemplates(text))
@@ -95,6 +107,7 @@ for (const { team, participant } of jobs) {
       team.logo = logo
     },
   })
+  if (!participant || !eventId) continue
   if (atEvent && !same(atEvent, own)) {
     targets.push({
       label: `${team.id} @ event`,
@@ -161,4 +174,5 @@ for (const target of targets) {
 }
 
 writeJson(repoPath('data/teams/registry.json'), TeamRegistry, registry)
-writeJson(repoPath('data/events', eventId, 'teams.json'), EventTeams, eventTeams)
+if (eventTeams)
+  writeJson(repoPath('data/events', eventTeams.eventId, 'teams.json'), EventTeams, eventTeams)

@@ -4665,6 +4665,16 @@
           "license": "CC-BY-SA 3.0"
         }
       },
+      "logo": {
+        "light": "B8 lightmode.png",
+        "dark": "B8 darkmode.png",
+        "source": {
+          "name": "Liquipedia file B8 lightmode.png / B8 darkmode.png (TeamShort|b8)",
+          "url": "https://liquipedia.net/commons/File:B8_lightmode.png",
+          "retrievedAt": "2026-12-23",
+          "license": "Team trademark; not CC BY-SA (shown only to identify the team)"
+        }
+      },
       "liquipedia": "b8",
       "liquipediaPage": "B8",
       "vrsName": "B8",
@@ -4765,6 +4775,16 @@
           "url": "https://liquipedia.net/counterstrike/BBL_Esports",
           "retrievedAt": "2026-12-22",
           "license": "CC-BY-SA 3.0"
+        }
+      },
+      "logo": {
+        "light": "BBL Esports 2022 lightmode.png",
+        "dark": "BBL Esports 2022 darkmode.png",
+        "source": {
+          "name": "Liquipedia file BBL Esports 2022 lightmode.png / BBL Esports 2022 darkmode.png (TeamShort|bbl)",
+          "url": "https://liquipedia.net/commons/File:BBL_Esports_2022_lightmode.png",
+          "retrievedAt": "2026-12-23",
+          "license": "Team trademark; not CC BY-SA (shown only to identify the team)"
         }
       },
       "liquipedia": "bbl",
@@ -4873,6 +4893,16 @@
           "url": "https://liquipedia.net/counterstrike/Betclic_Apogee_Esports",
           "retrievedAt": "2026-12-22",
           "license": "CC-BY-SA 3.0"
+        }
+      },
+      "logo": {
+        "light": "Betclic Apogee Esports lightmode.png",
+        "dark": "Betclic Apogee Esports darkmode.png",
+        "source": {
+          "name": "Liquipedia file Betclic Apogee Esports lightmode.png / Betclic Apogee Esports darkmode.png (TeamShort|betclic apogee)",
+          "url": "https://liquipedia.net/commons/File:Betclic_Apogee_Esports_lightmode.png",
+          "retrievedAt": "2026-12-23",
+          "license": "Team trademark; not CC BY-SA (shown only to identify the team)"
         }
       },
       "liquipedia": "betclic apogee",
