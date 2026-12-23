@@ -50,7 +50,7 @@ function Cards({ marks }: { marks: CardMarks }) {
   if (!stage) return null
   const rounds = stage.rounds.map((r) => ({ ...r, matches: r.matches.slice(0, 4) }))
   return (
-    <div className="rounded-md border border-rule bg-panel px-3 py-5 sm:px-[18px]">
+    <div className="rounded-md border border-rule bg-panel px-3 py-5 sm:px-4">
       <StageDetail event={data} stage={{ ...stage, rounds }} marks={marks} />
     </div>
   )

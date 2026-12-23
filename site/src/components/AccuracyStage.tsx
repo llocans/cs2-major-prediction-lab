@@ -331,11 +331,15 @@ function MatchCard(props: {
           </span>
         ) : (
           <span
-            className={`num text-right ${favourite ? 'font-semibold text-accent' : 'text-ink-4'} ${chip ? 'pr-[18px] text-xs' : marks === 'square' ? 'flex items-center justify-end gap-1.5' : ''} ${marks === 'square' && !favourite ? 'pr-[18px]' : ''}`}
+            className={`num text-right ${favourite ? 'font-semibold text-accent' : 'text-ink-4'} ${chip ? 'pr-1 text-xs' : ''} ${marks === 'square' ? 'flex items-center justify-end gap-1.5' : ''}`}
           >
             {pct(chance)}
-            {marks === 'square' && favourite && (
-              <span className={`box-border size-3 rounded-sm ${SQUARE[match.kind]}`} />
+            {/* The room of the mark above or below it, so the numbers line up. */}
+            {chip && <span className="inline-block w-3.5" />}
+            {marks === 'square' && (
+              <span
+                className={`box-border size-3 rounded-sm ${favourite ? SQUARE[match.kind] : ''}`}
+              />
             )}
           </span>
         )}
