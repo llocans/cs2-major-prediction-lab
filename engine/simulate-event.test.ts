@@ -215,5 +215,6 @@ describe("Pick'Em outcomes from the simulation", () => {
       const row = outcomes.codes.subarray(run * stage1.length, (run + 1) * stage1.length)
       expect(row.filter((c) => c === Outcome.ThreeZero)).toHaveLength(2)
     }
-  })
+    // Two whole-event simulations: over the default 5 s on a slow CI runner (2026-12-23).
+  }, 30_000)
 })
