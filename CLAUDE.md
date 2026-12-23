@@ -84,6 +84,8 @@ future events too: formats live in config, never in code.
     Never switch branches, stash, reset or commit in a folder another chat is using, and commit only
     your own files by path (never `git add -A`). The session start warns when the folder already has
     uncommitted changes.
+    The chat that started a session archives it and removes its worktree and branch on its own once
+    the checks in the `coordinator` skill ("Closing a finished session") hold; it never asks the user.
 14. UI changes are checked by measurement, never only by eye. Every change to `site/` passes
     `npm run ui-audit` (free; the Stop hook runs it when site code changed, CI on every PR). It fails
     on empty gaps: parts of one section sit together, never at the two ends of a wide box, and no

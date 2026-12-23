@@ -97,6 +97,30 @@ Answer: APPROVE, APPROVE WITH CHANGES or RETHINK, then at most 10 points, most i
 with its evidence (file:line, command output).
 ```
 
+## Closing a finished session
+
+Never ask the user whether to archive a session this chat started, or to remove its worktree and
+branch (user, 2026-12-23): they cannot know what it still holds, this chat can. Check, then archive:
+
+1. **Work landed**: its PR is merged with green checks (`gh pr view <n> --json state,statusCheckRollup`),
+   or its report says why there is none; no other PR of its own is open.
+2. **Nothing unsaved**: `git -C <worktree> status --short` is empty, and `git log origin/main..HEAD`
+   there is empty or holds only the squash-merged PR's commits.
+3. **Nothing only there**: `git status --short --ignored` lists only things that can be made again
+   (`node_modules`, `dist`, `.cache`, `.ui-audit`, the Stop hooks' check files). Copy notes, pictures
+   or data to the main folder or the shared notes folder first.
+4. **Handed over**: its last report is read (`list_events`), what it left out is on the roadmap or in
+   the state file, and no question of its own is open.
+5. **Not in use**: it is idle, with no process running in its folder.
+
+All five hold: `archive_session` with the checks as the `reason`, and tell the user in one line. One
+fails: settle it (message the session, copy the file, note the leftover), then archive. The user hears
+of it only when work would be lost, in plain words: what it is and what happens to it. When the app
+or auto mode refuses the call, keep the session, note it in the state file, say so in one line and
+carry on; do not turn it into a question, and never get around the refusal.
+
+Sessions the user started themselves are theirs: leave them.
+
 ## Keep the context small
 
 - Read sessions' reports with `list_events` limit 5-10, not the whole transcript.

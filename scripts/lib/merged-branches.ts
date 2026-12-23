@@ -72,7 +72,7 @@ export function mergedWarning(
   for (const { path, branch } of trees) lines.push(`- worktree ${path} on ${branch}`)
   if (loose.length > 0) lines.push(`- branches: ${loose.join(', ')}`)
   lines.push(
-    'Offer the user to remove them (`git worktree remove`, `git branch -D` for squash-merged ones). Ask first: another chat may still use a worktree, and check it for uncommitted changes.',
+    'Remove them without asking the user, once checked: no uncommitted or unmerged work, no notes that exist only there, no session or process still using the worktree (`git worktree remove`, `git branch -D` for squash-merged ones). Leave what fails a check and say what it still holds.',
   )
   return lines.join('\n')
 }
