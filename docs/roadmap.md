@@ -22,16 +22,23 @@ few), and stops for the user before the next.
      PGL seeds the event by Valve's list of **4 Jan 2027** (`docs/rules.md`).
    - Rehearsed 2026-12-23 on made-up results: ratings, both flow checks, every page before, during and
      after. Runs again with `node scripts/rehearse-event.ts pgl-bucharest-2027`.
-   - 4 Jan or soon after (Valve's list): `seed-event.ts pgl-bucharest-2027 2027_01_04`; read the lineups
-     again (Falcons two places, Legacy, Astralis, Betclic Apogee one each); rehearse; show the user the odds.
-   - 10 Jan, on a go: `start-event.ts pgl-bucharest-2027`, by PR; the poller follows it from 14 Jan. Then,
-     as they are published: the playoff start day and round dates in the config, round 1 against our
-     seeds, and OddsPapi's id for `marketOdds` (`research/oddspapi-setup.ts`; no fixtures listed on 23 Dec;
-     46105 "PGL Bucharest" is an old, empty entry). On a no-go nothing changes: it stays upcoming.
-   - Lineup changes the carried ratings miss (Falcons, Legacy, Betclic Apogee, Astralis): modifiers wait
-     in an open PR until the user picks their sizes.
-   - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca
-     (13 Feb). BLAST and IEM formats (groups, double elimination) are shown, not predicted.
+   - Runs by `docs/event-blueprint.md` (2026-12-23): checks, lineup table and start check need nobody. Dates:
+     daily checks from 3 Jan, 4 Jan Valve's list, 10 Jan first day it may start, 14 Jan poll chain, 16 Jan 20:00 UTC
+     first prediction. The routines (5 Jan, 10-16 Jan, 15 and 16 Jan) still have to be created.
+   - Once published: the playoff start day and round dates in the config, and OddsPapi's id for
+     `marketOdds` (`research/oddspapi-setup.ts`; no fixtures listed on 23 Dec; 46105 "PGL Bucharest" is an
+     old, empty entry).
+   - Early January: did any of the 16 teams play the BLAST Bounty qualifiers (part of the "event seeds" run)?
+   **Then PGL Cluj-Napoca (13 Feb 2027)**, each its own PR:
+   - Model 0.6.0: each team carries on from the newest set that rated it (NAVI, THE ONE and 100 Thieves are not
+     in Bucharest's), and games between events count. Evidence for counting them, on Valve's match lists
+     (about 8,000 series, Brier with every game against a rating frozen N days): 14 days 0.2315 against
+     0.2334, 30 days 0.2314 against 0.2351, 60 days 0.2315 against 0.2369. Test against 0.5.0 first.
+   - Wider uncertainty after a lineup change. One new player: true strength spread about 25-30 map points more
+     than usual, three or more about 100; on new matches it barely moved the score (0.2356 to 0.2353).
+   - February in the poll workflow's months. One-line site notes for lineup changes and "last checked"
+     (options on `#/lab` first).
+   BLAST and IEM formats (groups, double elimination) are shown, not predicted.
 3. **UI quality,** alongside step 2 or after it. Built 2026-12-22 (archive): the variants page, click
    tests, the text and spacing scale, the empty height check. Left: approved screenshots of a few key
    pages ("Visual regression screenshots", below); before and after pictures in every UI report; the

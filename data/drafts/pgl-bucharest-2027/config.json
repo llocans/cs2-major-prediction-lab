@@ -319,5 +319,13 @@
         }
       ]
     }
-  ]
+  ],
+  "seedingList": {
+    "date": "2027-01-04",
+    "source": {
+      "name": "PGL: \"VRS snapshot for Main Event seeding: January 4, 2027\" (2026-03-14)",
+      "url": "https://news.pglesports.com/news/1773500320434-all-eyes-on-pgl-bucharest-2027",
+      "retrievedAt": "2026-12-23"
+    }
+  }
 }

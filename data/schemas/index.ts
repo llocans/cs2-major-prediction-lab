@@ -1,6 +1,7 @@
 import type { ZodType } from 'zod'
 import { BookmakerOdds, LocalMarketOdds } from './bookmaker-odds.ts'
 import { EventDraw } from './draw.ts'
+import { EventCheck } from './event-check.ts'
 import { EventConfig } from './event-config.ts'
 import { AnnouncedEvent } from './event-details.ts'
 import { EventTeams } from './event-teams.ts'
@@ -16,6 +17,7 @@ import { TeamRegistry } from './teams-registry.ts'
 export * from './bookmaker-odds.ts'
 export * from './common.ts'
 export * from './draw.ts'
+export * from './event-check.ts'
 export * from './event-config.ts'
 export * from './event-details.ts'
 export * from './event-teams.ts'
@@ -42,6 +44,7 @@ const routes: Array<[RegExp, ZodType]> = [
   [/^data\/events\/[^/]+\/gap-parts\.json$/, EventGapParts],
   [/^data\/events\/[^/]+\/snapshots\/[^/]+\.json$/, Snapshot],
   [/^data\/events\/[^/]+\/snapshots\/alongside\/[^/]+\/[^/]+\.json$/, Snapshot],
+  [/^data\/(events|drafts)\/[^/]+\/check\.json$/, EventCheck],
   [/^data\/drafts\/[^/]+\/config\.json$/, EventConfig],
   [/^data\/drafts\/[^/]+\/teams\.json$/, EventTeams],
   [/^data\/drafts\/[^/]+\/form\/[^/]+\.json$/, TeamForm],

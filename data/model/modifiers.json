@@ -1,4 +1,19 @@
 {
   "schemaVersion": 1,
-  "modifiers": []
+  "modifiers": [
+    {
+      "id": "lineup-pgl-bucharest-2027-falcons-2026-12-23",
+      "teamId": "falcons",
+      "delta": -10,
+      "reason": "karrigan and kyousuke are out, 2 places open",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      },
+      "createdAt": "2026-12-23",
+      "expires": "2027-01-24"
+    }
+  ]
 }

@@ -108,7 +108,7 @@ Full spec: [`docs/model.md`](docs/model.md).
 | Site       | React 19, Vite, Tailwind CSS v4, static build with hash routing          |
 | Data       | JSON + Markdown in git, Zod schemas                                      |
 | Quality    | Vitest, Biome, Playwright UI audit, GitHub Actions on every pull request |
-| Automation | GitHub Actions poller, Claude Code skills, agents and scheduled routines |
+| Automation | GitHub Actions poller and event check, Claude Code skills, agents and scheduled routines |
 | Sources    | Liquipedia MediaWiki API, Valve Regional Standings and Major rulebook    |
 
 <br><br>

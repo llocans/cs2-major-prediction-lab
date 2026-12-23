@@ -84,6 +84,8 @@ jobs:
         env:
           LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          # The event check reads Valve's lists with gh.
+          GH_TOKEN: ${{ github.token }}
           EVENT_ID: ${{ inputs.event }}
           STAGE: ${{ inputs.stage }}
         run: |

@@ -7,14 +7,18 @@ effort: high
 
 # new-event
 
+**`docs/event-blueprint.md` says what happens when, for every event: calendar, lineup table, missing
+information, start check, routine prompts. Follow it; never ask the user for sizes, timing or a go.**
+
 Input: the event's name (and Liquipedia page if known). Formats live in config, never in code
 (`CLAUDE.md`); every value carries a source and a date (`docs/core/data.md`). Verify every fact live:
 rosters, dates and formats change, and memory is not a source.
 
 Prepare the event as a draft: the same files in `data/drafts/<id>/` (not shown, not polled) while
 `announced.json` keeps it on the site as upcoming. `node scripts/rehearse-event.ts <id>` tries it out on a
-copy; `--play <folder>` lets you look at its pages before, during and after. Once Valve publishes the
-list that seeds it, `node scripts/seed-event.ts <id> <YYYY_MM_DD>`; on the user's go,
+copy; `--play <folder>` lets you look at its pages before, during and after. Put the list that seeds it in
+the config (`seedingList`): the event check seeds it once Valve publishes that list (by hand:
+`node scripts/seed-event.ts <id> <YYYY_MM_DD>`). When its start check passes,
 `node scripts/start-event.ts <id>` does steps 2.4, 2.5 and 3.1 below and moves it to `data/events/`.
 
 Work in your own worktree. Data commits go to main after `npm run validate`; any code or docs change
@@ -66,7 +70,8 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
    the `research-team` skill describes (step 2). Ask the user before starting: it is long. Each
    data window gets a folder of its own; the model version names the window it reads (`ratingBuild.window`,
    `veto.habits.window`), so a new window needs a new version.
-7. `research-team` for news and modifiers, at most 4 `team-researcher` subagents at once.
+7. `research-team` for news and team notes, at most 4 `team-researcher` subagents at once. Lineup
+   adjustments come from the event check: `node --env-file-if-exists=.env scripts/event-check.ts <event>`.
 
 ## 3. Ratings, poller and first snapshot
 
@@ -77,7 +82,7 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
    `.github/workflows/poll.yml`. Add the months there (PR). The poller then picks the event by date;
    check with `node scripts/event-window.ts` (no id) on a day inside the window.
 3. `node scripts/simulate.ts <event> <first stage>` prints the odds. The poller saves round 1's prediction
-   from the day before the event, once the Liquipedia page lists round 1 and it matches our seeds, and
+   from 20:00 UTC the day before the event, once the Liquipedia page lists round 1 and it matches our seeds, and
    tags every stage's start. Only without the poller: `node scripts/snapshot.ts <event>
    <first stage> --engine-draw`, after comparing round 1 with the page yourself.
 
@@ -86,8 +91,8 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
 - `CLAUDE.md`: the "Current event" line. `README.md`: anything event-specific it says.
   `docs/roadmap.md`: the event's limitations, a section for the event; move the last event's open
   items to the topic they belong to, or to Done in `docs/roadmap-archive.md`.
-- Cloud routines (`docs/automation.md`, section 2): their prompts carry date windows of the last event.
-  Show the user the new dates and update the routines with the `schedule` skill only on their yes.
+- Cloud routines: the prompts and dates in `docs/event-blueprint.md`, "Routine prompts" (plus the stage
+  reviews, `docs/automation.md`, section 2). Create them with the `schedule` skill and tell the user.
 - Market odds: `log-odds` reads CSGOEmpire by hand; nothing to set up.
 
 Report in a few lines: what was set up, what is still missing (e.g. HLTV stats not read yet), and the

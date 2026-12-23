@@ -44,7 +44,7 @@ Each check inside a run:
   playoffs: the Bracket template, once Stage 3 has advanced its 8 teams), log new results,
   update every rating set the event uses, re-simulate, store the current round's draw once the page lists all of it
   (`draw.json`), save the next-round snapshot (the event's round 1 and every round from 2 on: once the full draw is listed, at the latest
-  just before the round's first results; when round 1 on the page pairs other teams than our seeds, the
+  just before the round's first results; the event's round 1 not before 20:00 UTC the day before, after the last event check; when round 1 on the page pairs other teams than our seeds, the
   run is marked failed so GitHub emails the owner: fix the seeds in `teams.json`) and split it into its parts (`gap-parts.json`), move advancing teams on when a stage ends,
   validate everything (including the history guard: no snapshot edited or removed, no result
   removed), commit only `data/` and `docs/changelog.md` to main, push.
@@ -96,6 +96,19 @@ Each check inside a run:
 The local poller (`install-launchd.ts poll <event> [--commit]`) is a fallback only. Never run it with
 `--commit` next to the cloud poller.
 
+## 1b. Event check: GitHub Actions (no Claude usage)
+
+`.github/workflows/event-check.yml` runs `scripts/event-check.ts --due --starter --commit` for the next
+event, drafts included, as `docs/event-blueprint.md` ("Calendar") says: daily from 14 days before the start. GitHub starts only a few of its 72 runs a day, so it fires often and the calendar
+decides; a run with nothing due ends in seconds. From 3 days before the start to the last day the poll chain
+does the checks (06:00 and 18:00 UTC, before its poll), and a starter steps in only when it is 2 hours late.
+
+It reads Liquipedia (event page and team pages) and Valve's newest list (`gh`, `GH_TOKEN`), and commits
+`check.json`, lineup adjustments, changed rosters and, once Valve's list is out, a draft's seeds: data
+only, after validation. A source that fails, or something to fix (other dates, teams or round 1 pairs),
+fails the run, so GitHub emails the owner; a failed check is tried again after an hour. By hand: "Run
+workflow", with an event id to check it now.
+
 ## 2. Claude judgment tasks: Claude cloud scheduled tasks
 
 Run on Anthropic's machines from a fresh clone of the repo; they use subscription usage like any
@@ -105,6 +118,11 @@ session. Each prompt runs one skill and pushes data straight to main (the cloud 
 | Task             | Skill                                                                   | When (UTC)                    | Model          |
 | ---------------- | ----------------------------------------------------------------------- | ----------------------------- | -------------- |
 | cleanup          | `cleanup` (data tidy, plus a docs checkup written to `data/checkup.md`) | Sundays 18:30                 | Sonnet, low    |
+
+Per event, dated from its start (prompts and times: `docs/event-blueprint.md`, "Routine prompts"):
+**event seeds** (the day after Valve's list), **event start** (daily from 7 days before until it is live),
+**event news** (2 days and 1 day before, 17:00). For PGL Bucharest 2027: 5 Jan, 10-16 Jan, 15 and 16 Jan;
+prepared 2026-12-23, not created yet.
 
 Retired with PGL Singapore 2026; the next event gets new dates (`new-event` skill, step 4):
 

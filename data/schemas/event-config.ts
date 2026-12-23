@@ -145,6 +145,16 @@ export const EventConfig = z.object({
   }),
   stages: z.array(Stage).min(1),
   /**
+   * Valve's list that seeds the event, by its date (the organizer names it). Once it is published,
+   * the event check seeds a draft from it (`scripts/event-check.ts`). Absent: seeded by hand.
+   */
+  seedingList: z.object({ date: IsoDate, source: Source }).optional(),
+  /**
+   * The event's own Liquipedia page (dates, teams, lineups) for the event check, when its first
+   * stage has a page of its own. Absent: the first stage's page is the event page.
+   */
+  eventPage: z.string().min(1).optional(),
+  /**
    * Automatic market odds, a benchmark only (never a model input). Closing lines from OddsPapi's free
    * historical-odds endpoint once a match is settled. Absent: no automatic collection.
    */

@@ -31,6 +31,7 @@ import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
 import type { Pairing, SwissMatch } from '../engine/swiss/types.ts'
 import { advanceStage, isSwissStageFinished, isSwissStageSeeded } from './lib/advance.ts'
 import { storedDraw } from './lib/draw-store.ts'
+import { eventSpan, firstSnapshotFrom } from './lib/event-calendar.ts'
 import { readJson, repoPath, writeJson } from './lib/files.ts'
 import { loadEventRatingSets, loadStageVersions } from './lib/model-versions.ts'
 import { applySwissPage, convertOptions } from './lib/poll-stage.ts'
@@ -237,8 +238,12 @@ for (const [index, stage] of swissStages.entries()) {
     name: 'made-up stage page',
     retrievedAt: stage.start,
   })
-  const apply = (what: string, list: Row[]) =>
-    step(`${label} ${what}`, () => applySwissPage(eventId, stage.id, page(list), convert, 'check'))
+  // The event's first prediction is held until 20:00 UTC the day before: the checks run after it.
+  const evening = firstSnapshotFrom(eventSpan(config.stages).start)
+  const apply = (what: string, list: Row[], now = evening) =>
+    step(`${label} ${what}`, () =>
+      applySwissPage(eventId, stage.id, page(list), convert, 'check', now),
+    )
   const announcedOnly = (list: Row[]) =>
     list.map(({ winner: _, live: __, forfeit: ___, ...r }) => r)
   const snapshotPairs = (round: number) => {
@@ -275,6 +280,12 @@ for (const [index, stage] of swissStages.entries()) {
       check(
         apply('round 1 with another team', [{ ...a, teamB: outsider }, b, ...others]).wrongSeeds,
         `${label} round 1 lists a team we do not have: reported`,
+      )
+      const tooEarly = new Date(evening.getTime() - 60_000)
+      const early = apply('round 1 listed before the last check', announcedOnly(now), tooEarly)
+      check(
+        early.snapshot === 'waiting' && !early.wrongSeeds,
+        `${label} round 1 listed before 20:00 UTC the day before: snapshot ${early.snapshot} (expected waiting)`,
       )
       rmSync(`${dir}/draw.json`, { force: true })
     }
