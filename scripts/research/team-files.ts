@@ -36,6 +36,16 @@ for (const participant of eventTeams.participants) {
   )
   const aliases = team?.aliases.map((a) => (a.context ? `${a.name} (${a.context})` : a.name)) ?? []
 
+  // The registry's dated squad (liquipedia-rosters.ts), as the other notes write it.
+  const current = (team?.roster ?? []).filter((r) => !r.to)
+  const list = (coach: boolean) =>
+    current
+      .filter((r) => (r.role === 'coach') === coach)
+      .map((r) => `${r.player}${r.role === 'stand-in' ? ' (stand-in)' : ''} (since ${r.from})`)
+      .join(', ')
+  const squad = list(false) && `${list(false)}${list(true) && `; coach ${list(true)}`}`
+  const lp = current[0]?.source
+
   const lines = [
     `# ${team?.name ?? participant.teamId}  (id: ${participant.teamId})`,
     '',
@@ -44,7 +54,9 @@ for (const participant of eventTeams.participants) {
     '',
     '## Lineup',
     `- Players in the latest VRS match (${form.recent[0]?.date ?? 'n/a'}): ${form.roster.join(', ') || 'unknown'} [VRS]`,
-    '- Coach, join dates, stand-ins: pending (Liquipedia API)',
+    squad
+      ? `- Liquipedia squad: ${squad} [LP]`
+      : '- Coach, join dates, stand-ins: pending (Liquipedia API)',
     '',
     '## Roster changes',
     '- pending (Liquipedia API, news)',
@@ -84,6 +96,9 @@ for (const participant of eventTeams.participants) {
     '',
     '## Sources',
     `- [VRS] ${form.source.name}, ${form.source.url ?? ''} (retrieved ${form.source.retrievedAt})`,
+    ...(lp
+      ? [`- [LP] ${lp.name}, ${lp.url ?? ''} (retrieved ${lp.retrievedAt}, ${lp.license ?? ''})`]
+      : []),
     '',
   ]
   writeFileSync(path, lines.join('\n'))

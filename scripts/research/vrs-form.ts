@@ -1,10 +1,11 @@
 /**
  * Derives each event team's recent form from Valve's VRS match tables (no Claude usage, no scraping).
  * Writes data/events/<event-id>/form/<team-id>.json (the first event: data/teams/form/, see
- * scripts/lib/team-form.ts).
+ * scripts/lib/team-form.ts; a drafted event: data/drafts/<event-id>/form/).
  * Usage: node scripts/research/vrs-form.ts <event-id> <standings-date YYYY_MM_DD>
  */
 import { EventTeams, TeamForm, TeamRegistry } from '../../data/schemas/index.ts'
+import { eventDir } from '../lib/event-dir.ts'
 import { readJson, repoPath, writeJson } from '../lib/files.ts'
 import { teamFormPath } from '../lib/team-form.ts'
 import { globalStandings, type StandingRow, VRS_REPO, vrsFile } from '../lib/vrs.ts'
@@ -54,7 +55,7 @@ for (const row of standings) if (!byName.has(row.name)) byName.set(row.name, row
 const rankOf = (name: string) => byName.get(name)?.rank
 
 const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
-const eventTeams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
+const eventTeams = readJson(`${eventDir(eventId)}/teams.json`, EventTeams)
 const cutoff90 = new Date(Date.parse(asOf) - 90 * 86_400_000).toISOString().slice(0, 10)
 
 for (const participant of eventTeams.participants) {

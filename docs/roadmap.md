@@ -20,9 +20,14 @@ few), and stops for the user before the next.
    - Done (2026-12-23): the HLTV pages of B8, BBL and Betclic Apogee; facts and lineups checked again;
      team forms per event on the site, and a folder per HLTV data window.
      PGL seeds the event by Valve's list of **4 Jan 2027** (`docs/rules.md`).
-   - From 4 Jan: Valve's list gives the seeds, the new teams' points and every team's form; read the
-     lineups again (Falcons two places, Legacy, Astralis, Betclic Apogee one each), the playoff start
-     day and round 1.
+   - Rehearsed 2026-12-23 on made-up results: ratings, both flow checks, every page before, during and
+     after. Runs again with `node scripts/rehearse-event.ts pgl-bucharest-2027`.
+   - 4 Jan or soon after (Valve's list): `seed-event.ts pgl-bucharest-2027 2027_01_04`; read the lineups
+     again (Falcons two places, Legacy, Astralis, Betclic Apogee one each); rehearse; show the user the odds.
+   - 10 Jan, on a go: `start-event.ts pgl-bucharest-2027`, by PR; the poller follows it from 14 Jan. Then,
+     as they are published: the playoff start day and round dates in the config, round 1 against our
+     seeds, and OddsPapi's id for `marketOdds` (`research/oddspapi-setup.ts`; no fixtures listed on 23 Dec;
+     46105 "PGL Bucharest" is an old, empty entry). On a no-go nothing changes: it stays upcoming.
    - Lineup changes the carried ratings miss (Falcons, Legacy, Betclic Apogee, Astralis): modifiers wait
      in an open PR until the user picks their sizes.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca

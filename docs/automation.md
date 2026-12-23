@@ -43,8 +43,9 @@ Each check inside a run:
   `package-lock.json` changed), read the current stage page from the Liquipedia API (Swiss: Matchlists;
   playoffs: the Bracket template, once Stage 3 has advanced its 8 teams), log new results,
   update every rating set the event uses, re-simulate, store the current round's draw once the page lists all of it
-  (`draw.json`), save the next-round snapshot (round 2 on: once the full draw is listed, at the latest
-  just before the round's first results) and split it into its parts (`gap-parts.json`), move advancing teams on when a stage ends,
+  (`draw.json`), save the next-round snapshot (the event's round 1 and every round from 2 on: once the full draw is listed, at the latest
+  just before the round's first results; when round 1 on the page pairs other teams than our seeds, the
+  run is marked failed so GitHub emails the owner: fix the seeds in `teams.json`) and split it into its parts (`gap-parts.json`), move advancing teams on when a stage ends,
   validate everything (including the history guard: no snapshot edited or removed, no result
   removed), commit only `data/` and `docs/changelog.md` to main, push.
 - Stage tags (golden rule 7), at the end of every check that got this far: any missing

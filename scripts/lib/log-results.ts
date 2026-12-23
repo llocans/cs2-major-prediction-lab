@@ -27,7 +27,12 @@ import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
 import { PairingError, pairRound } from '../../engine/swiss/pairing.ts'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
-import { loadEventData, loadPlayoffContext, loadStageContext } from './event-context.ts'
+import {
+  loadEventData,
+  loadPlayoffContext,
+  loadStageContext,
+  type StageContext,
+} from './event-context.ts'
 import { readJson, repoPath, writeJson } from './files.ts'
 import { splitSnapshotsQuietly } from './gap-parts.ts'
 import { loadEventRatingSets, loadParams, loadStageVersions } from './model-versions.ts'
@@ -53,6 +58,8 @@ export interface LogOutcome {
    * (Snapshot.lateSave).
    */
   lastChanceSnapshot?: { draw: LateDraw }
+  /** Results were logged, but the prediction after them failed (and why). */
+  snapshotError?: string
 }
 
 const pair = (m: MatchResult) => [m.teamA, m.teamB].sort().join()
@@ -252,7 +259,7 @@ export function logResults(
     record(logged)
   }
 
-  const snapshot = ensureRoundSnapshot(eventId, stageId, announced)
+  const { snapshot, snapshotError } = tryRoundSnapshot(eventId, stageId, announced)
 
   const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ')
   appendChangelog(
@@ -265,6 +272,24 @@ export function logResults(
     deciders: filled,
     snapshot,
     ...(lastChanceSnapshot ? { lastChanceSnapshot } : {}),
+    ...(snapshotError ? { snapshotError } : {}),
+  }
+}
+
+/**
+ * `ensureRoundSnapshot` for the poller: results are written before it, so a failing prediction is
+ * reported and never keeps them from being committed.
+ */
+export function tryRoundSnapshot(
+  eventId: string,
+  stageId: string,
+  announced?: ReadonlyMap<number, Pairing[]>,
+): Pick<LogOutcome, 'snapshot' | 'snapshotError'> {
+  try {
+    return { snapshot: ensureRoundSnapshot(eventId, stageId, announced) }
+  } catch (error) {
+    console.warn(`${stageId}: no prediction (${String(error)})`)
+    return { snapshot: 'waiting', snapshotError: String(error) }
   }
 }
 
@@ -354,8 +379,10 @@ export function placeInBracket(
  * Re-simulates the stage and saves the pre-round snapshot if the current round has not started.
  * Uses the round's full draw: the one Liquipedia lists now (`announced`), else the one stored in
  * draw.json. From round 2 the snapshot waits for a full draw ("waiting"): the poller asks again on
- * its next run, and `lastChance` saves it before the round's first results at the latest. Round 1
- * follows from the seeds. Also refreshes status.md.
+ * its next run, and `lastChance` saves it before the round's first results at the latest. A later
+ * stage's round 1 follows from the seeds; the event's first round waits too, since its seeds are our
+ * own reading of a list, and stays "waiting" while the page pairs other teams (`seedsDiffer`). Also
+ * refreshes status.md.
  */
 export function ensureRoundSnapshot(
   eventId: string,
@@ -381,8 +408,10 @@ export function ensureRoundSnapshot(
   writeStatus(context, prediction)
   if (round > 5) return 'done'
   if (played.some((m) => m.round === round)) return 'not-due'
-  const drawKnown =
-    round === 1 || fullDraw(seeds, played, rules, round, context.simInput.announced) !== undefined
+  const first = round === 1 && stageId === config.stages[0]?.id
+  const drawKnown = first
+    ? pageDraw !== undefined && !seedsDiffer(plain, pageDraw)
+    : round === 1 || fullDraw(seeds, played, rules, round, context.simInput.announced) !== undefined
   if (!drawKnown && !options.force && !options.lateSave) {
     return existsSync(snapshotPath(eventId, stageId, round)) ? 'exists' : 'waiting'
   }
@@ -400,6 +429,14 @@ export function ensureRoundSnapshot(
     )
   }
   return status
+}
+
+/** Whether a stage's real round 1 pairs other teams than our seeds do: then our seeds are wrong. */
+export function seedsDiffer(context: StageContext, draw: readonly Pairing[]): boolean {
+  const { seeds, rules } = context.simInput
+  const key = (p: Pairing) => [p.teamA, p.teamB].sort().join()
+  const ours = new Set(pairRound(1, seeds, [], rules).map(key))
+  return draw.some((p) => !ours.has(key(p)))
 }
 
 /**

@@ -31,6 +31,12 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   none) for settled matches between registry teams, by 7-day windows (1 OddsPapi request each;
   price histories free), into git-ignored `.cache/closing-lines/lines.json` (OddsPapi's terms: no
   redistribution; margin-free probabilities only). Resumable; the tuning target for after the event
+- `seed-event.ts <event> <YYYY_MM_DD>` → seeds, points and team forms of an event that has not started, from
+  one of Valve's lists (one pool, best rank first); works on a draft; refused once a prediction is saved
+- `start-event.ts <event>` → sets a drafted event up for real, after the user's go: moves
+  `data/drafts/<event>/` to `data/events/<event>/` (replacing `announced.json`), makes its model version
+  the latest params, writes lean notes for new teams, builds the ratings, validates. Refuses stand-in
+  seeds. Saves no prediction, commits nothing
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
   `data/ratings/sets/<set>/`; VRS prior + map stats, or the last rating of the set in `ratingStart.carryFrom`; once results exist it only adds missing teams). A new set is given to this
   event in `data/ratings/owners.json`; a set of another event is refused, also with `--force`
@@ -38,7 +44,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
 - `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`
 - `simulate.ts <event> <stage> [--model <version>]` (prints odds; Swiss or playoffs) · `snapshot.ts <event> <stage>`
-  (pre-round, once; round 2+ waits for the full draw unless `--engine-draw`)
+  (pre-round, once; the event's round 1 and round 2+ wait for the full draw unless `--engine-draw`)
 - `replay-ratings.ts <event> --model <version> [--write]` → the early history points a named rating
   set never saved because it started mid-event (`data/ratings/sets/<set>/history/`, marked
   `replay`; `docs/model.md`, "Replayed history"). Checks first that the prior replays to every
@@ -72,9 +78,11 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   run in `npm run check`)
 - The three HLTV importers write each data window to its own folder (`scripts/lib/stats-window.ts`), so
   a finished event keeps the files it was predicted from
-- `rehearse-event.ts <event>` → dress rehearsal of a drafted event (`data/drafts/<event>/`) in a temp copy:
-  builds its ratings, validates, prints the ratings and odds (side by side when a stage scores versions alongside), then runs both
-  flow checks above on the event's own format
+- `rehearse-event.ts <event> [--play <folder>]` → dress rehearsal of a drafted event (`data/drafts/<event>/`) in a temp copy:
+  starts it like `start-event.ts` (stand-in seeds allowed), prints the ratings and odds (side by side when a stage scores versions alongside), then runs both
+  flow checks above on the event's own format. `--play` instead plays the whole event with made-up
+  results, a forfeit per stage and made-up odds, and leaves the copy in a new folder outside the repo;
+  building there with `VITE_PREVIEW_AS_OF=<event>/<stage>-r<round>` shows its pages at that point
 - `check-second-event.ts` → sets up a made-up second event next to the finished Major in a temp copy:
   the Major's ratings stay as they are, result ids never clash, and team stats from a newer data
   window leave the Major's alone (runs in `npm run check`)

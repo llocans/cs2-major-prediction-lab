@@ -18,56 +18,56 @@
     },
     {
       "teamId": "vitality",
-      "displayName": "Team Vitality",
+      "displayName": "Vitality",
       "entryStage": "group-stage",
       "stageSeed": 3,
       "vrsPoints": 1863
     },
     {
       "teamId": "betboom",
-      "displayName": "BetBoom Team",
+      "displayName": "BetBoom",
       "entryStage": "group-stage",
       "stageSeed": 4,
       "vrsPoints": 1846
     },
     {
       "teamId": "spirit",
-      "displayName": "Team Spirit",
+      "displayName": "Spirit",
       "entryStage": "group-stage",
       "stageSeed": 5,
       "vrsPoints": 1845
     },
     {
       "teamId": "aurora",
-      "displayName": "Aurora Gaming",
+      "displayName": "Aurora",
       "entryStage": "group-stage",
       "stageSeed": 6,
       "vrsPoints": 1790
     },
     {
       "teamId": "falcons",
-      "displayName": "Team Falcons",
+      "displayName": "Falcons",
       "entryStage": "group-stage",
       "stageSeed": 7,
       "vrsPoints": 1740
     },
     {
       "teamId": "fut",
-      "displayName": "FUT Esports",
+      "displayName": "FUT",
       "entryStage": "group-stage",
       "stageSeed": 8,
       "vrsPoints": 1678
     },
     {
       "teamId": "g2",
-      "displayName": "G2 Esports",
+      "displayName": "G2",
       "entryStage": "group-stage",
       "stageSeed": 9,
       "vrsPoints": 1643
     },
     {
       "teamId": "nemiga",
-      "displayName": "Nemiga Gaming",
+      "displayName": "Nemiga",
       "entryStage": "group-stage",
       "stageSeed": 10,
       "vrsPoints": 1626
@@ -102,14 +102,14 @@
     },
     {
       "teamId": "bbl",
-      "displayName": "BBL Esports",
+      "displayName": "BBL",
       "entryStage": "group-stage",
       "stageSeed": 15,
       "vrsPoints": 1310
     },
     {
       "teamId": "betclic-apogee",
-      "displayName": "Betclic Apogee Esports",
+      "displayName": "Betclic Apogee",
       "entryStage": "group-stage",
       "stageSeed": 16,
       "vrsPoints": 1255
@@ -130,6 +130,11 @@
     {
       "name": "PGL: All Eyes on PGL Bucharest 2027 (14 Mar 2026): action 17-24 Jan 2027, prize split, invites from Valve's 5 Oct 2026 list, seeding from Valve's 4 Jan 2027 list",
       "url": "https://news.pglesports.com/news/1773500320434-all-eyes-on-pgl-bucharest-2027",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "name": "Display names: the short forms PGL uses in its own lists (\"MOUZ, Vitality, FURIA, Aurora, Spirit, BetBoom, Falcons\") and as at PGL Singapore 2026",
+      "url": "https://news.pglesports.com/news/1794488573936-the-best-teams-in-the-world-are-coming-to-pgl-cluj-napoca-2027",
       "retrievedAt": "2026-12-23"
     }
   ]

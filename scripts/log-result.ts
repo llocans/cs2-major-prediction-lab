@@ -95,6 +95,7 @@ for (const skipped of outcome.skipped) console.log(`already logged: ${skipped}`)
 for (const note of outcome.held) console.log(`held back: ${note}`)
 for (const logged of outcome.logged) console.log(`logged: ${logged.id} (winner ${logged.winner})`)
 console.log(`snapshot: ${outcome.snapshot}`)
+if (outcome.snapshotError) process.exitCode = 1
 
 /** A Swiss match's format by the event's rules (a bracket slot's format is set when it is logged). */
 function configFormat(event: string, stage: string, a: string, b: string): MatchFormat {
