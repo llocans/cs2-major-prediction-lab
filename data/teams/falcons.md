@@ -9,7 +9,7 @@ VRS #7, 1764 points (2026-11-02) · Stage 3, seed 7 · Last updated 2026-11-21
 - Liquipedia squad: NiKo (since 2025-01-03), TeSeS (since 2025-01-04), m0NESY (since 2025-04-14), kyousuke (since 2025-06-23), karrigan (since 2026-04-20); coach zonic (since 2023-11-01), Aymeinstein (since 2026-01-10) [LP]
 
 ## Roster changes
-- No changes since 2026-05-21 [LP] (stale)
+- 2026-12-09: kyousuke and karrigan benched; NiKo, TeSeS and m0NESY remain, no replacements named yet [LP2] [LPB]
 
 ## Recent form
 - Last 90 days: 11-7 in series [VRS]
@@ -73,6 +73,8 @@ VRS #7, 1764 points (2026-11-02) · Stage 3, seed 7 · Last updated 2026-11-21
 - none
 
 ## Sources
+- [LP2] Liquipedia: Team Falcons (rev 3482764), https://liquipedia.net/counterstrike/Team_Falcons (retrieved 2026-12-23, CC-BY-SA 3.0)
+- [LPB] Liquipedia: PGL/2027/Bucharest (rev 3483328), https://liquipedia.net/counterstrike/PGL/2027/Bucharest (retrieved 2026-12-23, CC-BY-SA 3.0)
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/11283/falcons?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-P] HLTV team player stats, https://www.hltv.org/stats/teams/players/11283/falcons?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-E] HLTV event page "PGL Major Singapore 2026" (lineups), https://www.hltv.org/events/8302/pgl-major-singapore-2026 (retrieved 2026-11-21)

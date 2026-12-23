@@ -21,9 +21,9 @@
   },
   "detailsSource": [
     {
-      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): infobox: city, country, venue, prize pool, tiers, dates",
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328): infobox: city, country, venue, prize pool, tiers, dates",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-      "retrievedAt": "2026-12-14",
+      "retrievedAt": "2026-12-23",
       "license": "CC-BY-SA 3.0"
     },
     {
@@ -68,9 +68,9 @@
       "retrievedAt": "2026-12-22"
     },
     {
-      "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-      "retrievedAt": "2026-12-22",
+      "retrievedAt": "2026-12-23",
       "license": "CC-BY-SA 3.0"
     }
   ],
@@ -248,14 +248,14 @@
           "retrievedAt": "2026-12-22"
         },
         {
-          "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+          "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
           "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-          "retrievedAt": "2026-12-22",
+          "retrievedAt": "2026-12-23",
           "license": "CC-BY-SA 3.0"
         },
         {
-          "name": "Dates: only the event's 17-24 Jan is published, not the day the playoffs start; round dates left out",
-          "retrievedAt": "2026-12-22"
+          "name": "Dates: only the event's 17-24 Jan is published, not the day the playoffs start; round dates left out (at both PGL events of this format in 2026 the quarterfinals were two days before the final: 20 Feb and 9 Apr)",
+          "retrievedAt": "2026-12-23"
         }
       ]
     },
@@ -308,14 +308,14 @@
           "retrievedAt": "2026-12-22"
         },
         {
-          "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+          "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
           "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-          "retrievedAt": "2026-12-22",
+          "retrievedAt": "2026-12-23",
           "license": "CC-BY-SA 3.0"
         },
         {
-          "name": "Dates: only the event's 17-24 Jan is published, not the day the playoffs start; round dates left out",
-          "retrievedAt": "2026-12-22"
+          "name": "Dates: only the event's 17-24 Jan is published, not the day the playoffs start; round dates left out (at both PGL events of this format in 2026 the quarterfinals were two days before the final: 20 Feb and 9 Apr)",
+          "retrievedAt": "2026-12-23"
         }
       ]
     }

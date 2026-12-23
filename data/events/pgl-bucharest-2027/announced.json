@@ -24,9 +24,9 @@
   },
   "detailsSource": [
     {
-      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): infobox: city, country, venue, prize pool, tiers, dates",
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328): infobox: city, country, venue, prize pool, tiers, dates",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-      "retrievedAt": "2026-12-14",
+      "retrievedAt": "2026-12-23",
       "license": "CC-BY-SA 3.0"
     },
     {
@@ -44,7 +44,7 @@
       "format": {
         "default": "bo3"
       },
-      "note": "Swiss system, VRS seeding"
+      "note": "Swiss system, seeded by Valve's 4 Jan ranking"
     },
     {
       "name": "Playoffs",
@@ -150,6 +150,7 @@
     },
     {
       "name": "B8",
+      "teamId": "b8",
       "qualifiedVia": "VRS invite"
     },
     {
@@ -159,20 +160,27 @@
     },
     {
       "name": "BBL Esports",
+      "teamId": "bbl",
       "qualifiedVia": "Closed qualifier"
     },
     {
       "name": "Betclic Apogee Esports",
+      "teamId": "betclic-apogee",
       "qualifiedVia": "Closed qualifier"
     }
   ],
   "qualifiers": [],
   "source": [
     {
-      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): format, map pool, participants",
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328): format, map pool, participants",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-      "retrievedAt": "2026-12-14",
+      "retrievedAt": "2026-12-23",
       "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "PGL: All Eyes on PGL Bucharest 2027 (invites and seeding)",
+      "url": "https://news.pglesports.com/news/1773500320434-all-eyes-on-pgl-bucharest-2027",
+      "retrievedAt": "2026-12-23"
     }
   ]
 }
