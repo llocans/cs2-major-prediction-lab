@@ -52,7 +52,15 @@ few), and stops for the user before the next.
   what still needs HLTV in the user's Chrome (map stats, pick and ban shares, match histories). Look for a
   free source whose terms allow automation, or measure how much the model loses without them.
 - **B. A new name and logo.** "Major" no longer fits, other events are covered. Name first: the domain
-  depends on it.
+  depends on it. The user likes "Third Map" (2026-12-23); `thirdmap.gg` is too expensive a year for them and
+  `thirdmap.com` is taken, so a cheaper address comes first.
+- **To talk through with the user: automatic odds and how the site shows them (user, 2026-12-23).** Before
+  anything on the Market odds page changes. Topics: how the automatic reading works (when, Pinnacle, the
+  fallbacks); what a public site shows (today only the margin-free chance; CSGOEmpire's own odds stay on the
+  Mac, `docs/sources.md`); the user's idea to show the highest odds on offer, or odds other than the exact
+  ones we are given; payouts on slips, which look too high without the bookmaker's margin. To check first:
+  what OddsPapi's terms allow on a public site (they do not say; ask them), and the cost in requests of
+  reading several bookmakers (one request each).
 - **C. Public, on the user's own domain.** See "Hosting" below; what must be settled first is listed there.
 
 Decided against (2026-12-22): more plugins, routines or agents, and a full component catalogue.
