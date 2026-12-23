@@ -79,8 +79,14 @@ describe.skipIf(!hasChromium).concurrent('a visitor', { timeout: 60_000 }, () =>
     await team.click()
     const bar = page.getByRole('status').filter({ hasText: 'What-if' })
     await bar.getByText('FURIA', { exact: true }).waitFor()
-    await bracket.getByRole('button', { name: /^FURIA forced to win/ }).waitFor()
+    const forced = bracket.getByRole('button', { name: /^FURIA forced to win/ })
+    await forced.waitFor()
     expect(page.url()).toContain('?')
+    // Its dashed what-if outline gives way to the keyboard ring.
+    const outline = () => forced.evaluate((b) => getComputedStyle(b).outlineStyle)
+    await page.keyboard.press('Tab')
+    await forced.focus()
+    expect(await outline()).toBe('solid')
 
     await bar.getByRole('button', { name: 'Reset 1 what-if' }).click()
     await bar.waitFor({ state: 'detached' })

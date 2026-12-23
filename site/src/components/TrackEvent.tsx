@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import type { StageAccuracy } from '../lib/accuracy.ts'
 import { eventToday } from '../lib/data.ts'
 import { pct } from '../lib/format.ts'
-import { stageBoxes } from '../lib/overview.ts'
+import { lastRounds, stageBoxes } from '../lib/overview.ts'
 import { eventHref } from '../lib/router.ts'
 import { versionName } from '../lib/track.ts'
 import type { TrackedEvent } from '../pages/TrackRecordPage.tsx'
@@ -116,8 +116,8 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
     key: String(round.round),
     kinds: round.matches.map((m) => m.kind),
   }))
-  if (stage.unpredicted > 0) {
-    groups.push({ key: 'rest', kinds: Array.from({ length: stage.unpredicted }, () => 'open') })
+  for (const [i, size] of lastRounds(stage.stage, stage.unpredicted).entries()) {
+    groups.push({ key: `rest-${i}`, kinds: Array.from({ length: size }, () => 'open') })
   }
   const total = groups.reduce((n, g) => n + g.kinds.length, 0)
   const count = stage.scored > 0 ? `${stage.favouriteWon}/${stage.scored}` : 'TBA'
@@ -147,7 +147,7 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
           {groups.map((group) => (
             <span
               key={group.key}
-              className="flex min-w-0 flex-wrap gap-x-0.5 gap-y-1 lg:flex-[var(--matches)_1_0] lg:flex-nowrap"
+              className="flex min-w-0 gap-0.5 lg:flex-[var(--matches)_1_0]"
               style={{ '--matches': group.kinds.length } as CSSProperties}
             >
               {group.kinds.map((kind, i) => (

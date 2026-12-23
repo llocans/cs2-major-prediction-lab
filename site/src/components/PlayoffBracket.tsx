@@ -277,7 +277,10 @@ function MatchCard(props: Props & { match: BracketMatch; row?: number }) {
         const className = [
           'flex w-full items-center gap-2.5 border-t border-rule px-3 text-left text-sm leading-none',
           // A dashed outline marks a what-if win (a guess, not a result), as in the Swiss bracket.
-          won && forced ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2' : '',
+          // Under keyboard focus the ring takes its place.
+          won && forced
+            ? 'outline-[1.5px] outline-dashed outline-accent -outline-offset-2 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ink'
+            : '',
           open ? 'cursor-pointer hover:bg-accent-soft' : '',
         ].join(' ')
         const content = (

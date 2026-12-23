@@ -12,6 +12,7 @@ import {
   type SwissStage,
 } from '../../../data/schemas/index.ts'
 import {
+  lastRounds,
   nextMatches,
   oddsBeforeStages,
   playoffPlaces,
@@ -48,7 +49,22 @@ function at(cut: string) {
 
 describe('swissShape', () => {
   it('gives a 16-team, 3-win Swiss stage 33 matches and 8 teams through', () => {
-    expect(swissShape(stage3)).toEqual({ matches: 33, through: 8 })
+    expect(swissShape(stage3)).toEqual({
+      matches: 33,
+      rounds: [8, 8, 8, 6, 3],
+      through: 8,
+    })
+  })
+})
+
+describe('lastRounds', () => {
+  it('splits the matches not predicted yet by round, from the end of the stage', () => {
+    expect(lastRounds(stage3, 33)).toEqual([8, 8, 8, 6, 3])
+    expect(lastRounds(stage3, 25)).toEqual([8, 8, 6, 3])
+    // A forfeit in round 1 leaves one match fewer to score.
+    expect(lastRounds(stage3, 32)).toEqual([7, 8, 8, 6, 3])
+    expect(lastRounds(playoffs, 8)).toEqual([4, 2, 2])
+    expect(lastRounds(stage3, 0)).toEqual([])
   })
 })
 
