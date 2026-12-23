@@ -79,7 +79,7 @@ export function UpcomingPage({ event }: { event: AnnouncedEvent }) {
               ` Not rated yet: ${unrated.map((s) => (s.kind === 'known' ? s.name : '')).join(', ')}.`}
           </p>
           <p className="text-[13px] leading-relaxed text-ink-3">
-            The stage tabs, Pick'Em, Market odds and Accuracy open as the event fills in.
+            The other tabs open as the event fills in.
           </p>
         </section>
       </div>

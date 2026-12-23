@@ -15,13 +15,14 @@ const TILES = 4
 /**
  * "Who wins the Major?" (canvas `OvTitleC2`): the three favourites as big cards (title chance, the
  * path to it, the next match), the other teams still in it as a box of up to four tiles (teams on
- * the same chance share one). Shrinks as teams drop out: at the final, two cards.
+ * the same chance share one). Shrinks as teams drop out: at the semifinals four cards, at the final
+ * two.
  */
 export function TitleRace({ event, race }: { event: EventData; race: Race }) {
   const { teams, snapshot } = race
   const stage = event.config.stages.find((s) => s.id === snapshot.stageId)
-  // At the semifinals the box holds one team; at the final, two cards and no box.
-  const cards = teams.slice(0, CARDS)
+  // A box for a single team would stand almost empty: at the semifinals it gets a card too.
+  const cards = teams.slice(0, teams.length === CARDS + 1 ? CARDS + 1 : CARDS)
   const rest = teams.slice(cards.length)
   const cols = { '--cols': cards.length + (rest.length > 0 ? 1 : 0) } as CSSProperties
   const major = event.config.tier.publisher === 'Major'

@@ -24,6 +24,10 @@ export function HomeBoard(props: { events?: ReturnType<typeof homeEvents> }) {
   const liveAlone = live.length > 1
   // Beside Live and Finished: four rows are as high as Live, then one per finished event.
   const rowsBeside = liveAlone ? ROWS : 4 + Math.max(1, shown.length)
+  // Three columns: with two events live, their cards are as high as four rows.
+  const rowsAcross = liveAlone ? ROWS + 1 : ROWS
+  // Too few events to fill the two-column height: the card ends after its last row.
+  const short = !liveAlone && upcoming.length < rowsBeside
   const more = (rows: number) => (
     <AllEventsLink show="upcoming" more={Math.max(0, upcoming.length - rows)} />
   )
@@ -50,23 +54,23 @@ export function HomeBoard(props: { events?: ReturnType<typeof homeEvents> }) {
       <Column
         title="Upcoming"
         count={upcoming.length}
-        className={`md:col-start-2 md:row-start-1 ${liveAlone ? '' : 'md:row-span-2 xl:row-span-1'}`}
+        className={`md:col-start-2 md:row-start-1 ${liveAlone ? '' : 'md:row-span-2 xl:row-span-1'} ${short ? 'md:max-xl:self-start' : ''}`}
       >
         {upcoming.length > 0 ? (
           upcoming
-            .slice(0, rowsBeside)
+            .slice(0, Math.max(rowsBeside, rowsAcross))
             .map((event, i) => (
               <UpcomingRow
                 key={event.id}
                 event={event}
-                className={i < ROWS ? 'grid' : 'hidden md:max-xl:grid'}
+                className={rowClass(i, rowsBeside, rowsAcross)}
               />
             ))
         ) : (
           <Empty>No events announced yet.</Empty>
         )}
         <span className="mt-auto pt-2">
-          <span className="md:max-xl:hidden">{more(ROWS)}</span>
+          <span className="md:max-xl:hidden">{more(rowsAcross)}</span>
           <span className="hidden md:max-xl:inline">{more(rowsBeside)}</span>
         </span>
       </Column>
@@ -86,6 +90,13 @@ export function HomeBoard(props: { events?: ReturnType<typeof homeEvents> }) {
       </Column>
     </div>
   )
+}
+
+/** Row `i` shows below 768 px while under ROWS, and from there up to its layout's own count. */
+function rowClass(i: number, beside: number, across: number): string {
+  const phone = i < ROWS ? 'grid' : 'hidden'
+  const two = i < beside ? 'md:max-xl:grid' : 'md:max-xl:hidden'
+  return `${phone} ${two} ${i < across ? 'xl:grid' : 'xl:hidden'}`
 }
 
 /** One column of the board: a header strip (theme.css `--strip`), then its list. */
