@@ -25,9 +25,9 @@ few), and stops for the user before the next.
    - Runs by `docs/event-blueprint.md` (2026-12-23): checks, lineup table and start check need nobody. Dates:
      daily checks from 3 Jan, 4 Jan Valve's list, 10 Jan first day it may start, 14 Jan poll chain, 16 Jan 20:00 UTC
      first prediction. The routines (5 Jan, 10-16 Jan, 15 and 16 Jan) exist (`docs/automation.md`).
-   - Once published: the playoff start day and round dates in the config, and OddsPapi's id for
-     `marketOdds` (`research/oddspapi-setup.ts`; no fixtures listed on 23 Dec; 46105 "PGL Bucharest" is an
-     old, empty entry).
+   - Once published: the playoff start day and round dates in the config.
+   - The poller reads each round's odds by itself from round 1 (2026-12-23, archive). After the first
+     reading (16 Jan, 20:00 UTC) look once: are all 16 team names matched, did the slips build?
    - Early January: did any of the 16 teams play the BLAST Bounty qualifiers (part of the "event seeds" run)?
    **Then PGL Cluj-Napoca (13 Feb 2027)**, each its own PR:
    - Model 0.6.0: each team carries on from the newest set that rated it (NAVI, THE ONE and 100 Thieves are not
@@ -45,6 +45,15 @@ few), and stops for the user before the next.
    design critique or the `ui-reviewer`, not both.
 4. **Later:** backtests on past Majors, then real tuning ("Model"); required checks with a deploy key
    and the Actions upgrades ("Repo and automation"); hosting ("Site").
+
+**The user's three tracks (named 2026-12-23),** planned one by one next to the steps above:
+
+- **A. Automatic information without the Mac.** Odds before every round: done 2026-12-23 (archive). Next:
+  what still needs HLTV in the user's Chrome (map stats, pick and ban shares, match histories). Look for a
+  free source whose terms allow automation, or measure how much the model loses without them.
+- **B. A new name and logo.** "Major" no longer fits, other events are covered. Name first: the domain
+  depends on it.
+- **C. Public, on the user's own domain.** See "Hosting" below; what must be settled first is listed there.
 
 Decided against (2026-12-22): more plugins, routines or agents, and a full component catalogue.
 
@@ -156,8 +165,8 @@ poller saves every version's round 1 snapshot when that stage advances).
   - **Per-confidence split on the Market odds page**, so the record shows which kinds of picks work.
 - **Score picks by closing-line value (idea, 2026-12-01).** Slips win or lose mostly by luck (Stage
   2: 1 of 8 slips, 8 of 17 legs), so a stage of results says little about whether the edges are
-  real. Closing-line value does: for each pick, compare the odds it was built from (CSGOEmpire, the
-  evening before) with the closing odds (OddsPortal, already read after each round). If the line
+  real. Closing-line value does: for each pick, compare the odds it was built from (`bookmaker-odds.json`) with the closing line
+  (`benchmarks.json`); from PGL Bucharest both are Pinnacle's, so like for like. If the line
   keeps moving toward the model's picks, the model knows something the market learns later; if it
   moves away, the "edge" is only disagreement. Add the closing odds and the move per pick to the
   Market odds page and the `review-stage` scoring. Scoring only: no prediction changes.

@@ -401,8 +401,9 @@ set of rules.
   run), so each round's prediction starts from all earlier results.
 - **Modifiers:** the event check sets them from the lineups, morning and evening, and the news runs
   add what Liquipedia does not show yet (`docs/event-blueprint.md`). They affect only rounds not yet saved.
-- **Market odds:** read by hand the evening before each round; kickoff times come from the
-  Liquipedia stage page. The round's slips are built from them at that moment.
+- **Market odds:** the poller reads them when the round's prediction is saved, and again an hour before
+  the first kickoff (`docs/sources.md`, "Bookmaker odds"); kickoff times come from the Liquipedia stage
+  page. Each reading builds slips from the picks not in one yet.
 - **Live page:** the bracket odds, Advance, Playoffs and Title are simulated in the browser from the
   current ratings and results (cached until either changes).
 

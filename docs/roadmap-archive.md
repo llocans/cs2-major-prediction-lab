@@ -5,6 +5,11 @@ session that plans work and by the weekly cleanup). Newest first. Nothing here i
 
 ## Done
 
+- 2026-12-23: Odds before every round without the user, their Chrome or their Mac. The poller reads
+  Pinnacle's odds from OddsPapi once a round's prediction is saved and an hour before its first kickoff, builds the
+  bet slips, falls back to two other bookmakers, finds the event's OddsPapi id itself and stays inside
+  the free plan's 250 requests a month (`docs/sources.md`, "Bookmaker odds"). A closing line shown for a
+  missing price is now labelled "closing", not "pre-match".
 - 2026-12-23: Accuracy and Track record at a glance, the user's picks 1B and 2B. An opened Accuracy stage
   marks each favourite's % with ✓ or ✗ as the brackets do, and an upset's card has a red outline. On Track
   record below 1024 px the squares are 14 px on two lines (were 7 px on a phone, 4 px on a tablet), with

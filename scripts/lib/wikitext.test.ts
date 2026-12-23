@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { MatchResult } from '../../data/schemas/index.ts'
-import { readBracketPage, readKickoffs, UnknownMapError } from './liquipedia-results.ts'
+import {
+  readBracketPage,
+  readKickoffs,
+  roundKickoffs,
+  UnknownMapError,
+} from './liquipedia-results.ts'
 import { matchWinner, parseBracketMatches, parseKickoff } from './wikitext.ts'
 
 // Shape of a Liquipedia Bracket/4 template with a third-place match (trimmed).
@@ -218,6 +223,13 @@ describe('readKickoffs', () => {
       { round: 5, teamA: '100t', teamB: 'fq', startsAt: '2026-12-01T08:20:00Z' },
       { round: 5, teamA: 'mongolz', teamB: 'navi', startsAt: '2026-12-01T11:00:00Z' },
     ])
+  })
+
+  it('gives one Swiss round its kickoffs by pair, in either team order', () => {
+    const round5 = roundKickoffs(swiss, 'swiss', 5, (name) => name)
+    expect(round5.get('mongolz|navi')).toBe('2026-12-01T11:00:00Z')
+    expect(round5.size).toBe(2)
+    expect(roundKickoffs(swiss, 'swiss', 4, (name) => name).size).toBe(0)
   })
 
   it('reads bracket kickoffs and skips TBD opponents', () => {

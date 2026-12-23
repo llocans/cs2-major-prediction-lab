@@ -37,10 +37,9 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    `source`). Leave out `stageTagPrefix` and `matchIdPrefix`: only PGL Singapore sets them, new events
    get `<event-id>/stage1-start` tags and `<event-id>/...` match ids. `model` names a version with a
    rating set of its own (`docs/model.md`, "One event per rating set"): a new one comes first, by PR, with
-   `ratingStart.carryFrom` set to the last event's rating set (never copied unchanged). Add
-   `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only;
-   take the id from its "next 7 days" list, OddsPapi can re-list an event under a new id),
-   and `pickem` only with a source.
+   `ratingStart.carryFrom` set to the last event's rating set (never copied unchanged). Leave out
+   `marketOdds` (the poller finds the event on OddsPapi and adds it), give every stage a
+   `marketRule` (without one no odds are read), and add `pickem` only with a source.
    Also the site's details (`data/schemas/event-details.ts`): `location`, `tier` and
    `prizePoolUsd` from the Liquipedia infobox (`city`, `country`, `venue`, `liquipediatier`,
    `publishertier`, `prizepoolusd`) with `detailsSource`, and `look`: a colour not used by another
@@ -93,7 +92,8 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
   items to the topic they belong to, or to Done in `docs/roadmap-archive.md`.
 - Cloud routines: the prompts and dates in `docs/event-blueprint.md`, "Routine prompts" (plus the stage
   reviews, `docs/automation.md`, section 2). Create them with the `schedule` skill and tell the user.
-- Market odds: `log-odds` reads CSGOEmpire by hand; nothing to set up.
+- Market odds: the poller reads them before every round (`docs/sources.md`, "Bookmaker odds"); nothing to
+  set up. Only one event a month fits the free plan easily: with two, work out the requests first.
 
 Report in a few lines: what was set up, what is still missing (e.g. HLTV stats not read yet), and the
 PR link.

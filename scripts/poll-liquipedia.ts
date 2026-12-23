@@ -24,19 +24,20 @@ import { realBracket } from '../engine/playoffs/simulate-playoffs.ts'
 import { currentPlayoffRound } from '../engine/predict-playoffs.ts'
 import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
 import { isSwissStageFinished, isSwissStageSeeded } from './lib/advance.ts'
+import { collectPrematchOdds } from './lib/collect-prematch.ts'
 import { isPlayoffStageSeeded, loadEventData } from './lib/event-context.ts'
 import { readJson, repoPath } from './lib/files.ts'
 import { commitData, committedText } from './lib/git.ts'
 import { historyViolations } from './lib/history-guard.ts'
 import { getPage } from './lib/liquipedia.ts'
-import { readBracketPage } from './lib/liquipedia-results.ts'
+import { readBracketPage, roundKickoffs } from './lib/liquipedia-results.ts'
 import {
   appendChangelog,
   ensureRoundSnapshot,
   type LogOutcome,
   logResults,
 } from './lib/log-results.ts'
-import { collectClosingOdds, isOddsWindow } from './lib/oddspapi.ts'
+import { collectClosingOdds, isOddsWindow, oddsPapiKey } from './lib/oddspapi.ts'
 import { isLate, pickStage as pickStageFor } from './lib/pick-stage.ts'
 import {
   type AdvanceStep,
@@ -63,6 +64,8 @@ const changes: string[] = []
 const heldBack: string[] = []
 /** Market-odds notes this run (unmatched teams, a failed call), for the status. */
 const oddsNotes: string[] = []
+/** Reads a round's kickoffs from the stage page this run polled. */
+let kickoffsOf: ((round: number) => Map<string, string>) | undefined
 /** Stage tags that could not be set this run, for the status. */
 const tagNotes: string[] = []
 /** A stage polled after its dates because results are still missing, for the status. */
@@ -103,9 +106,10 @@ try {
   // A merged prediction change or a reordered draw rewrites status.md without a new result: commit
   // it on its own when what it says changed, not for simulation noise.
   if (changes.length === 0) refreshStatus()
-  // Results first, in their own commit: the market-odds step can never delay or block them.
+  // Results first, in their own commit: the market-odds steps can never delay or block them.
   commitIfChanged(changes)
   if (shouldCommit) tagStageStarts()
+  if (stage) commitIfChanged(await collectOddsBefore(stage))
   commitIfChanged(await collectMarketOdds())
 } catch (error) {
   // Record the failure for the site's freshness bar, then fail loudly for launchd's log.
@@ -150,6 +154,8 @@ async function poll(current: SwissStage | PlayoffStage, pageTitle: string): Prom
     retrievedAt: today,
     license: 'CC-BY-SA 3.0',
   })
+
+  kickoffsOf = (round) => roundKickoffs(page.text, current.type, round, convert.resolveTeam)
 
   if (current.type === 'single-elimination') {
     const { results, skipped } = readBracketPage(page.text, convert)
@@ -210,6 +216,37 @@ function statusMessage(): { message?: string } {
     ...tagNotes,
   ]
   return parts.length > 0 ? { message: parts.join('; ').slice(0, 300) } : {}
+}
+
+/**
+ * Odds for the current round before its matches, with its bet slips (a benchmark only;
+ * `scripts/lib/collect-prematch.ts` decides when). A failure or a missing price goes to the status
+ * message and never fails the check.
+ */
+async function collectOddsBefore(current: SwissStage | PlayoffStage): Promise<string[]> {
+  if (!kickoffsOf || !current.marketRule) return []
+  if (!oddsPapiKey()) {
+    oddsNotes.push('odds: ODDSPAPI_KEY not set')
+    return []
+  }
+  try {
+    const { changes: read, notes } = await collectPrematchOdds(
+      eventId as string,
+      current,
+      kickoffsOf,
+    )
+    for (const note of notes) log(note)
+    oddsNotes.push(...notes)
+    if (read.length > 0) {
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ')
+      appendChangelog(`- ${stamp} UTC · poll-liquipedia · ${read.join('; ')}`)
+    }
+    return read
+  } catch (error) {
+    log(`pre-match odds failed: ${String(error)}`)
+    oddsNotes.push(`pre-match odds failed: ${String(error).slice(0, 120)}`)
+    return []
+  }
 }
 
 /**

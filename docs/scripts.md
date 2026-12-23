@@ -21,9 +21,13 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   the same page and window as the map stats) in the window's `vetoes` folder
 - `research/import-match-history.ts <file> <from> <to> <vrs YYYY_MM_DD>` → one row per map a team
   played (HLTV team matches page, LAN marked; opponents' VRS rank) in the window's `matches` folder
-- `research/oddspapi-setup.ts [pattern]` → prints OddsPapi ids for `marketOdds` in event config
-  (market odds are then collected by the poller; benchmark only). Take the tournament id from its
-  "next 7 days" list: OddsPapi can re-list an event under a new id
+- `research/oddspapi-prematch.ts [pattern]` → tries the poller's pre-match reading on the CS2 matches coming
+  up (all, or tournaments matching the pattern): margin-free chances, requests used (up to 5 of the
+  month's 250). Prints only; for a check before an event or when the status says odds are missing
+- `research/oddspapi-setup.ts [pattern]` → prints the OddsPapi plan, tournament ids and market ids. Not needed
+  per event any more: the poller finds the tournament id and writes `marketOdds` itself
+- `check-odds-flow.ts` → end-to-end check of the poller's pre-match odds step on made-up OddsPapi answers
+  in a temp copy (part of `npm run check`)
 - `backfill-market-odds.ts <event>` → OddsPapi closing lines in `benchmarks.json` for every logged
   result without one (the poller only looks at the last two days); once, after setting or fixing
   `marketOdds` mid-event
@@ -67,7 +71,8 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
 - `log-odds.ts <event> <stage> <round> <teamA> <oddsA> <teamB> <oddsB> ... --source "<name>|<url>"`
   → margin-free bookmaker odds in `data/events/<id>/bookmaker-odds.json` for the Market odds page,
   decimal odds in git-ignored `local/market-odds.json` (never committed)
-  (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill). Each pair's kickoff comes from
+  (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill; the poller logs its own readings
+  through the same code, `lib/round-odds.ts`). Each pair's kickoff comes from
   the stage's Liquipedia page (`--kickoffs` refreshes a logged round's kickoffs); afterwards it splits
   any unsplit prediction (`gap-parts.ts`) and runs `build-slips.ts` for the round
 - `gap-parts.ts <event> [--check]` → splits every saved prediction not split yet into its parts

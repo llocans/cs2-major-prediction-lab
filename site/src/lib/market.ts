@@ -1,9 +1,8 @@
 /**
  * Market odds next to the model's, for display only (a benchmark, never a model input).
  *
- * Two kinds, both read by hand: pre-match odds read before a round (`bookmaker-odds.json`, when
- * someone had time) and the closing line averaged over about 10 bookmakers (`benchmarks.json`,
- * filled after the round). The site shows one price per match: the pre-match odds if logged,
+ * Two kinds: pre-match odds read before a round (`bookmaker-odds.json`, by the poller or by hand) and
+ * the closing line (`benchmarks.json`, filled after the round). The site shows one price per match: the pre-match odds if logged,
  * otherwise the closing line, and labels which kind it is.
  */
 import { displayOdds } from '../../../engine/market-picks.ts'
@@ -40,10 +39,14 @@ export interface MarketData {
 
 const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`)
 
-/** Which kind of market price a source is, for labels: "closing avg" or "pre-match". */
+/**
+ * Which kind of market price a source is, for labels: "closing avg" (OddsPortal, about 10
+ * bookmakers), "closing" (OddsPapi's closing line) or "pre-match".
+ */
 export function sourceLabel(name: string | undefined): string | undefined {
   if (!name) return undefined
-  return name.startsWith('OddsPortal') ? 'closing avg' : 'pre-match'
+  if (name.startsWith('OddsPortal')) return 'closing avg'
+  return name.startsWith('OddsPapi closing line') ? 'closing' : 'pre-match'
 }
 
 /** The market's chance that `team` beats `opponent` in this round and where it comes from. */

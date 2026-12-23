@@ -102,7 +102,7 @@ future events too: formats live in config, never in code.
 | Skill           | When                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------- |
 | `log-result`    | Record a real result, update ratings, re-simulate, snapshot (manual fallback to the poller) |
-| `log-odds`      | Read a round's odds (CSGOEmpire, Chrome), log them with Liquipedia kickoffs, build slips    |
+| `log-odds`      | Fallback: read a round's odds by hand (CSGOEmpire, Chrome); the poller does it by itself   |
 | `research-team` | Research one team (or a stage) and update its data, notes and modifiers                     |
 | `simulate`      | Re-run the simulation and report the odds (read-only)                                       |
 | `review-stage`  | Score a finished stage, write lessons, propose capped changes via PR                        |

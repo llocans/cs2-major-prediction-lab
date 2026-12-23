@@ -85,6 +85,19 @@ export function readKickoffs(
   )
 }
 
+/** One round's kickoffs, keyed by the pair's sorted team ids ("a|b"). */
+export function roundKickoffs(
+  text: string,
+  kind: 'swiss' | 'single-elimination',
+  round: number,
+  resolveTeam: ConvertOptions['resolveTeam'],
+): Map<string, string> {
+  const kickoffs = readKickoffs(text, kind, resolveTeam)
+  // Swiss: the round must match (a pair can meet again); a bracket's columns are not config rounds.
+  const wanted = kind === 'swiss' ? kickoffs.filter((k) => k.round === round) : kickoffs
+  return new Map(wanted.map((k) => [[k.teamA, k.teamB].sort().join('|'), k.startsAt]))
+}
+
 /**
  * Finished results of a single-elimination stage page (Bracket template), plus a note for each match
  * marked finished whose maps decide no winner (skipped). Rounds and formats here come from the page;

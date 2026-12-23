@@ -57,11 +57,16 @@ Each check inside a run:
   set by hand as plain tags. A failed tag goes to the status message and marks
   the run failed (GitHub emails the owner); the next check tries again. Tags are not logged in
   `docs/changelog.md`: the tag itself is the record.
-- Market odds (benchmark only; PGL Singapore: OddsPapi tournament 400014 since 2026-12-02,
-  `docs/sources.md`): on the first check of every even UTC hour, closing lines for results
-  of the last two days that have none (OddsPapi, `docs/sources.md`). Needs the `ODDSPAPI_KEY` secret
-  and `marketOdds` in the event config; otherwise skipped. A failure goes to the status message and
-  never fails the check.
+- Odds before each round (benchmark only): once the round's prediction is saved and again an hour
+  before its first kickoff, Pinnacle's odds from OddsPapi go to `bookmaker-odds.json` and the
+  round's bet slips are built. Times, fallbacks and the request budget: `docs/sources.md`,
+  "Bookmaker odds". The first reading also finds the event's OddsPapi id and saves it in the event
+  config. Needs the `ODDSPAPI_KEY` secret and a `marketRule` on the stage.
+- Closing lines (benchmark only): on the first check of every even UTC hour, for results of the last
+  two days that have none (OddsPapi, `docs/sources.md`). Needs `marketOdds` in the event config, which
+  the step above writes.
+- A missing price or a failure in either goes to the status message and never fails the check. Both
+  run after the check's results are committed, in commits of their own.
 - A failed check is recorded in the status and the chain carries on; the run is marked failed at the
   end, so GitHub emails the repo owner.
 - Liquipedia throttling: its rate limit is per IP, and GitHub runners share IPs, so a runner can be
