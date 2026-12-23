@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "teamId": "bbl",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "filter": "vs HLTV top 50",
+  "mapsPlayed": 56,
+  "maps": {
+    "nuke": {
+      "pick": 88.2,
+      "ban": 0
+    },
+    "cache": {
+      "pick": 5.9,
+      "ban": 10.3
+    },
+    "mirage": {
+      "pick": 0,
+      "ban": 25.8
+    },
+    "inferno": {
+      "pick": 23.5,
+      "ban": 7.1
+    },
+    "ancient": {
+      "pick": 5.9,
+      "ban": 12.8
+    },
+    "anubis": {
+      "pick": 0,
+      "ban": 39.4
+    }
+  },
+  "source": {
+    "name": "HLTV team map stats, pick and ban shares (Top50, 2026-08-21 to 2026-11-21)",
+    "url": "https://www.hltv.org/stats/teams/maps/13996/bbl?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+    "retrievedAt": "2026-12-23"
+  }
+}

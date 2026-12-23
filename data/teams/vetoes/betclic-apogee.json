@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "teamId": "betclic-apogee",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "filter": "vs HLTV top 50",
+  "mapsPlayed": 32,
+  "maps": {
+    "mirage": {
+      "pick": 20,
+      "ban": 18.8
+    },
+    "ancient": {
+      "pick": 25,
+      "ban": 15.8
+    },
+    "cache": {
+      "pick": 9.1,
+      "ban": 4.8
+    },
+    "nuke": {
+      "pick": 28.6,
+      "ban": 7.7
+    },
+    "anubis": {
+      "pick": 55.6,
+      "ban": 0
+    },
+    "dust2": {
+      "pick": 0,
+      "ban": 35
+    }
+  },
+  "source": {
+    "name": "HLTV team map stats, pick and ban shares (Top50, 2026-08-21 to 2026-11-21)",
+    "url": "https://www.hltv.org/stats/teams/maps/12916/betclic?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+    "retrievedAt": "2026-12-23"
+  }
+}

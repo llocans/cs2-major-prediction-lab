@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "teamId": "betclic-apogee",
+  "window": {
+    "from": "2026-08-21",
+    "to": "2026-11-21"
+  },
+  "filter": "vs HLTV top 50",
+  "overall": {
+    "won": 12,
+    "played": 32
+  },
+  "maps": {
+    "mirage": {
+      "won": 2,
+      "played": 8
+    },
+    "ancient": {
+      "won": 2,
+      "played": 6
+    },
+    "cache": {
+      "won": 3,
+      "played": 5
+    },
+    "nuke": {
+      "won": 2,
+      "played": 5
+    },
+    "anubis": {
+      "won": 0,
+      "played": 5
+    },
+    "dust2": {
+      "won": 3,
+      "played": 3
+    }
+  },
+  "source": {
+    "name": "HLTV team map stats (Top50, 2026-08-21 to 2026-11-21)",
+    "url": "https://www.hltv.org/stats/teams/maps/12916/betclic?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50",
+    "retrievedAt": "2026-12-23"
+  }
+}
