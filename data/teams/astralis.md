@@ -9,6 +9,8 @@ VRS #14, 1572 points (2026-11-02) · Stage 2, seed 6 · Last updated 2026-11-27
 - Liquipedia squad: Staehr (since 2023-06-22), phzy (since 2026-01-08), ryu (since 2026-01-08), siuhy (since 2026-10-13); coach NEO (since 2026-07-16), MiGHTYMAX (since 2026-03-25), Xirreth (since 2026-07-16) [LP]
 
 ## Roster changes
+- 2026-12-22: Staehr left; he still plays PGL Bucharest, which needs three players of the invited roster [LP2] [LPB]
+- 2026-12-21: HooXi (benched since 2026-10-09) released [LP2]
 - Event lineup has Anlelele (on loan from Sashi) in place of jabbi; not yet on Liquipedia [HLTV-E] [PLEY]
 - 2026-11-17: cmtry left or benched [LP]
 - 2026-10-13: siuhy joined [LP]
@@ -69,6 +71,8 @@ VRS #14, 1572 points (2026-11-02) · Stage 2, seed 6 · Last updated 2026-11-27
 - none active; `astralis-loan-anlelele-2026-11` (−15, loan player with no maps for the team) expired 2026-12-13, removed 2026-12-14 [HLTV-E] [PLEY]
 
 ## Sources
+- [LP2] Liquipedia: Astralis (rev 3483319), https://liquipedia.net/counterstrike/Astralis (retrieved 2026-12-23, CC-BY-SA 3.0)
+- [LPB] Liquipedia: PGL/2027/Bucharest (rev 3483328), https://liquipedia.net/counterstrike/PGL/2027/Bucharest (retrieved 2026-12-23, CC-BY-SA 3.0)
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/6665/astralis?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-P] HLTV team player stats, https://www.hltv.org/stats/teams/players/6665/astralis?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
 - [HLTV-E] HLTV event page "PGL Major Singapore 2026 Stage 2", https://www.hltv.org/events/9304/pgl-major-singapore-2026-stage-2 (retrieved 2026-11-21)

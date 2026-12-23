@@ -117,15 +117,20 @@
   ],
   "source": [
     {
-      "name": "Liquipedia: PGL/2027/Bucharest (rev 3482656)",
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
-      "retrievedAt": "2026-12-22",
+      "retrievedAt": "2026-12-23",
       "license": "CC-BY-SA 3.0"
     },
     {
-      "name": "Valve VRS global standings 2026-12-07; PLACEHOLDER seeds: PGL has not published which list seeds the event",
+      "name": "Valve VRS global standings 2026-12-07; PLACEHOLDER seeds and points: PGL seeds the event from Valve's 4 Jan 2027 list, not published yet",
       "url": "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2026/standings_global_2026_12_07.md",
-      "retrievedAt": "2026-12-22"
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "name": "PGL: All Eyes on PGL Bucharest 2027 (14 Mar 2026): action 17-24 Jan 2027, prize split, invites from Valve's 5 Oct 2026 list, seeding from Valve's 4 Jan 2027 list",
+      "url": "https://news.pglesports.com/news/1773500320434-all-eyes-on-pgl-bucharest-2027",
+      "retrievedAt": "2026-12-23"
     }
   ]
 }

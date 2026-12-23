@@ -330,7 +330,9 @@ stage runs on.
   each team starts from its last rating in that set (rating, uncertainty, map offsets); a team it never
   rated gets the prior. `0.5.0` (`data/model/archive/`) does this for PGL Bucharest 2027 from the Major's
   final ratings (set 0.4), and equals v0.4.0 in every other parameter. B8, BBL and Betclic Apogee are
-  new: they get the VRS prior only until their HLTV pages are read. Nothing runs on it until the event
+  new: they get the prior (VRS points, map offsets and veto habits from their HLTV pages, read
+  2026-12-23 for the same window as everyone else's). The window ends before the VRS list that seeds the
+  event, so they get no form step: that list already holds those results. Nothing runs on it until the event
   is set up from its draft (`data/drafts/pgl-bucharest-2027/`); once its ratings are built, it becomes
   `params.json`.
   `carryFrom` names one set: the version for the event after this one must name this event's set (0.5).
@@ -344,7 +346,7 @@ stage runs on.
   two events could not be tested: we have one event. So: not worse, not proven better, and chosen for
   low risk. Known gap: a carried rating does not know about a lineup change (Falcons benched two
   players on 2026-12-09); that needs a sourced
-  modifier before the event (none exists yet).
+  modifier before the event (`docs/roadmap.md`, "PGL Bucharest").
 - **Replayed history.** A named set started mid-event saves its first history point with every
   result so far applied at once, so it has no points for earlier results. `replay-ratings.ts
   <event> --model <version>` fills them in once: the prior, dated at the default set's last

@@ -17,9 +17,12 @@ few), and stops for the user before the next.
      apart per event, the three new teams and current rosters, January in the poller.
    - Decided (user, 2026-12-22): teams carry on with their last Major ratings, model 0.5.0
      (`docs/model.md`, "Starting the next event"); forfeits move no ratings.
-   - Next, after the switch: the real config from `data/drafts/pgl-bucharest-2027/`, HLTV pages for
-     B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again, and a sourced modifier
-     for lineup changes the carried ratings miss (Falcons benched two players on 2026-12-09).
+   - Done (2026-12-23): the HLTV pages of B8, BBL and Betclic Apogee; facts and lineups checked again.
+     PGL seeds the event by Valve's list of **4 Jan 2027** (`docs/rules.md`).
+   - From 4 Jan: Valve's list gives the seeds, the new teams' points and every team's form; read the
+     lineups again (Falcons two places, Legacy, Astralis, Betclic Apogee one each), the playoff start
+     day and round 1.
+   - Lineup changes the carried ratings miss: the user picks the sizes of the prepared modifiers.
    - Stats from a newer HLTV window need a folder per window first; the importers refuse them now.
    - The site reads only the Major's team forms (`site/src/lib/data.ts`); a new event has its own.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca

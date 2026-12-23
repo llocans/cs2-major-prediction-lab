@@ -121,12 +121,14 @@ Active Duty: Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke (Cache repla
 
 ## PGL Bucharest 2027 (17-24 Jan 2027)
 
-Checked 2026-12-22. No event config yet. Sources:
+Checked 2026-12-23. The config is a draft (`data/drafts/pgl-bucharest-2027/`) until the seeds are known. Sources:
 
 - **[PR]** PGL, _PGL 2027 Counter-Strike Tournament Rulebook_, version 2026.11.1, linked as the rulebook
   on Liquipedia's event page: docs.google.com/document/d/1D063mI2uuSoLKPlGNynDPimTcHbsj1KB7Q4rLb4rt_I
 - **[PE]** PGL's event page, pglesports.com/cs2/pgl-bucharest-2027/
-- **[LB]** Liquipedia, _PGL/2027/Bucharest_ (rev 3482656, CC-BY-SA 3.0)
+- **[PN]** PGL, _All Eyes on PGL Bucharest 2027_, 14 Mar 2026,
+  news.pglesports.com/news/1773500320434-all-eyes-on-pgl-bucharest-2027 (retrieved 2026-12-23)
+- **[LB]** Liquipedia, _PGL/2027/Bucharest_ (rev 3483328, CC-BY-SA 3.0)
 
 Compared with `valve-major-2025`:
 
@@ -140,7 +142,13 @@ Compared with `valve-major-2025`:
 | Veto Bo3 | A bans, B bans, A picks, B picks, B bans, A bans, decider; higher seed chooses A or B ([PR] 14.6) | same |
 | Veto Bo5 | A bans, B bans, A, B, A, B pick, decider; higher seed chooses A or B ([PR] 14.6) | same steps, and published, so not `unverified` for this event |
 | Map pool | Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke ([PR] 14.1, [LB]) | same; PGL may still update it |
-| Initial seeding | all 16 in one pool, by the VRS list named in PGL's "Additional Information" ([PR] 9.4) | which list: **not found published** |
+| Initial seeding | all 16 in one pool ([PR] 9.4), by Valve's list of **4 Jan 2027** ([PN]; invites used 5 Oct 2026) | not published yet, so our seeds are placeholders |
+| Roster | at least three of the five players on the roster at the invite date (for qualified teams, the qualifier's) play every match ([PR] 6.4) | Falcons keep exactly three; Staehr left Astralis on 22 Dec but plays the event for this rule ([LB]) |
+| Prize money | $1,000,000: 280, 155, 115, 90, 4x 64, 3x 28, 3x 5, 2x 2.5 (thousand); $400,000 more as invite bonus ([PN], [LB]) | total only |
+
+Not published when checked: the day the playoffs start and the daily schedule (at both PGL events of this
+format in 2026 the quarterfinals were two days before the final), round 1, and the full lineups of
+Falcons (two places open), Legacy, Astralis and Betclic Apogee (one each).
 
 Group stage and playoffs are on the one event page [LB], in the Matchlist and Bracket templates our
 parser reads; it reads all 33 Swiss matches and the 8 playoff matches of PGL Bucharest 2026 and PGL
