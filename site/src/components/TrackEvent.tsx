@@ -33,8 +33,10 @@ export function TrackEventRow(props: {
   widest: number
   open: boolean
   onToggle: (row: Element) => void
+  /** Lab, "track-squares". */
+  squares?: 'line' | 'wrap' | 'tall'
 }) {
-  const { event, widest, open, onToggle } = props
+  const { event, widest, open, onToggle, squares = 'line' } = props
   const { summary, accuracy } = event
   const [label, colour] = status(event)
   const { scored, favouriteWon, brier, market } = accuracy
@@ -86,9 +88,18 @@ export function TrackEventRow(props: {
             </span>
           </span>
           <span className="col-span-2 row-start-2 flex min-w-0 flex-col gap-2.5 md:col-span-1 md:col-start-2 md:row-start-1">
-            {accuracy.stages.map((stage) => (
-              <StageLine key={stage.stage.id} stage={stage} widest={widest} />
-            ))}
+            {accuracy.stages.map((stage) =>
+              squares === 'line' ? (
+                <StageLine key={stage.stage.id} stage={stage} widest={widest} />
+              ) : (
+                <StageLineNarrow
+                  key={stage.stage.id}
+                  stage={stage}
+                  widest={widest}
+                  tall={squares === 'tall'}
+                />
+              ),
+            )}
           </span>
           <span
             className={`col-start-2 row-start-1 text-lg text-ink-4 md:col-start-3 ${open ? 'rotate-90' : ''}`}
@@ -153,6 +164,41 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
         <span className="num whitespace-nowrap text-xs text-ink-2" aria-hidden="true">
           {count}
         </span>
+      </span>
+    </span>
+  )
+}
+
+/** Lab: the count beside the stage's name, so the squares get the whole width. */
+function StageLineNarrow(props: { stage: StageAccuracy; widest: number; tall: boolean }) {
+  const { stage, widest, tall } = props
+  const total = stage.rounds.reduce((n, r) => n + r.matches.length, 0)
+  return (
+    <span className="flex flex-col gap-1.5">
+      <span className="flex items-baseline gap-2 text-xs">
+        <span className="uppercase tracking-[0.05em] text-ink-3">{stage.stage.name}</span>
+        <span className="num font-semibold text-ink-2">
+          {stage.favouriteWon}/{stage.scored}
+        </span>
+      </span>
+      <span
+        className={tall ? 'flex gap-1' : 'flex flex-wrap gap-x-2.5 gap-y-1'}
+        style={tall ? { width: `${(total / widest) * 100}%` } : undefined}
+      >
+        {stage.rounds.map((round) => (
+          <span
+            key={round.round}
+            className={`flex ${tall ? 'gap-px' : 'gap-0.5'}`}
+            style={tall ? { flex: `${round.matches.length} 1 0` } : undefined}
+          >
+            {round.matches.map((m) => (
+              <span
+                key={`${m.favourite}-${m.other}`}
+                className={`box-border rounded-sm ${tall ? 'h-5 min-w-0 flex-1' : 'size-3.5'} ${SQUARE[m.kind]}`}
+              />
+            ))}
+          </span>
+        ))}
       </span>
     </span>
   )

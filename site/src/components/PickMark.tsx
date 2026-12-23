@@ -9,11 +9,17 @@ import type { Pick } from '../lib/verdict.ts'
  */
 export function PickChip(props: {
   won: boolean
+  /** An upset: filled like its match square (lab). */
+  upset?: boolean
   className?: string
   title?: string
   children: ReactNode
 }) {
-  const colour = props.won ? 'bg-pick-win-chip text-pick-win' : 'bg-pick-loss-chip text-pick-loss'
+  const colour = props.won
+    ? 'bg-pick-win-chip text-pick-win'
+    : props.upset
+      ? 'bg-loss text-page'
+      : 'bg-pick-loss-chip text-pick-loss'
   return (
     <span
       className={`num inline-block whitespace-nowrap rounded-sm px-1 py-px ${colour} ${props.className ?? ''}`}
@@ -28,11 +34,16 @@ export function PickChip(props: {
  * The model's pre-match pick on a finished match: green ✓ if it won, red ✗ if not (no line through
  * it: that read as a cancelled match), close calls included. Shared by the Swiss and playoff brackets.
  */
-export function PickMark({ pick }: { pick: Pick }) {
+export function PickMark({ pick, upset }: { pick: Pick; upset?: boolean }) {
   const won = pick.verdict === 'hit'
   const label = `Model's pick before the match: ${pct(pick.p)}, ${won ? 'won' : 'lost'}`
   return (
-    <PickChip won={won} className="shrink-0 text-xs leading-4 font-semibold" title={label}>
+    <PickChip
+      won={won}
+      upset={upset}
+      className="shrink-0 text-xs leading-4 font-semibold"
+      title={label}
+    >
       <span className="sr-only">{label}</span>
       <span aria-hidden="true">
         {pct(pick.p)}

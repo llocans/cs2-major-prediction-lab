@@ -488,7 +488,7 @@ function MatchRows(props: {
                   e.stopPropagation()
                   toggle()
                 }}
-                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 max-lg:-my-3 max-lg:-mx-3 max-lg:w-9 max-lg:py-3.5 max-lg:px-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
+                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 max-lg:-my-3 max-lg:-mx-3 max-lg:w-9 max-lg:py-3.5 max-lg:px-3 sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
               >
                 {open ? '▾' : '▸'}
               </button>

@@ -305,7 +305,7 @@ function MatchRow(props: {
             <button
               type="button"
               className={[
-                '-ml-1 min-w-0 flex-1 self-stretch truncate pl-1 text-left focus-visible:-outline-offset-2!',
+                '-ml-1 min-w-0 flex-1 self-stretch truncate pl-1 text-left focus-visible:-outline-offset-2',
                 won ? 'font-semibold text-ink' : lost ? 'text-ink-3' : 'text-ink',
               ].join(' ')}
               onClick={() => onSelect(team)}
