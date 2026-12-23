@@ -239,6 +239,13 @@ describe.skipIf(!hasChromium)('measure', () => {
     expect(marked.warnings.map((w) => w.detail)).toEqual(['1x data-spread="axis ends"'])
   })
 
+  it('does not take a faint watermark for a neighbour', async () => {
+    const row = (mark: string) =>
+      `<div style="display:flex;justify-content:space-between"><span>Vitality</span><img ${mark} alt="" style="width:40px;height:40px"></div>`
+    expect((await run(row(''), false, 600)).failures.map((f) => f.kind)).toEqual(['spread'])
+    expect((await run(row('class="watermark"'), false, 600)).failures).toEqual([])
+  })
+
   it('reports repeated rows once, with how many there are', async () => {
     const row =
       '<div class="row" style="display:flex;justify-content:space-between"><span>a</span><span>b</span></div>'

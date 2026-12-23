@@ -239,9 +239,9 @@ function EventPage(props: {
         return <PlaceholderPage title="Playoffs" description="This event has no playoff stage." />
       return <PlayoffsPage event={event} stage={stage} query={query} />
     }
-    // A backtest has no picks and no saved bookmaker odds: no Pick'Em or Market odds tab.
+    // No Pick'Em outside Majors, and no Market odds for a backtest (no saved odds): no tab either.
     case 'pickem':
-      return event.config.backtest ? <NotFound /> : <PickemPage />
+      return event.config.backtest || !event.config.pickem ? <NotFound /> : <PickemPage />
     case 'market':
       if (event.config.backtest) return <NotFound />
       return <MarketOddsPage event={event} stageId={view.stageId} />

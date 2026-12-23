@@ -23,8 +23,8 @@ const badgeClass =
   'rounded-sm px-[7px] py-0.5 font-display text-xs font-bold uppercase tracking-[0.12em]'
 
 /**
- * The event's tabs: Overview, one per Swiss stage, then the event-wide pages. A backtest has no
- * Pick'Em or Market odds (no picks, no saved bookmaker odds).
+ * The event's tabs: Overview, one per Swiss stage, then the event-wide pages. Pick'Em only where the
+ * game has one (`pickem` in the config: Majors); a backtest has no Market odds either (no saved odds).
  */
 export function eventTabs(config: EventConfig): Array<{ label: string; view: EventView }> {
   return [
@@ -38,7 +38,7 @@ export function eventTabs(config: EventConfig): Array<{ label: string; view: Eve
     ...(config.backtest
       ? []
       : [
-          { label: "Pick'Em", view: { tab: 'pickem' } as EventView },
+          ...(config.pickem ? [{ label: "Pick'Em", view: { tab: 'pickem' } as EventView }] : []),
           { label: 'Market odds', view: { tab: 'market' } as EventView },
         ]),
     { label: 'Accuracy', view: { tab: 'accuracy' } },
@@ -53,7 +53,7 @@ export function announcedTabs(event: AnnouncedEvent): string[] {
     ...(event.stages.some((s) => s.type === 'single-elimination' || s.type === 'double-elimination')
       ? ['Playoffs']
       : []),
-    "Pick'Em",
+    ...(event.tier.publisher === 'Major' ? ["Pick'Em"] : []),
     'Market odds',
     'Accuracy',
   ]

@@ -434,7 +434,11 @@ export function measure(mobile: boolean): Measured {
         range.selectNodeContents(node)
         for (const r of range.getClientRects()) box = join(box, fromRect(r))
       }
-    } else if (node instanceof Element && !node.classList.contains('sr-only')) {
+    } else if (
+      node instanceof Element &&
+      // A watermark (theme.css) is a faint backdrop, not a neighbour of the text over it.
+      !['sr-only', 'watermark'].some((c) => node.classList.contains(c))
+    ) {
       const rect = node.getBoundingClientRect()
       const shown = node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
       // A slot without a size of its own (a timeline's labels hang from one) still shows its children.

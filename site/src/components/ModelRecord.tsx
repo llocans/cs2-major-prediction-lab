@@ -45,6 +45,8 @@ export function ModelRecord(props: {
   // size while each row's count sits right after its own last square. On wider screens the count
   // shares the cell (`--count-room`); on a phone it sits above the squares.
   const square = `min(10px, calc((100cqw - var(--count-room) - ${(most - 1) * 2 + roundGaps * 4}px) / ${most}))`
+  // One label column for every row, wide enough for the longest stage name ("Group stage").
+  const label = Math.max(64, ...rows.map((r) => r.stage.name.length * 7))
   const track = most * 10 + (most - 1) * 2 + roundGaps * 4
   return (
     <section>
@@ -65,8 +67,8 @@ export function ModelRecord(props: {
           {rows.map((row) => (
             <div
               key={row.stage.id}
-              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-[5px] md:grid-cols-[64px_minmax(0,calc(var(--track)+72px))] md:gap-x-4"
-              style={{ '--track': `${track}px` } as CSSProperties}
+              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-[5px] md:grid-cols-[var(--label)_minmax(0,calc(var(--track)+72px))] md:gap-x-4"
+              style={{ '--track': `${track}px`, '--label': `${label}px` } as CSSProperties}
             >
               <span className="text-[13px] text-ink-3">{row.stage.name}</span>
               <span className="num text-right text-[13px] md:hidden">{count(row)}</span>

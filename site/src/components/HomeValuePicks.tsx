@@ -1,4 +1,4 @@
-import { highlights, lightEvent, teamName } from '../lib/data.ts'
+import { highlights, lightEvent, teamShortName } from '../lib/data.ts'
 import { pct } from '../lib/format.ts'
 import { eventHref } from '../lib/router.ts'
 import { matchLabel } from '../lib/teams.ts'
@@ -113,8 +113,8 @@ export function HomeValuePicks() {
                 <TeamLogo teamId={pick.team} />
                 <span className="w-[160px] min-w-0">
                   <span className="block truncate text-sm">
-                    Pick: <b className="font-semibold">{teamName(light, pick.team)}</b>{' '}
-                    <span className="text-ink-3">vs {teamName(light, pick.opponent)}</span>
+                    Pick: <b className="font-semibold">{teamShortName(light, pick.team)}</b>{' '}
+                    <span className="text-ink-3">vs {teamShortName(light, pick.opponent)}</span>
                   </span>
                   <span className="num block text-xs text-ink-3">
                     {matchLabel(
