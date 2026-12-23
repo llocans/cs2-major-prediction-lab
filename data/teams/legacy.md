@@ -9,6 +9,7 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 - Liquipedia squad: latto (since 2023-08-15), dumau (since 2023-08-15), arT (since 2026-02-03), try (since 2026-07-11), ksloks (stand-in) (since 2026-10-28); coach adr (since 2026-04-22) [LP]
 
 ## Roster changes
+- Reported, not announced by Legacy: HUASOPEEK joins from 9z [PLEY2]
 - 2026-12-17: ksloks (stand-in) left; the fifth place is open [LP2] [LPB]
 - 2026-10-28: n1ssim left or benched [LP]
 - 2026-10-28: ksloks joined as stand-in [LP]
@@ -74,9 +75,10 @@ VRS #9, 1662 points (2026-11-02) · Stage 3, seed 8 · Last updated 2026-11-21
 
 ## Modifiers
 - `legacy-fifth-open-2026-12` (−10, fifth place open; expires 2027-01-24) [LP2]
-- none active; `legacy-ksloks-2026-11` (−10, stand-in with 10 maps; map stats mostly with n1ssim) expired 2026-12-13, removed 2026-12-14 [HLTV-E] [PLEY]
+- `legacy-ksloks-2026-11` (−10, stand-in with 10 maps; map stats mostly with n1ssim) expired 2026-12-13, removed 2026-12-14 [HLTV-E] [PLEY]
 
 ## Sources
+- [PLEY2] pley.gg, CS2 transfers 2027, updated 2026-12-22, https://pley.gg/cs2/transfers/ (retrieved 2026-12-23)
 - [LP2] Liquipedia: Legacy (rev 3482057), https://liquipedia.net/counterstrike/Legacy (retrieved 2026-12-23, CC-BY-SA 3.0)
 - [LPB] Liquipedia: PGL/2027/Bucharest (rev 3483328), https://liquipedia.net/counterstrike/PGL/2027/Bucharest (retrieved 2026-12-23, CC-BY-SA 3.0)
 - [HLTV-M] HLTV team map stats (Top50, 2026-08-21 to 2026-11-21), https://www.hltv.org/stats/teams/maps/12468/legacy?startDate=2026-08-21&endDate=2026-11-21&rankingFilter=Top50 (retrieved 2026-11-21)
