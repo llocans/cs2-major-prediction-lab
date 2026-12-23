@@ -26,16 +26,18 @@ const pairKey = (stageId: string, round: number, a: string, b: string) =>
 
 /**
  * A Swiss stage's size: how many matches it plays and how many teams go through, from its rules
- * (16 teams, 3 wins or 3 losses: 33 matches, 8 through). Each record group plays among itself.
+ * (16 teams, 3 wins or 3 losses: 33 matches, 8 through; 8, 8, 8, 6 and 3 matches a round). Each
+ * record group plays among itself.
  */
 export function swissShape(
   stage: Pick<SwissStage, 'teamCount' | 'winsToAdvance' | 'lossesToEliminate'>,
 ) {
   let groups = new Map<string, number>([['0-0', stage.teamCount]])
-  let matches = 0
+  const rounds: number[] = []
   let through = 0
   while (groups.size > 0) {
     const next = new Map<string, number>()
+    let matches = 0
     const add = (wins: number, losses: number, n: number) => {
       if (wins >= stage.winsToAdvance) through += n
       else if (losses < stage.lossesToEliminate) {
@@ -49,9 +51,10 @@ export function swissShape(
       add(wins + 1, losses, pairs)
       add(wins, losses + 1, pairs)
     }
+    rounds.push(matches)
     groups = next
   }
-  return { matches, through }
+  return { matches: rounds.reduce((a, b) => a + b, 0), rounds, through }
 }
 
 /** How many matches a stage plays in all, from the config. */
@@ -59,6 +62,27 @@ export function stageMatchCount(stage: Stage): number {
   return stage.type === 'swiss'
     ? swissShape(stage).matches
     : bracketMatchCount(stage.bracket.length, stage.thirdPlaceDecider)
+}
+
+/**
+ * A stage's last `count` matches, split by round: those not predicted yet, drawn as empty squares.
+ * The third-place match goes with the final. The first group is part of a round when `count` is.
+ */
+export function lastRounds(stage: Stage, count: number): number[] {
+  const sizes: number[] = []
+  if (stage.type === 'swiss') sizes.push(...swissShape(stage).rounds)
+  else {
+    for (let n = stage.bracket.length; n > 1; n /= 2) sizes.push(n)
+    sizes.push(stage.thirdPlaceDecider ? 2 : 1)
+  }
+  const groups: number[] = []
+  let left = count
+  for (const size of sizes.reverse()) {
+    if (left <= 0) break
+    groups.unshift(Math.min(size, left))
+    left -= size
+  }
+  return groups
 }
 
 /** The stage's matches our predictions can be scored on: all but the forfeited ones. */

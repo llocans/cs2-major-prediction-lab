@@ -443,10 +443,13 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* One keyboard focus ring everywhere: the ink, a little off the element. */
-:where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+/* One keyboard focus ring everywhere: the ink, a little off the element. In the base layer, so a class
+   can move it: rows that fill their box draw it inside (`focus-visible:-outline-offset-2`). */
+@layer base {
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
 }
 /* Banners stay dark in both themes, so their ring is the banner's ink. */
 .bg-banner :focus-visible {

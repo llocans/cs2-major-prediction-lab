@@ -172,13 +172,6 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
-- **Light theme colours: left over (2026-12-22, `ui-reviewer`).** Each needs the user's choice: on an
-  opened Accuracy stage a close loss and an upset differ only by the shade of their card's 3 px edge, and
-  the favourites' % there have no ✓ ✗ chip as in the brackets; on a phone the Track record squares are
-  7 px wide, so the ✗ and the pale squares are small.
-- **Keyboard ring on opened rows.** The rows of Track record and Accuracy ask for a ring inside the row,
-  but the site-wide ring rule in `site/src/theme.css` wins, so it is drawn outside (`TrackEvent.tsx`,
-  `AccuracyPage.tsx`).
 - **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
   its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
   home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and

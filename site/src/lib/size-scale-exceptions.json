@@ -3,8 +3,7 @@
     "pt-7": 1
   },
   "components/AccuracyStage.tsx": {
-    "text-[44px]": 1,
-    "gap-[7px]": 1
+    "text-[44px]": 1
   },
   "components/BracketHeading.tsx": {
     "text-[26px]": 1
@@ -151,7 +150,6 @@
     "text-[22px]": 1,
     "text-lg": 1,
     "gap-x-3.5": 1,
-    "gap-[3px]": 1,
     "gap-3.5": 1
   },
   "components/VersionBars.tsx": {

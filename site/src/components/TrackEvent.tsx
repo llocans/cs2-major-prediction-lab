@@ -1,7 +1,8 @@
+import type { CSSProperties } from 'react'
 import type { StageAccuracy } from '../lib/accuracy.ts'
 import { eventToday } from '../lib/data.ts'
 import { pct } from '../lib/format.ts'
-import { stageBoxes } from '../lib/overview.ts'
+import { lastRounds, stageBoxes } from '../lib/overview.ts'
 import { eventHref } from '../lib/router.ts'
 import { versionName } from '../lib/track.ts'
 import type { TrackedEvent } from '../pages/TrackRecordPage.tsx'
@@ -104,23 +105,30 @@ export function TrackEventRow(props: {
 }
 
 /**
- * The squares of a stage, grouped by round, with "favourite won / played" right after them (never in
- * a column at the row's far end). Squares keep one size across stages: each row's width is its
- * share of the widest stage, measured without the count's room (`COUNT_ROOM`).
+ * The squares of a stage, grouped by round, with "favourite won / played" beside them (never in a
+ * column at the row's far end). From a laptop up they are one line after the stage's name: squares
+ * keep one size across stages, each row's width its share of the widest stage, measured without the
+ * count's room (`COUNT_ROOM`). Narrower, a line of 33 would leave each a few px: there they are 14 px,
+ * whole rounds wrap (a Swiss stage takes two lines at 360 px) and the count sits by the name.
  */
 function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) {
   const groups = stage.rounds.map((round) => ({
     key: String(round.round),
     kinds: round.matches.map((m) => m.kind),
   }))
-  if (stage.unpredicted > 0) {
-    groups.push({ key: 'rest', kinds: Array.from({ length: stage.unpredicted }, () => 'open') })
+  for (const [i, size] of lastRounds(stage.stage, stage.unpredicted).entries()) {
+    groups.push({ key: `rest-${i}`, kinds: Array.from({ length: size }, () => 'open') })
   }
   const total = groups.reduce((n, g) => n + g.kinds.length, 0)
   const count = stage.scored > 0 ? `${stage.favouriteWon}/${stage.scored}` : 'TBA'
   return (
-    <span className="grid grid-cols-1 items-center gap-x-3.5 gap-y-1 md:grid-cols-[78px_minmax(0,1fr)]">
-      <span className="text-xs uppercase tracking-[0.05em] text-ink-3">{stage.stage.name}</span>
+    <span className="grid grid-cols-1 items-center gap-x-3.5 gap-y-1.5 lg:grid-cols-[78px_minmax(0,1fr)]">
+      <span className="flex items-baseline gap-2 text-xs">
+        <span className="uppercase tracking-[0.05em] text-ink-3">{stage.stage.name}</span>
+        <span className="num font-semibold text-ink-2 lg:hidden" aria-hidden="true">
+          {count}
+        </span>
+      </span>
       <span
         className="flex items-center gap-2.5"
         role="img"
@@ -131,26 +139,31 @@ function StageLine({ stage, widest }: { stage: StageAccuracy; widest: number }) 
         }
       >
         <span
-          className="flex shrink-0 gap-[3px] md:gap-1.5"
-          style={{ width: `calc((100% - ${COUNT_ROOM}px) * ${total / widest})` }}
+          className="flex flex-wrap gap-x-2.5 gap-y-1 lg:w-(--line) lg:shrink-0 lg:flex-nowrap lg:gap-1.5"
+          style={
+            { '--line': `calc((100% - ${COUNT_ROOM}px) * ${total / widest})` } as CSSProperties
+          }
         >
           {groups.map((group) => (
             <span
               key={group.key}
-              className="flex min-w-0 gap-px md:gap-0.5"
-              style={{ flex: `${group.kinds.length} 1 0` }}
+              className="flex min-w-0 gap-0.5 lg:flex-[var(--matches)_1_0]"
+              style={{ '--matches': group.kinds.length } as CSSProperties}
             >
               {group.kinds.map((kind, i) => (
                 <span
                   // biome-ignore lint/suspicious/noArrayIndexKey: squares are fixed and in order.
                   key={i}
-                  className={`box-border h-3 min-w-0 flex-1 rounded-[1px] md:rounded-sm ${SQUARE[kind]}`}
+                  className={`box-border size-3.5 rounded-sm lg:h-3 lg:w-auto lg:min-w-0 lg:flex-1 ${SQUARE[kind]}`}
                 />
               ))}
             </span>
           ))}
         </span>
-        <span className="num whitespace-nowrap text-xs text-ink-2" aria-hidden="true">
+        <span
+          className="num hidden whitespace-nowrap text-xs text-ink-2 lg:inline"
+          aria-hidden="true"
+        >
           {count}
         </span>
       </span>
