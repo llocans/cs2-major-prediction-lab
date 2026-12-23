@@ -117,12 +117,15 @@ export interface FoundFixture {
 
 /**
  * The provider's fixtures for the wanted pairs, by `pairKey`. A pair can be listed twice (an event
- * listed again under a new id), so all are kept, those of the tournament with most of the round first.
+ * listed again under a new id), so all are kept, those of the tournament with most of the round first
+ * (on a tie, `current`: the id the event has now). Without a kickoff to compare, only a tournament
+ * that is surely this event counts: `current`, or one that lists two of the matches.
  */
 export function findFixtures(
   wanted: ReadonlyArray<Pick<RoundMatch, 'teamA' | 'teamB' | 'startsAt'>>,
   fixtures: readonly ComingFixture[],
   teams: readonly TeamNames[],
+  current?: number,
 ): Map<string, FoundFixture[]> {
   const known = fixtures.flatMap((fixture) => {
     const p1 = matchTeam(fixture.participant1Name, teams)
@@ -130,14 +133,21 @@ export function findFixtures(
     return p1 && p2 ? [{ fixture, p1, key: pairKey(p1, p2) }] : []
   })
   const found = new Map<string, FoundFixture[]>()
+  const wantedKeys = new Set(wanted.map((m) => pairKey(m.teamA, m.teamB)))
+  const isEvent = (id: number) =>
+    id === current ||
+    new Set(
+      known.filter((f) => f.fixture.tournamentId === id && wantedKeys.has(f.key)).map((f) => f.key),
+    ).size > 1
   const perTournament = new Map<number, number>()
   for (const match of wanted) {
     const key = pairKey(match.teamA, match.teamB)
     const hits = known.filter(
       (f) =>
         f.key === key &&
-        (!match.startsAt ||
-          Math.abs(Date.parse(f.fixture.startTime) - Date.parse(match.startsAt)) <= SAME_MATCH_MS),
+        (match.startsAt
+          ? Math.abs(Date.parse(f.fixture.startTime) - Date.parse(match.startsAt)) <= SAME_MATCH_MS
+          : isEvent(f.fixture.tournamentId)),
     )
     if (hits.length === 0) continue
     found.set(
@@ -148,7 +158,8 @@ export function findFixtures(
       perTournament.set(id, (perTournament.get(id) ?? 0) + 1)
     }
   }
-  const weight = (f: FoundFixture) => perTournament.get(f.fixture.tournamentId) ?? 0
+  const weight = ({ fixture: { tournamentId: id } }: FoundFixture) =>
+    (perTournament.get(id) ?? 0) + (id === current ? 0.5 : 0)
   for (const list of found.values()) list.sort((a, b) => weight(b) - weight(a))
   return found
 }

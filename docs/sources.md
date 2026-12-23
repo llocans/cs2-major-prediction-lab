@@ -80,7 +80,8 @@ passed. Closing lines missed that way: `scripts/backfill-market-odds.ts` (1 requ
 
 **Payouts of the slips.** The decimal odds go to `data/events/<id>/local/market-odds.json`, which is
 git-ignored. In the cloud that file lives only until the run ends: long enough for the slips' value check, which
-uses the real odds as it always did. Afterwards the site counts payouts at the margin-free
+uses the real odds as it always did. A pick whose real odds are gone (a later check on another machine)
+goes into a slip only after the next reading. Afterwards the site counts payouts at the margin-free
 odds and says real payouts are lower, as the built site always has. How much lower: by the
 bookmaker's margin on every pick. CSGOEmpire's was 4.1% at the Major (75 matches), Pinnacle's 6.7% and 8.4% on two
 matches of a small cup (2026-12-23; not known yet for a big event). On a slip of four that is 15% to 28% less.

@@ -74,7 +74,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   (CSGOEmpire, read in Claude in Chrome on request; `log-odds` skill; the poller logs its own readings
   through the same code, `lib/round-odds.ts`). Each pair's kickoff comes from
   the stage's Liquipedia page (`--kickoffs` refreshes a logged round's kickoffs); afterwards it splits
-  any unsplit prediction (`gap-parts.ts`) and runs `build-slips.ts` for the round
+  any unsplit prediction (`gap-parts.ts`) and builds the round's slips (`lib/round-slips.ts`)
 - `gap-parts.ts <event> [--check]` → splits every saved prediction not split yet into its parts
   (pre-event rating, results, maps, news; `docs/model.md`, "Why the model differs from the market")
   in `data/events/<id>/gap-parts.json`, from the snapshot's own ratings and modifiers; a round whose

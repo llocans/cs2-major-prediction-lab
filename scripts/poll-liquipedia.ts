@@ -211,9 +211,10 @@ function report(
 function statusMessage(): { message?: string } {
   const parts = [
     ...(heldBack.length > 0 ? [`Held back: ${heldBack.join('; ')}`] : []),
-    ...oddsNotes,
     ...lateNotes,
     ...tagNotes,
+    // Last: the longest ones, and only a benchmark.
+    ...oddsNotes,
   ]
   return parts.length > 0 ? { message: parts.join('; ').slice(0, 300) } : {}
 }

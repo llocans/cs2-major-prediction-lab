@@ -63,8 +63,11 @@ export interface WantedMatch extends Pick<RoundMatch, 'teamA' | 'teamB' | 'start
 
 export interface PricesRead {
   prices: PriceRead[]
-  /** The tournament that lists most of the wanted matches; absent when it lists none. */
-  tournament?: Pick<ComingFixture, 'tournamentId' | 'tournamentName'>
+  /**
+   * The event's tournament: the one the prices came from (`priced`), else the one that lists most of
+   * the wanted matches; absent when none does.
+   */
+  tournament?: Pick<ComingFixture, 'tournamentId' | 'tournamentName'> & { priced: boolean }
   requests: number
   notes: string[]
 }
@@ -74,7 +77,7 @@ export async function readPrices(
   api: Api,
   wanted: readonly WantedMatch[],
   teams: readonly TeamNames[],
-  market: Pick<MarketOddsConfig, 'marketId' | 'outcomes'> = MARKET,
+  config: Pick<MarketOddsConfig, 'marketId' | 'outcomes'> & { tournamentId?: number } = MARKET,
 ): Promise<PricesRead> {
   const asked = api.now().getTime()
   // By date over all of CS2, not by tournament: an event can be listed again under a new id.
@@ -87,7 +90,7 @@ export async function readPrices(
     }),
   )
   const fixtures = parseComing(listed)
-  const found = findFixtures(wanted, fixtures, teams)
+  const found = findFixtures(wanted, fixtures, teams, config.tournamentId)
   const all = [...found.values()].flat()
   const read: PricesRead = { prices: [], requests: 1, notes: [] }
   const notFound = wanted.filter((m) => !found.has(pairKey(m.teamA, m.teamB)))
@@ -100,10 +103,13 @@ export async function readPrices(
   const ids = [...new Set(all.map((f) => f.fixture.tournamentId))].sort(
     (a, b) => count(b) - count(a),
   )
-  const main = all.find((f) => f.fixture.tournamentId === ids[0])?.fixture
-  if (main) {
-    read.tournament = { tournamentId: main.tournamentId, tournamentName: main.tournamentName }
+  const setTournament = (id: number | undefined, isPriced: boolean) => {
+    const fixture = all.find((f) => f.fixture.tournamentId === id)?.fixture
+    if (!fixture) return
+    const { tournamentId, tournamentName } = fixture
+    read.tournament = { tournamentId, tournamentName, priced: isPriced }
   }
+  setTournament(ids[0], false)
   const priced = new Set<string>()
   for (const [i, book] of BOOKS.entries()) {
     const missing = wanted.filter((m) => {
@@ -132,9 +138,10 @@ export async function readPrices(
     for (const m of missing) {
       const key = pairKey(m.teamA, m.teamB)
       if (m.startsAt && now.getTime() >= Date.parse(m.startsAt) - LEAD_MS) continue
-      const price = firstPrice(found.get(key) ?? [], odds, book, market, now)
+      const price = firstPrice(found.get(key) ?? [], odds, book, config, now)
       if (!price) continue
       priced.add(key)
+      if (!read.tournament?.priced) setTournament(price.tournamentId, true)
       read.prices.push({
         teamA: m.teamA,
         teamB: m.teamB,
@@ -161,6 +168,7 @@ function firstPrice(
     const [one, two] = offer
     return {
       fixtureId: fixture.fixtureId,
+      tournamentId: fixture.tournamentId,
       odds: teamAIsParticipant1 ? { oddsA: one, oddsB: two } : { oddsA: two, oddsB: one },
     }
   }
@@ -261,7 +269,13 @@ export async function collectPrematchOdds(
         console.log(
           `odds, ${due} reading of ${where}: ${prices.length} priced, ${requests} requests`,
         )
-        if (tournament && tournament.tournamentId !== config.marketOdds?.tournamentId) {
+        const known = config.marketOdds?.tournamentId
+        // An id we have is only replaced by one that has the prices, never by a mere listing.
+        if (
+          tournament &&
+          tournament.tournamentId !== known &&
+          (known === undefined || tournament.priced)
+        ) {
           rememberTournament(eventId, config, tournament, api.now())
           changes.push(`OddsPapi id ${tournament.tournamentId}`)
         }
@@ -278,7 +292,7 @@ export async function collectPrematchOdds(
   }
   if (toSlip) {
     try {
-      buildSlipsFor(ref, api.now())
+      buildSlipsFor(ref, api.now(), { realOnly: true })
     } catch (error) {
       // The odds stand without slips; the next reading builds them.
       notes.push(`bet slips not built: ${String(error).slice(0, 120)}`)

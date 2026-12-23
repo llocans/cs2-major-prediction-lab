@@ -63,9 +63,13 @@ export function slippedPairs(ref: RoundRef): Set<string> {
  * Builds the round's bet slips for the latest reading, after splitting any prediction not split yet
  * (the Market odds page shows each pick's parts).
  */
-export function buildSlipsFor(ref: RoundRef, now = new Date()): void {
+export function buildSlipsFor(
+  ref: RoundRef,
+  now = new Date(),
+  options: { realOnly?: boolean } = {},
+): void {
   splitSnapshotsQuietly(ref.eventId)
-  buildRoundSlips(ref.eventId, ref.stageId, ref.round, now)
+  buildRoundSlips(ref.eventId, ref.stageId, ref.round, now, options)
 }
 
 export interface Reading {

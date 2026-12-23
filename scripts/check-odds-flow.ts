@@ -73,6 +73,8 @@ let clock = new Date()
 let used = 0
 let asked: string[] = []
 let failing = false
+/** Match 4: the model is just over the pick rule's 5 points, but Pinnacle's margin eats it. */
+const THIN = 4
 /** Match 6 is listed late, match 7 has no Pinnacle price; prices move by `drift`. */
 let listedLate = false
 let drift = 0
@@ -99,10 +101,11 @@ const fixtureOf = (i: number, tournamentId: number) => {
 /** Our first team's price is 12 points under the model in the first 4 matches: value picks. */
 const chanceA = (i: number) => {
   const model = matches[i]?.pA ?? 0.5
+  if (i === THIN) return model - 0.055
   return Math.min(0.9, Math.max(0.1, i < 4 ? model - 0.12 : model + 0.01)) + drift
 }
-const side = (chance: number) => ({
-  players: { '0': { active: true, price: Math.round(100_000 / (chance * 1.05)) / 100_000 } },
+const side = (chance: number, margin: number) => ({
+  players: { '0': { active: true, price: Math.round(100_000 / (chance * margin)) / 100_000 } },
 })
 const api: Api = {
   now: () => clock,
@@ -129,6 +132,7 @@ const api: Api = {
       .filter((i) => (book === 'pinnacle' ? i !== 7 : book === 'unibet'))
       .map((i) => {
         const p1 = i % 2 === 0 ? chanceA(i) : 1 - chanceA(i)
+        const margin = i === THIN ? 1.1 : 1.05
         return {
           ...fixtureOf(i, NEW),
           trueStartTime: null,
@@ -137,7 +141,10 @@ const api: Api = {
               bookmakerIsActive: true,
               suspended: false,
               markets: {
-                '171': { marketActive: true, outcomes: { '171': side(p1), '172': side(1 - p1) } },
+                '171': {
+                  marketActive: true,
+                  outcomes: { '171': side(p1, margin), '172': side(1 - p1, margin) },
+                },
               },
             },
           },
@@ -185,6 +192,18 @@ check(
   'decimal prices are only in the git-ignored local file',
 )
 
+const isThinSlipped = () =>
+  batches().some((b) =>
+    b.slips.some((s) => s.legs.some((l) => pairKey(l.teamA, l.teamB) === keyOf(THIN))),
+  )
+check(
+  batches()[0]?.left.some((l) => pairKey(l.teamA, l.teamB) === keyOf(THIN)) === true,
+  "a pick without value at the bookmaker's real odds is left out",
+)
+/** Another cloud machine: the decimal odds are gone. */
+const newMachine = () => rmSync(`${dir}/local`, { recursive: true })
+newMachine()
+
 // 2. The next check asks for nothing and still names the matches without odds.
 out = await poll('16T20:17')
 check(
@@ -207,15 +226,21 @@ check(
   requests().length === 0 && entry(5)?.startsAt === '2027-01-17T18:00:00Z',
   'a kickoff moved on Liquipedia is followed, no request',
 )
+check(!isThinSlipped(), 'on a new machine it stays out: no slip without the real odds')
+check(
+  readJson(`${dir}/config.json`, EventConfig).marketOdds?.tournamentId === NEW,
+  'a retry for one match keeps the id',
+)
+newMachine()
 
 // 5. An hour before the first kickoff: prices refreshed. Match 7 is too far off for another book.
 drift = 0.02
 const slippedBefore = JSON.stringify(entry(0))
-const openBefore = entry(4)?.pA ?? 0
+const openBefore = entry(5)?.pA ?? 0
 out = await poll('17T09:02')
 check(requests().length === 2, 'last-hour reading: 2 requests')
 check(JSON.stringify(entry(0)) === slippedBefore, 'a pick already in a slip keeps its odds')
-check(Math.abs((entry(4)?.pA ?? 0) - openBefore - 0.02) < 0.001, 'other matches get the new odds')
+check(Math.abs((entry(5)?.pA ?? 0) - openBefore - 0.02) < 0.001, 'other matches get the new odds')
 out = await poll('17T09:17')
 check(requests().length === 0, 'the check after it asks for nothing')
 

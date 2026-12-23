@@ -157,6 +157,18 @@ describe('findFixtures', () => {
     expect(found.get('alpha|beta')?.map((f) => f.teamAIsParticipant1)).toEqual([false, true])
     expect(found.get('delta|gamma')?.[0]?.fixture.fixtureId).toBe('gd')
   })
+  it('on a tie keeps the id the event has', () => {
+    const twice = [coming('old', 'Alpha', 'Beta', 1), coming('new', 'Alpha', 'Beta', 2)]
+    const found = findFixtures([match('alpha', 'beta')], twice, teams, 2)
+    expect(found.get('alpha|beta')?.map((f) => f.fixture.fixtureId)).toEqual(['new', 'old'])
+  })
+  it('without a kickoff takes only a tournament that is surely the event', () => {
+    const noTime = wanted.map(({ startsAt: _, ...m }) => m)
+    const elsewhere = coming('x', 'Alpha', 'Beta', 3)
+    expect(findFixtures(noTime, [elsewhere], teams).size).toBe(0)
+    expect(findFixtures(noTime, [elsewhere], teams, 3).size).toBe(1)
+    expect(findFixtures(noTime, [elsewhere, coming('y', 'Gamma', 'Delta', 3)], teams).size).toBe(2)
+  })
   it('leaves out the same pair on another day', () => {
     const other = coming('later', 'Alpha', 'Beta', 9, '2027-01-19T10:00:00Z')
     expect(findFixtures(wanted, [other], teams).size).toBe(0)

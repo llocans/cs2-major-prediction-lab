@@ -47,12 +47,18 @@ function loadStage(eventId: string, stageId: string) {
   return { dir, marketRule, odds, results, record }
 }
 
-/** Builds the round's next batch as of `now`; does nothing when the stage has no slips rule. */
+/**
+ * Builds the round's next batch as of `now`; does nothing when the stage has no slips rule.
+ * `realOnly` (the poller): only picks whose decimal odds from their logged reading are on this
+ * machine. A later check runs on another one without them, and at margin-free odds every value pick
+ * passes the value check, also one just rejected at the real odds.
+ */
 export function buildRoundSlips(
   eventId: string,
   stageId: string,
   round: number,
   now = new Date(),
+  options: { realOnly?: boolean } = {},
 ): void {
   const { dir, marketRule, odds, record } = loadStage(eventId, stageId)
   const rule = marketRule.slips
@@ -101,10 +107,24 @@ export function buildRoundSlips(
       earlier.flatMap((b) => b.slips.flatMap((s) => s.legs)),
       builtAt,
     )
-  const marginFreePool = poolAt(false)
+  const candidates = poolAt(false)
+  const sameReading = (c: { teamA: string; teamB: string }) => {
+    const entry = odds.find(
+      (o) => o.round === round && pair(o.teamA, o.teamB) === pair(c.teamA, c.teamB),
+    )
+    return entry?.observedAt !== undefined && realOdds(c)?.observedAt === entry.observedAt
+  }
+  const marginFreePool = options.realOnly ? candidates.filter(sameReading) : candidates
+  if (candidates.length > 0 && marginFreePool.length === 0) {
+    console.log(`${stageId} round ${round}: no real odds here, slips wait for the next reading`)
+    return
+  }
   // Real odds only when every pick in the pool has them; one value check for the whole batch.
   const useReal = marginFreePool.length > 0 && marginFreePool.every((c) => realOdds(c))
-  const pool = useReal ? poolAt(true) : marginFreePool
+  const inPool = new Set(marginFreePool.map((c) => pair(c.teamA, c.teamB)))
+  const pool = useReal
+    ? poolAt(true).filter((c) => inPool.has(pair(c.teamA, c.teamB)))
+    : marginFreePool
   if (pool.length === 0 && earlier.length > 0) {
     console.log(`${stageId} round ${round}: no value picks left for a slip`)
     return
