@@ -6,6 +6,7 @@ import { forms } from '../lib/data.ts'
 import { outcomeOpen, pct, shortDate } from '../lib/format.ts'
 import type { TeamMatchRow } from '../lib/market.ts'
 import { chanceVerdict } from '../lib/verdict.ts'
+import { PickChip } from './PickMark.tsx'
 import { TeamLogo } from './TeamLogo.tsx'
 
 interface Props {
@@ -30,7 +31,9 @@ interface Props {
   shortFromVrs: (vrsName: string) => string
   /** Closes the panel (clears the selected team). */
   onClose: () => void
-  /** A finished stage: the rest of the panel is final, the rating is today's (labelled live). */
+  /** Say how to show another team (not in a sheet, which covers the bracket and table). */
+  hint?: boolean
+  /** A finished stage: the rest of the panel is final, the rating is today's (labelled "Current rating"). */
   finished?: boolean
   /** On a finished stage: the team's odds before round 1 (frozen snapshot), shown with the outcome. */
   before?: Pick<TeamOutlook, 'p30' | 'pAdvance' | 'p03'>
@@ -50,6 +53,7 @@ export function TeamPanel(props: Props) {
     short,
     onClose,
     finished = false,
+    hint = true,
     before,
   } = props
   const played = matches.filter((m) => m.result !== undefined)
@@ -74,11 +78,11 @@ export function TeamPanel(props: Props) {
       className="flex flex-col gap-6 max-lg:mx-auto max-lg:w-full max-lg:max-w-[340px] md:max-lg:grid md:max-lg:max-w-[744px] md:max-lg:grid-cols-[minmax(0,340px)_minmax(0,340px)] md:max-lg:items-start md:max-lg:gap-x-16"
       aria-label={`${name} details`}
     >
-      <header className="relative border-b border-ink pb-3 pr-10 md:max-lg:col-span-2">
+      <header className="relative border-b border-ink pb-3 pr-13 md:max-lg:col-span-2">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-0 right-0 flex size-9 items-center justify-center rounded-sm text-lg leading-none text-ink-3 hover:bg-paper-2 hover:text-ink"
+          className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-md border border-rule-2 text-base leading-none text-ink-3 hover:text-ink"
           aria-label={`Close ${name} details`}
           title="Close"
         >
@@ -94,7 +98,7 @@ export function TeamPanel(props: Props) {
         </h2>
         {rating && (
           <div className="num text-sm text-ink-2">
-            {finished ? 'Live rating' : 'Rating'} {Math.round(rating.rating)} ±{' '}
+            {finished ? 'Current rating' : 'Rating'} {Math.round(rating.rating)} ±{' '}
             {Math.round(rating.rd)}
             {rating.rd >= LITTLE_DATA_RD && <span className="text-ink-3"> · little data</span>}
           </div>
@@ -137,7 +141,7 @@ export function TeamPanel(props: Props) {
                 <th className="w-8 pb-1 text-left font-normal">Rd</th>
                 <th className="w-11 pb-1 text-left font-normal" />
                 <th className="pb-1 text-left font-normal">Opponent</th>
-                <th className="w-16 pb-1 pr-4 text-right font-normal">Model</th>
+                <th className="w-16 pb-1 pr-5 text-right font-normal">Model</th>
                 <th
                   className="w-14 pb-1 text-right font-normal"
                   title="Betting odds without the bookmaker margin"
@@ -169,7 +173,7 @@ export function TeamPanel(props: Props) {
               {upcoming && (
                 <tr className="num">
                   <td className="py-0.5 text-ink-3">R{upcoming.round}</td>
-                  <td className="py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-accent">
+                  <td className="py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-ink-2">
                     Next
                   </td>
                   <td className="truncate py-0.5">
@@ -177,8 +181,8 @@ export function TeamPanel(props: Props) {
                     <span className="text-xs text-ink-3">{upcoming.format.toUpperCase()}</span>
                   </td>
                   <td className="py-0.5 text-right">
-                    <span className="font-semibold text-accent">{pct(upcoming.p)}</span>
-                    <span className="inline-block w-4" />
+                    <span className="pl-1 font-semibold text-accent">{pct(upcoming.p)}</span>
+                    <span className="mr-1 inline-block w-4" />
                   </td>
                   <td className="py-0.5 text-right text-ink-2">
                     <span
@@ -215,7 +219,7 @@ export function TeamPanel(props: Props) {
             className="num text-sm"
             title="Series won and lost in the 90 days before this date, from Valve's ranking tables"
           >
-            <span className="font-semibold text-win-muted">{form.summary.last90Days.won} W</span>
+            <span className="font-semibold text-win">{form.summary.last90Days.won} W</span>
             <span className="text-ink-3"> – </span>
             <span className="font-semibold text-loss">{form.summary.last90Days.lost} L</span>
           </p>
@@ -245,6 +249,20 @@ export function TeamPanel(props: Props) {
           </ol>
         </Section>
       )}
+
+      <div className="md:max-lg:col-span-2">
+        <a
+          href={`#/teams/${teamId}`}
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-2"
+        >
+          Full team page →
+        </a>
+        {hint && (
+          <p className="text-xs text-ink-3">
+            Click any team in the bracket or the table to show it here.
+          </p>
+        )}
+      </div>
     </aside>
   )
 }
@@ -276,7 +294,7 @@ function Section(props: {
 
 /**
  * This team's chance before a played match. Coloured like the bracket only when the model picked
- * this team: muted green ✓ if it won, muted red and crossed out if it lost.
+ * this team: green ✓ if it won, red ✗ if it lost.
  */
 function ModelChance({ p, won }: { p: number | undefined; won: boolean }) {
   if (p === undefined) return <span className="text-ink-3">–</span>
@@ -285,21 +303,17 @@ function ModelChance({ p, won }: { p: number | undefined; won: boolean }) {
   const mark = (text: string) => <span className="inline-block w-4 text-right">{text}</span>
   if (verdict === undefined)
     return (
-      <span className="text-ink-2">
+      // The chip's room, so its digits line up with the rows that have one.
+      <span className="px-1 text-ink-2">
         {pct(p)}
         {mark('')}
       </span>
     )
-  return verdict === 'hit' ? (
-    <span className="font-semibold text-win">
+  return (
+    <PickChip won={verdict === 'hit'} className="leading-4 font-semibold">
       {pct(p)}
-      {mark('✓')}
-    </span>
-  ) : (
-    <span className="font-semibold text-loss-muted">
-      <span className="line-through">{pct(p)}</span>
-      {mark('✗')}
-    </span>
+      {mark(verdict === 'hit' ? '✓' : '✗')}
+    </PickChip>
   )
 }
 

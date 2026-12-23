@@ -44,6 +44,35 @@ export function calibration(predictions: readonly Scored[], bins = 10): Calibrat
   return result
 }
 
+/** The bands of the favourite's chance, `[from, to)`; the last one includes 100%. */
+const FAVOURITE_BANDS = [0.5, 0.6, 0.7, 0.8, 1]
+
+/**
+ * Calibration by the favourite's chance: of the times we gave the favourite 50-60%, 60-70%, 70-80%
+ * or more, how often did it win? Takes each prediction as given for either side; non-empty bands
+ * only. A 50% call has no favourite and counts as not won, as in the track record's hits.
+ */
+export function favouriteCalibration(predictions: readonly Scored[]): CalibrationBin[] {
+  const favourites = predictions.map(({ p, outcome }) => ({
+    p: Math.max(p, 1 - p),
+    won: p !== 0.5 && p > 0.5 === (outcome === 1),
+  }))
+  return FAVOURITE_BANDS.slice(0, -1).flatMap((from, i): CalibrationBin[] => {
+    const to = FAVOURITE_BANDS[i + 1] ?? 1
+    const inBand = favourites.filter((f) => f.p >= from && (to === 1 || f.p < to))
+    if (inBand.length === 0) return []
+    return [
+      {
+        from,
+        to,
+        count: inBand.length,
+        predicted: inBand.reduce((sum, f) => sum + f.p, 0) / inBand.length,
+        observed: inBand.filter((f) => f.won).length / inBand.length,
+      },
+    ]
+  })
+}
+
 /** Share of predictions where the favourite (p > 0.5) won. Ties at exactly 0.5 are skipped. */
 export function hitRate(predictions: readonly Scored[]): number {
   const decided = predictions.filter(({ p }) => p !== 0.5)

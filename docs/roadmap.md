@@ -10,11 +10,8 @@ Start here when the user asks what to do next. From the setup review of 2026-12-
 quick fixes to hooks, skills and docs, is done: archive). Each step is its own session and PR (or a
 few), and stops for the user before the next.
 
-1. **The switch to the new site.** The A2 multi-event site is built on the long-running branch
-   `feat/a2-site` (preview on port 5174); main still has the old look. The user takes a last look at
-   review round 6, then main gets the branch, only on the user's go. Every step is in
-   `docs/visual-upgrade-plan.md` on that branch, "Switch checklist"; how it was decided and built is in
-   that branch's `docs/roadmap-archive.md`. After it: small PRs to main, no long-running branches.
+1. **The switch to the new site.** Done (archive). New work goes in small PRs to main, no long-running
+   branches.
 2. **PGL Bucharest (17 Jan 2027), the first event that is not a Major.**
    - Done (2026-12-22): PGL's rules checked against ours (`docs/rules.md`), match ids and rating sets kept
      apart per event, the three new teams and current rosters, January in the poller.
@@ -23,19 +20,14 @@ few), and stops for the user before the next.
    - Next, after the switch: the real config from `data/drafts/pgl-bucharest-2027/`, HLTV pages for
      B8, BBL and Betclic Apogee (three each, read in Chrome), Valve's January list, rosters again, and a sourced modifier
      for lineup changes the carried ratings miss (Falcons benched two players on 2026-12-09).
-   - On `feat/a2-site`, series scores are counted in the Stage and Playoffs pages and in the accuracy,
-     event-summary and teams helpers: use `seriesScore` (`engine/market-picks.ts`) there, or a
-     forfeit shows as 0-0.
    - Stats from a newer HLTV window need a folder per window first; the importers refuse them now.
    - The site reads only the Major's team forms (`site/src/lib/data.ts`); a new event has its own.
    - Go or no-go on 10 Jan. No-go: show the event without predictions and aim for PGL Cluj-Napoca
      (13 Feb). BLAST and IEM formats (groups, double elimination) are shown, not predicted.
-3. **UI quality,** alongside step 2 or after it. The audit also measures empty space below blocks, in
-   boxes under 400 px and in cards much taller than their content; one page with variants (A/B/C)
-   built from the real components on frozen data; a text and spacing scale for new and changed code;
-   approved screenshots of a few key pages ("Visual regression screenshots", below); 3-4 click tests
-   (what-if, menus, dialogs, theme); before and after pictures in every UI report; the design critique
-   or the `ui-reviewer`, not both.
+3. **UI quality,** alongside step 2 or after it. Built 2026-12-22 (archive): the variants page, click
+   tests, the text and spacing scale, the empty height check. Left: approved screenshots of a few key
+   pages ("Visual regression screenshots", below); before and after pictures in every UI report; the
+   design critique or the `ui-reviewer`, not both.
 4. **Later:** backtests on past Majors, then real tuning ("Model"); required checks with a deploy key
    and the Actions upgrades ("Repo and automation"); hosting ("Site").
 
@@ -108,7 +100,7 @@ poller saves every version's round 1 snapshot when that stage advances).
   it. Stage 1 rounds 1-2 by hand: right map in 2 of 10 matches (chance about 1 in 7). Known cause: a
   map a team never played (Cache) gets offset 0 unless the team has 15+ maps, so the simulated veto
   leaves it in and it often ends up as the guess, while real teams ban it. Options: show per-map
-  chances from the simulation, score map guesses on the Track record page, treat an unplayed map as
+  chances from the simulation, score more map guesses on the Accuracy tab (today: Bo1 only), treat an unplayed map as
   a likely ban at smaller samples (changes predictions: ask first). v0.2 (habits) fixed the cause
   from Stage 2; from 2026-11-27 snapshots save each match's map chances for scoring.
   Related, found 2026-11-24: in Bo1 the reason "HEROIC +32 rating on average" (round 3 vs M80) sat
@@ -165,6 +157,27 @@ poller saves every version's round 1 snapshot when that stage advances).
 
 ## Site
 
+- **Light theme colours: left over (2026-12-22, `ui-reviewer`).** Each needs the user's choice: on an
+  opened Accuracy stage a close loss and an upset differ only by the shade of their card's 3 px edge, and
+  the favourites' % there have no ✓ ✗ chip as in the brackets; on a phone the Track record squares are
+  7 px wide, so the ✗ and the pale squares are small.
+- **Keyboard ring on opened rows.** The rows of Track record and Accuracy ask for a ring inside the row,
+  but the site-wide ring rule in `site/src/theme.css` wins, so it is drawn outside (`TrackEvent.tsx`,
+  `AccuracyPage.tsx`).
+- **Empty space, the user's choice (2026-12-22).** The audit now lists these as warnings, in amber on
+  its `-gaps.png` pictures; each would change a layout the user picked, who kept them on 2026-12-22:
+  home's Finished card at 1440 px (one row beside fuller cards), "What a pick is" on Market odds, the later rounds on an opened Accuracy stage, and
+  cards with something in each corner (Teams top three, Methodology, a Swiss group's tag).
+- **First-time visitor review (2026-12-22): left over.** Its four main findings are built (archive).
+  Noted, no options made yet: "Brier score" as the headline quality number; the Pick'Em tab leading
+  to an empty page; a slip's chance below its match's (Low confidence picks count a cautious chance, `engine/bet-slips.ts`) with
+  nothing saying so; ✗ on a 33% chance in the stage panel; ratings and VRS explained only on
+  Methodology, which also says to click a prediction for a what-if without saying it needs an
+  unplayed match.
+- **"Who wins" during a round (idea, phase 6).** The overview reads the latest snapshot, so during a
+  round it lags the Playoffs page's live simulation by the matches played since (the page dates it
+  and drops teams knocked out). Running the same simulation there would match; worth it only if the
+  lag bothers during the next live event.
 - **Hosting.** The site is a static build and runs locally only. Left for later, after the visual
   upgrade (user, 2026-12-11), and kept out of its plan. It will run on the user's own domain,
   never a default host URL such as `<user>.github.io`. To settle then: the host (the repo is
@@ -175,19 +188,21 @@ poller saves every version's round 1 snapshot when that stage advances).
   make sense. Go through it with the user first to list what should lock when (e.g. after a stage
   starts) and what feels wrong, then fix. Postponed by the user on 2026-11-27 (a bigger job; no date
   set). In the site redesign its tab shows a "work in progress" banner until this
-  rework is done (user, 2026-12-11).
+  rework is done (user, 2026-12-11): built in A2 phase 8. The old picks board and its browser
+  store are in git (`PickemPage.tsx` and `pickem-store.ts` at commit 5630c8d); `engine/pickem.ts`
+  and `useSwissOutcomeSimulation` are kept for the rework.
 - **Pick'Em lineup (2026-12-02).** Solve the recommended lineup exactly as an assignment problem
   (`modelSwissPicks` is greedy plus pair swaps and says it can miss gains), and show the "before
   start" lineup each stage locked with, with each pick's chance then and now. Fits the rework above.
-- **Pick'Em picks on every device.** Picks live in one browser. When the site goes live, decide
-  whether to keep that or save them somewhere shared.
+- **Pick'Em picks on every device.** The old board kept picks in one browser; A2 has no board until
+  the rework. Decide then, for a public site, whether to keep that or save them somewhere shared.
 - **Pick'Em history of experts (user, 2026-11-23).** A tab with past Major Pick'Em
   picks by content creators, casters and players, scored against the real results and against random
   picks, to test the hunch that "by the book" picks do no better than chance. Needs dated, sourced
   pick lists; the scoring can reuse `engine/pickem.ts`.
 - **Stage page layout revisit.** The Stage 1 page feels complex: too much information at once, hard to
   read at a glance. Simplify after core features are settled (user, 2026-11-23). Ideas parked until
-  then: per-match market % on the Track record rows (the data is already in `benchmarks.json`).
+  then: per-match market % on the Accuracy tab's match cards (the data is already in `benchmarks.json`).
   First and second passes done 2026-11-24 (`docs/roadmap-archive.md`); the `ui-review` skill checks the rest.
 - **Season timeline (idea, user 2026-12-09).** A calendar strip across the season (months, each
   event as a bar, a "today" line), from mockup "B". Fits the events home or an "All events" page.
@@ -195,12 +210,16 @@ poller saves every version's round 1 snapshot when that stage advances).
   and map chances; how each team's chances moved round by round) are dropped from the A2 site
   (user, 2026-12-12). Bring them back as real pages later if wanted. The team page is covered by
   Teams in the visual upgrade.
+- **UI audit misses React development warnings (2026-12-13).** `npm run ui-audit` measures the
+  production build, where React stays silent about effect loops ("Maximum update depth exceeded");
+  one in the A2 event tabs (phase 4) burned CPU unseen until the dev server showed it in phase 5.
+  Idea: also load each page once in the dev server (or a development build) and fail on console
+  errors there.
 - **Visual regression screenshots.** CI could compare each page's screenshots with the last approved
   set and flag any change for a look. Needs fixed test data first (live data changes every round):
   PGL Singapore is finished, so a frozen copy of it would do.
-- **Large components.** `PickemPage.tsx` (about 640 lines), `SwissBracket.tsx` (about 520) and
-  `MarketOddsPage.tsx` (about 440). Split Pick'Em during its planned fix (UI: options first, then
-  the `ui-review` skill); the other two only when they are next changed.
+- **Large components.** `MarketOddsPage.tsx` (about 700 lines) and `SwissBracket.tsx` (about 480).
+  Split them only when they are next changed; build the reworked Pick'Em in parts from the start.
 
 ## Repo and automation
 

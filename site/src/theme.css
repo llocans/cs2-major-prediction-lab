@@ -6,23 +6,54 @@
  */
 @theme inline {
   --color-*: initial;
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
+  /* The background levels, each lighter than the one it sits on, and the fill laid over any of them
+     (design.md, "Background levels"). */
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-box: var(--box);
+  --color-fill: var(--fill);
+  --color-track: var(--track);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
   --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-win: var(--win);
   --color-loss: var(--loss);
-  /* Pick marks on finished matches: win/loss toned down towards ink-3, so a played bracket stays calm. */
-  --color-win-muted: color-mix(in srgb, var(--win) 70%, var(--ink-3));
-  --color-loss-muted: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
+  --color-live: var(--live);
+  --color-live-ink: var(--live-ink);
+  --color-loss-close: var(--loss-close);
+  /* The brighter shades of things that are not text: bars, dots, squares, arrows, edges. */
+  --color-win-mark: var(--win-mark);
+  --color-accent-mark: var(--accent-mark);
+  /* The model's pick on a finished match (PickMark.tsx): its text and the chip it stands on. */
+  --color-pick-win: var(--pick-win);
+  --color-pick-loss: var(--pick-loss);
+  --color-pick-win-chip: var(--pick-win-chip);
+  --color-pick-loss-chip: var(--pick-loss-chip);
   --color-win-soft: var(--win-soft);
   --color-loss-soft: var(--loss-soft);
   --color-transparent: transparent;
+  /* The frame: heading strips and the Teams page's top-three metals. Never data. */
+  --color-strip: var(--strip);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
+  /* Event banners stay dark in both themes (design.md, "Themes"): fixed values, not per theme. */
+  --color-banner: #131012;
+  --color-banner-ink: #ecebe6;
+  --color-banner-ink-2: #c9cbd0;
+  --color-banner-ink-3: #b4b7bd;
+  --color-banner-ink-4: #868a92;
+  --color-banner-rule: #6b6f77;
+  --color-banner-accent: #ff7a3d;
+  --color-banner-gold: #e3bb4f;
+  --color-banner-live: #e5484d;
+  --color-banner-finished: #5fbf8a;
+  --color-banner-on-status: #131012;
 
   --font-*: initial;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -31,6 +62,7 @@
   --radius-*: initial;
   --radius-sm: 2px;
   --radius-md: 4px;
+  --radius-lg: 6px;
 
   --shadow-*: initial;
   --inset-shadow-*: initial;
@@ -38,61 +70,338 @@
 }
 
 :root {
-  --paper: #f5f4ef;
-  --paper-2: #ebe9e2;
+  --page: #e7e4dc;
+  --panel: #f1efe8;
+  --box: #fbf9f2;
   --ink: #15171b;
-  --ink-2: #474b54;
-  --ink-3: #666970;
-  --rule: #d6d3ca;
-  --accent: #b23c0b;
-  --accent-ink: #ffffff;
-  --accent-soft: #f3dccf;
-  --win: #2f6b4f;
-  --loss: #9b3a2e;
-  --win-soft: #e1e9e0;
-  --loss-soft: #f0e0da;
+  --ink-2: #2c3036;
+  --ink-3: #4b4f56;
+  --ink-4: #53575e;
+  --rule: #d4d2cb;
+  --rule-2: #c2c0b9;
+  --accent: #a54200;
+  --accent-mark: #d65a00;
+  --win: #006835;
+  --win-mark: #008d44;
+  --loss: #a70d2c;
+  --live: #cb0a0e;
+  --live-ink: #ffffff;
+  --loss-close: #be6169;
+  --loss-close-fill: #ebb4b8;
+  --loss-close-edge: var(--loss);
+  /* Opaque, so a chip looks the same on a panel, a box and a selected row. */
+  --pick-win: var(--win);
+  --pick-loss: var(--loss);
+  --pick-win-chip: color-mix(in srgb, var(--win-mark) 20%, var(--box));
+  --pick-loss-chip: color-mix(in srgb, var(--loss) 18%, var(--box));
+  /* The small cross on an upset square. */
+  --upset-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1l-6 6' stroke='%23fbf9f2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --win-soft: #dff1e3;
+  --loss-soft: #fce8e2;
+  --metal-gold: #7a5d0c;
+  --metal-silver: #3f5b78;
+  --metal-bronze: #8b5430;
+  /* What the fills are made of: a warm dark (the light ink is bluish and would grey the cream). */
+  --tone: #2e2510;
+  /* Less in light: 5% would take a hovered panel down to the page's shade. */
+  --hover-share: 3%;
+  /* More in light: 6% would leave a heading strip in the page's shade. */
+  --strip-share: 10%;
+  --event-strip-share: 6%;
+  /* What a tinted panel mixes its colour into, so it ends up about as light as a plain panel. */
+  --tint-ground: #fbf9f2;
 }
+
+/* Light ("soft") tokens above, dark below: values and what each colour means in docs/core/design.md. */
 
 /* Dark tokens: used when the viewer picks dark (ThemeToggle.tsx), or when the system is dark and the
    viewer has not picked a theme. Keep both blocks the same. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #121316;
-  --paper-2: #1a1c20;
-  --ink: #ebeae5;
-  --ink-2: #b2b4b9;
-  --ink-3: #80848c;
-  --rule: #2b2e34;
+  --page: #0e0f12;
+  --panel: #1b1c20;
+  --box: #28292d;
+  --ink: #ecebe6;
+  --ink-2: #c9cbd0;
+  --ink-3: #a1a4ab;
+  --ink-4: #979ba3;
+  --rule: #343539;
+  --rule-2: #414246;
   --accent: #ff7a3d;
-  --accent-ink: #121316;
-  --accent-soft: #3a2419;
-  --win: #6fbf94;
-  --loss: #e0806f;
-  --win-soft: #18271f;
-  --loss-soft: #2c1c19;
+  --accent-mark: var(--accent);
+  --win: #5fbf8a;
+  --win-mark: var(--win);
+  --loss: #ed8778;
+  --live: #ea5d62;
+  --live-ink: #131012;
+  --loss-close: #985750;
+  --loss-close-fill: var(--loss-close);
+  --loss-close-edge: transparent;
+  /* Toned down towards the grey text, with no chip: on dark they stand out enough. */
+  --pick-win: color-mix(in srgb, var(--win) 70%, var(--ink-3));
+  --pick-loss: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
+  --pick-win-chip: transparent;
+  --pick-loss-chip: transparent;
+  --upset-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1l-6 6' stroke='%23131012' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --win-soft: #1c2d26;
+  --loss-soft: #2f2121;
+  --metal-gold: #e3bb4f;
+  --metal-silver: #b9c2cc;
+  --metal-bronze: #c88d60;
+  --tone: var(--ink);
+  --hover-share: 5%;
+  --strip-share: 6%;
+  --event-strip-share: 2%;
+  --tint-ground: var(--panel);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #121316;
-    --paper-2: #1a1c20;
-    --ink: #ebeae5;
-    --ink-2: #b2b4b9;
-    --ink-3: #80848c;
-    --rule: #2b2e34;
+    --page: #0e0f12;
+    --panel: #1b1c20;
+    --box: #28292d;
+    --ink: #ecebe6;
+    --ink-2: #c9cbd0;
+    --ink-3: #a1a4ab;
+    --ink-4: #979ba3;
+    --rule: #343539;
+    --rule-2: #414246;
     --accent: #ff7a3d;
-    --accent-ink: #121316;
-    --accent-soft: #3a2419;
-    --win: #6fbf94;
-    --loss: #e0806f;
-    --win-soft: #18271f;
-    --loss-soft: #2c1c19;
+    --accent-mark: var(--accent);
+    --win: #5fbf8a;
+    --win-mark: var(--win);
+    --loss: #ed8778;
+    --live: #ea5d62;
+    --live-ink: #131012;
+    --loss-close: #985750;
+    --loss-close-fill: var(--loss-close);
+    --loss-close-edge: transparent;
+    /* Toned down towards the grey text, with no chip: on dark they stand out enough. */
+    --pick-win: color-mix(in srgb, var(--win) 70%, var(--ink-3));
+    --pick-loss: color-mix(in srgb, var(--loss) 70%, var(--ink-3));
+    --pick-win-chip: transparent;
+    --pick-loss-chip: transparent;
+    --upset-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1l-6 6' stroke='%23131012' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    --win-soft: #1c2d26;
+    --loss-soft: #2f2121;
+    --metal-gold: #e3bb4f;
+    --metal-silver: #b9c2cc;
+    --metal-bronze: #c88d60;
+    --tone: var(--ink);
+    --hover-share: 5%;
+    --strip-share: 6%;
+    --event-strip-share: 2%;
+    --tint-ground: var(--panel);
   }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
+}
+
+/*
+ * The site's frame (review round 3: palette C, grey grounds). The site itself has no brand colour:
+ * its character comes from the brand (components/Brand.tsx; "The brand" below).
+ * On an event's pages (`data-event`, with `--event` set on the event's frame) the event's own colour
+ * leads: its banner line and wash, its heading strips and the edition line of its name. Never data:
+ * Signal's orange, red, green and loss keep their meanings.
+ */
+:root {
+  --banner-line: transparent;
+  --wash: transparent;
+  --gold: var(--metal-gold);
+  --silver: var(--metal-silver);
+  --bronze: var(--metal-bronze);
+}
+/* The fills: a thin layer of the tone over whatever they lie on, so they show on every level: lighter
+   in dark, darker in light. Set again on `.brand-frame`, which has its own tone. */
+:root,
+.brand-frame {
+  --hover: color-mix(in srgb, var(--tone) var(--hover-share), transparent);
+  --fill: color-mix(in srgb, var(--tone) 8%, transparent);
+  /* What is left of a bar: stronger than a chip, so its full length shows. */
+  --track: color-mix(in srgb, var(--tone) 14%, transparent);
+  --strip: color-mix(in srgb, var(--tone) var(--strip-share), var(--panel));
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+[data-event] {
+  --wash: var(--event);
+  --banner-line: var(--event);
+  --strip: color-mix(
+    in srgb,
+    var(--event) 8%,
+    color-mix(in srgb, var(--tone) var(--event-strip-share), var(--panel))
+  );
+}
+/* Hover and the selected row lay their fill over the thing's own level (`hover:over-hover`,
+   `over-fill`), so a panel stays a panel and chips on it stay visible. */
+@utility over-hover {
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+@utility over-fill {
+  background-image: linear-gradient(var(--fill), var(--fill));
+}
+
+/* The match squares for a lost favourite (SquareLegend.tsx): a close loss in the soft shade, an upset
+   in the full one with a cross. Shape as well as colour, for a viewer who cannot tell red from green. */
+@utility square-close {
+  background-color: var(--loss-close-fill);
+  box-shadow: inset 0 0 0 1.5px var(--loss-close-edge);
+}
+@utility square-upset {
+  background: var(--loss) var(--upset-cross) center / min(6px, 75%) no-repeat;
+}
+
+/* The edition line of an event's name (EventName.tsx), in the event's colour. Banners and cards are
+   dark in both themes. */
+.edition {
+  color: var(--event, #b4b7bd);
+}
+
+/* The event's wash over its banner image, strongest at the right, away from the text. */
+.wash {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    color-mix(in srgb, var(--wash) 26%, transparent) 100%
+  );
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .wash {
+    background: linear-gradient(
+      180deg,
+      transparent 20%,
+      color-mix(in srgb, var(--wash) 24%, transparent) 100%
+    );
+  }
+}
+
+/*
+ * The brand (review round 3: brand A, "Arena"; components/Brand.tsx). The header and the footer
+ * (`.brand-frame`) sit on the dark arena photo in both themes, like a broadcast's bar: the dark
+ * tokens apply inside them.
+ */
+.brand-frame {
+  color-scheme: dark;
+  --page: #0b0c0f;
+  --panel: #1b1c20;
+  --tone: #ecebe6;
+  --hover-share: 5%;
+  --strip-share: 6%;
+  --event-strip-share: 2%;
+  --ink: #ecebe6;
+  --ink-2: #c9cbd0;
+  --ink-3: #a3a6ad;
+  --ink-4: #8b8f97;
+  --rule: #343539;
+  --rule-2: #414246;
+  --live: #ea5d62;
+  --live-ink: #131012;
+}
+/* The header's own photo: dark behind the name and the pages, the lights showing towards the right. */
+.band-layer-head {
+  background: linear-gradient(
+    90deg,
+    rgb(11 12 15 / 0.9) 0%,
+    rgb(11 12 15 / 0.78) 42%,
+    rgb(11 12 15 / 0.42) 72%,
+    rgb(11 12 15 / 0.72) 100%
+  );
+}
+/* The header's spotlights out of focus, so the bar shows light rather than steel. */
+.head-lights {
+  filter: blur(2px) saturate(0.7);
+  transform: scale(1.06);
+}
+.band-layer-foot {
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.6) 0%, rgb(11 12 15 / 0.92) 70%);
+}
+/* Broadcast scan lines over a photo (the texture of a PGL hero, a stage screen up close). */
+.scan {
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.34) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+/* The theme switch's cross-fade (ThemeToggle.tsx): the whole page fades from the old colours to the
+   new in 280 ms, eased; nothing moves. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: ease-in-out;
+}
+
+/* The home hero's photo (HomeParts.tsx, `OperatorBackdrop`): never wider than 1280 px, so a wide
+   screen shows the same crop as 1280 px rather than zooming in; past that its sides fade into the
+   dark ground (the photo's own edges are near black). */
+.hero-art {
+  max-width: 1280px;
+}
+@media (min-width: 1281px) {
+  .hero-art {
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+}
+
+/* The site-wide banners: one height on every such page. */
+.page-banner {
+  height: 184px;
+}
+@media (min-width: 640px) {
+  .page-banner {
+    height: 200px;
+  }
+}
+
+/*
+ * "over" (App.tsx): on a page with a top image (home, the site-wide banners, an event's banner)
+ * the bar has no photo of its own and sits on the top image, which runs up under it: one
+ * photo, no seam. A short dark fade keeps the bar's text readable. `--head-h` is the bar's height
+ * with its bottom line (SiteHeader.tsx: 60 px + 1 on a phone, 68 px + 1 from 1024 px).
+ */
+:root {
+  --head-h: 61px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --head-h: 69px;
+  }
+}
+/* The thin line under the header, on every page and in both themes: solid black (user, review
+   round 6), so the bar ends in one dark rule over the photo that runs under both. */
+.site-head {
+  border-bottom-color: #000;
+}
+:root[data-head="over"] .site-head {
+  /* Drawn from the border box, so the gradient does not start again in the bottom border's row. */
+  background: linear-gradient(180deg, rgb(11 12 15 / 0.8) 0%, rgb(11 12 15 / 0) 100%) border-box;
+}
+/* Over a photo the pages not open use ink-2: a spotlight can sit right behind them. */
+:root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]) {
+  color: var(--ink-2);
+}
+:root[data-head="over"] .site-head nav[aria-label="Main"] a:not([aria-current]):hover {
+  color: var(--ink);
+}
+/* The pages run the bar's full height: their focus ring sits inside them, not cut off at the top. */
+.site-head nav[aria-label="Main"] a:focus-visible {
+  outline-offset: -2px;
+}
+:root[data-head="over"] .head-band {
+  display: none;
+}
+:root[data-head="over"] .top-image {
+  margin-top: calc(-1 * var(--head-h));
+  padding-top: var(--head-h);
+}
+:root[data-head="over"] .page-banner {
+  height: calc(184px + var(--head-h));
+}
+@media (min-width: 640px) {
+  :root[data-head="over"] .page-banner {
+    height: calc(200px + var(--head-h));
+  }
 }
 
 /* Team logos with a separate dark version (TeamLogo.tsx): show the one for the theme on screen. */
@@ -124,7 +433,7 @@
 }
 
 html {
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -132,6 +441,105 @@ html {
 
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+/* One keyboard focus ring everywhere: the ink, a little off the element. */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* Banners stay dark in both themes, so their ring is the banner's ink. */
+.bg-banner :focus-visible {
+  outline-color: var(--color-banner-ink);
+}
+
+/* A dialog takes the focus when it opens; the ring belongs to the controls inside it. */
+dialog:focus,
+dialog:focus-visible {
+  outline: none;
+}
+
+/* The faint, grey, oversized logo behind a team card (Teams page only, design.md "Images"). */
+.watermark {
+  pointer-events: none;
+  opacity: 0.07;
+  filter: grayscale(1);
+}
+:root[data-theme="dark"] .watermark {
+  filter: grayscale(1) brightness(1.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .watermark {
+    filter: grayscale(1) brightness(1.6);
+  }
+}
+
+/* Grain over event images (design.md, "Images"): grey pixel noise at low opacity, as on the canvas.
+   An SVG filter instead of an image file, so it costs no download. */
+/* The dark layer over an event image: darkest behind the text on the left. */
+.banner-layer {
+  background: linear-gradient(
+    90deg,
+    rgb(14 15 18 / 0.94) 0%,
+    rgb(14 15 18 / 0.74) 55%,
+    rgb(14 15 18 / 0.84) 100%
+  );
+}
+@media (max-width: 767px) {
+  .banner-layer {
+    background: linear-gradient(180deg, rgb(14 15 18 / 0.7) 0%, rgb(14 15 18 / 0.88) 100%);
+  }
+}
+/* An upcoming event's banner (canvas `UpBannerB`): the photo in its own colours, with a short fade in
+   the page colour only behind the text on the left and along the bottom. */
+.upcoming-layer {
+  background:
+    linear-gradient(0deg, rgb(14 15 18 / 0.85) 0, rgb(14 15 18 / 0) 90px),
+    linear-gradient(90deg, rgb(14 15 18 / 0.92) 0%, rgb(14 15 18 / 0.78) 34%, rgb(14 15 18 / 0) 62%);
+}
+@media (max-width: 767px) {
+  .upcoming-layer {
+    background: linear-gradient(180deg, rgb(14 15 18 / 0.55) 0%, rgb(14 15 18 / 0.85) 100%);
+  }
+}
+/* The dark layer over an event card's image band: darkest at the bottom, behind the mark. */
+.card-layer {
+  background: linear-gradient(
+    0deg,
+    rgb(14 15 18 / 0.9) 0%,
+    rgb(14 15 18 / 0.5) 55%,
+    rgb(14 15 18 / 0.3) 100%
+  );
+}
+
+/* The fade at the right end of a row that scrolls sideways (the event tabs on a phone). */
+.scroll-fade-right {
+  background: linear-gradient(90deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));
+  pointer-events: none;
+}
+.scroll-fade-left {
+  background: linear-gradient(270deg, rgb(19 16 18 / 0), rgb(19 16 18 / 0.95));
+  pointer-events: none;
+}
+/* The same fade for a wide table that scrolls sideways (ScrollTable.tsx), into the level it is on. */
+.bg-panel {
+  --ground: var(--panel);
+}
+.scroll-fade-ground {
+  background: linear-gradient(90deg, transparent, var(--ground, var(--page)));
+  pointer-events: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  pointer-events: none;
 }
 
 /* While a simulation runs, predicted numbers on screen are a rough estimate: they stay orange and

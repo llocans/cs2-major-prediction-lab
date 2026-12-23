@@ -83,13 +83,14 @@ Each check inside a run:
 
 `node scripts/install-launchd.ts pull` installs a launchd job that every 10 minutes fast-forwards main
 (only if the checkout is on main with no local changes) and mirrors `poll-status` into
-`.cache/sync-status.json`. The stage page's status bar reads it:
+`.cache/sync-status.json`. The status line on the Stage and Playoffs pages reads it:
 
 | Word        | Meaning                                                                         |
 | ----------- | ------------------------------------------------------------------------------- |
-| **Waiting** | No stage running yet (checks start the day before) or the stage is finished     |
+| **Waiting** | No stage running yet (checks start the day before), or late results still due   |
 | **Live**    | A check reached this computer within 45 minutes; shows when, and the next check |
 | **Problem** | The last check failed, or no update for 45+ minutes during a stage              |
+| **Final**   | Every match of the stage is played                                              |
 
 The local poller (`install-launchd.ts poll <event> [--commit]`) is a fallback only. Never run it with
 `--commit` next to the cloud poller.
@@ -119,13 +120,13 @@ Each prompt keeps its guardrails (date window, "already done", stage complete).
 ## 3. Pull requests and main: GitHub Actions and repository settings
 
 `.github/workflows/check.yml` runs `npm run check`, `npm run validate`, `npm run build` and the UI audit
-(`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark; report and
-screenshots uploaded as the `ui-audit` artifact) on every pull request to main or to the A2 build
-branch `feat/a2-site` (free: public repository). The poller's data commits go straight to main and
+(`npm run ui-audit`: every page in Chromium at 1440, 1024 and 375 px, light and dark, empty gaps
+included, up to six pages at once; report and screenshots uploaded as the `ui-audit` artifact) on every pull request to main
+(free: public repository). The poller's data commits go straight to main and
 are validated by the poller itself.
 
-`.github/workflows/guard.yml` checks the record honest scoring rests on, on every pull request (to
-main or `feat/a2-site`) and every push to main (a person or a cloud task): no saved snapshot edited, renamed or deleted, no
+`.github/workflows/guard.yml` checks the record honest scoring rests on, on every pull request to
+main and every push to main (a person or a cloud task): no saved snapshot edited, renamed or deleted, no
 result removed from `results.json` (`scripts/check-history.ts`, `scripts/lib/history-guard.ts`;
 results may change in place, e.g. a decider map added). The poller's own pushes start no workflows
 (GitHub's token), so the poller runs the same guard before each commit, and `npm run validate` runs
@@ -185,7 +186,7 @@ Which folder they look at (`.claude/hooks/checkout.ts`; tests in `.claude/hooks/
 | PreToolUse Edit\|Write  | `guard-edits.ts`: deny docs/core edits on main and edits to saved snapshots, in every worktree of this repo                                                              | active |
 | PostToolUse Edit\|Write | `validate-data.ts`: validate edited data files against the schemas of their own checkout                                                                        | active |
 | Stop                    | `stop-check.ts`: `npm run check` only if code changed since the last pass; blocks on failure, reports after 3 attempts (built-in cap is 8); the Stop hooks keep one state file per session in the git-ignored .claude/state folder; this one deletes those older than a week | active |
-| Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; stopped after 300 s and then reported as a timeout, not as a UI failure; skipped without Chromium | active |
+| Stop                    | `ui-audit-check.ts`: when site code changed and the audit has not passed for that code, runs `npm run ui-audit` itself (under a minute, no agent tokens); silent on a pass, blocks with the failures, reports after 3 attempts; stopped after 300 s and then reported as a timeout, not as a UI failure; skipped without Chromium | active |
 | SessionStart            | `session-start.ts`: print the newest `data/events/<id>/status.md`, open findings in `data/checkup.md`, and the git state (warns when the folder has uncommitted changes, and lists worktrees and branches whose work is merged: remote branch gone, `scripts/lib/merged-branches.ts`); then the main chat's coordinator state (`coordinator.md` in .claude/state, git-ignored), so it can clear itself and carry on (`coordinator` skill)                                   | active |
 
 ## Headless fallback

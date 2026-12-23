@@ -10,11 +10,13 @@ import {
   type Tally,
 } from '../../../engine/market-picks.ts'
 import { roundCount } from '../../../engine/playoffs/bracket.ts'
+import { allEventsPicks } from '../components/HomeValuePicks.tsx'
 import { Page, PageHeader } from '../components/Page.tsx'
 import { TeamLogo } from '../components/TeamLogo.tsx'
 import { type EventData, teamName, teamShortName } from '../lib/data.ts'
 import { pct, playoffRoundName, shortDate } from '../lib/format.ts'
 import { displayOdds, sourceLabel } from '../lib/market.ts'
+import { eventHref } from '../lib/router.ts'
 import { type RoundSlips, roundSlips, type SlipView, stageSlipRecord } from '../lib/slips.ts'
 
 /** "Round 2" in a Swiss stage; Quarterfinals, Semifinals, Final in a playoff stage. */
@@ -51,6 +53,13 @@ const CONFIDENCE_LABEL: Record<MarketMatch['confidence'], string> = {
   low: 'Low',
 }
 
+/** For the narrow phone column. */
+const CONFIDENCE_SHORT: Record<MarketMatch['confidence'], string> = {
+  high: 'High',
+  medium: 'Med',
+  low: 'Low',
+}
+
 /** Most confident matches first, then the biggest gap between model and market. */
 function byConfidence(a: MarketMatch, b: MarketMatch): number {
   return (
@@ -61,6 +70,9 @@ function byConfidence(a: MarketMatch, b: MarketMatch): number {
 
 /** "+8 pp": a probability difference in percentage points. */
 const points = (value: number) => `+${Math.round(value * 100)} pp`
+
+/** A skipped edge is under the rule's minimum, so it is rounded down: 4.6 reads "+4 pp", never 5. */
+const shortOf = (value: number) => `+${Math.floor(value * 100 + 1e-6)} pp`
 
 /** "+6.1" or "−1.0": profit in units, always signed. */
 const unitsText = (value: number) =>
@@ -98,60 +110,109 @@ export function MarketOddsPage({ event, stageId }: { event: EventData; stageId?:
     </>
   )
 
+  const stage = stages.find((s) => s.id === record?.stageId)
+
   return (
     <Page>
-      <PageHeader title="Market odds" subtitle="The model against the betting market." />
-
-      <nav className="flex flex-wrap gap-x-5 gap-y-1 border-b border-rule pb-2">
-        {stages.map((s) => (
-          <a
-            key={s.id}
-            href={`#/market/${s.id}`}
-            className={`font-display text-lg font-semibold ${s.id === record?.stageId ? 'text-ink underline decoration-accent decoration-2 underline-offset-4' : 'text-ink-3 hover:text-ink'}`}
-          >
-            {s.name}
-          </a>
-        ))}
-      </nav>
-
-      {!record || record.rounds.length === 0 ? (
-        <p className="text-sm text-ink-3">No odds logged for this stage yet.</p>
-      ) : (
-        <>
-          {record.rule.note && (
-            <p className="max-w-2xl text-sm font-semibold text-ink">{record.rule.note}</p>
-          )}
-          <StageSummary
-            won={record.won}
-            lost={record.lost}
-            pending={record.pending}
-            units={record.units}
-            slips={stageSlipRecord(
-              event,
-              record.stageId,
-              record.rounds.map((r) => r.round),
-            )}
-          />
-          <div className="flex max-w-4xl flex-col gap-3">
-            {[...record.rounds].reverse().map((round, i) => (
-              <RoundSection
-                key={round.round}
-                round={round}
-                title={roundTitle(
-                  stages.find((s) => s.id === record.stageId),
-                  round.round,
-                )}
-                rule={record.rule}
-                slips={roundSlips(event, record.stageId, round.round)}
-                open={i === 0}
-                name={name}
-                plainName={(id) => teamName(event, id)}
-              />
+      <PageHeader
+        title="Market odds"
+        subtitle="The model against the betting market."
+        size="section"
+        aside={
+          <nav aria-label="Stage" className="flex flex-wrap gap-0.5 text-sm">
+            {stages.map((s) => (
+              <a
+                key={s.id}
+                href={eventHref(event.config.id, { tab: 'market', stageId: s.id })}
+                aria-current={s.id === record?.stageId ? 'page' : undefined}
+                className={`rounded-md px-3 py-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center ${s.id === record?.stageId ? 'bg-fill font-semibold text-ink' : 'text-ink-2 hover:text-ink'}`}
+              >
+                {s.name}
+              </a>
             ))}
-          </div>
-        </>
-      )}
+          </nav>
+        }
+      />
+
+      <div className="flex flex-wrap items-start gap-10">
+        <div className="flex min-w-0 flex-[999_1_720px] flex-col gap-6">
+          {!record || record.rounds.length === 0 ? (
+            <p className="text-sm text-ink-3">No odds logged for this stage yet.</p>
+          ) : (
+            <>
+              {record.rule.note && (
+                <p className="max-w-2xl text-sm font-semibold text-ink">{record.rule.note}</p>
+              )}
+              <StageSummary
+                won={record.won}
+                lost={record.lost}
+                pending={record.pending}
+                units={record.units}
+                slips={stageSlipRecord(
+                  event,
+                  record.stageId,
+                  record.rounds.map((r) => r.round),
+                )}
+              />
+              <AllEventsLine />
+              <div className="flex flex-col gap-5">
+                {[...record.rounds].reverse().map((round, i) => (
+                  <RoundSection
+                    key={`${record.stageId}-${round.round}`}
+                    round={round}
+                    title={roundTitle(stage, round.round)}
+                    rule={record.rule}
+                    slips={roundSlips(event, record.stageId, round.round)}
+                    open={i === 0}
+                    name={name}
+                    plainName={(id) => teamName(event, id)}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        {record && stage && <PickExplainer rule={record.rule} stageName={stage.name} />}
+      </div>
     </Page>
+  )
+}
+
+/** "What a pick is" (canvas `EvMarket`), with the shown stage's own rule. */
+function PickExplainer({ rule, stageName }: { rule: MarketRule; stageName: string }) {
+  const edge = Math.round(rule.minEdge * 100)
+  return (
+    <aside
+      aria-labelledby="pick-explainer"
+      className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-md border border-rule bg-panel px-5 py-[18px]"
+    >
+      <h2
+        id="pick-explainer"
+        className="font-display text-[19px] font-bold uppercase tracking-[0.02em]"
+      >
+        What a pick is
+      </h2>
+      <p className="num max-w-prose text-sm leading-relaxed text-ink-2">
+        A value pick is a team the model rates at least {edge} points higher than the market does.
+        It is picked for the price, so it is often the underdog. It is not a tip on who wins.
+      </p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-[13px] text-ink-3">
+        <dt className="font-semibold text-accent">Model</dt>
+        <dd>our chance for each team</dd>
+        <dt className="font-semibold text-ink-2">Market</dt>
+        <dd>the market's chance, margin removed</dd>
+        {rule.slips && (
+          <>
+            <dt className="font-semibold text-ink">Slips</dt>
+            <dd>picks combined into one bet; Safer holds the likely ones, Risky the long shots</dd>
+          </>
+        )}
+      </dl>
+      <p className="num max-w-prose text-xs text-ink-4">
+        {stageName} rule: +{edge} points over the market
+        {rule.skipLittleData && '; matches with little data on a team are skipped'}.
+      </p>
+    </aside>
   )
 }
 
@@ -177,15 +238,19 @@ function StageSummary(props: {
   const slipsPending = slips.slips - slipsDecided
   const decided = won + lost
   return (
-    <div className="flex max-w-xl divide-x divide-rule border-y border-rule py-3">
+    <div className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-md border border-rule bg-rule">
       <Score
         label="Picks"
         value={
-          <>
-            <span className="text-win">{won}</span>
-            <span className="mx-1.5 text-ink-3">–</span>
-            <span className="text-loss">{lost}</span>
-          </>
+          decided > 0 ? (
+            <>
+              <span className="text-win">{won}</span>
+              <span className="mx-1.5 text-ink-3">–</span>
+              <span className="text-loss">{lost}</span>
+            </>
+          ) : (
+            '–'
+          )
         }
         notes={[pending > 0 ? `${pending} to play` : 'won – lost']}
       />
@@ -225,6 +290,22 @@ function StageSummary(props: {
   )
 }
 
+/** Home's running record of every value pick, all events together, under the stage's own. */
+function AllEventsLine() {
+  const { won, lost, units } = allEventsPicks()
+  if (won + lost === 0) return null
+  return (
+    <p className="num -mt-3 text-[13px] text-ink-3">
+      All events: <span className="font-semibold text-win">{won} won</span> ·{' '}
+      <span className="font-semibold text-loss">{lost} lost</span> ·{' '}
+      <span className={`font-semibold ${units < 0 ? 'text-loss' : 'text-win'}`}>
+        {unitsText(units)} units
+      </span>
+      , 1 unit on every pick
+    </p>
+  )
+}
+
 /**
  * "+9% return": profit from staking 1 on each played pick or slip at the odds used, over the
  * stakes. Green when up, red when down.
@@ -232,7 +313,10 @@ function StageSummary(props: {
 function ReturnText(props: { units: number; stakes: number; title: string }) {
   const points = Math.round((props.units / props.stakes) * 100)
   return (
-    <span className={points < 0 ? 'text-loss' : points > 0 ? 'text-win' : ''} title={props.title}>
+    <span
+      className={`font-semibold ${points < 0 ? 'text-loss' : points > 0 ? 'text-win' : ''}`}
+      title={props.title}
+    >
       {points > 0 ? '+' : points < 0 ? '−' : ''}
       {Math.abs(points)}% return
     </span>
@@ -243,17 +327,18 @@ function ReturnText(props: { units: number; stakes: number; title: string }) {
 function Score(props: { label: string; value: ReactNode; title?: string; notes: ReactNode[] }) {
   const notes = props.notes.filter((n) => n !== false && n !== undefined && n !== '')
   return (
-    <div className="flex flex-1 flex-col items-center px-2 text-center">
-      <span className="font-display text-xs font-semibold uppercase tracking-wider text-ink-3">
-        {props.label}
-      </span>
-      <span className="num mt-1 font-display text-4xl font-bold leading-none" title={props.title}>
+    <div className="flex min-w-0 flex-col bg-panel px-3 py-4 sm:px-5">
+      <span className="text-xs uppercase tracking-[0.06em] text-ink-4">{props.label}</span>
+      <span
+        className="num mt-2 font-display text-4xl font-bold leading-none sm:text-[44px]"
+        title={props.title}
+      >
         {props.value}
       </span>
       {notes.map((note, i) => (
         // The notes are fixed lines in a fixed order.
         // biome-ignore lint/suspicious/noArrayIndexKey: fixed order, never reordered
-        <span key={i} className={`num text-xs text-ink-3 ${i === 0 ? 'mt-1' : ''}`}>
+        <span key={i} className={`num text-[13px] text-ink-3 ${i === 0 ? 'mt-2' : ''}`}>
           {note}
         </span>
       ))}
@@ -285,51 +370,69 @@ function RoundSection(props: {
 }) {
   const { round, title, rule, slips, open, name, plainName } = props
   return (
-    <details open={open} className="border-b border-rule pb-2">
-      <summary className="cursor-pointer py-1">
-        <span className="font-display text-lg font-bold">{title}</span>
-        <span className="num ml-3 text-xs text-ink-3">
+    <details open={open} className="group">
+      <summary className="cursor-pointer list-none border-b border-rule-2 pb-2.5 sm:px-2 [&::-webkit-details-marker]:hidden">
+        <span className="mr-3 inline-block w-2.5 text-[13px] text-ink-4" aria-hidden="true">
+          <span className="group-open:hidden">▸</span>
+          <span className="hidden group-open:inline">▾</span>
+        </span>
+        <h2 className="inline font-display text-[19px] font-bold uppercase tracking-[0.02em]">
+          {title}
+        </h2>
+        {/* On a phone the tally takes its own line, under the title. */}
+        <span className="num block pl-[22px] text-[13px] text-ink-3 sm:ml-3 sm:inline sm:pl-0">
           {tallyText(round)}
-          {round.sources.length > 0 && ` · ${round.sources.map(sourceLabel).join(' + ')}`}
-          {round.readOn && `, read ${shortDate(round.readOn)}`}
+          {round.sources.length > 0 && (
+            <>
+              {' · '}
+              <span className="whitespace-nowrap">
+                {round.sources.map(sourceLabel).join(' + ')}
+              </span>
+            </>
+          )}
+          {round.readOn && (
+            <>
+              , <span className="whitespace-nowrap">read {shortDate(round.readOn)}</span>
+            </>
+          )}
         </span>
       </summary>
-      <div className="mt-2 overflow-x-auto">
+      <div className="overflow-x-auto">
         {/* Fixed column widths on wider screens, so the columns line up from round to round. */}
         <table className="w-full text-sm sm:table-fixed">
           <colgroup>
-            <col className="sm:w-[31%]" />
-            <col className="sm:w-[10%]" />
-            <col className="sm:w-[10%]" />
-            <col className="sm:w-[15%]" />
-            <col className="sm:w-[24%]" />
-            <col className="sm:w-[10%]" />
+            <col className="sm:w-[31%] lg:w-auto" />
+            <col className="sm:w-[10%] lg:w-[76px]" />
+            <col className="sm:w-[10%] lg:w-[76px]" />
+            <col className="sm:w-[15%] lg:w-[120px]" />
+            <col className="sm:w-[24%] lg:w-[190px]" />
+            <col className="sm:w-[10%] lg:w-[80px]" />
           </colgroup>
           <thead>
-            <tr className="border-b border-ink text-left font-display text-xs uppercase tracking-wider text-ink-2">
-              <th className="py-1 pr-1.5 font-semibold sm:pr-2">Match</th>
-              <th className="py-1 pr-2.5 text-right font-semibold sm:pr-2">Model</th>
+            <tr className="text-left text-xs text-ink-4">
+              <th className="py-2 pr-1.5 font-normal sm:pr-2 sm:pl-2">Match</th>
+              <th className="py-2 pr-1.5 text-right font-normal sm:pr-2">Model</th>
               <th
-                className="py-1 pr-2.5 text-right font-semibold sm:pr-2"
+                className="py-2 pr-1.5 text-right font-normal sm:pr-2"
                 title="The market's chance for each team with the margin removed (the two add up to 100%). The model never uses it."
               >
                 Market
               </th>
               <th
-                className="py-1 pr-1.5 pl-2 font-semibold sm:pr-2 sm:pl-6"
+                className="py-2 pr-1 pl-1 font-normal sm:pr-2 sm:pl-6"
                 title="How sure the model is: high needs solid data on both teams and a clear favourite"
               >
                 <span className="sm:hidden">Conf.</span>
                 <span className="hidden sm:inline">Confidence</span>
               </th>
               <th
-                className="py-1 pr-1.5 font-semibold sm:pr-2"
+                className="py-2 pr-1 font-normal sm:pr-2"
                 title={`The team the model gives at least ${Math.round(rule.minEdge * 100)} points more than the market, picked for the price (it can be the underdog).${rule.skipLittleData ? ' Matches with little tier-1 data on a team are skipped.' : ''}`}
               >
                 <span className="sm:hidden">Pick</span>
                 <span className="hidden sm:inline">Value pick</span>
               </th>
-              <th className="py-1 text-right font-semibold">Result</th>
+              <th className="py-2 text-right font-normal sm:pr-2">Result</th>
             </tr>
           </thead>
           {[...round.matches].sort(byConfidence).map((match) => (
@@ -369,13 +472,13 @@ function MatchRows(props: {
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: the chevron button is the keyboard path; a row click is a mouse shortcut
     <tbody
-      className={`border-b border-rule ${rowToggle ? 'cursor-pointer hover:bg-paper-2' : ''}`}
+      className={`border-t border-rule ${rowToggle ? 'cursor-pointer hover:over-hover' : ''}`}
       title={match.reason}
       onClick={rowToggle ? toggle : undefined}
     >
       {sides.map((side, i) => (
         <tr key={side.team}>
-          <td className={`whitespace-nowrap pr-2.5 sm:pr-2 ${i === 0 ? 'pt-1.5' : 'pb-1.5'}`}>
+          <td className={`whitespace-nowrap pr-1 sm:pr-2 sm:pl-2 ${i === 0 ? 'pt-2.5' : 'pb-2.5'}`}>
             {rowToggle && i === 0 && (
               <button
                 type="button"
@@ -385,7 +488,7 @@ function MatchRows(props: {
                   e.stopPropagation()
                   toggle()
                 }}
-                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
+                className="-mx-2 -my-1 mr-[calc(0.125rem-0.5rem)] inline-block w-[calc(0.625rem+1rem)] cursor-pointer rounded-sm px-2 py-1 text-xs text-ink-3 max-lg:-my-3 max-lg:-mx-3 max-lg:w-9 max-lg:py-3.5 max-lg:px-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink sm:mr-[calc(0.25rem-0.5rem)] sm:w-[calc(0.75rem+1rem)]"
               >
                 {open ? '▾' : '▸'}
               </button>
@@ -398,30 +501,33 @@ function MatchRows(props: {
               {name(side.team)}
             </span>
             {i === 0 && (
-              <span className="ml-1.5 hidden text-xs uppercase text-ink-3 sm:inline">
+              <span className="ml-2 hidden text-[11px] uppercase tracking-[0.06em] text-ink-4 sm:inline">
                 {match.format}
               </span>
             )}
           </td>
           <td
-            className={`num pr-2.5 text-right text-accent sm:pr-2 ${i === 0 ? 'pt-1.5' : 'pb-1.5'}`}
+            className={`num pr-1.5 text-right font-display text-[17px] font-semibold text-accent sm:pr-2 sm:text-[19px] ${i === 0 ? 'pt-2.5' : 'pb-2.5'}`}
           >
             {pct(side.model)}
           </td>
           <td
-            className={`num pr-2.5 text-right text-ink-2 sm:pr-2 ${i === 0 ? 'pt-1.5' : 'pb-1.5'}`}
+            className={`num pr-1.5 text-right font-display text-[17px] text-ink-2 sm:pr-2 sm:text-[19px] ${i === 0 ? 'pt-2.5' : 'pb-2.5'}`}
           >
             {side.market === undefined ? '–' : pct(side.market)}
           </td>
           {i === 0 && (
             <>
-              <td rowSpan={2} className="py-1.5 pr-1.5 pl-2 align-middle sm:pr-2 sm:pl-6">
+              <td rowSpan={2} className="py-2.5 pr-1 pl-1 align-middle sm:pr-2 sm:pl-6">
                 <ConfidenceCell confidence={match.confidence} />
               </td>
-              <td rowSpan={2} className="py-1.5 pr-1.5 align-middle sm:pr-2">
+              <td rowSpan={2} className="py-2.5 pr-1 align-middle sm:pr-2">
                 <PickCell match={match} name={name} />
               </td>
-              <td rowSpan={2} className="num whitespace-nowrap py-1.5 text-right align-middle">
+              <td
+                rowSpan={2}
+                className="num whitespace-nowrap py-2.5 text-right align-middle sm:pr-2"
+              >
                 {match.result ? (
                   match.result.score
                 ) : (
@@ -437,7 +543,7 @@ function MatchRows(props: {
       ))}
       {reasons && open && (
         <tr>
-          <td colSpan={6} className="pt-0.5 pb-2">
+          <td colSpan={6} className="pb-3 sm:pl-7">
             <span className="flex flex-wrap items-center gap-1">
               {[...reasons.pros, ...reasons.cons].map((term) => (
                 <ReasonTag key={term.part} term={term} />
@@ -466,7 +572,7 @@ function ReasonTag({ term }: { term: GapTerm }) {
   const pro = term.value > 0
   return (
     <span
-      className={`num inline-block whitespace-nowrap rounded-sm px-1.5 py-0.5 text-xs border ${pro ? 'border-transparent bg-accent-soft text-ink' : 'border-rule text-ink-3'}`}
+      className={`num inline-block whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs ${pro ? 'border-transparent bg-fill text-ink' : 'border-rule text-ink-3'}`}
     >
       {pro ? WHY_FOR[term.part] : WHY_AGAINST[term.part]} {signedPoints(term.value)}
     </span>
@@ -483,7 +589,7 @@ function PickCell({ match, name }: { match: MarketMatch; name: (id: string) => R
       <span className="text-xs text-ink-3">
         skip · {SKIP_LABEL[match.skip ?? 'no-odds']}
         {match.skip === 'small-edge' && match.edge && (
-          <span className="whitespace-nowrap"> {points(match.edge.value)}</span>
+          <span className="whitespace-nowrap"> {shortOf(match.edge.value)}</span>
         )}
       </span>
     )
@@ -498,15 +604,16 @@ function PickCell({ match, name }: { match: MarketMatch; name: (id: string) => R
   if (match.pickWon === undefined) {
     return (
       <span>
-        <span className="text-accent">{name(match.pick)}</span>
+        <span className="font-semibold text-accent">{name(match.pick)}</span>
         {edge}
       </span>
     )
   }
   return (
     <span>
-      <span className={match.pickWon ? 'text-win' : 'text-loss line-through'}>
-        {name(match.pick)} {match.pickWon ? '✓' : '✗'}
+      <span className={`font-semibold ${match.pickWon ? 'text-win' : 'text-loss'}`}>
+        {name(match.pick)}
+        {match.pickWon ? '\u00a0✓' : '\u00a0✗'}
       </span>
       {edge}
     </span>
@@ -517,13 +624,13 @@ function PickCell({ match, name }: { match: MarketMatch; name: (id: string) => R
 function ConfidenceCell({ confidence }: { confidence: MarketMatch['confidence'] }) {
   const style =
     confidence === 'high'
-      ? 'font-semibold text-ink'
+      ? 'font-bold text-ink'
       : confidence === 'medium'
         ? 'text-ink-2'
         : 'text-ink-3'
   return (
     <span className={`font-display text-sm uppercase tracking-wider ${style}`}>
-      <span className="sm:hidden">{CONFIDENCE_LABEL[confidence].slice(0, 3)}</span>
+      <span className="sm:hidden">{CONFIDENCE_SHORT[confidence]}</span>
       <span className="hidden sm:inline">{CONFIDENCE_LABEL[confidence]}</span>
     </span>
   )
@@ -548,20 +655,20 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
       ? "Combined odds: the picks' odds multiplied"
       : "Combined odds: the picks' margin-free odds multiplied (real payouts are a little lower)"
   return (
-    <div className="mt-5">
-      <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-ink-2">
-        Bet slip combos
-      </h4>
+    <div className="mt-7">
+      <h3 className="mb-1.5 text-xs uppercase tracking-[0.06em] text-ink-4">Bet slip combos</h3>
       {slips.noSlip ? (
         <p className="mt-1 text-sm text-ink-3">No slip this round: {slips.noSlip}.</p>
       ) : (
-        <ul className="mt-1">
+        // One grid for all slips (each row a subgrid): the picks' column is as wide as the longest
+        // picks, so the numbers follow them closely and still line up from slip to slip.
+        <ul className="mt-1 sm:grid sm:grid-cols-[110px_minmax(0,max-content)_auto]">
           {slips.slips.map((slip) => (
             <li
               key={slipKey(slip)}
-              className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-rule py-3 text-sm last:border-b-0"
+              className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-rule py-3 text-sm sm:col-span-3 sm:grid sm:grid-cols-subgrid sm:gap-x-6 sm:px-2"
             >
-              <span className="w-full shrink-0 sm:w-20" title={SLIP_TITLE[slip.kind]}>
+              <span className="w-full shrink-0 sm:w-[110px]" title={SLIP_TITLE[slip.kind]}>
                 <SlipKind slip={slip} />
               </span>
               {/* flex-auto, not flex-1: sized by its names, so on a narrow screen the numbers
@@ -570,22 +677,25 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
                 {slip.legs.map((leg, i) => (
                   <span key={leg.pick}>
                     {i > 0 && <span className="mx-1 text-ink-3">+</span>}
-                    <span className={legStyle(slip, i)}>{name(leg.pick)}</span>
+                    <span className={`font-semibold ${legStyle(slip, i)}`}>
+                      {name(leg.pick)}
+                      {legMark(slip, i)}
+                    </span>
                   </span>
                 ))}
               </span>
               {/* One group, so the numbers wrap together and line up from slip to slip. */}
-              <span className="num flex w-full justify-between gap-x-5 whitespace-nowrap sm:ml-auto sm:w-auto sm:justify-start">
+              <span className="num grid w-full grid-cols-3 gap-x-3 whitespace-nowrap sm:flex sm:w-auto sm:gap-x-4">
                 <span
-                  className="text-ink-2 sm:w-24 sm:text-right"
+                  className="text-ink-2 sm:w-[100px] sm:text-right"
                   title="The model's chance that every pick wins"
                 >
                   all win {pct(slip.outcome.chanceAll)}
                 </span>
-                <span className="text-ink-2 sm:w-20 sm:text-right" title={oddsTitle}>
+                <span className="text-ink-2 sm:w-[90px] sm:text-right" title={oddsTitle}>
                   {slip.outcome.odds !== undefined && `odds ${slip.outcome.odds.toFixed(2)}`}
                 </span>
-                <span className="text-right sm:w-24">
+                <span className="text-right sm:w-[100px]">
                   <SlipResult slip={slip} />
                 </span>
               </span>
@@ -599,22 +709,25 @@ function SlipsBlock({ slips, name }: { slips: RoundSlips; name: (id: string) => 
 
 const slipKey = (slip: SlipView) => `${slip.kind}-${slip.legs.map((l) => l.pick).join('-')}`
 
-/** A leg's colour: accent while to play, then won or lost (crossed out). */
+/** A leg's colour: accent while to play, then won or lost, with ✓ or ✗ (`legMark`). */
 function legStyle(slip: SlipView, i: number): string {
   const winner = slip.winners[i]
   const pick = slip.legs[i]?.pick
   if (winner === VOID_LEG) return 'text-ink-3'
-  return winner === undefined
-    ? 'text-accent'
-    : winner === pick
-      ? 'text-win'
-      : 'text-loss line-through'
+  return winner === undefined ? 'text-accent' : winner === pick ? 'text-win' : 'text-loss'
+}
+
+/** A played leg's ✓ or ✗, so won and lost differ by more than colour. */
+function legMark(slip: SlipView, i: number): string {
+  const winner = slip.winners[i]
+  if (winner === undefined || winner === VOID_LEG) return ''
+  return winner === slip.legs[i]?.pick ? '\u00a0✓' : '\u00a0✗'
 }
 
 /** "SAFER" in small caps, with "one pick" when the slip has a single leg. */
 function SlipKind({ slip }: { slip: SlipView }) {
   return (
-    <span className="font-display text-xs font-semibold uppercase tracking-wider text-ink">
+    <span className="font-display text-[15px] font-bold uppercase tracking-[0.08em] text-ink">
       {SLIP_LABEL[slip.kind]}
       {slip.legs.length === 1 && (
         <span className="ml-1 font-sans font-normal normal-case tracking-normal text-ink-3">
@@ -629,7 +742,7 @@ function SlipResult({ slip }: { slip: SlipView }) {
   if (slip.outcome.status === 'pending') return <span className="text-ink-3">to play</span>
   if (slip.outcome.status === 'void') return <span className="text-ink-3">forfeit</span>
   return (
-    <span className={slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}>
+    <span className={`font-semibold ${slip.outcome.status === 'won' ? 'text-win' : 'text-loss'}`}>
       {slip.outcome.status === 'won' ? 'won' : 'lost'}
       {slip.outcome.units !== undefined && ` ${unitsText(slip.outcome.units)}`}
     </span>

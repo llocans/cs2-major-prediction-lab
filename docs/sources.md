@@ -68,7 +68,7 @@ reads it.
   `research/short-names.ts` makes a single `action=expandtemplates` call for all teams' `TeamShort`
   templates (Liquipedia keeps team short names in an extension that `query` cannot read).
   `research/team-logos.ts` does the same for logo file names, then one `prop=imageinfo` query per
-  50 files (Liquipedia scales each logo to 120x80 px) and one download per new or changed logo, at
+  50 files (Liquipedia scales each logo to 240x160 px) and one download per new or changed logo, at
   the same pace. Logos are kept in `site/public/logos/`, never fetched by the site.
 - User-Agent: `cs2-major-prediction-lab/<version> (<contact>)`, contact from `LIQUIPEDIA_CONTACT` in `.env`.
 - gzip enabled (`Accept-Encoding: gzip`). Responses cached in `.cache/liquipedia/` keyed by title and revid;

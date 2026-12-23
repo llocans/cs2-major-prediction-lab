@@ -1,0 +1,259 @@
+{
+  "App.tsx": {
+    "pt-7": 1
+  },
+  "components/AccuracyStage.tsx": {
+    "text-[44px]": 1,
+    "gap-[7px]": 1
+  },
+  "components/BracketHeading.tsx": {
+    "text-[26px]": 1
+  },
+  "components/Brand.tsx": {
+    "text-[11px]": 1,
+    "text-[17px]": 1,
+    "mt-[3px]": 1
+  },
+  "components/CalibrationDots.tsx": {
+    "pl-[100px]": 1,
+    "pr-[72px]": 1
+  },
+  "components/EventBanner.tsx": {
+    "text-[44px]": 2,
+    "px-[7px]": 1,
+    "pt-9": 1,
+    "pt-7": 1,
+    "pb-7": 1,
+    "px-3.5": 2
+  },
+  "components/EventCards.tsx": {
+    "text-[15px]": 1,
+    "pb-3.5": 1,
+    "px-[7px]": 1,
+    "pt-3.5": 1,
+    "gap-x-3.5": 1,
+    "py-3.5": 1
+  },
+  "components/EventName.tsx": {
+    "text-[84px]": 1,
+    "text-[28px]": 1,
+    "text-[60px]": 1,
+    "text-[34px]": 1,
+    "text-[30px]": 1,
+    "text-lg": 1,
+    "text-[26px]": 1
+  },
+  "components/EventRows.tsx": {
+    "text-[15px]": 1,
+    "pt-3.5": 1
+  },
+  "components/HomeHero.tsx": {
+    "text-[44px]": 1,
+    "text-[72px]": 1,
+    "text-[0.6em]": 1,
+    "text-[17px]": 1,
+    "text-4xl": 1,
+    "text-[56px]": 1,
+    "gap-x-14": 2,
+    "pb-11": 1,
+    "px-[18px]": 1
+  },
+  "components/HomeParts.tsx": {
+    "px-[7px]": 2
+  },
+  "components/ModelRecord.tsx": {
+    "text-[44px]": 1,
+    "gap-x-7": 1,
+    "py-[5px]": 1
+  },
+  "components/NextMatchList.tsx": {
+    "py-[13px]": 1
+  },
+  "components/OddsTable.tsx": {
+    "pr-[42px]": 1,
+    "mr-[34px]": 1
+  },
+  "components/Page.tsx": {
+    "text-[52px]": 1,
+    "text-[26px]": 2
+  },
+  "components/PageBanner.tsx": {
+    "text-[44px]": 1,
+    "text-[56px]": 1,
+    "text-[15px]": 1
+  },
+  "components/PlayoffBracket.tsx": {
+    "text-[11px]": 1
+  },
+  "components/ChancesTable.tsx": {
+    "pr-[42px]": 1,
+    "pr-[34px]": 1,
+    "pr-[38px]": 1
+  },
+  "components/SiteFooter.tsx": {
+    "pt-7": 1,
+    "pb-9": 1
+  },
+  "components/SiteHeader.tsx": {
+    "text-[15px]": 2,
+    "text-[22px]": 1,
+    "gap-7": 1,
+    "px-3.5": 1
+  },
+  "components/SquareLegend.tsx": {
+    "gap-[7px]": 1
+  },
+  "components/StageBoxes.tsx": {
+    "text-[26px]": 1,
+    "pb-3.5": 1,
+    "px-[18px]": 1,
+    "pb-[18px]": 1
+  },
+  "components/Standings.tsx": {
+    "text-[15px]": 1,
+    "text-[26px]": 1,
+    "text-[44px]": 1,
+    "px-7": 1,
+    "pl-7": 1,
+    "pt-3.5": 1
+  },
+  "components/TeamMarks.tsx": {
+    "text-[11px]": 2,
+    "gap-[3px]": 1
+  },
+  "components/TeamPanel.tsx": {
+    "text-3xl": 1,
+    "pr-13": 1
+  },
+  "components/TeamProfile.tsx": {
+    "text-[52px]": 1,
+    "text-[34px]": 1,
+    "text-[11px]": 13,
+    "text-[19px]": 2,
+    "text-[15px]": 3,
+    "text-lg": 1,
+    "px-3.5": 3,
+    "px-7": 1,
+    "gap-7": 1,
+    "gap-3.5": 1,
+    "p-3.5": 2
+  },
+  "components/TitleRace.tsx": {
+    "text-[56px]": 1,
+    "text-[28px]": 1,
+    "mt-3.5": 1,
+    "gap-3.5": 1,
+    "p-[18px]": 1
+  },
+  "components/TrackEvent.tsx": {
+    "text-[17px]": 1,
+    "text-[30px]": 1,
+    "text-[22px]": 1,
+    "text-lg": 1,
+    "gap-x-3.5": 1,
+    "gap-[3px]": 1,
+    "gap-3.5": 1
+  },
+  "components/VersionBars.tsx": {
+    "text-[11px]": 1,
+    "gap-3.5": 2
+  },
+  "pages/AccuracyPage.tsx": {
+    "text-[19px]": 1,
+    "text-[76px]": 1,
+    "text-[96px]": 1,
+    "text-lg": 2,
+    "text-[22px]": 1,
+    "py-[18px]": 1,
+    "mt-[5px]": 1,
+    "px-3.5": 1,
+    "py-3.5": 1,
+    "px-[18px]": 2,
+    "gap-[3px]": 1,
+    "gap-x-[7px]": 1
+  },
+  "pages/AllEventsPage.tsx": {
+    "text-4xl": 1,
+    "px-3.5": 1,
+    "mb-3.5": 1,
+    "gap-3.5": 2,
+    "px-7": 1
+  },
+  "pages/MarketOddsPage.tsx": {
+    "text-[19px]": 4,
+    "text-4xl": 1,
+    "text-[44px]": 1,
+    "text-[11px]": 1,
+    "text-[17px]": 2,
+    "text-[15px]": 1,
+    "gap-3.5": 1,
+    "py-[18px]": 1,
+    "pl-[22px]": 1,
+    "mr-[calc(0.125rem-0.5rem)]": 1,
+    "py-3.5": 1,
+    "mr-[calc(0.25rem-0.5rem)]": 1,
+    "pl-7": 1,
+    "mt-7": 1
+  },
+  "pages/MethodologyPage.tsx": {
+    "text-[30px]": 2,
+    "px-7": 1,
+    "gap-y-3.5": 1,
+    "py-[18px]": 2,
+    "gap-x-7": 1,
+    "px-[7px]": 1,
+    "py-[3px]": 2,
+    "gap-3.5": 1,
+    "py-3.5": 1
+  },
+  "pages/NotFoundPage.tsx": {
+    "text-[120px]": 1
+  },
+  "pages/OverviewPage.tsx": {
+    "text-[22px]": 1,
+    "gap-11": 3
+  },
+  "pages/PickemPage.tsx": {
+    "pb-[52px]": 1,
+    "px-[9px]": 1,
+    "py-[3px]": 1
+  },
+  "pages/TeamsPage.tsx": {
+    "text-[52px]": 1,
+    "text-[30px]": 1,
+    "text-[34px]": 1,
+    "text-[15px]": 1,
+    "text-[17px]": 1,
+    "text-[11px]": 2,
+    "px-3.5": 2,
+    "gap-3.5": 2,
+    "mt-3.5": 1,
+    "p-[18px]": 1,
+    "p-[22px]": 1
+  },
+  "pages/TrackRecordPage.tsx": {
+    "text-[19px]": 1,
+    "text-lg": 1,
+    "text-[28px]": 1,
+    "text-[34px]": 1,
+    "text-[56px]": 1,
+    "py-[18px]": 2
+  },
+  "pages/UpcomingPage.tsx": {
+    "text-[26px]": 2,
+    "text-lg": 2,
+    "text-[15px]": 1,
+    "gap-11": 1,
+    "gap-3.5": 1,
+    "px-[22px]": 2,
+    "px-3.5": 1,
+    "mx-20": 1,
+    "gap-[3px]": 1,
+    "p-3.5": 2,
+    "mt-[5px]": 1,
+    "py-[3px]": 2,
+    "gap-x-[18px]": 1,
+    "gap-[7px]": 1,
+    "gap-x-7": 1
+  }
+}

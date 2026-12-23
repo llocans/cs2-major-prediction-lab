@@ -31,6 +31,17 @@ Work in your own worktree. Data commits go to main after `npm run validate`; any
    `marketOdds` only after `node scripts/research/oddspapi-setup.ts` finds the event (benchmark only;
    take the id from its "next 7 days" list, OddsPapi can re-list an event under a new id),
    and `pickem` only with a source.
+   Also the site's details (`data/schemas/event-details.ts`): `location`, `tier` and
+   `prizePoolUsd` from the Liquipedia infobox (`city`, `country`, `venue`, `liquipediatier`,
+   `publishertier`, `prizepoolusd`) with `detailsSource`, and `look`: a colour not used by another
+   event and never the live red, a short `mark` ("BLAST Malta"), and a `banner` once its art is made
+   (`docs/art.md`, `node scripts/art-webp.ts`); without one the site draws a plain banner.
+   An event announced before its field and stages are known starts as `announced.json` instead
+   (schema `AnnouncedEvent`: dates, location, tier, prize pool if announced, team count, format
+   summary per stage (teams, groups, Bo, where each place goes, dates when known), map pool if
+   known, known teams with how they qualified, qualifier slots, sources). It
+   shows on the site as upcoming; grow it into `config.json` here and delete `announced.json`
+   (`npm run validate` refuses a folder with both).
 3. Create `data/events/<id>/teams.json`: participants with `entryStage`, `stageSeed` and `vrsPoints`
    from the Liquipedia stage pages and Valve's VRS. New teams also go into `data/teams/registry.json`
    (id, names, `vrsName`, `liquipedia`).
@@ -64,9 +75,9 @@ Run in this order (Liquipedia: the API only, 1 request / 2 s, `.env` for the con
 
 ## 4. Docs and routines (one PR)
 
-- `CLAUDE.md`: the "Current event" line. `README.md`: anything event-specific under "Current
-  limitations". `docs/roadmap.md`: a section for the event; move the last event's open items to
-  the topic they belong to, or to Done in `docs/roadmap-archive.md`.
+- `CLAUDE.md`: the "Current event" line. `README.md`: anything event-specific it says.
+  `docs/roadmap.md`: the event's limitations, a section for the event; move the last event's open
+  items to the topic they belong to, or to Done in `docs/roadmap-archive.md`.
 - Cloud routines (`docs/automation.md`, section 2): their prompts carry date windows of the last event.
   Show the user the new dates and update the routines with the `schedule` skill only on their yes.
 - Market odds: `log-odds` reads CSGOEmpire by hand; nothing to set up.

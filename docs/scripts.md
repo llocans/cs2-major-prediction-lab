@@ -12,7 +12,7 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   API); `--teams` works before the event has files, also for the next script
 - `research/short-names.ts <event | --teams id,id>` → team short names (NIP, LVG) in `registry.json` (one Liquipedia
   API call); teams renamed for the event get `shortName` in its `teams.json`
-- `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 120x80) in
+- `research/team-logos.ts <event>` → team logos (Liquipedia team template, scaled to 240x160) in
   `site/public/logos/` + `logo` in `registry.json`; a team renamed for the event (GOSH) gets its
   event logo in `logos/<event>/` + `logo` in its `teams.json`. Downloads only new or changed logos
 - `research/import-map-stats.ts <file> <from> <to> Top50` → `data/teams/maps/` (HLTV counts)
@@ -92,6 +92,8 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   the cloud run status into `.cache/sync-status.json` (run by launchd, `install-launchd.ts pull`)
 - `readme-screenshots.ts [--no-build]` → `docs/images/*.png` (the README's screenshots: builds the
   site, dark theme, 1440x900; re-run after a visible site change)
-- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (`CLAUDE.md`, "Commands")
+- `art-webp.ts <image.png> <event-id> [--quality 0.72]` → `site/public/art/<event-id>.webp` (an
+  event banner from the local image generator, compressed by Chromium; `docs/art.md`)
+- `validate.ts` → `npm run validate` · `ui-audit.ts` → `npm run ui-audit` (measures the built site, then a states build, `site/.env.states`, for the pages only those states show: an event live, a backtest, an announced event; opens folded extras, `[data-more]`, before measuring; text on a photo that is not its ancestor is measured against the ground the element names in `data-ground`; fails on a background level in the wrong place or too close to the one under it (`level`; docs/core/design.md, "Background levels"), on empty gaps, two neighbours in a row at least 96 px and 25% of a box 400 px or wider apart, skipping charts marked `data-chart` and listing gaps marked `data-spread="<reason>"` as warnings, on a box at least 96 px and 25% taller than what it holds, and on lines over 85 characters; warns about a block that ends at least 160 px and a third of the row above its neighbour, and about a gap in a box under 400 px that is not a column of numbers; writes `<page>-<width>-<theme>-gaps.png` with failures boxed in red, warnings in amber; limits in `scripts/lib/ui-measure.ts`) (`CLAUDE.md`, "Commands")
 - `build-swiss-fixtures.ts` / `build-playoff-fixtures.ts` → replay fixtures of past Majors for the
   engine tests (`engine/swiss/fixtures/`, `engine/playoffs/fixtures/`) from Liquipedia (cached)

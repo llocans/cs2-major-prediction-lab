@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 type Theme = 'light' | 'dark'
 
@@ -41,27 +42,35 @@ export function ThemeToggle() {
   }, [])
 
   const next: Theme = theme === 'dark' ? 'light' : 'dark'
-  const toggle = () => {
+  const apply = () => {
     document.documentElement.dataset.theme = next
     try {
       localStorage.setItem(KEY, next)
     } catch {
       // Private mode or storage off: the switch still works for this visit.
     }
-    setTheme(next)
+    flushSync(() => setTheme(next))
+  }
+  // A short cross-fade from the old colours to the new (user, review round 6: "a subtle change, not
+  // just blank poof"; theme.css, "view-transition"). Instant with reduced motion or in a browser
+  // without view transitions. Only the switch fades: hovers keep their instant colours.
+  const toggle = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce || typeof document.startViewTransition !== 'function') apply()
+    else document.startViewTransition(apply)
   }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      className="ml-auto self-center rounded-sm p-1 text-ink-2 hover:bg-paper-2 hover:text-ink"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-ink-2 hover:text-ink"
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
       <svg
-        width="16"
-        height="16"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

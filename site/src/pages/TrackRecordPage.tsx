@@ -1,346 +1,198 @@
-import type { ReactNode } from 'react'
-import type { MatchPrediction } from '../../../data/schemas/snapshot.ts'
-import { stageSeeds } from '../../../engine/swiss/stage-seeds.ts'
-import { swissStandings } from '../../../engine/swiss/standings.ts'
-import {
-  type RoundRecord,
-  type StageTrackRecord,
-  stageTrackRecord,
-  type TrackedMatch,
-  UPSET_BELOW,
-  type VersionScore,
-  versionScores,
-} from '../../../engine/track-record.ts'
-import { Page, PageHeader } from '../components/Page.tsx'
-import { TeamLogo } from '../components/TeamLogo.tsx'
-import { type EventData, teamName, teamShortName } from '../lib/data.ts'
-import { pct, shortDate } from '../lib/format.ts'
+import { useEffect, useState } from 'react'
+import { marketVerdict } from '../components/AccuracyStage.tsx'
+import { CalibrationDots } from '../components/CalibrationDots.tsx'
+import { Page, SectionHeader } from '../components/Page.tsx'
+import { SquareLegend } from '../components/SquareLegend.tsx'
+import { TrackEventRow } from '../components/TrackEvent.tsx'
+import { VersionBars } from '../components/VersionBars.tsx'
+import { type Accuracy, eventAccuracy } from '../lib/accuracy.ts'
+import { type EventData, type EventSummary, eventSummaries, loadEvent } from '../lib/data.ts'
+import { pct } from '../lib/format.ts'
+import { type TrackTotals, trackTotals } from '../lib/track.ts'
+import { useOpenRow } from '../lib/use-open-row.ts'
+import { PlaceholderPage } from './PlaceholderPage.tsx'
 
-/** Predictions saved before each round vs what happened. Same scoring as scripts/score-stage.ts. */
-export function TrackRecordPage({ event }: { event: EventData }) {
-  // Short names on narrow screens (design.md: short names in tight spots).
-  const name = (id: string): ReactNode => (
-    <>
-      <span className="sm:hidden">{teamShortName(event, id)}</span>
-      <span className="hidden sm:inline">{teamName(event, id)}</span>
-    </>
-  )
-  const stages = event.config.stages.flatMap((stage) => {
-    if (!event.snapshots.some((s) => s.stageId === stage.id)) return []
-    // Advance odds are a Swiss measure; playoff stages are scored on their matches only.
-    const seeds = stageSeeds(event.teams.participants, stage.id)
-    const standings =
-      stage.type === 'swiss' && seeds.length === stage.teamCount
-        ? swissStandings(
-            seeds,
-            event.results.matches.filter((m) => m.stageId === stage.id),
-            stage,
-          )
-        : []
-    const complete = standings.length > 0 && standings.every((s) => s.status !== 'active')
-    const advanced = complete
-      ? new Set(standings.filter((s) => s.status === 'advanced').map((s) => s.teamId))
-      : undefined
-    const own = event.snapshots.filter((s) => s.stageId === stage.id)
-    const alongside = event.alongsideSnapshots.filter((s) => s.stageId === stage.id)
-    return [
-      {
-        stage,
-        version: own[0]?.modelVersion,
-        versions:
-          alongside.length > 0
-            ? versionScores(stage.id, own, alongside, event.results.matches)
-            : undefined,
-        record: stageTrackRecord(
-          stage.id,
-          event.snapshots,
-          event.results.matches,
-          event.benchmarks,
-          advanced,
-        ),
-      },
-    ]
+/** Events with a record to show: simulated ones that have started, and backtests. */
+const listed = eventSummaries.filter(
+  (e) => e.kind === 'full' && (e.backtest || e.status !== 'upcoming'),
+)
+
+export interface TrackedEvent {
+  summary: EventSummary
+  data: EventData
+  accuracy: Accuracy
+  backtest?: boolean
+}
+
+const track = async (summary: EventSummary): Promise<TrackedEvent> => {
+  const data = await loadEvent(summary.id)
+  const accuracy = eventAccuracy({
+    config: data.config,
+    participants: data.teams.participants,
+    results: data.results.matches,
+    snapshots: data.snapshots,
+    alongsideSnapshots: data.alongsideSnapshots,
+    benchmarks: data.benchmarks,
   })
+  return { summary, data, accuracy, backtest: summary.backtest }
+}
 
+/**
+ * The model's record at every event (canvas `TrackRecordB`): predictions saved before each round
+ * against what happened, with the same scoring as each event's Accuracy tab. A click on an event
+ * opens its stages below it (`?event=<id>`).
+ */
+export function TrackRecordPage({ query }: { query: URLSearchParams }) {
+  const [state, setState] = useState<{ events?: TrackedEvent[]; error?: string }>({})
+  useEffect(() => {
+    let live = true
+    Promise.all(listed.map(track)).then(
+      (events) => live && setState({ events }),
+      (error: unknown) => live && setState({ error: String(error) }),
+    )
+    return () => {
+      live = false
+    }
+  }, [])
+  if (state.error) {
+    return <PlaceholderPage title="Could not load the record" description={state.error} />
+  }
+  if (!state.events) return null
+  return <Record events={state.events} query={query} />
+}
+
+function Record({ events, query }: { events: TrackedEvent[]; query: URLSearchParams }) {
+  const [open, toggle] = useOpenRow(query, 'event')
+  const totals = trackTotals(events)
+  // One scale for every row of squares: the largest stage of any event fills its line.
+  const widest = Math.max(
+    1,
+    ...events.flatMap((e) => e.accuracy.stages.map((s) => s.scored + s.toPlay)),
+  )
   return (
-    <Page>
-      <PageHeader
-        title="Track record"
-        subtitle={
-          <>
-            Every prediction is saved before its round starts and never edited. Here it is next to
-            what happened. The Brier score is the average squared error of our probabilities: 0 is
-            perfect, 0.250 is what always saying 50% would score, so lower than 0.250 means the
-            model added something.
-          </>
-        }
-      />
-      {stages.length === 0 && <p className="text-sm text-ink-3">No predictions saved yet.</p>}
-      {stages.map(({ stage, record, version, versions }) => (
-        <StageSection
-          key={stage.id}
-          title={stage.name}
-          record={record}
-          version={version}
-          versions={versions}
-          name={name}
-        />
-      ))}
+    <Page className="pb-4">
+      <Headline totals={totals} />
+
+      <section>
+        <SectionHeader title="By event" aside="Open an event for its stages." />
+        <div className="flex flex-col gap-2.5">
+          {events.map((event) => (
+            <TrackEventRow
+              key={event.summary.id}
+              event={event}
+              widest={widest}
+              open={open === event.summary.id}
+              onToggle={(row) => toggle(event.summary.id, row)}
+            />
+          ))}
+        </div>
+        <SquareLegend />
+      </section>
+
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <Card title="Do new model versions help?" aside="every version on the same matches">
+          <VersionBars events={events} />
+        </Card>
+        <Card title="Were the percentages honest?" aside="all events">
+          <p className="mb-3 text-[13px] text-ink-3">
+            When we made a team favourite, how often did it win? The closer the two dots, the more
+            honest. Small groups say little.
+          </p>
+          {totals.calibration.length > 0 ? (
+            <CalibrationDots bins={totals.calibration} />
+          ) : (
+            <p className="text-sm text-ink-3">TBA: no match scored yet.</p>
+          )}
+        </Card>
+      </div>
     </Page>
   )
 }
 
-function StageSection(props: {
-  title: string
-  record: StageTrackRecord
-  /** The model version of the stage's own snapshots. */
-  version: string | undefined
-  /** Own and alongside versions on the same matches, when an older version runs alongside. */
-  versions: VersionScore[] | undefined
-  name: (id: string) => ReactNode
-}) {
-  const { title, record, version, versions, name } = props
-  const scored = record.rounds.reduce((sum, r) => sum + r.matches.length, 0)
-  const hits = record.rounds.reduce((sum, r) => sum + r.hits, 0)
-
+function Card(props: { title: string; aside: string; children: React.ReactNode }) {
+  const { title, aside, children } = props
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1 border-b border-ink pb-2">
-        <h2 className="flex items-baseline gap-3 font-display text-3xl font-bold">
-          {title}
-          {version && <span className="num text-sm font-normal text-ink-3">model v{version}</span>}
-        </h2>
-        <dl className="num flex flex-wrap gap-x-6 gap-y-1 text-sm">
-          <Stat label="Scored" value={`${scored} matches`} />
-          <Stat
-            label="Favourite won"
-            value={scored ? `${hits} of ${scored} (${pct(record.hitRate ?? 0)})` : '–'}
-          />
-          <Stat
-            label="Brier"
-            value={record.brier === undefined ? '–' : record.brier.toFixed(3)}
-            note="coin flip 0.250"
-          />
-          {record.market && (
-            <Stat
-              label="Vs market"
-              value={`${record.market.model.toFixed(3)} vs ${record.market.market.toFixed(3)}`}
-              note={`${record.market.matches} matches`}
-            />
-          )}
-          <Stat label="Still to play" value={String(record.pending)} />
-        </dl>
+    <section className="rounded-md border border-rule bg-panel px-5 py-[18px]">
+      <div className="mb-1.5 flex flex-wrap items-baseline gap-x-4">
+        <h2 className="font-display text-[19px] font-bold uppercase tracking-[0.02em]">{title}</h2>
+        <span className="text-xs text-ink-4">{aside}</span>
       </div>
-
-      {versions && <VersionTable versions={versions} />}
-
-      {record.rounds.map((round) => (
-        <RoundTable key={round.round} round={round} name={name} />
-      ))}
-
-      {record.calibration.length > 0 && (
-        <div>
-          <h3 className="mb-1 font-display text-lg font-bold">Calibration</h3>
-          <p className="mb-2 text-xs text-ink-3">
-            When we said a team had a given chance, how often did it win? Close numbers mean honest
-            probabilities. Small groups say little.
-          </p>
-          <table className="num text-sm">
-            <thead>
-              <tr className="border-b border-ink text-left font-display text-xs uppercase tracking-wider text-ink-2">
-                <th className="py-1 pr-4 font-semibold">We said</th>
-                <th className="py-1 pr-4 text-right font-semibold">Matches</th>
-                <th className="py-1 pr-4 text-right font-semibold">Average</th>
-                <th className="py-1 text-right font-semibold">Happened</th>
-              </tr>
-            </thead>
-            <tbody>
-              {record.calibration.map((bin) => (
-                <tr key={bin.from} className="border-b border-rule">
-                  <td className="py-1 pr-4">
-                    {pct(bin.from)}–{pct(bin.to)}
-                  </td>
-                  <td className="py-1 pr-4 text-right">{bin.count}</td>
-                  <td className="py-1 pr-4 text-right text-accent">{pct(bin.predicted)}</td>
-                  <td className="py-1 text-right">{pct(bin.observed)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {record.advance && (
-        <div>
-          <h3 className="mb-2 font-display text-lg font-bold">
-            Advance odds before the stage{' '}
-            <span className="num text-sm font-normal text-ink-2">
-              Brier {record.advance.brier.toFixed(3)}
-            </span>
-          </h3>
-          <ul className="num grid gap-x-6 text-sm sm:grid-cols-2">
-            {record.advance.teams.map((team) => (
-              <li key={team.teamId} className="flex justify-between border-b border-rule py-1">
-                <span className="flex items-center gap-2">
-                  <TeamLogo teamId={team.teamId} />
-                  {name(team.teamId)}
-                </span>
-                <span>
-                  <span className="text-accent">{pct(team.p)}</span>{' '}
-                  <span className={team.advanced ? 'text-win' : 'text-loss'}>
-                    {team.advanced ? 'advanced' : 'out'}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {children}
     </section>
   )
 }
 
-function VersionTable({ versions }: { versions: VersionScore[] }) {
-  const matches = versions[0]?.matches ?? 0
+function Headline({ totals }: { totals: TrackTotals }) {
+  const { events, scored, favouriteWon, brier, market } = totals
   return (
-    <div>
-      <h3 className="mb-1 font-display text-lg font-bold">New model vs old</h3>
-      <p className="mb-2 max-w-2xl text-xs text-ink-3">
-        The old model predicted the same {matches === 1 ? 'match' : `${matches} matches`}. Official
-        odds come from the new one. Lower Brier is better.
-      </p>
-      <div className="overflow-x-auto">
-        <table className="num text-sm">
-          <thead>
-            <tr className="border-b border-ink text-left font-display text-xs uppercase tracking-wider text-ink-2">
-              <th className="py-1 pr-4 font-semibold">Model</th>
-              <th className="py-1 pr-4 text-right font-semibold">Brier</th>
-              <th className="py-1 pr-4 text-right font-semibold">Favourite won</th>
-              <th className="py-1 text-right font-semibold">Bo1 map guessed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {versions.map((v) => (
-              <tr key={v.version} className="border-b border-rule">
-                <td className="py-1 pr-4">
-                  v{v.version}{' '}
-                  <span className="text-ink-3">{v.role === 'main' ? 'official' : 'old'}</span>
-                </td>
-                <td className="py-1 pr-4 text-right">
-                  {v.brier === undefined ? '–' : v.brier.toFixed(3)}
-                </td>
-                <td className="py-1 pr-4 text-right">
-                  {v.matches ? `${v.hits} of ${v.matches}` : '–'}
-                </td>
-                <td className="py-1 text-right">
-                  {v.bo1Map.of ? `${v.bo1Map.right} of ${v.bo1Map.of}` : '–'}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
+      <Figure
+        wide
+        label="Favourite won"
+        value={
+          scored ? (
+            <>
+              {favouriteWon}
+              <span className="text-ink-4"> / {scored}</span>
+            </>
+          ) : (
+            'TBA'
+          )
+        }
+        note={
+          scored
+            ? `${pct(favouriteWon / scored)} over ${events} ${events === 1 ? 'event' : 'events'}. Guessing gets about 50%.`
+            : 'No match with a saved prediction has been played yet.'
+        }
+      />
+      <Figure
+        label="Average error (Brier)"
+        value={
+          brier === undefined ? 'TBA' : <span className="text-accent">{brier.toFixed(3)}</span>
+        }
+        note="0 is perfect; always saying 50% scores 0.250. Lower is better."
+      />
+      <Figure
+        label="Vs the bookmakers"
+        value={
+          market ? (
+            <>
+              <span className="text-accent">{market.model.toFixed(3)}</span>{' '}
+              <span className="whitespace-nowrap text-lg text-ink-3 md:text-[28px]">
+                vs {market.market.toFixed(3)}
+              </span>
+            </>
+          ) : (
+            'TBA'
+          )
+        }
+        note={
+          market
+            ? `Model vs market error on the ${market.matches} matches with odds. ${marketVerdict(market.model, market.market)}.`
+            : 'No bookmaker odds logged yet.'
+        }
+      />
     </div>
   )
 }
 
-function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
+function Figure(props: {
+  label: string
+  value: React.ReactNode
+  note: string
+  /** The whole row on a phone. */
+  wide?: boolean
+}) {
+  const { label, value, note, wide } = props
   return (
-    <div className="flex items-baseline gap-1.5">
-      <dt className="font-display text-xs uppercase tracking-wider text-ink-3">{label}</dt>
-      <dd className="font-semibold">
+    <div
+      className={`rounded-md border border-rule bg-panel px-3 py-3 md:px-5 md:py-[18px] ${wide ? 'max-md:col-span-2' : ''}`}
+    >
+      <p className="text-xs uppercase tracking-[0.06em] text-ink-4">{label}</p>
+      <p className="num mt-1.5 font-display text-[34px] font-bold leading-none md:mt-2.5 md:text-[56px]">
         {value}
-        {note && <span className="ml-1 font-normal text-ink-3">{note}</span>}
-      </dd>
+      </p>
+      <p className="num mt-1.5 text-xs text-ink-3 md:mt-2 md:text-[13px]">{note}</p>
     </div>
-  )
-}
-
-function RoundTable({ round, name }: { round: RoundRecord; name: (id: string) => ReactNode }) {
-  return (
-    <div>
-      <h3 className="mb-1 flex items-baseline gap-3 font-display text-lg font-bold">
-        Round {round.round}
-        <span className="num text-xs font-normal text-ink-3">
-          saved {shortDate(round.savedAt)}
-          {round.matches.length > 0 &&
-            ` · favourite won ${round.hits} of ${round.matches.length} · Brier ${round.brier?.toFixed(3)}`}
-        </span>
-      </h3>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-ink text-left font-display text-xs uppercase tracking-wider text-ink-2">
-              <th className="py-1 pr-2 font-semibold">Match</th>
-              <th className="py-1 pr-2 text-right font-semibold">We said</th>
-              <th className="py-1 pr-2 font-semibold">Winner</th>
-              <th className="py-1 pr-2 font-semibold">Verdict</th>
-              <th className="hidden py-1 text-right font-semibold sm:table-cell">Brier</th>
-            </tr>
-          </thead>
-          <tbody>
-            {round.matches.map((match) => (
-              <PlayedRow key={`${match.teamA}-${match.teamB}`} match={match} name={name} />
-            ))}
-            {round.pendingMatches.map((match) => (
-              <PendingRow key={`${match.teamA}-${match.teamB}`} match={match} name={name} />
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  )
-}
-
-/** "Team 63%": the side we favoured and its probability. */
-function favourite(
-  match: { teamA: string; teamB: string; pA: number },
-  name: (id: string) => ReactNode,
-) {
-  const aFavoured = match.pA >= 0.5
-  return (
-    <>
-      {name(aFavoured ? match.teamA : match.teamB)} {pct(aFavoured ? match.pA : 1 - match.pA)}
-    </>
-  )
-}
-
-function PlayedRow({ match, name }: { match: TrackedMatch; name: (id: string) => ReactNode }) {
-  const verdict = match.upset ? 'Upset' : match.hit ? 'Hit' : 'Miss'
-  return (
-    <tr className="border-b border-rule" title={match.reason}>
-      <td className="py-1.5 pr-2">
-        {name(match.teamA)} <span className="text-ink-3">v</span> {name(match.teamB)}{' '}
-        <span className="hidden text-xs uppercase text-ink-3 sm:inline">{match.format}</span>
-      </td>
-      <td className="num py-1.5 pr-2 text-right text-accent">{favourite(match, name)}</td>
-      <td className="py-1.5 pr-2 font-semibold">{name(match.winner)}</td>
-      <td className={`py-1.5 pr-2 ${match.hit ? 'text-win' : 'text-loss'}`}>
-        {verdict}
-        {match.upset && (
-          <span className="num ml-1 hidden text-xs text-ink-3 sm:inline">
-            winner had {pct(match.pWinner)} (under {pct(UPSET_BELOW)})
-          </span>
-        )}
-      </td>
-      <td className="num hidden py-1.5 text-right text-ink-2 sm:table-cell">
-        {match.brier.toFixed(3)}
-      </td>
-    </tr>
-  )
-}
-
-function PendingRow({ match, name }: { match: MatchPrediction; name: (id: string) => ReactNode }) {
-  return (
-    <tr className="border-b border-rule text-ink-2" title={match.reason}>
-      <td className="py-1.5 pr-2">
-        {name(match.teamA)} <span className="text-ink-3">v</span> {name(match.teamB)}{' '}
-        <span className="hidden text-xs uppercase text-ink-3 sm:inline">{match.format}</span>
-      </td>
-      <td className="num py-1.5 pr-2 text-right text-accent">{favourite(match, name)}</td>
-      <td className="py-1.5 pr-2 text-ink-3" colSpan={3}>
-        not played yet
-      </td>
-    </tr>
   )
 }

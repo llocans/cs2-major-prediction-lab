@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { IsoDate, MapId, MatchFormat, Source } from './common.ts'
+import { IsoDate, MapId, MatchFormat, Source, TimeZone } from './common.ts'
+import { EventDetails } from './event-details.ts'
 
 /** One step of a map veto. The remaining map after all steps is the decider. */
 export const VetoStep = z.object({
@@ -115,13 +116,21 @@ export const EventConfig = z.object({
   id: z.string(),
   name: z.string(),
   organizer: z.string(),
-  timezone: z.string(),
+  timezone: TimeZone,
+  /** Location, tier, prize pool and look for the site (`event-details.ts`), with their sources. */
+  ...EventDetails.shape,
   /**
    * Prefix of the poller's stage start tags (`<prefix>stage3-start`, `scripts/lib/stage-tags.ts`).
    * Absent: `<event id>/`, so two events' tags never collide. PGL Singapore 2026 sets "": its
    * `stage1-start` and `stage2-start` were set before prefixes existed.
    */
   stageTagPrefix: z.string().optional(),
+  /**
+   * True for a past event we only replay (a backtest): the model as it stood before each match,
+   * scored on the real results. The site marks it "Backtest" and leaves out Pick'Em and Market odds
+   * (no picks, no saved bookmaker odds); until its snapshots exist the overview reads TBA.
+   */
+  backtest: z.boolean().optional(),
   /**
    * What starts every match ID of the event (`engine/match-id.ts`). Absent: `<event id>/`, so two
    * events' results never share an ID. PGL Singapore 2026 sets "": its IDs came before prefixes.

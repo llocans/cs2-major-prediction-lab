@@ -1,0 +1,40 @@
+import type { TeamResult } from '../lib/teams.ts'
+
+/** A team's last results as W / L squares, oldest first; `name` writes the opponent on hover. */
+export function FormSquares(props: {
+  results: readonly TeamResult[]
+  name: (teamId: string) => string
+  size?: 'sm' | 'lg'
+}) {
+  const { results, name, size = 'sm' } = props
+  if (results.length === 0) return <span className="text-xs text-ink-3">No matches yet</span>
+  const box = size === 'lg' ? 'h-[22px] w-[22px] text-[11px]' : 'h-4 w-4 text-[11px]'
+  return (
+    <span className={`flex ${size === 'lg' ? 'gap-1' : 'gap-[3px]'}`}>
+      {results.map((r) => (
+        <span
+          key={r.matchId}
+          title={`${r.won ? 'Won' : 'Lost'} against ${name(r.opponent)}`}
+          className={`inline-flex items-center justify-center rounded-md font-bold leading-none text-page ${box} ${r.won ? 'bg-win' : 'bg-loss'}`}
+        >
+          {r.won ? 'W' : 'L'}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/** Places moved in the ratings: an arrow up or down, a dash for none. */
+export function RankMove({ move, since }: { move: number | undefined; since?: string }) {
+  if (move === undefined) return null
+  const style = move === 0 ? 'bg-fill text-ink-3' : 'bg-fill text-ink'
+  const words = move === 0 ? 'Same place' : `${move > 0 ? 'Up' : 'Down'} ${Math.abs(move)} places`
+  return (
+    <span
+      className={`num rounded-md px-1.5 py-px font-semibold ${style}`}
+      title={since ? `${words} since ${since}` : words}
+    >
+      {move > 0 ? `▲ ${move}` : move < 0 ? `▼ ${-move}` : '–'}
+    </span>
+  )
+}

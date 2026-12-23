@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "eventId": "fixture-forfeits-2026",
+  "entries": [
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "mouz",
+      "teamB": "fut",
+      "pA": 0.6361,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T06:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "vitality",
+      "teamB": "g2",
+      "pA": 0.7529,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T09:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "spirit",
+      "teamB": "astralis",
+      "pA": 0.7917,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T06:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "betboom",
+      "teamB": "nemiga",
+      "pA": 0.5714,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T04:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "falcons",
+      "teamB": "100-thieves",
+      "pA": 0.6803,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T04:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "furia",
+      "teamB": "nip",
+      "pA": 0.7305,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T11:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "aurora",
+      "teamB": "1win",
+      "pA": 0.6667,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T11:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 1,
+      "teamA": "legacy",
+      "teamB": "navi",
+      "pA": 0.2739,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-01T15:15:13Z",
+      "startsAt": "2026-10-02T09:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "mouz",
+      "teamB": "100-thieves",
+      "pA": 0.7815,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T04:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "spirit",
+      "teamB": "nemiga",
+      "pA": 0.74,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T04:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "fut",
+      "teamB": "g2",
+      "pA": 0.5787,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T06:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "betboom",
+      "teamB": "legacy",
+      "pA": 0.6225,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T06:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "vitality",
+      "teamB": "astralis",
+      "pA": 0.8219,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T09:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "falcons",
+      "teamB": "1win",
+      "pA": 0.7261,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T09:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "furia",
+      "teamB": "navi",
+      "pA": 0.5751,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T11:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 2,
+      "teamA": "aurora",
+      "teamB": "nip",
+      "pA": 0.5464,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-02T22:00:02Z",
+      "startsAt": "2026-10-03T11:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "g2",
+      "teamB": "legacy",
+      "pA": 0.6277,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T04:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "fut",
+      "teamB": "spirit",
+      "pA": 0.4177,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T09:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "navi",
+      "teamB": "vitality",
+      "pA": 0.3639,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T06:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "mouz",
+      "teamB": "nemiga",
+      "pA": 0.74,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T04:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "furia",
+      "teamB": "1win",
+      "pA": 0.7466,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T11:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "falcons",
+      "teamB": "nip",
+      "pA": 0.6651,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T06:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "astralis",
+      "teamB": "betboom",
+      "pA": 0.379,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T09:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 3,
+      "teamA": "aurora",
+      "teamB": "100-thieves",
+      "pA": 0.5641,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-03T18:51:12Z",
+      "startsAt": "2026-10-04T11:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "g2",
+      "teamB": "spirit",
+      "pA": 0.2641,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-04T18:11:38Z",
+      "startsAt": "2026-10-05T11:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "nip",
+      "teamB": "vitality",
+      "pA": 0.2395,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-04T18:11:38Z",
+      "startsAt": "2026-10-05T06:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "1win",
+      "teamB": "mouz",
+      "pA": 0.2294,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-04T18:11:38Z",
+      "startsAt": "2026-10-05T08:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "navi",
+      "teamB": "betboom",
+      "pA": 0.6427,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-04T18:11:38Z",
+      "startsAt": "2026-10-05T08:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "nemiga",
+      "teamB": "legacy",
+      "pA": 0.5714,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-04T18:11:38Z",
+      "startsAt": "2026-10-05T06:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 4,
+      "teamA": "aurora",
+      "teamB": "falcons",
+      "pA": 0.3911,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-04T18:11:38Z",
+      "startsAt": "2026-10-05T11:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 5,
+      "teamA": "nip",
+      "teamB": "legacy",
+      "pA": 0.5553,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-05T16:25:15Z",
+      "startsAt": "2026-10-06T06:00:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 5,
+      "teamA": "navi",
+      "teamB": "aurora",
+      "pA": 0.6557,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-05T16:25:15Z",
+      "startsAt": "2026-10-06T08:30:00Z"
+    },
+    {
+      "stageId": "stage-1",
+      "round": 5,
+      "teamA": "mouz",
+      "teamB": "spirit",
+      "pA": 0.4701,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-05T16:25:15Z",
+      "startsAt": "2026-10-06T11:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "g2",
+      "teamB": "nip",
+      "pA": 0.6123,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-06T18:50:49Z",
+      "startsAt": "2026-10-10T09:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "fut",
+      "teamB": "navi",
+      "pA": 0.5285,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-06T18:50:49Z",
+      "startsAt": "2026-10-10T12:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "furia",
+      "teamB": "spirit",
+      "pA": 0.5787,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-06T18:50:49Z",
+      "startsAt": "2026-10-11T12:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 1,
+      "teamA": "vitality",
+      "teamB": "1win",
+      "pA": 0.8447,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-11T07:48:48Z",
+      "startsAt": "2026-10-11T09:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "g2",
+      "teamB": "navi",
+      "pA": 0.3689,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-11T19:29:18Z",
+      "startsAt": "2026-10-12T09:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 2,
+      "teamA": "1win",
+      "teamB": "furia",
+      "pA": 0.2238,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-11T19:29:18Z",
+      "startsAt": "2026-10-12T12:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 3,
+      "teamA": "furia",
+      "teamB": "navi",
+      "pA": 0.6225,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-12T17:57:01Z",
+      "startsAt": "2026-10-13T10:00:00Z"
+    },
+    {
+      "stageId": "playoffs",
+      "round": 3,
+      "teamA": "g2",
+      "teamB": "1win",
+      "pA": 0.5965,
+      "source": {
+        "name": "Test fixture for the site preview, not real data (site/src/lib/preview.ts)",
+        "retrievedAt": "2026-12-22"
+      },
+      "observedAt": "2026-10-12T17:57:01Z",
+      "startsAt": "2026-10-13T06:30:00Z"
+    }
+  ]
+}

@@ -1,12 +1,11 @@
 # Runs the same checks as `npm run check` (typecheck, lint, tests including the end-to-end flow
 # checks), data validation, the site build and the measured UI audit on every pull request, so
-# nothing merges unchecked. Also pull requests into feat/a2-site, the A2 build branch
-# (docs/visual-upgrade-plan.md); drop that branch here once it is merged.
+# nothing merges unchecked.
 name: check
 
 on:
   pull_request:
-    branches: [main, feat/a2-site]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "pgl-cluj-napoca-2027",
+  "name": "PGL Cluj-Napoca 2027",
+  "organizer": "PGL",
+  "start": "2027-02-13",
+  "end": "2027-02-21",
+  "timezone": "Europe/Bucharest",
+  "teamCount": 16,
+  "location": {
+    "city": "Cluj-Napoca",
+    "country": "Romania",
+    "venue": "BT Arena"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1000000,
+  "look": {
+    "colour": "#d77fb3",
+    "mark": "PGL Cluj-Napoca",
+    "banner": "pgl-cluj-napoca-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: PGL/2027/Cluj-Napoca (rev 3479787): infobox: city, country, venue, prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Cluj-Napoca",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 2), a pink no other event uses; banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Group stage",
+      "type": "swiss",
+      "teams": 16,
+      "advance": 8,
+      "start": "2027-02-13",
+      "format": {
+        "default": "bo3"
+      },
+      "note": "Swiss system, VRS seeding"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 8,
+      "end": "2027-02-21",
+      "format": {
+        "default": "bo3",
+        "final": "bo5"
+      }
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "teams": [
+    {
+      "name": "MOUZ",
+      "teamId": "mouz",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Team Vitality",
+      "teamId": "vitality",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "FURIA",
+      "teamId": "furia",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Aurora Gaming",
+      "teamId": "aurora",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Team Spirit",
+      "teamId": "spirit",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "BetBoom Team",
+      "teamId": "betboom",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Team Falcons",
+      "teamId": "falcons",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "FUT Esports",
+      "teamId": "fut",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Legacy",
+      "teamId": "legacy",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Nemiga Gaming",
+      "teamId": "nemiga",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "G2 Esports",
+      "teamId": "g2",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "1w Team",
+      "teamId": "1win",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Natus Vincere",
+      "teamId": "navi",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Astralis",
+      "teamId": "astralis",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "100 Thieves",
+      "teamId": "100-thieves",
+      "qualifiedVia": "Closed qualifier"
+    },
+    {
+      "name": "Fnatic",
+      "qualifiedVia": "Closed qualifier"
+    }
+  ],
+  "qualifiers": [],
+  "source": [
+    {
+      "name": "Liquipedia: PGL/2027/Cluj-Napoca (rev 3479787): format, map pool, participants",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Cluj-Napoca",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

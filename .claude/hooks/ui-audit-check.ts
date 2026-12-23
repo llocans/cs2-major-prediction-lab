@@ -1,7 +1,7 @@
 /**
  * Stop hook. When this branch or session changed site code (site/, engine/, vite.config.ts) and the
- * UI audit has not passed for exactly that code, it runs `npm run ui-audit` itself (no agent
- * tokens). A pass stamps the code state and stays silent; a failure blocks with the failing
+ * UI audit has not passed for exactly that code, it runs `npm run ui-audit` itself (under a
+ * minute, no agent tokens). A pass stamps the code state and stays silent; a failure blocks with the failing
  * lines so they get fixed before the turn ends. After 3 failed runs in a row it reports instead of
  * blocking, so it can never loop. A run stopped at TIMEOUT_MS is reported as a timeout, never as a UI
  * failure, and not tried again for the same code. Looks at the folder the session works in (its own

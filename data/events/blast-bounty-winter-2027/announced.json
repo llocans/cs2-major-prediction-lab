@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "blast-bounty-winter-2027",
+  "name": "BLAST Bounty Winter 2027",
+  "organizer": "BLAST",
+  "start": "2027-01-14",
+  "end": "2027-01-24",
+  "timezone": "Europe/Malta",
+  "teamCount": 16,
+  "location": {
+    "city": "Attard",
+    "country": "Malta",
+    "venue": "BLAST Arena Studios"
+  },
+  "tier": {
+    "liquipedia": "A-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 500000,
+  "look": {
+    "colour": "#9b7bff",
+    "mark": "BLAST Bounty",
+    "banner": "blast-bounty-winter-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: BLAST/Bounty/2027/Winter (rev 3476144): infobox: city, country, venue, prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/BLAST/Bounty/2027/Winter",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 2), the purple the design canvas drew for BLAST Malta; banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Group stage",
+      "type": "groups",
+      "teams": 16,
+      "groups": 4,
+      "advance": 12,
+      "start": "2027-01-14",
+      "format": {
+        "default": "bo3"
+      },
+      "placements": [
+        {
+          "places": [
+            1
+          ],
+          "to": "Quarterfinals"
+        },
+        {
+          "places": [
+            2,
+            3
+          ],
+          "to": "Round of 12"
+        },
+        {
+          "places": [
+            4
+          ]
+        }
+      ],
+      "note": "double elimination (GSL)"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 12,
+      "end": "2027-01-24",
+      "format": {
+        "default": "bo3",
+        "final": "bo5"
+      }
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "teams": [
+    {
+      "name": "1w Team",
+      "teamId": "1win",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Natus Vincere",
+      "teamId": "navi",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Ninjas in Pyjamas",
+      "teamId": "nip",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "PARIVISION",
+      "teamId": "parivision",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "HEROIC",
+      "teamId": "heroic",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "FaZe Clan",
+      "teamId": "faze",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Team Liquid",
+      "teamId": "liquid",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "Eternal Fire",
+      "teamId": "eternal-fire",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "100 Thieves",
+      "teamId": "100-thieves",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "9z Team",
+      "teamId": "9z",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "M80",
+      "teamId": "m80",
+      "qualifiedVia": "VRS invite"
+    },
+    {
+      "name": "HOTU",
+      "qualifiedVia": "VRS invite"
+    }
+  ],
+  "qualifiers": [
+    {
+      "name": "European qualifier",
+      "slots": 1,
+      "start": "2027-01-01",
+      "end": "2027-01-03"
+    },
+    {
+      "name": "North American qualifier",
+      "slots": 1
+    },
+    {
+      "name": "South American qualifier",
+      "slots": 1,
+      "start": "2027-01-01",
+      "end": "2027-01-03"
+    },
+    {
+      "name": "Asian qualifier",
+      "slots": 1
+    }
+  ],
+  "source": [
+    {
+      "name": "Liquipedia: BLAST/Bounty/2027/Winter (rev 3476144): format, map pool, participants, qualifier slots",
+      "url": "https://liquipedia.net/counterstrike/BLAST/Bounty/2027/Winter",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Liquipedia: RLG/RES/Showdown/2027/Winter/Europe (rev 3478486): European qualifier dates",
+      "url": "https://liquipedia.net/counterstrike/RLG/RES/Showdown/2027/Winter/Europe",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Liquipedia: RLG/RES/Showdown/2027/Winter/South America (rev 3478157): South American qualifier dates",
+      "url": "https://liquipedia.net/counterstrike/RLG/RES/Showdown/2027/Winter/South_America",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

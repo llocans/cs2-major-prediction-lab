@@ -13,7 +13,7 @@ allowed-tools: Bash(node scripts/simulate.ts:*), Read
    For the playoff stage it prints semifinal, final and title odds once the seeds are set.
 3. Reply in at most 5 lines: the top 3 advance odds (title odds in the playoffs), any match under
    55/45 worth watching, and the run count and max standard error. Point to the UI (`npm run dev`,
-   `#/stage/<stage-id>` or `#/playoffs`) for the rest.
+   `#/e/<event-id>/stage/<stage-id>` or `#/e/<event-id>/playoffs`) for the rest.
 
 Rules
 - This skill never writes files. Snapshots come only from `scripts/snapshot.ts` or the poller.

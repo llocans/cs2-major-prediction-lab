@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { brierScore, calibration, hitRate } from './scoring.ts'
+import { brierScore, calibration, favouriteCalibration, hitRate } from './scoring.ts'
 
 describe('scoring', () => {
   it('Brier: 50% always scores 0.25; perfect scores 0', () => {
@@ -38,5 +38,34 @@ describe('scoring', () => {
         { p: 0.5, outcome: 1 },
       ]),
     ).toBe(0.5)
+  })
+})
+
+describe('favouriteCalibration', () => {
+  it("bands by the favourite's chance, whichever side it was", () => {
+    const bins = favouriteCalibration([
+      { p: 0.55, outcome: 1 },
+      { p: 0.45, outcome: 1 },
+      { p: 0.15, outcome: 0 },
+      { p: 0.8, outcome: 1 },
+    ])
+    expect(bins.map((b) => [b.from, b.to, b.count])).toEqual([
+      [0.5, 0.6, 2],
+      [0.8, 1, 2],
+    ])
+    expect(bins[0]).toMatchObject({ observed: 0.5 })
+    expect(bins[0]?.predicted).toBeCloseTo(0.55)
+    expect(bins[1]).toMatchObject({ observed: 1 })
+  })
+
+  it('counts a 50% call as not won and a certain one in the top band', () => {
+    const bins = favouriteCalibration([
+      { p: 0.5, outcome: 1 },
+      { p: 1, outcome: 1 },
+    ])
+    expect(bins.map((b) => [b.from, b.observed])).toEqual([
+      [0.5, 0],
+      [0.8, 1],
+    ])
   })
 })

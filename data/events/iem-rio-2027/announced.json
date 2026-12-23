@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "iem-rio-2027",
+  "name": "IEM Rio 2027",
+  "organizer": "ESL",
+  "start": "2027-05-03",
+  "end": "2027-05-09",
+  "timezone": "America/Sao_Paulo",
+  "teamCount": 16,
+  "location": {
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "venue": "Farmasi Arena"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1000000,
+  "look": {
+    "colour": "#4cc9e6",
+    "mark": "IEM Rio",
+    "banner": "iem-rio-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: Intel Extreme Masters/2027/Brazil (rev 3480297): infobox: city, country, venue, prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2027/Brazil",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 6), a cyan no other event uses (green means a win); banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
+  "stages": [
+    {
+      "name": "Group stage",
+      "type": "groups",
+      "teams": 16,
+      "groups": 2,
+      "advance": 8,
+      "start": "2027-05-03",
+      "format": {
+        "default": "bo3"
+      },
+      "placements": [
+        {
+          "places": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "to": "Playoffs"
+        },
+        {
+          "places": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "note": "double elimination (GSL)"
+    },
+    {
+      "name": "Playoffs",
+      "type": "single-elimination",
+      "teams": 8,
+      "end": "2027-05-09",
+      "format": {
+        "default": "bo3",
+        "final": "bo5"
+      }
+    }
+  ],
+  "mapPool": [
+    {
+      "id": "ancient",
+      "name": "Ancient"
+    },
+    {
+      "id": "anubis",
+      "name": "Anubis"
+    },
+    {
+      "id": "cache",
+      "name": "Cache"
+    },
+    {
+      "id": "dust2",
+      "name": "Dust II"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno"
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage"
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke"
+    }
+  ],
+  "teams": [],
+  "qualifiers": [
+    {
+      "name": "VRS invites (global and Americas rankings)",
+      "slots": 13
+    },
+    {
+      "name": "Global Qualifier",
+      "slots": 2
+    },
+    {
+      "name": "Americas Qualifier",
+      "slots": 1
+    }
+  ],
+  "source": [
+    {
+      "name": "Liquipedia: Intel Extreme Masters/2027/Brazil (rev 3480297): format, map pool, participant slots (13 VRS invites, 2 Global Qualifier, 1 Americas Qualifier)",
+      "url": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2027/Brazil",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    }
+  ]
+}

@@ -4,6 +4,34 @@
   "name": "PGL Major Singapore 2026",
   "organizer": "PGL",
   "timezone": "Asia/Singapore",
+  "location": {
+    "city": "Kallang",
+    "country": "Singapore",
+    "venue": "Singapore Indoor Stadium",
+    "venueNote": "Playoffs"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Major"
+  },
+  "prizePoolUsd": 1250000,
+  "look": {
+    "colour": "#4cc7b0",
+    "mark": "PGL Singapore",
+    "banner": "pgl-major-singapore-2026.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: PGL/2026/Singapore infobox (rev 3480820): city, country, venue (playoffs), prize pool, Liquipedia and publisher tier",
+      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore",
+      "retrievedAt": "2026-12-13",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event mark: A2 design canvas (user-confirmed mockups, 2026-12-10 to 12-12). Banner: docs/art.md (Singapore shophouse lane, seed 21, 2026-12-14; the operator image moved to the home page). Colour picked 2026-12-13: the canvas drew this event only while live (in the live red), so it got a teal no other event uses",
+      "retrievedAt": "2026-12-13"
+    }
+  ],
   "stageTagPrefix": "",
   "matchIdPrefix": "",
   "mapPool": [

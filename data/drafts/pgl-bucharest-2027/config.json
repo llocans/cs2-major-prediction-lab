@@ -4,6 +4,33 @@
   "name": "PGL Bucharest 2027",
   "organizer": "PGL",
   "timezone": "Europe/Bucharest",
+  "location": {
+    "city": "Bucharest",
+    "country": "Romania",
+    "venue": "PGL Studio"
+  },
+  "tier": {
+    "liquipedia": "S-Tier",
+    "publisher": "Tier 1"
+  },
+  "prizePoolUsd": 1000000,
+  "look": {
+    "colour": "#d9b44a",
+    "mark": "PGL Bucharest",
+    "banner": "pgl-bucharest-2027.webp"
+  },
+  "detailsSource": [
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest (rev 3479786): infobox: city, country, venue, prize pool, tiers, dates",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+      "retrievedAt": "2026-12-14",
+      "license": "CC-BY-SA 3.0"
+    },
+    {
+      "name": "Event colour and mark: picked 2026-12-14 (A2 review round 2), a gold no other event uses; banner: docs/art.md (2026-12-14)",
+      "retrievedAt": "2026-12-14"
+    }
+  ],
   "mapPool": [
     {
       "id": "ancient",
