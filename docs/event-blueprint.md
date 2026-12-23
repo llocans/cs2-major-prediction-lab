@@ -87,6 +87,14 @@ After the start, ratings are rebuilt (`build-ratings.ts <id> --force`) only whil
 
 Claude cloud tasks, created per event with these dates (`docs/automation.md`, section 2). Replace `<id>`.
 
+Each prompt also needs what the cloud lacks (tested 2026-12-23):
+
+- It has Node 22, the project needs 24, and one test fails on 22. Run every script as
+  `npx -y -p node@24 -c '<command>'`.
+- `gh pr` does not work there, GitHub's REST API does: `gh api repos/llocans/cs2-major-prediction-lab/pulls`.
+- Valve's repository cannot be read there. The seeds come from the `event-check` workflow; the task only
+  confirms them.
+
 **Event seeds** (the day after the list's date, 09:00):
 
 > Read docs/event-blueprint.md. In data/drafts/<id>/, look at check.json and teams.json: the event check

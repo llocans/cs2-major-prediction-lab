@@ -121,8 +121,11 @@ session. Each prompt runs one skill and pushes data straight to main (the cloud 
 
 Per event, dated from its start (prompts and times: `docs/event-blueprint.md`, "Routine prompts"):
 **event seeds** (the day after Valve's list), **event start** (daily from 7 days before until it is live),
-**event news** (2 days and 1 day before, 17:00). For PGL Bucharest 2027: 5 Jan, 10-16 Jan, 15 and 16 Jan;
-prepared 2026-12-23, not created yet.
+**event news** (2 days and 1 day before, 17:00). For PGL Bucharest 2027, created 2026-12-23:
+seeds 5 Jan 09:00 (`trig_01AwUApLymVZoEKYaqHzBjJp`), start daily 10-16 Jan 09:00
+(`trig_01Dg3PWgwVARmykkj23vsTWz`), news 15 and 16 Jan 17:00 (`trig_01SMmRaFaouJYMRY85359D5c`); Sonnet, no
+connectors. The last two would fire again a year later: their prompts stop outside their dates, and they
+are disabled once the event is over.
 
 Retired with PGL Singapore 2026; the next event gets new dates (`new-event` skill, step 4):
 
