@@ -19,7 +19,8 @@ const dayBefore = (day: string) => new Date(Date.parse(day) - 86_400_000).toISOS
 /**
  * The modifiers after a check. A team whose lineup gives points has exactly one active adjustment;
  * an unchanged one keeps its date and wording. One that no longer holds is removed, or, once the
- * event has begun, ended yesterday instead: results since then were judged with it.
+ * event has begun, ended yesterday instead: results since then were judged with it. (A change found in
+ * the evening counts at once, for the next prediction; the day's logged results keep what they had.)
  */
 export function syncLineupModifiers(
   modifiers: readonly Modifier[],
@@ -27,10 +28,16 @@ export function syncLineupModifiers(
   lineups: EventCheck['lineups'],
   span: { start: string; end: string },
   today: string,
+  /**
+   * From which day a team's adjustment may count: later than today while the team still plays another
+   * event, whose own adjustment must not add up with this one.
+   */
+  countsFrom: (teamId: string) => string = () => today,
 ): Modifier[] {
   let next = [...modifiers]
   for (const lineup of lineups) {
     const { teamId } = lineup
+    const from = countsFrom(teamId)
     const reason = describeChange(lineup)
     const active = (m: Modifier, prefix: string) => m.id.startsWith(prefix) && m.expires >= today
     const own = next.filter((m) => active(m, lineupPrefix(eventId, teamId)))
@@ -38,7 +45,14 @@ export function syncLineupModifiers(
     // News the page does not show yet, and worth more than what it shows, counts instead of it.
     const newsLeads = news.some((m) => m.delta < lineup.delta)
     const due = !newsLeads && lineup.delta !== 0
-    const [kept] = due ? own.filter((m) => m.delta === lineup.delta && m.reason === reason) : []
+    const [kept] = due
+      ? own.filter(
+          (m) =>
+            m.delta === lineup.delta &&
+            m.reason === reason &&
+            (from === today || m.createdAt >= from),
+        )
+      : []
     const over = new Set([...own.filter((m) => m !== kept), ...(newsLeads ? [] : news)])
     next = next.flatMap((m) => {
       if (!over.has(m)) return [m]
@@ -53,7 +67,7 @@ export function syncLineupModifiers(
       delta: lineup.delta,
       reason,
       source: lineup.source,
-      createdAt: today,
+      createdAt: from,
       expires: span.end,
     })
   }

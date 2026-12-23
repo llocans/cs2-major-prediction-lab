@@ -20,6 +20,8 @@ describe('lineupChange', () => {
   it('takes a stand-in once, whatever else changed', () => {
     expect(change(['a', 'b', 'c', 'd', 'x'], ['x']).delta).toBe(-25)
     expect(change(['a', 'b', 'x', 'y', 'z'], ['x']).delta).toBe(-25)
+    // Named by the team page only, which does not say for whom.
+    expect(change([...five, 'x'], ['x']).delta).toBe(-25)
     // A stand-in who earned the rating too is no change.
     expect(change(five, ['e']).delta).toBe(0)
   })

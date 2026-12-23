@@ -13,9 +13,8 @@ T is the first match day. Times are UTC. The dates come from the event's config
 | --- | --- | --- |
 | Announced | `announced.json`: shown as upcoming | session (`new-event` skill) |
 | About T-30 | Draft in `data/drafts/<id>/`, rules read, rehearsal | session |
-| T-14, 06:00 | First check: lineups, dates, teams, round 1 | `event-check` workflow |
+| T-14 to T-4, 06:00 | Daily check: lineups, dates, teams, round 1 | `event-check` workflow |
 | Valve's list is out | Seeds and points from the list the organizer names (`seedingList` in the config), at the next check | `event-check` workflow |
-| T-7 to T-4, 06:00 | The same check, daily | `event-check` workflow |
 | From T-7 | Start check, daily until it passes; then the event goes live by PR | routine "event start" |
 | **T-3 to T-1**, 06:00 and 18:00 | The same check, twice a day | poll chain |
 | **T-2 and T-1**, 17:00 | News search: stand-ins, visas, illness | routine "event news" |
@@ -31,16 +30,16 @@ before the first results, as in every round.
 The question is always the same: **how many of the five who earned the rating will not play?** It does not
 matter whether a new player is named, or who they are.
 
-| Change | Rating points | Measured (95% range) |
-| --- | --- | --- |
-| One player out or place open | 0 | -3 (-15 to +9) |
-| Two out or open | -10 | -10 (-27 to +11) |
-| Three or more | -25 | -25 (-64 to +21), few cases |
-| A named stand-in plays | -25, whatever else changed | -26 (-50 to -3) |
+| Change | Rating points | Measured (95% range) | Series |
+| --- | --- | --- | --- |
+| One player out or place open | 0 | -3 (-15 to +9) | 2,025 |
+| Two out or open | -10 | -10 (-27 to +11) | 892 |
+| Three or more | -25 | -25 (-64 to +21), unclear | 207 |
+| A named stand-in plays | -25, whatever else changed | -26 (-50 to -3) | 378 |
 
 - **Where the numbers come from.** Valve's ranking files name the five of every match: 21,989 series from
-  Feb 2024 to 7 Dec 2026, of them 8,416 between settled teams, first 10 series after a change
-  (`scripts/research/lineup-effect.ts`, 2026-12-23). The middle value counts, rounded to 5. Only the
+  Feb 2024 to 7 Dec 2026. The table counts a team's first 10 series after a change, set against all 8,416
+  series between settled teams (`scripts/research/lineup-effect.ts`, 2026-12-23). The middle value counts, rounded to 5. Only the
   stand-in is clearly below zero. Series points are turned into map points by 0.67
   (`docs/model.md`, "Prior"). 25 points are about 3.5 percentage points on one map between equal teams.
 - **What they do not say.** A stand-in is known afterwards there (the old five came back within 60 days). The
@@ -53,6 +52,7 @@ matter whether a new player is named, or who they are.
 - **How it is stored:** one entry per team in `data/model/modifiers.json` (`lineup-<event>-<team>-<date>`),
   with its source, until the event ends. The check adds, replaces and ends these itself. Do not edit them.
 - During the event an entry ends rather than disappears: results so far were judged with it.
+- A team still playing another event: this event's entry counts from the day after that one ends.
 
 ## Missing or conflicting information
 
@@ -109,8 +109,9 @@ Claude cloud tasks, created per event with these dates (`docs/automation.md`, se
 > Read docs/event-blueprint.md, "Lineup changes", and the event's check.json (data/events/<id>/). Search the
 > news of the last 7 days for each team: stand-ins, benchings, illness, visas. Only what two independent
 > sources say, and only who plays: form and opinions change nothing. If check.json already shows it, do
-> nothing. Otherwise add one entry to data/model/modifiers.json: id `lineup-news-<id>-<team>-<today>`, the
+> nothing. Otherwise add one entry to data/model/modifiers.json, in place of the team's
+> `lineup-<id>-<team>-` entry if there is one: id `lineup-news-<id>-<team>-<today>`, the
 > points from the table for the team's whole change, a reason like "x is out, y stands in", the source,
-> createdAt today, expires on the event's last day. Remove a `lineup-news-<id>-` entry that turned out
+> createdAt today, expires on the first match day (by then the event page shows who plays). Remove a `lineup-news-<id>-` entry that turned out
 > wrong. Never touch other entries. `npm run validate`, commit "data: event news <id>", push to main before
 > 18:00 UTC. Report what changed, or that nothing did.

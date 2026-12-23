@@ -99,8 +99,7 @@ The local poller (`install-launchd.ts poll <event> [--commit]`) is a fallback on
 ## 1b. Event check: GitHub Actions (no Claude usage)
 
 `.github/workflows/event-check.yml` runs `scripts/event-check.ts --due --starter --commit` for the next
-event, drafts included, as `docs/event-blueprint.md` ("Calendar") says: 14 days before the start, daily
-from 7 days before. GitHub starts only a few of its 72 runs a day, so it fires often and the calendar
+event, drafts included, as `docs/event-blueprint.md` ("Calendar") says: daily from 14 days before the start. GitHub starts only a few of its 72 runs a day, so it fires often and the calendar
 decides; a run with nothing due ends in seconds. From 3 days before the start to the last day the poll chain
 does the checks (06:00 and 18:00 UTC, before its poll), and a starter steps in only when it is 2 hours late.
 

@@ -5,16 +5,16 @@
  */
 
 /**
- * Rating points on every map. From 8,416 series after lineup changes (`scripts/research/lineup-effect.ts`,
- * 2026-12-23), rounded to 5: one new player measured about -3 and two about -10 (both could be 0),
- * three or more about -25 (few cases), a stand-in about -26 (the only one clearly below 0).
+ * Rating points on every map, measured on the first 10 series after a change (`scripts/research/lineup-effect.ts`,
+ * 2026-12-23), rounded to 5: one new player about -3 (2,025 series) and two about -10 (892), both could
+ * be 0; three or more about -25 (207, unclear); a stand-in about -26 (378, the only one clearly below 0).
  */
 export const LINEUP_DELTA = { one: 0, two: -10, threeOrMore: -25, standIn: -25 } as const
 
 /** Who plays for a team at the event, as far as its sources say. */
 export interface LineupNow {
   players: readonly string[]
-  /** The players among them who only stand in for this event. */
+  /** The players among them who play this event only as stand-ins. */
   standIns: readonly string[]
 }
 
@@ -75,7 +75,7 @@ export function lineupChange(
     joined,
     standIns,
     open: Math.max(0, 5 - now.players.length),
-    delta: Math.min(size, out.length > 0 && standIns.length > 0 ? LINEUP_DELTA.standIn : 0),
+    delta: Math.min(size, standIns.length > 0 ? LINEUP_DELTA.standIn : 0),
   }
 }
 
@@ -84,7 +84,10 @@ const list = (names: readonly string[]) =>
 
 /** A short plain sentence for the match reasons, e.g. "karrigan and kyousuke are out, 2 places open". */
 export function describeChange(change: LineupChange): string {
-  const parts = [`${list(change.out)} ${change.out.length === 1 ? 'is' : 'are'} out`]
+  const parts: string[] = []
+  if (change.out.length > 0) {
+    parts.push(`${list(change.out)} ${change.out.length === 1 ? 'is' : 'are'} out`)
+  }
   const signed = change.joined.filter((player) => !change.standIns.includes(player))
   if (signed.length > 0) parts.push(`${list(signed)} in`)
   if (change.standIns.length > 0) {

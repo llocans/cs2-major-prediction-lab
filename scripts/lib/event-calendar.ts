@@ -1,6 +1,7 @@
 /**
- * When an event is checked (docs/event-blueprint.md, "Calendar"): 14 days before the start, daily
- * from 7 days before, and every morning and evening from 3 days before until its last day. Pure.
+ * When an event is checked (docs/event-blueprint.md, "Calendar"): daily from 14 days before the start
+ * (Valve's seeding list comes out in those days), and every morning and evening from 3 days before
+ * until its last day. Pure.
  */
 const DAY = 86_400_000
 const HOUR = 3_600_000
@@ -10,7 +11,8 @@ export const EVENING = 18
 /** The event's first prediction is saved from this hour (UTC) the day before, after the last check. */
 export const FIRST_SNAPSHOT_HOUR = 20
 export const FIRST_CHECK_DAYS = 14
-export const DAILY_FROM_DAYS = 7
+/** Days before the start from which an event may go live. */
+export const START_FROM_DAYS = 7
 export const TWICE_FROM_DAYS = 3
 
 export interface EventSpan {
@@ -36,8 +38,8 @@ export function lastDueCheck(span: EventSpan, now: Date): Date | undefined {
   const start = Date.parse(span.start)
   const end = Date.parse(span.end)
   if (now.getTime() >= end + DAY) return undefined
-  const times = [start - FIRST_CHECK_DAYS * DAY + MORNING * HOUR]
-  for (let day = start - DAILY_FROM_DAYS * DAY; day <= end; day += DAY) {
+  const times: number[] = []
+  for (let day = start - FIRST_CHECK_DAYS * DAY; day <= end; day += DAY) {
     times.push(day + MORNING * HOUR)
     if (day >= start - TWICE_FROM_DAYS * DAY) times.push(day + EVENING * HOUR)
   }

@@ -46,6 +46,17 @@ describe('syncLineupModifiers', () => {
     expect(sync(first, lineup(0, []), '2027-01-12')).toEqual([other])
   })
 
+  it('waits while the team still plays another event', () => {
+    const later = () => '2027-01-15'
+    const waiting = syncLineupModifiers([], 'ev', [two], span, '2027-01-10', later)
+    expect(waiting.map((m) => m.createdAt)).toEqual(['2027-01-15'])
+    expect(syncLineupModifiers(waiting, 'ev', [two], span, '2027-01-11', later)).toEqual(waiting)
+    // One made before the other event was known starts later too.
+    const early = sync([], two, '2027-01-10')
+    const moved = syncLineupModifiers(early, 'ev', [two], span, '2027-01-11', later)
+    expect(moved.map((m) => m.createdAt)).toEqual(['2027-01-15'])
+  })
+
   it('ends one during the event instead of removing it', () => {
     const first = sync([], two, '2027-01-10')
     expect(sync(first, lineup(0, []), '2027-01-19')).toEqual([

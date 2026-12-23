@@ -3,7 +3,7 @@
  * check, not by asking. Pure; the rehearsal and the data checks run after it (start-event.ts).
  */
 import type { EventCheck, EventTeams } from '../../data/schemas/index.ts'
-import { DAILY_FROM_DAYS, daysTo } from './event-calendar.ts'
+import { daysTo, START_FROM_DAYS } from './event-calendar.ts'
 import { hasPlaceholderSeeds } from './event-seeding.ts'
 
 /** Oldest check (hours) an event may start on. */
@@ -18,9 +18,9 @@ export function startBlockers(
 ): string[] {
   const blockers: string[] = []
   const days = daysTo(start, now)
-  if (days > DAILY_FROM_DAYS) {
+  if (days > START_FROM_DAYS) {
     blockers.push(
-      `too early: it starts in ${days} days, events go live ${DAILY_FROM_DAYS} days before`,
+      `too early: it starts in ${days} days, events go live ${START_FROM_DAYS} days before`,
     )
   }
   if (hasPlaceholderSeeds(teams)) blockers.push('its seeds are stand-ins, the real list is not in')

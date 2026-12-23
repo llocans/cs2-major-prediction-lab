@@ -15,7 +15,7 @@ import {
 } from '../data/schemas/index.ts'
 import { pairRound } from '../engine/swiss/pairing.ts'
 import { stageSeeds } from '../engine/swiss/stage-seeds.ts'
-import { checkEvent, type Sources } from './lib/check-event.ts'
+import { afterOtherEvents, checkEvent, type Sources } from './lib/check-event.ts'
 import { eventSpan } from './lib/event-calendar.ts'
 import { eventDir } from './lib/event-dir.ts'
 import { hasPlaceholderSeeds, PLACEHOLDER } from './lib/event-seeding.ts'
@@ -60,6 +60,8 @@ const broken = new Set<string>()
 let listPublished = false
 let dates = { ...span }
 let roundOne: string[] = []
+/** The team whose file in Valve's newest list has no match that counts. */
+let emptyFile = ''
 
 const person = (id: string) => `{{Person|${id}}}`
 const eventText = () => `{{Infobox league|name=x|sdate=${dates.start}|edate=${dates.end}}}
@@ -106,7 +108,7 @@ const sources: Sources = {
       name: team.vrsName ?? team.name,
       details: id,
     })),
-  details: (_, row) => detailsText(row.details),
+  details: (_, row) => (row.details === emptyFile ? '' : detailsText(row.details)),
   seed: () => {
     const teams = teamsFile()
     writeJson(`${dir}/teams.json`, EventTeams, {
@@ -193,6 +195,35 @@ check(
   `stand-in on the last evening -25, a team back to its five 0, with Valve down: ${points(at(1, 18))}`,
 )
 broken.clear()
+
+// The event page empties that lineup and Valve's file has no matches that count: the team page's
+// stand-in and the fives read before still give the same.
+lineup.set(three, [])
+emptyFile = three
+report = await run(at(1, 19))
+check(
+  points(at(1, 19)) === `${three} -25` && report.problems.length === 0,
+  `the same from the team page and the fives read before: ${points(at(1, 19))}`,
+)
+emptyFile = ''
+
+// Another event the team plays first: this event's adjustment waits until it is over.
+const otherDir = repoPath('data/drafts/made-up-before')
+const shift = (day: string, days: number) =>
+  new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10)
+writeJson(`${otherDir}/config.json`, EventConfig, {
+  ...config,
+  id: 'made-up-before',
+  stages: config.stages.map((s) => ({ ...s, start: shift(s.start, -9), end: shift(s.start, -5) })),
+})
+writeJson(`${otherDir}/teams.json`, EventTeams, { ...teamsFile(), eventId: 'made-up-before' })
+const other = (day: string) => afterOtherEvents(EVENT, three, span, day)
+check(
+  other(shift(span.start, -8)) === shift(span.start, -4) &&
+    other(shift(span.start, -2)) === shift(span.start, -2),
+  'a team still at another event: its adjustment here starts the day after',
+)
+rmSync(otherDir, { recursive: true })
 
 // Mid-event the regular returns: results so far keep the adjustment they were judged with.
 lineup.set(three, five(three))

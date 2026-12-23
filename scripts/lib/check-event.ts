@@ -6,7 +6,8 @@
  * rehearsals run this same code on made-up pages.
  */
 import { spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, globSync } from 'node:fs'
+import { dirname } from 'node:path'
 import {
   EventCheck,
   type EventConfig,
@@ -50,12 +51,17 @@ export interface Sources {
 
 /** The real sources: Liquipedia's API and Valve's repository. */
 export const liveSources = (now: Date): Sources => ({
-  page: (title) => getPage(title),
+  page: patientPages(),
   standingsDates: () => {
     const year = now.getUTCFullYear()
-    const thisYear = safely(() => standingsDates(String(year)))
-    // Early January: the newest list may still be last year's.
-    return thisYear && thisYear.length > 0 ? thisYear : standingsDates(String(year - 1))
+    const before = standingsDates(String(year - 1))
+    try {
+      return [...before, ...standingsDates(String(year))]
+    } catch (error) {
+      // Early January, before the year's first list. Any other failure is one, never an older list.
+      if (now.getUTCMonth() === 0 && String(error).includes('HTTP 404')) return before
+      throw error
+    }
   },
   standings: globalStandings,
   details: (date, row) => vrsFile(`live/${date.slice(0, 4)}/${row.details}`),
@@ -67,11 +73,22 @@ export const liveSources = (now: Date): Sources => ({
   },
 })
 
-const safely = <T>(run: () => T): T | undefined => {
-  try {
-    return run()
-  } catch {
-    return undefined
+/** Longest time one check spends on Liquipedia (the job and the poll loop stop it later). */
+const PAGES_MS = 8 * 60_000
+
+/** Liquipedia pages until it throttles us or time runs out; the rest then fail at once. */
+function patientPages(): Sources['page'] {
+  const stopAt = Date.now() + PAGES_MS
+  let refused: string | undefined
+  return async (title) => {
+    if (refused) throw new Error(`not asked: ${refused}`)
+    if (Date.now() > stopAt) throw new Error('not asked: the check ran out of time')
+    try {
+      return await getPage(title)
+    } catch (error) {
+      if (/Liquipedia (429|503)/.test(String(error))) refused = 'Liquipedia is throttling us'
+      throw error
+    }
   }
 }
 
@@ -190,18 +207,25 @@ export async function checkEvent(
     const named = pageTeams.get(teamId) ?? []
     // The event page beats the team page: a released player may still play the event.
     const fresh = eventPage !== undefined || !last
-    const players = named.length > 0 ? named : fresh ? squad.map((e) => e.player) : last.players
-    const standIns = [
-      ...(page ? standInsFor(page.text, eventTitle) : (last?.standIns ?? [])),
-      ...squad.filter((e) => e.role === 'stand-in').map((e) => e.player),
-    ]
-    const row = rows?.find((r) => r.name === team.vrsName)
-    if (rows && !row) notes.push(`${team.name} is not on Valve's newest list`)
-    const details =
-      row && newest
-        ? await attempt(`Valve: ${team.name}`, () => read.details(newest, row))
+    const borrowed = page ? standInsFor(page.text, eventTitle) : (last?.standIns ?? [])
+    const names = (role: string) => squad.filter((e) => e.role === role).map((e) => e.player)
+    const [regulars, onTrial] = [names('player'), names('stand-in')]
+    // No names on the event page: the squad, its trial players if it is short, and this event's stand-ins.
+    const fromTeamPage = [...regulars, ...(regulars.length < 5 ? onTrial : []), ...borrowed]
+    const players = named.length > 0 ? named : fresh ? fromTeamPage : last.players
+    const standIns = [...borrowed, ...onTrial]
+    // A team can have several rosters on the list; one put together later has no matches that count.
+    const listed = rows?.filter((r) => r.name === team.vrsName) ?? []
+    if (rows && listed.length === 0) notes.push(`${team.name} is not on Valve's newest list`)
+    const found =
+      newest && listed.length > 0
+        ? await attempt(`Valve: ${team.name}`, () =>
+            listed
+              .map((row) => ratedFives(read.details(newest, row), rated(teamId)))
+              .find((some) => some.length > 0),
+          )
         : undefined
-    const fives = details ? ratedFives(details, rated(teamId)) : (last?.rated ?? [])
+    const fives = found ?? last?.rated ?? []
     const change = lineupChange(fives, { players, standIns })
     if (!change) {
       notes.push(`${team.name}: lineup not known, no adjustment`)
@@ -227,7 +251,9 @@ export async function checkEvent(
 
   const modifiersPath = repoPath('data/model/modifiers.json')
   const { modifiers } = readJson(modifiersPath, Modifiers)
-  const synced = syncLineupModifiers(modifiers, eventId, lineups, span, today)
+  const synced = syncLineupModifiers(modifiers, eventId, lineups, span, today, (teamId) =>
+    afterOtherEvents(eventId, teamId, span, today),
+  )
   if (JSON.stringify(synced) !== JSON.stringify(modifiers)) {
     writeJson(modifiersPath, Modifiers, { schemaVersion: 1, modifiers: synced })
     changes.push('lineup adjustments')
@@ -286,6 +312,29 @@ function ratedUntil(config: EventConfig, start: string): (teamId: string) => str
   const carried = from ? loadRatings(from) : undefined
   const eve = new Date(Date.parse(start) - 86_400_000).toISOString().slice(0, 10)
   return (teamId) => (carried?.teams[teamId] ? carried.asOf.slice(0, 10) : eve)
+}
+
+/**
+ * The first day this event's adjustment for a team may count: today, or the day after another event
+ * the team plays before this one starts (its own adjustment counts until then).
+ */
+export function afterOtherEvents(
+  eventId: string,
+  teamId: string,
+  span: { start: string; end: string },
+  today: string,
+): string {
+  let from = today
+  for (const file of globSync('data/{events,drafts}/*/config.json', { cwd: repoPath() })) {
+    const other = readJson(repoPath(file), EventConfigSchema)
+    const { start, end } = eventSpan(other.stages)
+    if (other.id === eventId || other.backtest || end < from || start >= span.start) continue
+    const field = readJson(repoPath(dirname(file), 'teams.json'), EventTeams).participants
+    if (!field.some((p) => p.teamId === teamId)) continue
+    const next = new Date(Date.parse(end) + 86_400_000).toISOString().slice(0, 10)
+    from = [next, span.start].sort()[0] ?? next
+  }
+  return from
 }
 
 function pageSource(page: WikiPage | undefined, title: string, today: string) {

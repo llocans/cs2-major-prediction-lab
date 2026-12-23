@@ -7,11 +7,10 @@ const span = { start: '2027-01-17', end: '2027-01-24' }
 const due = (now: string) => lastDueCheck(span, new Date(now))?.toISOString().slice(0, 13)
 
 describe('lastDueCheck', () => {
-  it('starts 14 days before, then daily from 7 days before', () => {
+  it('runs daily from 14 days before, so a list published on day 13 is not missed', () => {
     expect(due('2027-01-03T05:59:00Z')).toBeUndefined()
     expect(due('2027-01-03T06:00:00Z')).toBe('2027-01-03T06')
-    // Missed that day: still due the days after.
-    expect(due('2027-01-09T12:00:00Z')).toBe('2027-01-03T06')
+    expect(due('2027-01-05T05:00:00Z')).toBe('2027-01-04T06')
     expect(due('2027-01-10T06:30:00Z')).toBe('2027-01-10T06')
     expect(due('2027-01-13T23:00:00Z')).toBe('2027-01-13T06')
   })
