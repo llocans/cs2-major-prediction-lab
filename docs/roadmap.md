@@ -24,7 +24,7 @@ few), and stops for the user before the next.
      after. Runs again with `node scripts/rehearse-event.ts pgl-bucharest-2027`.
    - Runs by `docs/event-blueprint.md` (2026-12-23): checks, lineup table and start check need nobody. Dates:
      daily checks from 3 Jan, 4 Jan Valve's list, 10 Jan first day it may start, 14 Jan poll chain, 16 Jan 20:00 UTC
-     first prediction. The routines (5 Jan, 10-16 Jan, 15 and 16 Jan) still have to be created.
+     first prediction. The routines (5 Jan, 10-16 Jan, 15 and 16 Jan) exist (`docs/automation.md`).
    - Once published: the playoff start day and round dates in the config, and OddsPapi's id for
      `marketOdds` (`research/oddspapi-setup.ts`; no fixtures listed on 23 Dec; 46105 "PGL Bucharest" is an
      old, empty entry).
