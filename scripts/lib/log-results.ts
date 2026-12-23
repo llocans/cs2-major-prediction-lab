@@ -27,6 +27,7 @@ import { currentRound, fullDraw } from '../../engine/simulate-swiss.ts'
 import { PairingError, pairRound } from '../../engine/swiss/pairing.ts'
 import { stageSeeds } from '../../engine/swiss/stage-seeds.ts'
 import type { Pairing } from '../../engine/swiss/types.ts'
+import { eventSpan, firstSnapshotFrom } from './event-calendar.ts'
 import {
   loadEventData,
   loadPlayoffContext,
@@ -284,9 +285,10 @@ export function tryRoundSnapshot(
   eventId: string,
   stageId: string,
   announced?: ReadonlyMap<number, Pairing[]>,
+  now?: Date,
 ): Pick<LogOutcome, 'snapshot' | 'snapshotError'> {
   try {
-    return { snapshot: ensureRoundSnapshot(eventId, stageId, announced) }
+    return { snapshot: ensureRoundSnapshot(eventId, stageId, announced, now ? { now } : {}) }
   } catch (error) {
     console.warn(`${stageId}: no prediction (${String(error)})`)
     return { snapshot: 'waiting', snapshotError: String(error) }
@@ -381,8 +383,9 @@ export function placeInBracket(
  * draw.json. From round 2 the snapshot waits for a full draw ("waiting"): the poller asks again on
  * its next run, and `lastChance` saves it before the round's first results at the latest. A later
  * stage's round 1 follows from the seeds; the event's first round waits too, since its seeds are our
- * own reading of a list, and stays "waiting" while the page pairs other teams (`seedsDiffer`). Also
- * refreshes status.md.
+ * own reading of a list, and stays "waiting" while the page pairs other teams (`seedsDiffer`). It is
+ * also held until 20:00 UTC the day before, after the last event check (`firstSnapshotFrom`,
+ * docs/event-blueprint.md). Also refreshes status.md.
  */
 export function ensureRoundSnapshot(
   eventId: string,
@@ -390,9 +393,9 @@ export function ensureRoundSnapshot(
   announced?: ReadonlyMap<number, Pairing[]>,
   /**
    * `force`: save even without a full draw (the engine's pairing for what is not announced);
-   * `lateSave`: marks a last-chance snapshot (implies `force`).
+   * `lateSave`: marks a last-chance snapshot (implies `force`); `now`: the clock, for the checks.
    */
-  options: { force?: boolean; lateSave?: Snapshot['lateSave'] } = {},
+  options: { force?: boolean; lateSave?: Snapshot['lateSave']; now?: Date } = {},
 ): LogOutcome['snapshot'] {
   const config = readJson(repoPath('data/events', eventId, 'config.json'), EventConfig)
   if (config.stages.find((s) => s.id === stageId)?.type === 'single-elimination') {
@@ -409,8 +412,10 @@ export function ensureRoundSnapshot(
   if (round > 5) return 'done'
   if (played.some((m) => m.round === round)) return 'not-due'
   const first = round === 1 && stageId === config.stages[0]?.id
+  const held =
+    first && (options.now ?? new Date()) < firstSnapshotFrom(eventSpan(config.stages).start)
   const drawKnown = first
-    ? pageDraw !== undefined && !seedsDiffer(plain, pageDraw)
+    ? !held && pageDraw !== undefined && !seedsDiffer(plain, pageDraw)
     : round === 1 || fullDraw(seeds, played, rules, round, context.simInput.announced) !== undefined
   if (!drawKnown && !options.force && !options.lateSave) {
     return existsSync(snapshotPath(eventId, stageId, round)) ? 'exists' : 'waiting'

@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "eventId": "pgl-bucharest-2027",
+  "checkedAt": "2026-12-23T09:01:19.348Z",
+  "sources": [
+    {
+      "name": "Valve's lists"
+    },
+    {
+      "name": "Valve's list of 2026-12-07"
+    },
+    {
+      "name": "Liquipedia: PGL/2027/Bucharest"
+    },
+    {
+      "name": "Liquipedia: MOUZ"
+    },
+    {
+      "name": "Valve: MOUZ"
+    },
+    {
+      "name": "Liquipedia: FURIA"
+    },
+    {
+      "name": "Valve: FURIA Esports"
+    },
+    {
+      "name": "Liquipedia: Team Vitality"
+    },
+    {
+      "name": "Valve: Team Vitality"
+    },
+    {
+      "name": "Liquipedia: BetBoom Team"
+    },
+    {
+      "name": "Valve: BetBoom Team"
+    },
+    {
+      "name": "Liquipedia: Team Spirit"
+    },
+    {
+      "name": "Valve: Team Spirit"
+    },
+    {
+      "name": "Liquipedia: Aurora Gaming"
+    },
+    {
+      "name": "Valve: Aurora Gaming"
+    },
+    {
+      "name": "Liquipedia: Team Falcons"
+    },
+    {
+      "name": "Valve: Team Falcons"
+    },
+    {
+      "name": "Liquipedia: FUT Esports"
+    },
+    {
+      "name": "Valve: FUT Esports"
+    },
+    {
+      "name": "Liquipedia: G2 Esports"
+    },
+    {
+      "name": "Valve: G2 Esports"
+    },
+    {
+      "name": "Liquipedia: Nemiga Gaming"
+    },
+    {
+      "name": "Valve: Nemiga Gaming"
+    },
+    {
+      "name": "Liquipedia: Legacy"
+    },
+    {
+      "name": "Valve: Legacy"
+    },
+    {
+      "name": "Liquipedia: Astralis"
+    },
+    {
+      "name": "Valve: Astralis"
+    },
+    {
+      "name": "Liquipedia: MIBR"
+    },
+    {
+      "name": "Valve: MIBR"
+    },
+    {
+      "name": "Liquipedia: B8"
+    },
+    {
+      "name": "Valve: B8"
+    },
+    {
+      "name": "Liquipedia: BBL Esports"
+    },
+    {
+      "name": "Valve: BBL Esports"
+    },
+    {
+      "name": "Liquipedia: Betclic Apogee Esports"
+    },
+    {
+      "name": "Valve: Betclic Apogee Esports"
+    }
+  ],
+  "lineups": [
+    {
+      "teamId": "mouz",
+      "players": [
+        "torzsi",
+        "xertioN",
+        "Spinx",
+        "xelex",
+        "PR"
+      ],
+      "rated": [
+        [
+          "PR",
+          "Spinx",
+          "torzsi",
+          "xelex",
+          "xertioN"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "furia",
+      "players": [
+        "yuurih",
+        "KSCERATO",
+        "FalleN",
+        "molodoy",
+        "YEKINDAR"
+      ],
+      "rated": [
+        [
+          "FalleN",
+          "KSCERATO",
+          "molodoy",
+          "YEKINDAR",
+          "yuurih"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "vitality",
+      "players": [
+        "apEX",
+        "ZywOo",
+        "flameZ",
+        "mezii",
+        "ropz"
+      ],
+      "rated": [
+        [
+          "apEX",
+          "flameZ",
+          "mezii",
+          "ropz",
+          "ZywOo"
+        ],
+        [
+          "flameZ",
+          "jL",
+          "mezii",
+          "ropz",
+          "ZywOo"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "betboom",
+      "players": [
+        "s1ren",
+        "zorte",
+        "Magnojez",
+        "Boombl4",
+        "d1Ledez"
+      ],
+      "rated": [
+        [
+          "Boombl4",
+          "d1Ledez",
+          "Magnojez",
+          "S1ren",
+          "zorte"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "spirit",
+      "players": [
+        "magixx",
+        "zont1x",
+        "donk",
+        "sh1ro",
+        "tN1R"
+      ],
+      "rated": [
+        [
+          "donk",
+          "magixx",
+          "sh1ro",
+          "tN1R",
+          "zont1x"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "aurora",
+      "players": [
+        "XANTARES",
+        "Wicadia",
+        "woxic",
+        "Jimpphat",
+        "kyxsan"
+      ],
+      "rated": [
+        [
+          "Jimpphat",
+          "kyxsan",
+          "Wicadia",
+          "woxic",
+          "XANTARES"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "falcons",
+      "players": [
+        "NiKo",
+        "TeSeS",
+        "m0NESY"
+      ],
+      "rated": [
+        [
+          "karrigan",
+          "kyousuke",
+          "m0NESY",
+          "NiKo",
+          "TeSeS"
+        ]
+      ],
+      "out": [
+        "karrigan",
+        "kyousuke"
+      ],
+      "joined": [],
+      "standIns": [],
+      "open": 2,
+      "delta": -10,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "fut",
+      "players": [
+        "dem0n",
+        "Krabeni",
+        "dziugss",
+        "xfl0ud",
+        "SunPayus"
+      ],
+      "rated": [
+        [
+          "dem0n",
+          "dziugss",
+          "Krabeni",
+          "SunPayus",
+          "xfl0ud"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "g2",
+      "players": [
+        "huNter-",
+        "HeavyGod",
+        "matys",
+        "NertZ",
+        "r1nkle"
+      ],
+      "rated": [
+        [
+          "HeavyGod",
+          "huNter-",
+          "MATYS",
+          "NertZ",
+          "r1nkle"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "nemiga",
+      "players": [
+        "khaN",
+        "SYPH0",
+        "KaiR0N-",
+        "robo",
+        "Xant3r"
+      ],
+      "rated": [
+        [
+          "KaiR0N-",
+          "khaN",
+          "robo",
+          "syph0",
+          "Xant3r"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "legacy",
+      "players": [
+        "latto",
+        "dumau",
+        "arT",
+        "try"
+      ],
+      "rated": [
+        [
+          "arT",
+          "dumau",
+          "ksloks",
+          "latto",
+          "try"
+        ],
+        [
+          "arT",
+          "dumau",
+          "latto",
+          "n1ssim",
+          "try"
+        ]
+      ],
+      "out": [
+        "ksloks"
+      ],
+      "joined": [],
+      "standIns": [],
+      "open": 1,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "astralis",
+      "players": [
+        "Staehr",
+        "phzy",
+        "ryu",
+        "siuhy"
+      ],
+      "rated": [
+        [
+          "Anlelele",
+          "phzy",
+          "ryu",
+          "siuhy",
+          "Staehr"
+        ],
+        [
+          "jabbi",
+          "phzy",
+          "ryu",
+          "siuhy",
+          "Staehr"
+        ],
+        [
+          "cmtry",
+          "phzy",
+          "ryu",
+          "siuhy",
+          "Staehr"
+        ]
+      ],
+      "out": [
+        "Anlelele"
+      ],
+      "joined": [],
+      "standIns": [],
+      "open": 1,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "mibr",
+      "players": [
+        "insani",
+        "LNZ",
+        "venomzera",
+        "nqz",
+        "tomaszin"
+      ],
+      "rated": [
+        [
+          "insani",
+          "LNZ",
+          "nqz",
+          "tomaszin",
+          "venomzera"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "b8",
+      "players": [
+        "npl",
+        "esenthial",
+        "alex666",
+        "kensizor",
+        "s1zzi"
+      ],
+      "rated": [
+        [
+          "alex666",
+          "esenthial",
+          "kensizor",
+          "npl",
+          "s1zzi"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "bbl",
+      "players": [
+        "Leakz",
+        "salazar",
+        "NickyB",
+        "IceBerg",
+        "MistR"
+      ],
+      "rated": [
+        [
+          "IceBerg",
+          "leakz",
+          "MistR",
+          "NickyB",
+          "salazar"
+        ]
+      ],
+      "out": [],
+      "joined": [],
+      "standIns": [],
+      "open": 0,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    },
+    {
+      "teamId": "betclic-apogee",
+      "players": [
+        "Prism",
+        "Demho",
+        "Qlocuu",
+        "Ex1st"
+      ],
+      "rated": [
+        [
+          "Brain47",
+          "Demho",
+          "ex1st",
+          "Prism",
+          "Qlocuu"
+        ]
+      ],
+      "out": [
+        "Brain47"
+      ],
+      "joined": [],
+      "standIns": [],
+      "open": 1,
+      "delta": 0,
+      "readOn": "2026-12-23",
+      "source": {
+        "name": "Liquipedia: PGL/2027/Bucharest (rev 3483328)",
+        "url": "https://liquipedia.net/counterstrike/PGL/2027/Bucharest",
+        "retrievedAt": "2026-12-23",
+        "license": "CC-BY-SA 3.0"
+      }
+    }
+  ],
+  "problems": [],
+  "notes": [
+    "seeds are stand-ins until Valve's list of 2027-01-04",
+    "Team Falcons: 2 places open",
+    "Legacy: 1 place open",
+    "Astralis: 1 place open",
+    "Betclic Apogee Esports: 1 place open",
+    "no market odds id yet (benchmark only)"
+  ]
+}

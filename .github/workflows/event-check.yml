@@ -1,0 +1,57 @@
+# Checks the next event against its sources as it gets closer (docs/event-blueprint.md): lineups,
+# dates, teams, round 1 and its seeds, from Liquipedia's API and Valve's repository.
+#
+# GitHub drops most scheduled runs (3 to 5 of 72 a day start), so this fires often and the calendar
+# decides (scripts/lib/event-calendar.ts): a run with nothing due ends in seconds, and a check that
+# was missed runs at the next start. From 3 days before an event the poll chain does the checks
+# (.github/poll-loop.sh); a starter then only steps in when the chain is 2 hours late.
+name: event-check
+
+on:
+  schedule:
+    - cron: "13,33,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      event:
+        description: "Event id to check now, due or not (empty = every event with a check due)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: event-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-fund --no-audit
+
+      - name: Check events
+        env:
+          LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ID: ${{ inputs.event }}
+        run: |
+          git config user.name "cs2-lab event check"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$EVENT_ID" ]; then
+            node scripts/event-check.ts "$EVENT_ID" --commit
+          else
+            node scripts/event-check.ts --due --starter --commit
+          fi

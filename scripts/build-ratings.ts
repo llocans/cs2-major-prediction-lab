@@ -13,9 +13,10 @@
  *   added, --force rebuilds it), and current.json is that prior with every logged result applied in
  *   order, so a set started mid-event holds the same results as the default set.
  * Each set belongs to one event (data/ratings/owners.json): a new set is given to this event, and
- * another event's set is never written, also with --force.
+ * another event's set is never written, also with --force. Once a prediction is saved, --force is
+ * refused.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, globSync } from 'node:fs'
 import {
   EventConfig,
   EventResults,
@@ -74,6 +75,11 @@ const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
 const results = readJson(repoPath('data/events', eventId, 'results.json'), EventResults).matches
 const modifiersPath = repoPath('data/model/modifiers.json')
 const modifiers = existsSync(modifiersPath) ? readJson(modifiersPath, Modifiers).modifiers : []
+
+// A saved prediction was made from these ratings: rebuilding them would break its record.
+if (force && globSync(repoPath('data/events', eventId, 'snapshots/**/*.json')).length > 0) {
+  throw new Error(`${eventId} has saved predictions: its ratings are never rebuilt (no --force)`)
+}
 
 const targets = version
   ? new Map([[ratingSetOf(loadParams(version)), loadParams(version)]])

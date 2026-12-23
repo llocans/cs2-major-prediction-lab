@@ -12,6 +12,7 @@ future events too: formats live in config, never in code.
 | `docs/rules.md`      | Tournament rules with sources (Valve rulebook + PGL changes)                                      |
 | `docs/model.md`      | Current model spec (formulas, parameters)                                                         |
 | `docs/sources.md`    | Sources and access rules (Liquipedia API limits, HLTV interactive only)                           |
+| `docs/event-blueprint.md` | How every event is run: calendar, lineup table, missing information, start check, routine prompts |
 | `docs/automation.md` | launchd jobs, scheduled tasks, hooks                                                              |
 | `docs/scripts.md`    | Every script: arguments, what it reads and writes                                                 |
 | `docs/changelog.md`  | One line per automatic change                                                                     |
@@ -22,7 +23,7 @@ future events too: formats live in config, never in code.
 | `data/teams/`        | `registry.json` (IDs, aliases, dated rosters) + `<team-id>.md` research notes                     |
 | `data/model/`        | `params.json` (latest weights), `archive/` (older versions in use), `modifiers.json` (judgment)   |
 | `data/ratings/`      | `current.json` + `history/` (default rating set); `sets/<set>/` for versions that rate differently |
-| `data/drafts/<id>/`  | The next event's config, teams and form while it is prepared; not shown on the site (`seed-event.ts`, `start-event.ts`)               |
+| `data/drafts/<id>/`  | The next event's config, teams and form while it is prepared; not shown on the site (`event-check.ts`, `start-event.ts`)               |
 | `data/events/<id>/`  | config (or `announced.json` before the field is known), teams, results (real only), draw, benchmarks, slips, gap parts + snapshots (never edited), accuracy, status |
 | `engine/`            | Pure TS: Swiss pairing, playoffs, veto, ratings, simulation, scoring. No I/O                      |
 | `scripts/`           | I/O: validate, fetch, log results, snapshot, simulate                                             |
@@ -55,7 +56,8 @@ future events too: formats live in config, never in code.
    never rely on memory for rosters or results.
 4. `results.json` holds real results only. Snapshots are never edited. UI overrides never write files.
    Guarded outside Claude too: `check-history.ts` in CI, the poller and `npm run validate`.
-5. Judgment enters the model only through `data/model/modifiers.json` (capped, sourced, expiring).
+5. Judgment enters the model only through `data/model/modifiers.json` (capped, sourced, expiring). Lineup
+   changes get theirs by script from one fixed table (`docs/event-blueprint.md`); never ask the user for sizes.
 6. HLTV, bo3.gg and CSGOEmpire: interactive only, never in scheduled runs (CSGOEmpire's terms forbid
    bots; read it in Claude in Chrome, read-only). Liquipedia: MediaWiki API
    only, 1 request / 2 s, cached, User-Agent from `.env`.

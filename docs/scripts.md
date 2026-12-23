@@ -33,13 +33,22 @@ TypeScript natively; use `.ts` import extensions). Scripts that call Liquipedia 
   redistribution; margin-free probabilities only). Resumable; the tuning target for after the event
 - `seed-event.ts <event> <YYYY_MM_DD>` → seeds, points and team forms of an event that has not started, from
   one of Valve's lists (one pool, best rank first); works on a draft; refused once a prediction is saved
-- `start-event.ts <event>` → sets a drafted event up for real, after the user's go: moves
+- `event-check.ts [<event>] [--due] [--starter] [--commit]` → checks an event against Liquipedia and Valve's
+  newest list (`docs/event-blueprint.md`): lineups, dates, teams, round 1, a draft's seeds. Writes its
+  `check.json`, lineup adjustments (`data/model/modifiers.json`) and changed rosters. Run by GitHub
+  Actions; by hand it needs the contact from `.env`. Exits 1 when a source failed or something needs fixing
+- `check-event-flow.ts` → end-to-end check of the event check on made-up pages in a temp copy (part of
+  `npm run check`)
+- `research/lineup-effect.ts <folder>` → how teams do after a lineup change, from a copy of Valve's
+  repository: the evidence behind the lineup table. Prints only
+- `start-event.ts <event> [--check]` → sets a drafted event up for real once its start check passes (real seeds,
+  a fresh check with nothing to fix, the rehearsal; else it says why and changes nothing): moves
   `data/drafts/<event>/` to `data/events/<event>/` (replacing `announced.json`), makes its model version
   the latest params, writes lean notes for new teams, builds the ratings, validates. Refuses stand-in
   seeds. Saves no prediction, commits nothing
 - `build-ratings.ts <event> [--model <version>]` → every rating set the event uses (`data/ratings/current.json`,
   `data/ratings/sets/<set>/`; VRS prior + map stats, or the last rating of the set in `ratingStart.carryFrom`; once results exist it only adds missing teams). A new set is given to this
-  event in `data/ratings/owners.json`; a set of another event is refused, also with `--force`
+  event in `data/ratings/owners.json`; a set of another event is refused, also with `--force`; `--force` is refused once a prediction is saved
 - `advance` happens automatically: when a Swiss stage finishes, the poller seeds its 8 advancing teams
   into the next stage (seeds 9-16; playoffs: seeds 1-8) and saves that stage's round 1 snapshot
 - `score-stage.ts <event> <stage>` → score block in `data/events/<id>/accuracy.md`

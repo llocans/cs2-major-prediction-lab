@@ -79,13 +79,15 @@ export function applySwissPage(
   text: string,
   convert: ConvertOptions,
   actor: string,
+  /** The clock, for the checks: the event's first prediction is held until the evening before. */
+  now = new Date(),
 ): SwissPageOutcome {
   const data = readStagePage(text, convert)
   const outcome = logResults(eventId, stageId, data.results, actor, data.announced)
   const wrongSeeds = seedsWrong(eventId, stageId, data.announced, data.results)
   const drawSaved = storeDraw(eventId, stageId, data.announced, convert.source, wrongSeeds)
   const prediction =
-    outcome.logged.length > 0 ? {} : tryRoundSnapshot(eventId, stageId, data.announced)
+    outcome.logged.length > 0 ? {} : tryRoundSnapshot(eventId, stageId, data.announced, now)
   return {
     ...outcome,
     held: [

@@ -36,8 +36,9 @@ Every fact gets a date and a source. Never invent stats; if a source is unreacha
    Dust2.us, Liquipedia, the team's own posts. Two independent sources for anything that moves the model.
 4. **Team file** `data/teams/<id>.md`: update the sections in place, keep the template
    (docs/core/data.md). Mark facts older than 60 days `(stale)`. Opinions are prefixed "Opinion:".
-5. **Modifiers** (`data/model/modifiers.json`) only for things the numbers can't see yet (stand-in,
-   illness, a new player with no maps). Each needs `delta` within ±40, a reason of 10+ characters, a
+5. **Modifiers** (`data/model/modifiers.json`): lineup changes and stand-ins are not yours: the event check
+   sets them from a fixed table (`docs/event-blueprint.md`); leave every `lineup-` entry alone. Add one only
+   for something else the numbers can't see yet. Each needs `delta` within ±40, a reason of 10+ characters, a
    source, `createdAt`, and an `expires` date no later than the event end. Remove ones that no longer apply.
 6. Once the event has results, `scripts/build-ratings.ts` only adds teams that have no rating yet
    (later-stage invites). Never pass `--force` mid-event: it would wipe the updates from real matches.

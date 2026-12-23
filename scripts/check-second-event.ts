@@ -223,7 +223,9 @@ check(problems.length === 0, `both events validate ${problems.join('; ')}`)
 const builtPrior = readJson(priorPath, Ratings)
 const { [known[0] ?? '']: _missing, ...others } = builtPrior.teams
 writeJson(priorPath, Ratings, { ...builtPrior, teams: others })
+check(build('--force').status !== 0, '--force is refused once a prediction is saved')
 for (const args of [[], ['--force']]) {
+  if (args.length > 0) rmSync(`${secondDir}/snapshots`, { recursive: true, force: true })
   const again = build(...args)
   const teams = readJson(priorPath, Ratings).teams
   const now = readJson(repoPath('data/ratings/sets/made-up/current.json'), Ratings)
@@ -298,6 +300,7 @@ const newVersion = {
   veto: { ...played.veto, habits: { ...played.veto.habits, window: newer } },
 }
 writeJson(repoPath('data/model/archive', `${OWN}.json`), ModelParams, newVersion)
+rmSync(`${secondDir}/snapshots`, { recursive: true, force: true })
 const windowBuild = build('--force')
 check(windowBuild.status === 0, `ratings build from the newer window ${windowBuild.stderr}`)
 check(

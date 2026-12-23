@@ -74,6 +74,15 @@ while :; do
     lock=$(sha256sum package-lock.json)
   fi
 
+  # Lineups, dates and round 1, morning and evening from 3 days before the event (does nothing when
+  # no check is due). Before the poll, so a prediction saved now already has the new adjustments.
+  if ! timeout 600 node scripts/event-check.ts "$EVENT_ID" --due --commit; then
+    failures=$((failures + 1))
+    log "event check failed or found something to fix"
+    # Whatever it left unfinished never goes out with the poll's own commit.
+    git reset --quiet --hard "origin/$BRANCH"
+  fi
+
   touch .cache/run-started
   sleep 1 # the status file must be strictly newer than run-started
   # shellcheck disable=SC2086 # STAGE is empty or one id

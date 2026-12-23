@@ -35,7 +35,8 @@ Per team and map, an `offset` from the team rating, with its own `rd` and sample
   team's permanent ban: offset `−unplayedPenalty` (−40) with `rd_map = newMapRd`. Smaller samples say
   nothing, so those maps stay at 0.
 - Modifiers (`data/model/modifiers.json`) add `delta` to a team (or one map), clamped to
-  ±`modifiers.maxAbs`, and only until `expires`.
+  ±`modifiers.maxAbs`, and only until `expires`. Lineup changes get theirs from one fixed table, by script
+  (`docs/event-blueprint.md`, "Lineup changes").
 
 ### Rating build (v0.3.0 on)
 
@@ -344,9 +345,9 @@ stage runs on.
   (range and last-30 figures worked out separately, the script does not print them). All three are worse
   than always saying 50% (0.250), so the test says little about how good either start is. Carrying over between
   two events could not be tested: we have one event. So: not worse, not proven better, and chosen for
-  low risk. Known gap: a carried rating does not know about a lineup change (Falcons benched two
-  players on 2026-12-09); that needs a sourced
-  modifier before the event (`docs/roadmap.md`, "PGL Bucharest").
+  low risk. A carried rating does not know about a lineup
+  change: the fixed lineup table does (`docs/event-blueprint.md`). Known gap: games between two events do not
+  count yet (`docs/roadmap.md`, "PGL Cluj-Napoca").
 - **Replayed history.** A named set started mid-event saves its first history point with every
   result so far applied at once, so it has no points for earlier results. `replay-ratings.ts
   <event> --model <version>` fills them in once: the prior, dated at the default set's last
@@ -398,8 +399,8 @@ set of rules.
 
 - **Ratings:** updated after every real result by the poller (about every 15 minutes while matches
   run), so each round's prediction starts from all earlier results.
-- **Modifiers:** the nightly research may add or remove one for real news (two independent sources,
-  delta within ±`modifiers.maxAbs`, an expiry). It affects only rounds not yet saved.
+- **Modifiers:** the event check sets them from the lineups, morning and evening, and the news runs
+  add what Liquipedia does not show yet (`docs/event-blueprint.md`). They affect only rounds not yet saved.
 - **Market odds:** read by hand the evening before each round; kickoff times come from the
   Liquipedia stage page. The round's slips are built from them at that moment.
 - **Live page:** the bracket odds, Advance, Playoffs and Title are simulated in the browser from the

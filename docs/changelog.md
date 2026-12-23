@@ -3,6 +3,7 @@
 One line per automatic change (scripts, scheduled tasks). Newest first.
 Format: `YYYY-MM-DD HH:MM UTC · actor · what changed`
 
+- 2026-12-23 09:01 UTC · event-check · pgl-bucharest-2027: lineup adjustments
 - 2026-12-23 07:46 UTC · liquipedia-rosters · rosters of the 16 PGL Bucharest teams read again (Staehr left Astralis; no other change)
 - 2026-12-23 07:40 UTC · hltv import · map stats, pick and ban shares and match histories for b8, bbl and betclic-apogee (read in Chrome with the user, 2026-08-21 to 2026-11-21)
 - 2026-12-20 18:40 UTC · weekly cleanup · no stale marks or expired modifiers; refreshed data/checkup.md (1 finding)
