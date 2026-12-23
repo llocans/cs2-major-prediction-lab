@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { IsoDateTime, Source, TeamId } from './common.ts'
 
 /**
- * One bookmaker's match-winner prices, read by hand before a round (`scripts/log-odds.ts`), for the
- * Market odds page. This committed file holds only the margin-free probability; the decimal odds
+ * Match-winner prices read before a round, by the poller (`scripts/lib/collect-prematch.ts`) or by hand
+ * (`scripts/log-odds.ts`), for the Market odds page. This committed file holds only the margin-free probability; the decimal odds
  * stay in the git-ignored `LocalMarketOdds` file (`docs/sources.md`). A benchmark only, never a model
  * input.
  */
@@ -29,9 +29,9 @@ export const BookmakerOdds = z.object({
 export type BookmakerOdds = z.infer<typeof BookmakerOdds>
 
 /**
- * The bookmaker's own decimal odds, as read (`scripts/log-odds.ts`), for real payouts on bet slips.
- * Lives in `data/events/<id>/local/market-odds.json`, which is git-ignored: kept on this Mac only,
- * never committed or published (`docs/sources.md`).
+ * The bookmaker's own decimal odds, as read (`scripts/lib/round-odds.ts`), for the bet slips' value
+ * check and real payouts. Lives in `data/events/<id>/local/market-odds.json`, which is git-ignored: it
+ * stays on the machine that read them, never committed or published (`docs/sources.md`).
  */
 export const LocalMarketOdds = z.object({
   schemaVersion: z.literal(1),

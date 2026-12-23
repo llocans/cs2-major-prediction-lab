@@ -156,7 +156,8 @@ export const EventConfig = z.object({
   eventPage: z.string().min(1).optional(),
   /**
    * Automatic market odds, a benchmark only (never a model input). Closing lines from OddsPapi's free
-   * historical-odds endpoint once a match is settled. Absent: no automatic collection.
+   * historical-odds endpoint once a match is settled. Written by the poller, which finds the event's id
+   * with the first round's odds (`scripts/lib/collect-prematch.ts`); absent until then.
    */
   marketOdds: z
     .object({

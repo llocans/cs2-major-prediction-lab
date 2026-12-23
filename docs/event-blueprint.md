@@ -19,6 +19,7 @@ T is the first match day. Times are UTC. The dates come from the event's config
 | **T-3 to T-1**, 06:00 and 18:00 | The same check, twice a day | poll chain |
 | **T-2 and T-1**, 17:00 | News search: stand-ins, visas, illness | routine "event news" |
 | **T-1, 20:00** | First prediction saved, once round 1 is listed and matches our seeds | poll chain |
+| Each round: its prediction saved, and 1 hour before its first kickoff | Bookmaker odds and bet slips (`docs/sources.md`, "Bookmaker odds") | poll chain |
 | Match days, 06:00 and 18:00 | Lineup check; a change counts from the next saved round | poll chain |
 | Stage end, event end | Score, lessons; routines retired | routine "stage reviews" |
 
@@ -65,6 +66,7 @@ matter whether a new player is named, or who they are.
 | Other dates, teams or round 1 pairs than ours | Reported as something to fix; nothing is changed by itself |
 | A team is replaced | A session adds it: it starts from its ranking points, with the wide uncertainty of every new team |
 | Team with little data | Ranking points, wide uncertainty, "low confidence" (`docs/model.md`) |
+| No bookmaker odds for a match | Asked again every 4 hours, then another bookmaker; the status says which are missing. The closing line fills in afterwards |
 | Forfeit | Counts for the standings, moves no rating |
 | Games between events | Not counted yet (roadmap, "Model"). Teams keep the rating of the last event we followed |
 

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { type MarketData, marketChance, marketQuote, teamStageMatches } from './market.ts'
+import {
+  type MarketData,
+  marketChance,
+  marketQuote,
+  sourceLabel,
+  teamStageMatches,
+} from './market.ts'
 
 const data: MarketData = {
   benchmarks: [{ stageId: 's1', round: 1, teamA: 'a', teamB: 'b', pA: 0.6 }],
@@ -52,6 +58,11 @@ describe('market odds', () => {
     expect(marketQuote(both, 's1', 1, 'a', 'b')).toEqual({ p: 0.65, source: 'pre-match' })
     expect(marketQuote(both, 's1', 2, 'a', 'd')).toEqual({ p: 0.7, source: 'closing avg' })
     expect(marketQuote(both, 's1', 3, 'a', 'd')).toBeUndefined()
+  })
+
+  it('never calls a closing line read afterwards a pre-match price', () => {
+    expect(sourceLabel('OddsPapi pre-match odds (pinnacle), margin removed')).toBe('pre-match')
+    expect(sourceLabel('OddsPapi closing line (pinnacle; margin removed, mean)')).toBe('closing')
   })
 
   it("lists a team's stage matches with model, market and result", () => {

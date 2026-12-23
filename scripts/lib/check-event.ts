@@ -247,7 +247,8 @@ export async function checkEvent(
   if (eventPage && pageTitle && !hasPlaceholderSeeds(teams)) {
     problems.push(...(await roundOneProblems(pageTitle)))
   }
-  if (!config.marketOdds) notes.push('no market odds id yet (benchmark only)')
+  if (!config.marketOdds)
+    notes.push('no market odds id yet (the poller finds it with the first odds)')
 
   const modifiersPath = repoPath('data/model/modifiers.json')
   const { modifiers } = readJson(modifiersPath, Modifiers)

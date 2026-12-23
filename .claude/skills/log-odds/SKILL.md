@@ -8,6 +8,12 @@ allowed-tools: Bash(node --env-file-if-exists=.env scripts/log-odds.ts:*), Bash(
 
 # log-odds
 
+**A fallback since PGL Bucharest 2027.** The poller reads each round's odds by itself
+(`docs/sources.md`, "Bookmaker odds"). Use this only when the user asks for it, or for a round the
+poller could not read (its entries say "OddsPapi" in `bookmaker-odds.json`). Any match logged by hand
+makes the poller leave that whole round alone, and a match already in a slip cannot be logged again, so
+never log single matches into a round the poller has read.
+
 Logs margin-free match-winner probabilities to `data/events/<id>/bookmaker-odds.json`, shown on the
 site's Market odds page (`#/e/<event>/market/<stage>`), and the decimal odds to the git-ignored
 `data/events/<id>/local/market-odds.json` (real payouts for bet slips, never committed). A benchmark
@@ -31,7 +37,7 @@ only: the model never reads them.
    `node --env-file-if-exists=.env scripts/log-odds.ts <event> <stage> <round> --kickoffs` (also when
    the schedule moves). Read only matches that have not started. For odds the user sent earlier
    (screenshot or typed), add `--date <YYYY-MM-DD>` of that day.
-   The script then builds the round's bet slips for this reading (`scripts/build-slips.ts`, when the
+   The script then builds the round's bet slips for this reading (`scripts/lib/round-slips.ts`, when the
    stage's `marketRule` has `slips`): one frozen batch in `slips.json` from the value picks not in a
    slip yet. A later reading of the same round pools every pick not in a slip yet again, including
    ones left out before (no value, over the limit). A pair already in a slip cannot be re-logged.

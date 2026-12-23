@@ -132,7 +132,8 @@ export function closingProbability(
   return { p1, bookmakers, observedAt }
 }
 
-const pairKey = (a: string, b: string) => [a, b].sort().join('|')
+/** A pair of team ids in either order. */
+export const pairKey = (a: string, b: string) => [a, b].sort().join('|')
 
 /** Results that have no benchmark yet (matched by stage, round and pair). */
 export function resultsWithoutBenchmark(

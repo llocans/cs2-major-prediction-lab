@@ -1,10 +1,12 @@
 /**
- * OddsPapi (free plan) for closing-line market odds, a benchmark only. Budget: the free plan has a
- * small monthly request allowance, so the poller asks at most every two hours, and only when a logged
- * result still has no benchmark. Per ask: one /v4/fixtures call (counts against the allowance) plus
+ * OddsPapi (free plan): the client, and closing-line market odds, a benchmark only (odds before a
+ * match: `collect-prematch.ts`). Budget: the free plan has a small monthly request allowance, so the
+ * poller asks for closing lines at most every two hours, only when a logged result still has no
+ * benchmark, and never with the requests kept for the odds before a match. Per ask: one /v4/fixtures call (counts against the allowance) plus
  * /v4/historical-odds per new match (free of quota; on the free plan only for settled matches).
  * Key: ODDSPAPI_KEY (.env locally, a repository secret in GitHub Actions). Docs: https://oddspapi.io/docs
  */
+import { z } from 'zod'
 import {
   Benchmarks,
   EventConfig,
@@ -32,8 +34,11 @@ const REQUEST_TIMEOUT_MS = 15_000
 /** The whole market-odds step stops starting new requests after this (the rest waits 2 h). */
 const STEP_BUDGET_MS = 90_000
 
+/** Closing lines stop here: what is left of the month is for the odds before a match. */
+export const KEEP_FOR_PREMATCH = 60
+
 /** Removes the key from any text that might echo a request URL. */
-const redact = (text: string) => text.replace(/apiKey=[^&\s"']+/gi, 'apiKey=REDACTED')
+export const redact = (text: string) => text.replace(/apiKey=[^&\s"']+/gi, 'apiKey=REDACTED')
 
 export function oddsPapiKey(): string | undefined {
   return process.env.ODDSPAPI_KEY?.trim() || undefined
@@ -63,6 +68,29 @@ export async function oddsPapiGet(
     throw new Error(`OddsPapi ${endpoint}: HTTP ${response.status} ${redact(body.slice(0, 200))}`)
   }
   return JSON.parse(body)
+}
+
+/** The API and the clock, passed in so checks can run on made-up answers. */
+export interface Api {
+  get(endpoint: string, params: Record<string, string>): Promise<unknown>
+  now(): Date
+}
+export const liveApi: Api = { get: oddsPapiGet, now: () => new Date() }
+
+/** "Nothing found", as opposed to a failed call. */
+export const isNotFound = (error: unknown) => /HTTP 404 .*NOT_FOUND/s.test(String(error))
+
+const Account = z.object({
+  subscriptions: z.array(
+    z.object({ is_active: z.boolean(), request_limit: z.number(), request_count: z.number() }),
+  ),
+})
+
+/** Requests left this month, from the account itself (asking is free and works with none left). */
+export async function requestsLeft(api: Api = liveApi): Promise<number> {
+  const plan = Account.parse(await api.get('account', {})).subscriptions.find((s) => s.is_active)
+  if (!plan) throw new Error('OddsPapi account: no active plan')
+  return plan.request_limit - plan.request_count
 }
 
 /** True on the poller's first check of every even UTC hour (at most 12 asks a day). */
@@ -99,6 +127,11 @@ export async function collectClosingOdds(
     (r) => options.all === true || r.source.retrievedAt >= since,
   )
   if (missing.length === 0) return { added: 0, notes: [] }
+
+  const left = await requestsLeft()
+  if (left < KEEP_FOR_PREMATCH && options.all !== true) {
+    return { added: 0, notes: [`closing odds wait: ${left} OddsPapi requests left this month`] }
+  }
 
   const started = Date.now()
   const fixtures = parseFixtures(
@@ -138,7 +171,7 @@ export async function collectClosingOdds(
 }
 
 /** Every name we know for each team in the event: registry name, aliases, VRS and event names. */
-function eventTeamNames(eventId: string): TeamNames[] {
+export function eventTeamNames(eventId: string): TeamNames[] {
   const registry = readJson(repoPath('data/teams/registry.json'), TeamRegistry)
   const teams = readJson(repoPath('data/events', eventId, 'teams.json'), EventTeams)
   return teams.participants.map((p) => {
