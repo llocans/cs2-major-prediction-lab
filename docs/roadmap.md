@@ -52,8 +52,7 @@ few), and stops for the user before the next.
   what still needs HLTV in the user's Chrome (map stats, pick and ban shares, match histories). Look for a
   free source whose terms allow automation, or measure how much the model loses without them.
 - **B. A new name and logo.** "Major" no longer fits, other events are covered. Name first: the domain
-  depends on it. The user likes "Third Map" (2026-12-23); `thirdmap.gg` is too expensive a year for them and
-  `thirdmap.com` is taken, so a cheaper address comes first.
+  depends on it. Ideas and addresses are kept outside this public repository until the address is bought.
 - **To talk through with the user: automatic odds and how the site shows them (user, 2026-12-23).** Before
   anything on the Market odds page changes. Topics: how the automatic reading works (when, Pinnacle, the
   fallbacks); what a public site shows (today only the margin-free chance; CSGOEmpire's own odds stay on the
@@ -205,10 +204,16 @@ poller saves every version's round 1 snapshot when that stage advances).
   lag bothers during the next live event.
 - **Hosting.** The site is a static build and runs locally only. Left for later, after the visual
   upgrade (user, 2026-12-11), and kept out of its plan. It will run on the user's own domain,
-  never a default host URL such as `<user>.github.io`. To settle then: the host (the repo is
-  public, so GitHub Pages is free), a publish step on every push to main, Liquipedia's credit on
-  the site, a "not betting advice" line, and whether the odds providers' terms allow showing their
-  odds on a public site.
+  never a default host URL such as `<user>.github.io`. Suggested to the user 2026-12-23, not decided:
+  - **Host: Cloudflare.** Free for a static site: no traffic limit, own domain, 500 builds a month
+    ([limits](https://developers.cloudflare.com/pages/platform/limits), read 2026-12-23). Vercel's free plan is
+    for non-commercial use only ([fair use](https://vercel.com/docs/limits/fair-use-guidelines)).
+  - **Publishing:** not on every push. Main got 530 commits from 21 Nov to 13 Dec 2026, over the free builds:
+    batch them, or build only when shown data changes.
+  - **Database:** not needed until visitors save something (Pick'Em picks, accounts).
+  - **To settle first:** OddsPapi's word on showing odds or chances on a public site, whether the bet slips are
+    public, a "not betting advice" line, Liquipedia's credit on the site, the unfinished Pick'Em page.
+  - **When:** after PGL Bucharest and the Cluj-Napoca model work; earlier if the name is settled.
 - **Fix the Pick'Em page (user, 2026-11-24).** It works oddly: picks don't lock, and the flow doesn't
   make sense. Go through it with the user first to list what should lock when (e.g. after a stage
   starts) and what feels wrong, then fix. Postponed by the user on 2026-11-27 (a bigger job; no date
